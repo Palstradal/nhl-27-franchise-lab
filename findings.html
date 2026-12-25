@@ -17,9 +17,110 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">34 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">35 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawgems-035.html" class="card" data-topic="Development" data-find="development isolated tests amateur gem and bust calculation scouting table 62 sets rank bands and group gates. the report merge retains an existing gem or bust.  amateur gem and bust calculation 
+<div id="reports"><a href="rawranks-036.html" class="card" data-topic="Development" data-find="development isolated tests how central scouting changes its draft order central scouting scales a signed adjustment by time before sorting prospects. a fixed set of players can swap places.  how central scouting changes its draft order 
+ build 01.003.001. guest addresses. this produces the public rank b used by  amateur scouting . the badge calculation uses the separate rank a to choose the eligibility band. 
+ at 0x3a78a79 the named stafflogic::_updatecentralscoutingrank routine builds sortedrookies. the week input at 0x3a78936–65 comes from the difference between two dates divided by seven, truncated and clamped to 0–42. it uses these fields relative to the  rookie record  at tree node +0x24. 
+  
+ 
+ 
+ offset 
+ use 
+ 
+ 
+ 
+ 
+ +2 
+ intermediate adjusted score 
+ 
+ 
+ +4 
+ current central scouting rank b 
+ 
+ 
+ +6 
+ signed adjustment input, limited to −400 through 400 
+ 
+ 
+ +8 
+ separate rank a from the scouting snapshot 
+ 
+ 
+ +0x0a 
+ base score 
+ 
+ 
+ +0x0c 
+ player identifier 
+ 
+ 
+ +0x0e 
+ previous rank 
+ 
+ 
+ +0x17 
+ adjustment category, capped at 6 
+ 
+ 
+  
+ at 0x3a78b2f the helper 0x38c53e0 reads scouting table 44. for a positive adjustment use block 22 and category minus 3. otherwise use block 0 and the category unchanged. the test uses categories 0–3 for nonpositive and 3–6 for positive adjustments. the upstream assignment is still open. 
+  band = range_index(column[block + 1], adjustment)
+percentage = curve(block, block + 2 + 5 * category_in_block + band, weeks)
+change = clamp(truncate(adjustment * percentage / 100), -400, 400)
+sort_score = base + change
+  
+ 0x3a78b9e–a9 adds the result to the base and stores the low 16 bits. 0x3a78cb0 copies that word into +0x10 of each temporary 30-byte row. 0x3ac2750 sorts by descending signed score in the small-list path. 0x3a78e9e writes ranks starting at one for matched ids. 0x3a78fc0 produces the old rank and current minus previous. a move from 50 to 1 gives −49 in that helper. 
+ fixed players, changing order 
+  
+ 
+ 
+ weeks 
+ a, base 500, −100 category 0 
+ b, base 470, +100 category 6 
+ c, base 480, no adjustment 
+ order 
+ 
+ 
+ 
+ 
+ 42 
+ 400 
+ 570 
+ 480 
+ b c a 
+ 
+ 
+ 30 
+ 430 
+ 540 
+ 480 
+ b c a 
+ 
+ 
+ 18 
+ 445 
+ 525 
+ 480 
+ b c a 
+ 
+ 
+ 6 
+ 489 
+ 481 
+ 480 
+ a b c 
+ 
+ 
+ 0 
+ 496 
+ 474 
+ 480 
+ a c b 
+ 
+ 
+  
+ the numbers are sorting scores. the same inputs can trade places without a new point, goal or attribute change. testing covered 960 curve endpoints, all 120 permutations of five distinct signed scores and three movements. the checks used synthetic records. they leave large-list ties, the source of each base score and the calendar trigger open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How Central Scouting changes its draft order</h3><p>Central Scouting scales a signed adjustment by time before sorting prospects. A fixed set of players can swap places.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawgems-035.html" class="card" data-topic="Development" data-find="development isolated tests amateur gem and bust calculation scouting table 62 sets rank bands and group gates. the report merge retains an existing gem or bust.  amateur gem and bust calculation 
  build 01.003.001. guest addresses. zero-based indices.  draft interpretation  
  inputs that matter 
  0x397a1cf copies the profile beginning at career player +0x2a8 to evaluation +8. at 0x3f4aece the caller gets that address via 0x397f800. the signed first byte becomes snapshot +0x20 at 0x3f4af58. this is rating group 0–9, field 25 in the  development profile . its neighbor +0x2aa on the player is the separate growth curve selector. 

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Can you trust a gem or bust? · Franchise Lab</title><meta name="description" content="The lowest gem and highest bust differ by one internal profile point. These limits apply when scouting assigns the badge.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Can you trust a gem or bust?</h1>
+<p><strong>Yes, as evidence about the hidden development group when the badge first appeared.</strong> A gem requires one of the strongest three groups. A bust excludes those three. A blank can still hide a strong prospect.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Badge</th>
+<th>Eligible groups overall</th>
+<th>Base profile score across those groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gem</td>
+<td>0–2</td>
+<td>81–95</td>
+</tr>
+<tr>
+<td>Bust</td>
+<td>3–9</td>
+<td>36–80</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are internal values before modifiers. <strong>81 is not a guaranteed future overall.</strong> A bust also has no established career ceiling of 80. Performance can <a href="rawretention-018.html">change the profile</a> later. The badge can stay in the report across updates.</p>
+<h2>What the actual limits mean for a pick</h2>
+<p>We reproduced a gem with base score 81 and a bust with 80. Both sit close to the dividing line. A gem alone cannot tell you whether the prospect has a base score of 81 or 95. For two otherwise comparable picks, the gem gives evidence for the stronger starting profile. For a choice between a gem and a blank, the blank could still be stronger.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Internal rank at evaluation</th>
+<th>Gem base score range</th>
+<th>Bust base score range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–30</td>
+<td>87–95</td>
+<td>36–80</td>
+</tr>
+<tr>
+<td>31–128</td>
+<td>81–95</td>
+<td>36–77</td>
+</tr>
+<tr>
+<td>129–1500</td>
+<td>87–95</td>
+<td>No new bust</td>
+</tr>
+</tbody>
+</table></div>
+<p>This uses the internal rank before reporting error. The visible <a href="rawranks-036.html">Central Scouting rank</a> is a separate input. A prospect shown at 150 could be in a different band.</p>
+<h2>Verification</h2>
+<p>Build 01.003.001. All six group checks in <a href="rawgems-035.html">scouting table 62</a> contained only 0 or 100. Randomness can prevent an eligible player receiving a badge. It cannot get a disallowed group past a zero threshold. We crossed those checks with all 60 normal group and position combinations at <a href="rawprofile-013.html">0x38be590</a>, plus 480 rank and draw boundary cases. The 81 example used internal rank 31, Central Scouting 32, group 2 and position 5. The 80 example used ranks 20 and 15, group 3 and position 0. This covers newly assigned amateur reports in the tested build with the installed tables.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li><li><a href="aging-014.html">What happens at 26, at 27 and in a player&#x27;s thirties?</a><small>Separate the birthday cutoff for daily development from performance changes and the later start of decline.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · The lowest gem and highest bust differ by one internal profile point. These limits apply when scouting assigns the badge.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
