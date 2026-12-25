@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>From a player&#x27;s X-Factors to the event flags · Franchise Lab</title><meta name="description" content="Decode the five event flags at SimPlayer +0x270 using XFactorsKernel and SimGamesKernel tables 4 and 8. Includes every distinct list up to three IDs.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>From a player's X-Factors to the event flags</h1>
+<p>Build 01.003.001. Guest addresses. <a href="ability-091.html">Examples</a>.</p>
+<h2>Construction</h2>
+<p>The two list readers include 0x381f0fe and 0x3820c84. 0x38220b1 stops at the first −1 of three IDs. 0x382215b calls 0x38efcf0 using <a href="rawxfactor-089.html">XFactorsKernel</a>. The result at P+0xf8 includes the skater flag at P+0x100, validity +0x104, ID pointer +0x110 and count +0x148. All 31 tested single IDs round-trip through this conversion with the matching position class.</p>
+<p>0x3822393 gets SimGamesKernel via 0x38ea410. 0x38223ab calls 0x38effb0 with the copied record, which invokes 0x38f0250. Resource 5750 has 33 records in table 4 for skaters and 12 in table 8 for goalies. Each uses nine columns. The lookup searches <strong>column base+3</strong> for the converted ID. Column base+1 gives the category. Use 0–3 for skaters or 4 for goalies. 0x38223b0–f1 ORs the corresponding bits into the byte at P+0x270. The fixture starts that byte at zero.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mask</th>
+<th>Consumer</th>
+<th>Tested IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>0x3812626 after <a href="rawassists-031.html">assist write</a></td>
+<td>4, 24, 25</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>0x380cde6 after event write</td>
+<td>None</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>0x38117b2 after <a href="rawidentity-039.html">conversion roll</a></td>
+<td>8, 11–14, 16–19, 22, 23</td>
+</tr>
+<tr>
+<td>0x08</td>
+<td>0x380ef7b and 0x380efdc</td>
+<td>10</td>
+</tr>
+<tr>
+<td>0x10</td>
+<td>0x38130d0</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>The category 1 records use keys 35 and 36. The goalie keys span 80–97. Neither set matches the available IDs in this test. The stock table contains values outside the current enum. The reason is unresolved.</p>
+<p><a href="methods.html">Checks</a> compare conversion, the five dwords and the combined mask across 2,952 skater lists and 26 goalie lists including the empty list, with distinct IDs in ascending order. IDs 4, 11 and 10 produce 13 in either tested order. The script supplies compact lists and copies the intermediate structure across scratch setup. It tests flag construction, not a full event or season.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="ability-091.html">Which X-Factors trigger simulation checks?</a><small>The simulator builds separate flags for ability checks during events. See which X-Factors set them and why that does not guarantee a goal bonus.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Decode the five event flags at SimPlayer +0x270 using XFactorsKernel and SimGamesKernel tables 4 and 8. Includes every distinct list up to three IDs.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

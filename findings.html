@@ -17,9 +17,368 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">86 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawscheme-088.html" class="card" data-topic="Scoring" data-find="scoring isolated tests forward scheme scoring and profile selection map the role-zero scheme byte and player preferences through coaching tables 7, 20 and 37 and the morale selector into all four forward lines.  forward scheme scoring and profile selection 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">95 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawrebuild-097.html" class="card" data-topic="Development" data-find="development isolated tests rebuilding the base when morale changes compare 0x38be650 and 0x38c0e50 through the real morale caller, calendar and usage tables. includes the early return and the rating handed to distribution.  rebuilding the base when morale changes 
+ build 01.003.001. guest addresses.  example . p is the second argument to 0x3a22dc0 plus 8. 
+ at 0x3a22f80 the  requested difference  is compared with the signed byte at p+0x24c. equality jumps to 0x3a230cc. otherwise the caller gets the short  season clock  at 0x3a22fa0 and calls 0x38c0e50 at 0x3a22fe6. 
+ per attribute 
+ skip slot zero. use the  five arrays  with start at p+0x1e9, target at +0x20a and signed performance difference at +0x22b. a positive gap uses progression table 15, a negative gap table 14. match the gap against the pairs in column 0. use column 1 for time and output column 2 + 5 × selector + pair index. the  selector  is p+0x2aa. 
+ 
+ multiply gap by the interpolated percentage, divide by 100 and truncate toward zero. equal anchors contribute zero movement. 
+ add start and the signed performance difference. bound the sum to 0–99 and write the current attribute. 
+ 0x38c1054 rerates the array. 0x3a23003 adds the requested difference to that result for 0x38c06e0. it does not add it to the incoming overall. 
+ 
+ the daily helper 0x38be650 has a usage input and current-value comparison. neither is supplied to the rebuild. the tests used the daily helper starting at the anchor, then added the signed statistical change. 
+ checks 
+  output  covers six dates, three usage levels, two morale states, three anchor pairs, three statistical adjustments and five curve selectors. all 810 bypasses preserved the prepared attribute. the 810 rebuilds matched the neutral daily projection for these inputs, with 141 lower, 534 equal and 135 higher relative to the incoming skill. these counts describe the chosen grid. 
+ the fixture supplies the cached role, an equal value across the skater skills and the  weighted rating model  at the rerating call. it mirrors one vector copy and records the arguments at 0x3a23023. no roster or save writes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Rebuilding the base when morale changes</h3><p>Compare 0x38be650 and 0x38c0e50 through the real morale caller, calendar and usage tables. Includes the early return and the rating handed to distribution.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmix-096.html" class="card" data-topic="Development" data-find="development isolated tests five morale inputs and a cached score decode playermorale column 6 across seven profiles and trace the cached score into the separate overall adjustment. includes resource offsets.  five morale inputs and a cached score 
+ build 01.003.001. guest addresses.  examples . 
+ player fields 
+ here q is the data pointer used by the getter at 0x430b640. it corresponds to p+8 in the  adjustment caller . q+0x18b is moraleoverall. named getters 0x430b6c0 through 0x430b700 at stride 16 read moralesub0 through moralesub4 at q+0x18c through +0x190. 
+ at 0x3b4ab80 selectors 0–4 read those slots. selector 5 returns a nonzero cached overall immediately. otherwise q+0x1a5 selects the profile. with −1 the getter returned −1, which the tested caller bounded to zero. with a valid profile, 0x3b4ac54 calls 0x3d22b80 and saves the result at q+0x18b. 
+ at 0x57b2fb3 and 0x57b5efe, moraletype indexes the label array at 0xef59170. its order is team performance, individual, teammates, management, amenities and overall. the slot labels use that order as an inference. the numeric test does not depend on localized text. 
+ playermorale resource 7818 
+ the instance is identified at 0x3d229f2 and stored at 0xfa79c70. each selected format 2 record has 20 columns, 149 byte values and 203 bytes including its header and indices. column 6 starts at these decimal offsets from the resource start. 
+  
+ 
+ 
+ profile 
+ table from 0xdfd80d0 
+ record 
+ weights 
+ 
+ 
+ 
+ 
+ 0 
+ 22 
+ 10342 
+ 10456 
+ 
+ 
+ 1 
+ 23 
+ 10545 
+ 10659 
+ 
+ 
+ 2 
+ 24 
+ 10748 
+ 10862 
+ 
+ 
+ 3 
+ 17 
+ 9047 
+ 9161 
+ 
+ 
+ 4 
+ 12 
+ 8297 
+ 8411 
+ 
+ 
+ 5 
+ 11 
+ 8094 
+ 8208 
+ 
+ 
+ 6 
+ 10 
+ 7891 
+ 8005 
+ 
+ 
+  
+ for nonnegative values a through e, sum floor(30a/100), floor(45b/100), floor(5c/100) and floor(20d/100). the fifth product has weight zero. the adjustment caller limits a result of 100 to 99. 
+  checks  include 1,484 cases plus examples. they compare the getter, named accessors, weighted sum, cached result and input to the adjustment. we mirrored the vector broadcast, blend and two packed shifts in the emulator. a first run gave 64 where the scalar calculation gave 78. inspection showed a clobbered input at the packed shifts. modeling the two instructions from the original lanes restored 78 and all subsequent comparisons passed. cache invalidation timing remains separate. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Five morale inputs and a cached score</h3><p>Decode PlayerMorale column 6 across seven profiles and trace the cached score into the separate overall adjustment. Includes resource offsets.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmood-095.html" class="card" data-topic="Development" data-find="development isolated tests player morale to overall adjustment reconstruct the individual morale request with moralekernel table 25 and enhancedkernel table 82. includes rounding, lookup sites and 15,231 checks.  player morale to overall adjustment 
+ build 01.003.001. guest addresses.  worked examples . 
+ inputs 
+ 0x3a226ce and 0x3a22d81 call 0x3a22dc0. let p be the second argument plus 8. selector 5 at 0x3a22e0f gets overall morale via 0x3b4ab80. the cached byte is p+0x193. the named getter 0x430b640 uses +0x18b relative to p+8. a zero cache has a separate calculation. nonzero values enter the request clamped to 0–99. p+0x1c8 minus signed p+0x24c, limited to 0–99, supplies base overall b. 
+ 0x3b4af70 calls 0x3afc790 for the  role index . 0x38f4040 reads enhancedkernel table 82, column 0 for forwards, 1 for defense and 2 for goalies. at 0x3a22f77 the caller submits the result to 0x3d20110. the moralekernel instance identified at 0x3d1c972 is stored at 0xfa79c68 and read by 0x3c627f0. 
+ resource 6053, table 25 
+ use 0x38c3220 for both interpolations. the first input is morale. columns 1 through 6 are identical on this build, so all six values of the selector have the same result. 
+  
+ 
+ 
+ morale 
+ 0 
+ 13 
+ 26 
+ 38 
+ 45 
+ 50 
+ 60 
+ 85 
+ 90 
+ 100 
+ 
+ 
+ 
+ 
+ raw change 
+ −8 
+ −7 
+ −6 
+ −5 
+ −3 
+ 0 
+ 0 
+ 1 
+ 2 
+ 3 
+ 
+ 
+  
+ zero returns zero immediately. for other results use the benchmark on column 7. 
+  
+ 
+ 
+ benchmark 
+ 0 
+ 45 
+ 46 
+ 55 
+ 56 
+ 70 
+ 100 
+ 
+ 
+ 
+ 
+ negative factor, column 8 
+ 50 
+ 50 
+ 75 
+ 75 
+ 100 
+ 100 
+ 100 
+ 
+ 
+ positive factor, column 9 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 75 
+ 75 
+ 
+ 
+  
+ multiply the raw change by its factor, divide by 100 and drop the fraction toward zero. clamp b plus the result to 36–99. subtract b and limit the difference to ±30. at 0x3a22f80 equality with the stored difference skips the rebuild. otherwise 0x38c0e50 and 0x38c06e0 precede the difference writes at 0x3a2306a onward. 
+  checks  cover all 25 role rows, six selector values, cached scores 1–100 and selected rating boundaries with previous adjustments. we supplied a cached role, the non-bap mode result and the selector field at +0x844. tests stop before the equality branch. the annual path loads the same manager at 0x3a1bd6f and can reapply the saved difference at 0x3a1c311. the daily path uses 0x3a1ba62. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Player morale to overall adjustment</h3><p>Reconstruct the individual morale request with MoraleKernel table 25 and EnhancedKernel table 82. Includes rounding, lookup sites and 15,231 checks.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawassisttag-094.html" class="card" data-topic="Scoring" data-find="scoring isolated tests assist tags between recipient draws inspect the assist event writer and contexts 16 and 17, with paired controls for the extra draw between two assist selections.  assist tags between recipient draws 
+ build 01.003.001. guest addresses.  example . 
+ 0x38124a1 draws a skater. the previous-shooter logic follows. 0x38124ef stores the recipient at g+0x6e68. 0x3812616 writes the event. at 0x3812626, recipient p+0x270 mask 1 enables 0x380ce50 at 0x3812647. context is 16 or the byte at g+0x6fa8. the next iteration can call 0x38124a1 again. redraws still exclude duplicates. 
+  
+ 
+ 
+ context 
+ id 
+ first cutoffs by slot 0–4 
+ tags on 353 skater credits 
+ 
+ 
+ 
+ 
+ 16 
+ 4 quick release 
+ 60, 60, 60, 40, 40 
+ 182 
+ 
+ 
+ 16 
+ 24 no contest 
+ 100, 90, 90, 80, 80 
+ 306 
+ 
+ 
+ 16 
+ 25 warrior 
+ 100, 90, 90, 80, 80 
+ 306 
+ 
+ 
+ 17 
+ 24 no contest 
+ 100, 80, 80, 70, 70 
+ 267 
+ 
+ 
+  
+ the first column of cutoffs is shown from table 4 for completeness. slot 0 scored in this fixture. event byte 21 returned 1 on acceptance and 0 on rejection. context 17 with 4 or 25 made no additional draw and matched the disabled control. context 16 yielded identical recipients and draw traces across the three ids despite the different cutoffs. 
+ verification 
+ repeat the  shared draw test  with the shooter&#x27;s mask off. on the 206 goals, supply each id to the four skaters, switch g+0x6fa8 at assist entry and compare with mask off. there were 12, 32 and 162 goals with zero, one and two assists. three goalie credits account for the difference between 356 credits and 353 skater checks. all checks used empty prior counters and a single ability per eligible skater. 
+  output  includes state 47. the initial weighted draw of 14 selected slot 2. the next request changed from bound 40 to bound 100. the later weighted draw was 3 instead of 38. this is a change in draw order. no extra assist weight was assigned by the tag writer. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Assist tags between recipient draws</h3><p>Inspect the assist event writer and contexts 16 and 17, with paired controls for the extra draw between two assist selections.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstream-093.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shared draws between conversion and assist credit follow the shared random state through the goal comparison, shooter event check, assist count, goalie test and recipient draws across 8,192 trials.  shared draws between conversion and assist credit 
+ build 01.003.001. guest addresses.  worked examples . 
+ reproduction 
+ use the  linked scoring fixture  to prepare equal strength, shooter slot 0 and four equal-weight alternatives. restore the prepared game state each time. clear the previous shooter and overrides. set event x to −1 to omit location weighting. set the pointer at 0xfa478b0 to a record with mode zero at +8. leave 0xfa47b34 and 0xfa47b35 clear. supply starting values 0 through 2047 at 0xfa47b24. 
+ run 0x3811270 and on success invoke 0x38120f0. both use 0x3939360 in this mode. we recorded returns from the original calls without feeding any rolls on the measured path. 
+  
+ 
+ 
+ return site 
+ purpose 
+ 
+ 
+ 
+ 
+ 0x3811719 
+ conversion 
+ 
+ 
+ 0x38ef553 
+ matching shot ability, if present 
+ 
+ 
+ 0x38ebf65 
+ number of assists 
+ 
+ 
+ 0x38ec016 
+ possible goalie assist 
+ 
+ 
+ 0x38c39dc 
+ weighted selection, including redraws 
+ 
+ 
+  
+ controls 
+ empty list and send it (id 8, flag 4, no row in context 0) matched on all traces, decisions, tags and credits. big rig (12) and ankle breaker (11) each added one request. their subsequent draws and credited players matched even in the 404 cases where ankle breaker returned no tag. 
+ of 206 goals, the ordered list changed on 177 comparing empty to big rig, including 79 count changes. on 35 goals even a rejected ankle breaker check changed the ordered list versus empty.  output  includes the return sites, rolls and recipients. 
+ the fixture supplies  converted lists and flags , mirrors scratch copies and vector initialization and skips the earlier clock call. starting states are consecutive test inputs. they do not estimate live frequencies, establish which random mode a save uses or test all routes between conversion and assists. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shared draws between conversion and assist credit</h3><p>Follow the shared random state through the goal comparison, shooter event check, assist count, goalie test and recipient draws across 8,192 trials.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="raweventtag-092.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shot event selection after the goal roll trace simgameskernel table 4 from the saved shot decision to event byte 21. includes context priority, duplicate matches and repeat suppression.  shot event selection after the goal roll 
+ build 01.003.001. guest addresses.  worked example . 
+ 0x3811719 compares the draw to the cutoff. with ordinary inputs and no override, 0x38117ab saves the success byte. 0x38117b2 tests p+0x270 mask 4. 0x3811841 calls 0x380ce50, then 0x3811846 reloads the saved decision. on a failed shot with an accepted tag ≥6 the caller substitutes 11.  all accepted outputs here were 3 , below that boundary. 
+ situation priority 
+ first true condition wins. g is game state and each side advances by 0x35f8. a and d denote g plus the stride times indices +0x6eb8 and +0x6ebc respectively. 
+  
+ 
+ 
+ field 
+ context 
+ matching tested skater ids 
+ 
+ 
+ 
+ 
+ g+0x6f0c 
+ 3 
+ none 
+ 
+ 
+ g+0x6fa8 
+ 4 
+ none 
+ 
+ 
+ a+0x35a 
+ 6 
+ 8 
+ 
+ 
+ d+0x35a 
+ 5 
+ 18, 16 
+ 
+ 
+ g+0x6f0d 
+ 2 
+ 13, 14, 22 
+ 
+ 
+ g+0x6eb2 
+ 0 
+ 12, 11, 14, 17 
+ 
+ 
+ g+0x5c equals 2 
+ 7 
+ 23 
+ 
+ 
+ otherwise 
+ 1 
+ 12, 19, 22 
+ 
+ 
+  
+ how rows compete 
+ 0x380ce50 requires p+0x104 equal to 1 and nonzero count at +0x148. it supplies position +0x10,  overall  +0x1c and event coordinates to 0x38ef260. table 4 has nine columns per row. the first row for the context supplies column 1 plus one as the shared code. it is cached at 0x38ef459  before  finding matching ids in column 3. 
+ 
+ match any of up to three ids. for each matching row separately, draw below column 4 at the position, mapping 5 to 0. id 17 in context 0 has two rolls with cutoffs 40 and 50. the evidence lists the larger cutoff when feeding the same draw to both. 
+ 0x38ef170 uses column 8 and counter slot 3. below two it skips the check. with selector zero the table 7 columns 11 and 12 give rejection cutoffs 0, 0, 6, 11, 22, 38, 100 at counts 0, 4, 10, 15, 30, 43, 50. a lower draw rejects. counter lifetime is a separate question. 
+ column 5 zero sets base weight 100, otherwise retain the first cutoff. column 7 can scale by overall via table 6. column 6 can apply table 5 location weights when coordinates are present. with multiple survivors 0x38efc36 on the supplied branch requests a draw over total weight. a nonzero output at g+0x136b8 writes event+0x15 at 0x380d0c6. 
+ 
+  checks  cover 2,392 comparison cases plus coordinate, multiple match and counter probes. we supplied player arrays directly, mirrored two zero stores, and supplied controlled rolls at the fallback calls, which normally return zero. the other branch calls 0x3939360. the test stops at 0x381186a. no season frequency is inferred. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shot event selection after the goal roll</h3><p>Trace SimGamesKernel table 4 from the saved shot decision to event byte 21. Includes context priority, duplicate matches and repeat suppression.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawability-091.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from a player&#x27;s x-factors to the event flags decode the five event flags at simplayer +0x270 using xfactorskernel and simgameskernel tables 4 and 8. includes every distinct list up to three ids.  from a player&#x27;s x-factors to the event flags 
+ build 01.003.001. guest addresses.  examples . 
+ construction 
+ the two list readers include 0x381f0fe and 0x3820c84. 0x38220b1 stops at the first −1 of three ids. 0x382215b calls 0x38efcf0 using  xfactorskernel . the result at p+0xf8 includes the skater flag at p+0x100, validity +0x104, id pointer +0x110 and count +0x148. all 31 tested single ids round-trip through this conversion with the matching position class. 
+ 0x3822393 gets simgameskernel via 0x38ea410. 0x38223ab calls 0x38effb0 with the copied record, which invokes 0x38f0250. resource 5750 has 33 records in table 4 for skaters and 12 in table 8 for goalies. each uses nine columns. the lookup searches  column base+3  for the converted id. column base+1 gives the category. use 0–3 for skaters or 4 for goalies. 0x38223b0–f1 ors the corresponding bits into the byte at p+0x270. the fixture starts that byte at zero. 
+  
+ 
+ 
+ mask 
+ consumer 
+ tested ids 
+ 
+ 
+ 
+ 
+ 0x01 
+ 0x3812626 after  assist write  
+ 4, 24, 25 
+ 
+ 
+ 0x02 
+ 0x380cde6 after event write 
+ none 
+ 
+ 
+ 0x04 
+ 0x38117b2 after  conversion roll  
+ 8, 11–14, 16–19, 22, 23 
+ 
+ 
+ 0x08 
+ 0x380ef7b and 0x380efdc 
+ 10 
+ 
+ 
+ 0x10 
+ 0x38130d0 
+ none 
+ 
+ 
+  
+ the category 1 records use keys 35 and 36. the goalie keys span 80–97. neither set matches the available ids in this test. the stock table contains values outside the current enum. the reason is unresolved. 
+  checks  compare conversion, the five dwords and the combined mask across 2,952 skater lists and 26 goalie lists including the empty list, with distinct ids in ascending order. ids 4, 11 and 10 produce 13 in either tested order. the script supplies compact lists and copies the intermediate structure across scratch setup. it tests flag construction, not a full event or season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From a player&#x27;s X-Factors to the event flags</h3><p>Decode the five event flags at SimPlayer +0x270 using XFactorsKernel and SimGamesKernel tables 4 and 8. Includes every distinct list up to three IDs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdisplay-090.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two inputs to the forward chemistry routine compare the three-pair ability packer used by the lineup with the empty ability records supplied for game impact. includes addresses and test controls.  two inputs to the forward chemistry routine 
+ build 01.003.001. guest addresses.  results for players . 
+ lineup input 
+ 0x3f332c0 calls 0x3f35a20 at 0x3f33cf9, 0x3f33d6f, 0x3f33de5 and 0x3f33e57. for a found player node, 0x3f35cc3 reads signed dwords +0x78 for the 1–10 selector, +0x7c for preferences and +0x80 for type. 0x3f35d23 clears destination +0xcc. a source position other than 4 selects the skater branch. the call at 0x3f35d40 passes source +0x88 and destination +0x28 to 0x3f36ae0. 
+ the packer reads three pairs of signed dwords, stride 8. it skips id −1 and packs surviving ids in order. it bounds each id to −1 through 30 and each companion value to 0–3. player +0x38 and +0x88 point at the two lists. player +0x70 is the skater flag, +0x74 is set to 1 and +0x78 stores the count. 
+ 0x3f340a8 calls the user line calculation at 0x3c74710. its forward call at 0x3c75171 uses 0x3c73f60. the shared helper at 0x3c8e870 can now see a positive count. 0x38efcf0 checks the flag and count and converts the list.  partner scoring  at 0x38f56f0 supplies the fourth term. 0x3c75223 writes validity, raw score and the converted result. 
+ simulation control 
+ 0x3c84f36 uses  the simulation builder . the same forward scorer runs at 0x3c84f56 with empty ability lists and a fourth value of zero. in the comparison the other fields were constructed using the same  scheme fixture . this controls for differences unrelated to abilities. 
+  checks  cover 116 comparisons including 20 uniform companion values across five sets, all 64 triples of values for one set, six permutations and a sweep of first ability ids 0–25. the script also executes the enum getter for seven labels. it supplies matched inputs, a resolved node and scratch storage. it runs the packing block, forward routine, ability conversion, compatibility score and result block in isolation. it omits the interface, lookup tree and lineup swapping logic. the two paths are compared on constructed records. a live discrepancy for any particular player remains unverified. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Two inputs to the forward chemistry routine</h3><p>Compare the three-pair ability packer used by the lineup with the empty ability records supplied for game impact. Includes addresses and test controls.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawxfactor-089.html" class="card" data-topic="Scoring" data-find="scoring isolated tests x-factor priority and partner scoring map xfactorskernel table 0 and reproduce per-group priority selection, partner contributions, empty-list handling and the return to zero after rebuilding.  x-factor priority and partner scoring 
+ build 01.003.001. guest addresses.  worked comparisons . 
+ identity and input 
+ 0x38f4b92 identifies xfactorskernel and 0x38f4c10 stores it at 0xfa47b00. getter 0x38dca60 feeds 0x38f56f0 at 0x3c8e924. resource 2580 table 0 contains 26 records of 14 columns. match column 0 of each record to the id. storage order differs from ability id order. the enum function 0x369510 indexes 0xdf19218 by id + 1. relevant ids are 0 wheels, 1 elite edges, 2 second wind, 8 send it, 9 tape to tape, 11 ankle breaker and 24 no contest. 
+ the input to 0x38f56f0 has group +8, player pointer +0x20 and count +0x348. each 0x98-byte entry has eligibility +0xc, id pointer +0x18 and count +0x50. group 0 forward, 1 defense, 2 pp, 3 pk. inputs in these tests are signed dwords with zero to three skater ids per list. 
+ calculation 
+ 0x38f5de0 chooses the player&#x27;s highest nonnegative priority in column base+3, row group. a strict greater-than test preserves the first id in a tie. no eligible ability returns −1 and zero points. at 0x38f5bba skip self. the remaining players contribute as follows. 
+ 
+ absent or empty list adds column base+11, row group. 
+ otherwise compare all listed ids against column base+4. for every match at row k, add column base+5+k, row group. the nested loops at 0x38f5c70–0x38f5cd3 continue after a match. 
+ 
+ the result is limited to −100 through 3000. each output record at pointer +0x218 has stride 0x18 with selected id +0xc and points +0x10. 0x3c8e690 forwards those values into the  fourth term . a group-specific priority determines which ability is used. it is not itself a point award. 
+ verification 
+  checks  cover 2,704 directed single-id pair cases, 2,704 two-id selections and 200 seeded unit samples. an extra five forward cases place lists into the +0xcc / +0x110 branch  after  the  ordinary builder , with direct array pointers in place of scratch copying. the fixture supplies the resource pointer, skips the unused companion list copy and uses the same scheme and diagnostic support as  the forward test . a subsequent rebuild returns to 73 and +2. this establishes the effect of supplying the missing input. it is not evidence of an automatic +5 in this simulation path. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>X-Factor priority and partner scoring</h3><p>Map XFactorsKernel table 0 and reproduce per-group priority selection, partner contributions, empty-list handling and the return to zero after rebuilding.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawscheme-088.html" class="card" data-topic="Scoring" data-find="scoring isolated tests forward scheme scoring and profile selection map the role-zero scheme byte and player preferences through coaching tables 7, 20 and 37 and the morale selector into all four forward lines.  forward scheme scoring and profile selection 
  build 01.003.001. guest addresses.  line examples  ·  builder . 
  which records get compared? 
  at 0x38432a9 and 0x3843410 the staff entry with role byte +0x50 equal to zero supplies unsigned byte +0x52. 0x3843452 stores the bounded result at input +0x6f0. the input starts at stack +0x2d0. 0x3c8465b reads that field and 0x3c84ed4 calls 0x3c73a50. this decodes the coach&#x27;s four line records. the player uses the same decoder at 0x3c7424a on the value from player +0x1c. the player record&#x27;s +0x24 starts at −1 on this path. at 0x3c7424f–0x3c74287 that index selects record 0. the coach index is the actual line, 0–3. 
@@ -72,6 +431,7 @@
  where the selector comes from 
  0x3843541–0x3843557 passes fields +4 and +8 from a 36-byte source record into 0x3842480. the former is limited to 0–6 and the latter to 1–6. 0x3d220f0 indexes morale resource 6053 table 10 by that column and one-based row. the resulting profile id enters the 32-byte input record at +0xc. 0x3c86210 calls 0x3d1d740, using morale table 9 to choose a group and searching three records at columns 0, 10 and 20 in tables 2–8. read the next column, limited to 1–10. id 59 falls back to the first record of table 4, giving 6. 
   checks  cover 932 decoded line records, 42 profile inputs, 726 comparison cases and 132 forward line evaluations. the latter use the simulation builder with both preference decoders, the actual profile lookup, group scorer and threshold conversion. the fixture supplies profile ids, preferences and positions, handles scratch containers and models the broadcast for the diagnostic limit. numeric types and profile ids are controlled inputs. current mood, actual roster frequency and displayed chemistry are outside the test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Forward scheme scoring and profile selection</h3><p>Map the role-zero scheme byte and player preferences through coaching tables 7, 20 and 37 and the morale selector into all four forward lines.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawceiling-087.html" class="card" data-topic="Scoring" data-find="scoring isolated tests simulation chemistry bounds and the missing fourth component trace the simulated player constructor, fourth input fallback, position default, group sizes and maximum stock line contributions through the game-impact routines.  simulation chemistry bounds and the missing fourth component 
+ the fourth input is  x-factor chemistry . the simulation builder tested here leaves its ability lists empty. 
  build 01.003.001. guest addresses.  practical implications  ·  component arithmetic . 
  where the input disappears 
  the calls at 0x3c84f36, 0x3c85306, 0x3c85736 and 0x3c85b66 use 0x3c86100 before scoring forwards, d, pp and pk respectively. the source records are 32 bytes at the pointer at +0x700. the constructor 0x3d286f0 clears the temporary record at +0x10 through +0x1f, +0x6c through +0x7b and several list counts. the builder fills selected fields and copies the result at 0x3c8618e via 0x3c76b10. stride 0x158. 
@@ -127,6 +487,7 @@
  use the stock scheme curve maximum 99 from coaching table 82. for a given player let a be its truncated teammate average. with position fit 100 and the fourth value zero, the subtotal is floor(a / 4) + 25 + 24 for forwards, defense and pk. on pp use floor(a / 4) + 10 + 24. multiply by the slot percentage and truncate again before summing. 
  0x3c73f60 requires three active forwards and 0x3c73430 requires two defensemen. 0x3c76ce9 selects five skaters for pp indices 0–1, four for 2–3. 0x3c77279 selects four for pk indices 0–2, three for 3–5. each active skater retains the same weight on the shorter units. this bound assumes valid types 0–9 and the ordinary slot layout. the forward sweep uses 0–5. even extending to all ten gives at most 25 per ordinary forward slot because the largest teammate entry is 110. 
   checks  run the constructor and group routines on supplied records with scratch containers, modeled broadcast and supplied scheme results. they include all 216 ordered trios of types 0–5, a 101-value scheme sweep and an inactive forward. for the remaining groups the script enumerates type multisets under ideal fit, then replays a maximizing case in each helper. samples with each size also run at scheme 0, 50 and 100. the final three checks feed +2 through  the earlier opportunity fixture . these are isolated tests with matching active and reference code and tuning. they do not exercise the user display or establish live season results. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Simulation chemistry bounds and the missing fourth component</h3><p>Trace the simulated player constructor, fourth input fallback, position default, group sizes and maximum stock line contributions through the game-impact routines.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlinefit-086.html" class="card" data-topic="Scoring" data-find="scoring isolated tests chemistry before the modifier lookup reproduce teammate averages, primary and alternate position selection, scheme curves, four component weights and final slot weights in coaching table 82.  chemistry before the modifier lookup 
+ the fourth input is  x-factor chemistry . the simulation builder tested here leaves its ability lists empty. 
  build 01.003.001. guest addresses. coaching resource 10595, table 82.  forward examples . 
  two helpers 
  at 0x3c8e050 take the list pointer at +0x10 and count at +0x6f8. player stride 0x158, active dword +8 equals 1. for each valid type t at +0x14 take column base + t. average the entries for the  other  active types as row indices, dividing by the number included and truncating. the lookup has direction. for example in the forward matrix column 1 row 3 gives 90 while column 3 row 1 gives 110. type indices in this test are 0–9. 
