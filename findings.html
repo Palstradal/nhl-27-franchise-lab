@@ -17,9 +17,96 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">31 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">32 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpoints-032.html" class="card" data-topic="Development" data-find="development isolated tests season counters and point thresholds map named game stats into the season record and test 960 point thresholds including the caps on larger gains.  season counters and point thresholds 
+<div id="reports"><a href="rawleagues-033.html" class="card" data-topic="Development" data-find="development isolated tests the four competition records behind player usage twelve named accessors identify the nhl and ahl regular-season and playoff counters used in simulation and growth.  the four competition records behind player usage 
+ build 01.003.001. guest addresses. p is the career player base. all offsets below include the eight-byte adjustment made during registration. the earlier  usage table  calls the nhl regular-season row a and the ahl regular-season row b. 
+ match names to storage 
+ the getter registries add eight at 0x42fe1c2 and 0x4303d45. the setter registries do the same at 0x430bf35 and 0x4314ce5. for example, the name nhlgamesplayedregularseason at 0x4307625 is paired with 0x430b7a0. the function reads an unsigned byte at its argument +0x198. with p+8 as the argument the actual address is p+0x1a0. 
+  
+ 
+ 
+ competition 
+ games played u8 
+ team games u8 
+ minutes u16 
+ event pair 
+ 
+ 
+ 
+ 
+ nhl regular season 
+ +0x1a0 
+ +0x1a4 
+ +0x118 
+ 1 / 5 
+ 
+ 
+ nhl playoffs 
+ +0x19f 
+ +0x1a3 
+ +0x116 
+ 2 / 6 
+ 
+ 
+ ahl regular season 
+ +0x137 
+ +0x139 
+ +0xa2 
+ 3 / 7 
+ 
+ 
+ ahl playoffs 
+ +0x136 
+ +0x138 
+ +0xa0 
+ 4 / 8 
+ 
+ 
+  
+ in the same order, each triple below lists games played, team games and minutes. function addresses are hexadecimal. 
+  
+ 
+ 
+ competition 
+ getters 
+ setters 
+ 
+ 
+ 
+ 
+ nhl regular 
+ 430b7a0 / 430b7e0 / 430b800 
+ 4319600 / 4319640 / 4319660 
+ 
+ 
+ nhl playoffs 
+ 430b790 / 430b7d0 / 430b7f0 
+ 43195f0 / 4319630 / 4319650 
+ 
+ 
+ ahl regular 
+ 430a790 / 430a7b0 / 430a7d0 
+ 4318480 / 43184a0 / 43184c0 
+ 
+ 
+ ahl playoffs 
+ 430a780 / 430a7a0 / 430a7c0 
+ 4318470 / 4318490 / 43184b0 
+ 
+ 
+  
+ three consumers 
+ 
+ 0x3b4b0b0 sums all four appearance bytes. 0x3b4b050 uses all four minute totals for the  pooled average . 
+ 0x3a1b5f2–689 reads both regular-season triples and calls 0x38c15a0 when either team-games byte is nonzero. nhl uses progression table 9 column 2 + role and ahl uses 27 + role. ahl rows are disabled for 0–4, 10–13 and 19–21. the zero-opportunity fallback is separate. 
+ 0x3a1ab3e reads the byte at frame −0x2c8, which is +0x1a0 from the player at frame −0x468. zero exits before the  season request . otherwise 0x3a1abce passes this count for both skaters and goalies. 
+ 
+ which season rows get compared? 
+ the caller gets a league identifier by looking up type 0 at 0x3a1a54c. the helper at 0x3ad78b0 compares the requested type with record +0x0c and returns the id at +0. a supplied type 0 record with id 106 produced 106. type and id need not coincide. 
+ for the season storage path through 0x3b53900 the caller builds a query with flags 0x2f. query +0x180 is zero, +0x184 holds the returned league id, +0x188 holds the player identifier, +0x18c selects skater 1 or goalie 0, and +0x194 holds the year. the two row comparators at 0x3b87e00 and 0x3b8b940 require equality on packed key +6, +7 and +4. the first two are bytes, the last is a word. changing the word at +2 did not reject a match. player id goes into the preceding storage request. these comparators alone do not establish the full selection rule or what happens after a trade. 
+ verification 
+ verified all four event pairs and 84 getter/setter round trips, including adjacent-byte checks. tested all 25 roles with 1,425 playoff additions. each changed the pooled appearance count while leaving the daily modifier and nhl regular-season count unchanged. the  comparison  uses the actual caller&#x27;s field loads and holds production fixed separately. tested eight league lookups and 360 packed-key comparisons across five positions. the query tests isolate construction and filtering without executing a live storage backend. no inference about every appearance, competition or playoff effect outside these consumers follows from this check. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The four competition records behind player usage</h3><p>Twelve named accessors identify the NHL and AHL regular-season and playoff counters used in simulation and growth.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpoints-032.html" class="card" data-topic="Development" data-find="development isolated tests season counters and point thresholds map named game stats into the season record and test 960 point thresholds including the caps on larger gains.  season counters and point thresholds 
  build 01.003.001. guest addresses. the named game result fields and the aggregated stat record use different layouts. all aggregate offsets below refer to 32-bit counters.  player-facing thresholds  
   
  
@@ -2199,7 +2286,7 @@ short = floor(full / 10)
  
   
  tested 1,461 consecutive days beginning at serial 46,000. compared serial conversion, the prepacked date route, a cached read and independent arithmetic. tested the growth function separately. the calendar itself and the rising and falling curves live in different resources. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>What a growth curve input of 30 means</h3><p>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawice-011.html" class="card" data-topic="Development" data-find="development isolated tests which minutes count toward development? trace four time-on-ice counters from result codes to average ice time and compare them with daily growth.  which minutes count toward development? 
-  build 01.003.001, guest virtual addresses.  a report field named  average_time_on_ice  pools four counters. only two of them feed the daily usage modifier. this resolves the units in the  role tables . 
+  build 01.003.001, guest virtual addresses.  a report field named  average_time_on_ice  pools four counters. only two of them feed the daily usage modifier.  named accessors  identify rows 1–4 as nhl regular season, nhl playoffs, ahl regular season and ahl playoffs. this resolves the units in the  role tables . 
  same average, different development 
  two controlled forward profiles have index 0 and 40 counted appearances. each has 20 opportunities on each of the first two rows below with full participation. both total 1,020 minutes. the reporting routine gives 1,530 seconds (25 minutes 30 seconds) in both cases. 
   
@@ -2308,7 +2395,7 @@ daily_b = floor(minutes_3 / appearances_3)
   build 01.003.001.  the daily adjustment depends on an internal role, a per-appearance average and participation. it can affect a declining attribute as well as a rising one. the same extra amount of usage can help one role and reduce the modifier for another. 
  the counters 
  the caller at 0x3a1b5e8 gets a role through 0x3afc790. with a cached value at player +0x2de other than −1, that value can be returned directly. recalculation reaches the  25-index classifier  at 0x3afcb3c. the comparison with 19 at 0x38c15ee separates goalies from skaters. this resolves the earlier uncertainty over that comparison. 
- at 0x3a1b5f2–689 the game reads two sets of counters. letters a and b here denote the two sources. they do not refer to the two daily attribute anchors. 
+ at 0x3a1b5f2–689 the game reads two sets of counters.  named getters and setters  identify a as nhl regular season and b as ahl regular season. they do not refer to the two daily attribute anchors. 
   
  
  
@@ -2344,7 +2431,7 @@ daily_b = floor(minutes_3 / appearances_3)
  rounding and source identification 
  at 0x3b11a70 a game-result record supplies field 0xbf0. the code at 0x3b11d1b computes floor((field + 30) / 60) for nonnegative inputs. it passes this amount to 0x3d41b20 through 0x3b16ffe when the event qualifies. this is consistent with seconds on ice converted to whole minutes. a separate update at 0x37fe743–7b1 adds an elapsed interval to that same field. we checked every input from 0 through 4,200 against the conversion instructions. 
   the order matters.  a raw input of 1,529 contributes 25. an input of 1,530 contributes 26. the later calculation divides the sum of those already rounded values by the number of counted appearances and drops the remainder. values 25 and 26 together therefore give 25. a displayed season average is insufficient to reconstruct that sum. 
- the game result code chooses the event family using the result stored at 0x3b02970 and another flag at 0x3b028b3. at 0x3b11053–9f the values 0 and 1 choose the two opportunity paths. the paired accumulated values are consistent with two levels of league play. the exact league and competition labels, scratches, starts and playoff eligibility still need direct confirmation. the example below uses a and b throughout. 
+ the game result code chooses the event family using the result stored at 0x3b02970 and another flag at 0x3b028b3. at 0x3b11053–9f the values 0 and 1 choose the two opportunity paths. the regular-season fields enter the usage modifier. the two playoff rows enter the pooled report. scratches and goalie starts still need separate tracing. the example below uses a and b throughout. 
  arithmetic 
  for each active source, 0x38c15a0 truncates participation to 100 × appearances / opportunities, using 100 when that denominator is zero. the helper at 0x38c1300 returns zero for no appearances or a disabled role row. otherwise it truncates total usage / appearances before applying the four boundaries in the table below. 
  
