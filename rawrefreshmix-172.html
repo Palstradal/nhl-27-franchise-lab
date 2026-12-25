@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What the modifier refresh rewrites · Franchise Lab</title><meta name="description" content="Compare the eight weights at P+0x1c4 through P+0x1fc against the two scores refreshed by 0x3822d90.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>What the modifier refresh rewrites</h1>
+<p>Build 01.003.001. Guest addresses. <a href="refreshmix-172.html">Examples</a>.</p>
+<p>With <a href="rawmodifiers-021.html">modifier inputs</a> enabled, call 0x3822d90 at 0x3821b92 and retain the returned rating pointer at stack +0x20 through 0x3821c1f. Resume at 0x3821eea. The test skips intervening work and supplies role row 0, shoot/pass 7 and a default style.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Initial calculation</th>
+<th>Stored signed 32-bit result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rawswitch-170.html">Turnover participants</a> at 0x3821f12 through 0x3821f8a</td>
+<td>+0x1c4, +0x1cc, +0x1d4, +0x1dc</td>
+</tr>
+<tr>
+<td><a href="rawshooter-023.html">Shooter</a> at 0x3821fae</td>
+<td>+0x1e4</td>
+</tr>
+<tr>
+<td><a href="rawassists-031.html">Assist</a> at 0x3821fc9</td>
+<td>+0x1ec</td>
+</tr>
+<tr>
+<td><a href="rawblocking-025.html">Interruption</a> at 0x3821fe6 and 0x3822000</td>
+<td>+0x1f4 and +0x1fc</td>
+</tr>
+</tbody>
+</table></div>
+<p>The next call to 0x3822d90 compares the supplied mode against M+0xc0. On a change it rewrites selected skill bytes and the 32-bit attack and defense scores at +0x1ac and +0x1b0 via 0x3823160 and 0x3823181. The ordinary team draw checks the refresh flag before reading these at 0x38154db and 0x3815505.</p>
+<p><a href="methods.html">Checks</a> start with a supplied neutral mode 3 and change to 0, 1 or 2. Neutral 3 is a test control. Across 300 generated inputs the two team scores changed 300 and 299 times respectively. The eight weights stayed intact. Forcing a rebuild changed the shooter weight 298 times and assist weight 250 times. Fresh initialization in the second mode matched the forced rebuild. These results concern the refresh routine itself.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="refreshmix-172.html">A temporary boost can leave the shooter order alone</a><small>Changing effective skills can alter team chances while leaving the original shooter, assist and turnover weights in place.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Compare the eight weights at P+0x1c4 through P+0x1fc against the two scores refreshed by 0x3822d90.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

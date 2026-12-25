@@ -17,9 +17,56 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">169 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">172 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawcreditmix-171.html" class="card" data-topic="Scoring" data-find="scoring isolated tests one edit and two different denominators compare a skater’s table 20 and 24 credit weights with the a and d inputs to 0x38153d0 for three single-point edits.  one edit and two different denominators 
+<div id="reports"><a href="rawpower-174.html" class="card" data-topic="Scoring" data-find="scoring isolated tests a power-play modifier with existing interruption thresholds combine the staff loop, relative strength callback and retained shooter cutoffs in a five-on-four roster test.  a power-play modifier with existing interruption thresholds 
+ build 01.003.001. guest addresses.  results . 
+ use four staff records with the six inputs initially 6,000. at 0x3c84756 change rating index 2 for roles 1 and 2 to 10,000. table 72 yields internal order 0,0,3,0. the  named order  becomes defense 0, offense 0, pk 0, pp 3. exclude chemistry and later additions. the test supplies the enabled path. 
+ 
+ for each of the 660  opening skaters  start with equal counts, primary assignment 0–3 and saved hand. verify the  count callback  and  weight fixture  agree on the effective skills at 5 vs 4. 
+ retain p+0x1fc for wrist and +0x1f4 for slap. the reads at 0x3810b88 and 0x3810b5f use the  earlier cutoffs . keep full eligibility. use the refreshed accuracy, power and offensive awareness for the remaining live reads. 
+ for all three comparisons use simengine table 34 column 13 plus position for context and strength index 1 for flag scaling. use  ordinary finishing controls  with goalie scores 80. the control with newly built cutoffs is intentionally separate. 
+ 
+  checks  verify the original cutoffs in every record. every sixtieth skater also receives two independent four-decimal replays of the neutral and fresh calculations. the initial equal-count state is a supplied condition. the test holds the shot selection fixed, so style and shoot/pass do not determine sample weights. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>A power-play modifier with existing interruption thresholds</h3><p>Combine the staff loop, relative strength callback and retained shooter cutoffs in a five-on-four roster test.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcountmode-173.html" class="card" data-topic="Scoring" data-find="scoring isolated tests resolving the coaching mode callback resolve the callback stored at m+0xb8 and test all 98 combinations of side and supplied counts from zero through six.  resolving the coaching mode callback 
+ build 01.003.001. guest addresses.  examples . this extends the  earlier strength callback tests  to all count pairs from zero through six. see also  the coaching input trace . 
+ at 0x3803e43 and 0x3803efb the two roster calls use wrappers with table 0xe79fe68, target 0x380a5c0 at +8, zero adjustment at +0x10 and simulation pointer s at +0x20. the wrapper goes to 0x3809620 as stack argument +0x20. the callee retains the side at roster +0x2c8. the path through 0x3809999 passes it in edx to 0x3819600. 
+ at 0x38213b9 the player retains a copied callable at m+0xb8, where m is the pointer at p+0x260. at 0x3821489 the side goes to signed m+0xc4. on refresh, 0x3822ddb dispatches through virtual +0x10 to 0x3830060. this reads the side and calls 0x380a5c0. 
+  own = signed32(s + 0x6f60 + 4 × side)
+other = signed32(s + 0x6f60 + 4 × (1 − side))
+mode = 0 if own &lt; other, 1 if equal, 2 otherwise
+  
+ compare against m+0xc0. mode 0 uses m+0x70, mode 1 uses +0x6c then +0x68, mode 2 uses +0x74. the neutral 3 in the  controlled refresh test  does not come from this comparison. 
+  checks  execute both wrapper builders, copy the callable data into the test object and supply the relocated +0x10 entry. the dispatch and refresh run with both sides and all 49 count pairs per side. counts such as 0–0 and 6–5 are controls. the actual count at initialization and the frequency of each game situation are separate questions. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Resolving the coaching mode callback</h3><p>Resolve the callback stored at M+0xb8 and test all 98 combinations of side and supplied counts from zero through six.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrefreshmix-172.html" class="card" data-topic="Scoring" data-find="scoring isolated tests what the modifier refresh rewrites compare the eight weights at p+0x1c4 through p+0x1fc against the two scores refreshed by 0x3822d90.  what the modifier refresh rewrites 
+ build 01.003.001. guest addresses.  examples . 
+ with  modifier inputs  enabled, call 0x3822d90 at 0x3821b92 and retain the returned rating pointer at stack +0x20 through 0x3821c1f. resume at 0x3821eea. the test skips intervening work and supplies role row 0, shoot/pass 7 and a default style. 
+  
+ 
+ 
+ initial calculation 
+ stored signed 32-bit result 
+ 
+ 
+ 
+ 
+  turnover participants  at 0x3821f12 through 0x3821f8a 
+ +0x1c4, +0x1cc, +0x1d4, +0x1dc 
+ 
+ 
+  shooter  at 0x3821fae 
+ +0x1e4 
+ 
+ 
+  assist  at 0x3821fc9 
+ +0x1ec 
+ 
+ 
+  interruption  at 0x3821fe6 and 0x3822000 
+ +0x1f4 and +0x1fc 
+ 
+ 
+  
+ the next call to 0x3822d90 compares the supplied mode against m+0xc0. on a change it rewrites selected skill bytes and the 32-bit attack and defense scores at +0x1ac and +0x1b0 via 0x3823160 and 0x3823181. the ordinary team draw checks the refresh flag before reading these at 0x38154db and 0x3815505. 
+  checks  start with a supplied neutral mode 3 and change to 0, 1 or 2. neutral 3 is a test control. across 300 generated inputs the two team scores changed 300 and 299 times respectively. the eight weights stayed intact. forcing a rebuild changed the shooter weight 298 times and assist weight 250 times. fresh initialization in the second mode matched the forced rebuild. these results concern the refresh routine itself. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>What the modifier refresh rewrites</h3><p>Compare the eight weights at P+0x1c4 through P+0x1fc against the two scores refreshed by 0x3822d90.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcreditmix-171.html" class="card" data-topic="Scoring" data-find="scoring isolated tests one edit and two different denominators compare a skater’s table 20 and 24 credit weights with the a and d inputs to 0x38153d0 for three single-point edits.  one edit and two different denominators 
  build 01.003.001. guest addresses.  results . 
  take the later opening  skater set  and raise slots 6, 13 and 8 separately before computing the weights. use primary position for the assignment. set counter zero and five skaters per side with full eligibility. let w be the  new-side participant weight , and a and d the  line input scores . 
   personal = w / (w + (70 if defense else 60))
