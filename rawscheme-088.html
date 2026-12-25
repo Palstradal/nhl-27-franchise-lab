@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Forward scheme scoring and profile selection · Franchise Lab</title><meta name="description" content="Map the role-zero scheme byte and player preferences through coaching tables 7, 20 and 37 and the morale selector into all four forward lines.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Forward scheme scoring and profile selection</h1>
+<p>Build 01.003.001. Guest addresses. <a href="scheme-088.html">Line examples</a> · <a href="rawceiling-087.html">Builder</a>.</p>
+<h2>Which records get compared?</h2>
+<p>At 0x38432a9 and 0x3843410 the staff entry with role byte +0x50 equal to zero supplies unsigned byte +0x52. 0x3843452 stores the bounded result at input +0x6f0. The input starts at stack +0x2d0. 0x3c8465b reads that field and 0x3c84ed4 calls 0x3c73a50. This decodes the coach's four line records. The player uses the same decoder at 0x3c7424a on the value from player +0x1c. The player record's +0x24 starts at −1 on this path. At 0x3c7424f–0x3c74287 that index selects record 0. The coach index is the actual line, 0–3.</p>
+<p>Coaching resource 10595 table 7 uses unsigned bytes. Pair ranges in column 0 cover IDs 0 through 232. Let k be six times the zero-based matching range. Column k+1+line contains four slider values. Columns k+5 and k+6 hold the fifth setting and intensity by line. Table 20 columns 4, 6, 8, 10 group the respective sliders into 0–3, 4–6, 7–10. Odd neighbors hold intensities. Only IDs 201–232 kept all five categories identical across four records in this data.</p>
+<h2>How points are assigned</h2>
+<p>At 0x3c79dc0 compare four pairs of grouped sliders. In table 37, column 32 + 16 × axis + 3 × player intensity + player group, row coach group, gives 100 for equal groups, 51 for neighbors and 10 for opposites. Each intensity repeats the same matrix. The category field in memory includes 3 × axis.</p>
+<p>For the fifth comparison use column 96 + 3 × player intensity + player setting, or 183 + player intensity when the player setting is 3. Row is the coach setting. Stock intensity is 2. Equal settings give 100. The 0/1, 1/2 and 2/3 pairs give 51 in both directions. Player 1 against coach 3 gives 51 but player 3 against coach 1 gives 10. Remaining pairs give 10.</p>
+<p>Interpolate each of those five points on column 166 against 167 plus the band from column 165. Average with integer truncation at 0x3c7a188. The later <a href="rawlinefit-086.html">line component</a> has a second curve.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Match</th>
+<th>Partial</th>
+<th>Poor</th>
+<th>Example profile ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 or 4</td>
+<td>96</td>
+<td>49</td>
+<td>9</td>
+<td>29, 57</td>
+</tr>
+<tr>
+<td>5</td>
+<td>100</td>
+<td>51</td>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6 or 7</td>
+<td>100</td>
+<td>54</td>
+<td>14</td>
+<td>56, 114</td>
+</tr>
+<tr>
+<td>10</td>
+<td>100</td>
+<td>58</td>
+<td>23</td>
+<td>86</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Where the selector comes from</h2>
+<p>0x3843541–0x3843557 passes fields +4 and +8 from a 36-byte source record into 0x3842480. The former is limited to 0–6 and the latter to 1–6. 0x3d220f0 indexes morale resource 6053 table 10 by that column and one-based row. The resulting profile ID enters the 32-byte input record at +0xc. 0x3c86210 calls 0x3d1d740, using morale table 9 to choose a group and searching three records at columns 0, 10 and 20 in tables 2–8. Read the next column, limited to 1–10. ID 59 falls back to the first record of table 4, giving 6.</p>
+<p><a href="methods.html">Checks</a> cover 932 decoded line records, 42 profile inputs, 726 comparison cases and 132 forward line evaluations. The latter use the simulation builder with both preference decoders, the actual profile lookup, group scorer and threshold conversion. The fixture supplies profile IDs, preferences and positions, handles scratch containers and models the broadcast for the diagnostic limit. Numeric types and profile IDs are controlled inputs. Current mood, actual roster frequency and displayed chemistry are outside the test.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="scheme-088.html">Why a trio can lose chemistry when you move it</a><small>A forward keeps one preference set when moving lines. The coach can have four. Five comparisons and a player profile determine the scheme score.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Map the role-zero scheme byte and player preferences through coaching tables 7, 20 and 37 and the morale selector into all four forward lines.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
