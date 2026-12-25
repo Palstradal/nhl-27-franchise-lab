@@ -17,9 +17,115 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">182 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">187 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawexempt-184.html" class="card" data-topic="Development" data-find="development isolated tests identifying the preseason exclusion match league +0x1b0 to its stage labels and test both saved team exceptions at the opportunity and appearance branches.  identifying the preseason exclusion 
+<div id="reports"><a href="rawrookie-189.html" class="card" data-topic="Development" data-find="development isolated tests annual rookie flag writes map the three rookie flags to registered getters and replay the age and appearance branches of the annual rookie update.  annual rookie flag writes 
+ build 01.003.001. guest addresses.  player examples . 
+ event 34 calls 0x3af77e0 at 0x3af338f before the  history shift . the internal list name at 0x3af7881 identifies the rookie update. the getter registration at 0x4303d45 adds eight to the player pointer. 
+  
+ 
+ 
+ registration 
+ getter 
+ player byte 
+ name 
+ 
+ 
+ 
+ 
+ 0x4304001 
+ 0x3ae3530 
+ +0x17a 
+ isrookie 
+ 
+ 
+ 0x43040dd 
+ 0x3afef40 
+ +0x17b 
+ isrookieahl 
+ 
+ 
+ 0x43041b9 
+ 0x3afef50 
+ +0x17c 
+ isrookiechl 
+ 
+ 
+ 0x4300497 
+ 0x430a880 
+ +0x157 
+ doescontractneedentrylevel 
+ 
+ 
+  
+ 0x3af7805 reads manager +0x18. on the first list, 0x3af7930–0x3af7951 computes year minus 1900 minus unsigned birth byte +0x13d. a result above 24 or unsigned nhl gp +0x1a0 at least 25 clears all four bytes at 0x3af7910. the second list uses ahl gp +0x137 at 0x3af79cd. at 25 or more it clears +0x17b and +0x17c. the neighboring  junior bit  at +0x158 stayed set. a separate mode 5 route can request a third list, excluded here. 
+  checks  supply list membership according to starting getter values and use mode 4. tested 4,096 combinations including january 1 and december 31 birthdays. the external list service itself was not executed. the separate  offer check  holds age at 21 and changes the flag and status independently. across the two roster states, all three rookie flags remained stable and 17 entry-level flags changed. the roster comparison does not establish that the annual update ran in those files. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual rookie flag writes</h3><p>Map the three rookie flags to registered getters and replay the age and appearance branches of the annual rookie update.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsamescan-188.html" class="card" data-topic="Development" data-find="development isolated tests same-day contract and history dispatch exercise the event iterator, primary calendar lookup and dispatch for both entries, then replay the resulting sequence on contract and history fixtures.  same-day contract and history dispatch 
+ build 01.003.001. guest addresses.  examples . 
+ at 0x3b9b3a0 the outer loop uses 0x3ae9140 to count tiers and 0x3b9b45c to request the next event. each nonzero result is dispatched at 0x3b9b44b. a zero advances the tier and clears the event cursor at 0x3b9b468. 
+ 0x3b9b4e4 increments the cursor before checking class via 0xdfd1d80. 0x3996e90 resolves the competition index. date comparisons at 0x3b9b673 and 0x3b9b68e include both endpoints. 0x3af3120 uses 0xdfcf070 and event minus two. event 23 reaches the contract call at 0x3af34ac. event 34 reaches the history call at 0x3af3415. 
+  checks  supplied only the two  generated calendar entries  to the storage lookup. tried both insertion orders, both playoff completion orders, six supplied finish days and four old/new totals. class 1 returned neither record. in class 0 we captured the calls over eight daily scans and replayed them on the  isolated player fixture , with the contract date set to june 24, 2028. 
+ all 96 comparisons matched. nonessential services, earlier work inside the handlers and calendar mutations were omitted. the result applies to the two records present at scan time, without asserting their presence in a running season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Same-day contract and history dispatch</h3><p>Exercise the event iterator, primary calendar lookup and dispatch for both entries, then replay the resulting sequence on contract and history fixtures.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcutoff-187.html" class="card" data-topic="Development" data-find="development isolated tests direct derivation of the contract date trace selector 2 to june 23 and event 23 to june 24, then compare 1,440 generated pairs of history and contract dates.  direct derivation of the contract date 
+ build 01.003.001. guest addresses.  worked example . 
+ the calendar builder at 0x3aed1bf supplies selector 2 to 0x3ae0a40. the mode 4 path indexes 0xdfcef48 and enters 0x3ae109b. the year is manager +0x18 plus one. month 5 and day 22 are both zero-based. 0x37b87f0 constructs june 23. the result goes to frame −0xd4. 
+ in the primary block, key 0x83 equal to 1 at 0x3aedc0b enables event 9 on this date and event 23 one day later. 0x3aedc51 increments the serial and 0x3aedc86 supplies the same value for both endpoints. a zero control suppressed both calls. 
+  tests  generated dates for internal years 2025–2050 with the five saved settings sets and original league day values. all agreed with an independent day difference from june 24, 2026. for years 2026–2049 we ran the  two playoff transitions  in either order. the first was fixed six days before the contract date. the second ranged from four days before to one day after. 
+ the 1,440 comparisons hold scheduling edits absent. they compare generated dates, using  ascending event order  for a single scan on ties. the opening-year controls establish calendar behavior only. the later dates are generated, not observed in a season save. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Direct derivation of the contract date</h3><p>Trace selector 2 to June 23 and event 23 to June 24, then compare 1,440 generated pairs of history and contract dates.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlimitera-186.html" class="card" data-topic="Development" data-find="development isolated tests season limit and the optional competition check resolve manager slot +0x70 and the extra competition search from the stored settings before scheduling event 34.  season limit and the optional competition check 
+ build 01.003.001. guest addresses.  explanation . 
+ 0x3996c70 calls 0x3af2bf0 with type 31 and the grouping flag clear. the  five decoded types  are 0, 1, 11, 12 and 13. the lookup returns −1, bypassing the extra service at 0x3af4db8. key 0x83 equals one for both pro entries. stage 5 is  playoffs , and the tested transition advances it to 6. 
+ limit table 
+ the manager table at 0xe7b68a8 has 0x3aeb8f0 at +0x70. at 0x3aeb929 this reads key 0x1a from the primary entry, then indexes signed dwords at 0xdfd1190. all five saves had primary index zero. other indices below are controlled inputs, not verified menu choices. 
+  
+ 
+ 
+ index 
+ limit 
+ last passing internal year in the 2026–2051 sweep 
+ 
+ 
+ 
+ 
+ 0 
+ 25 
+ 2049 
+ 
+ 
+ 1 
+ 5 
+ 2029 
+ 
+ 
+ 2 
+ 10 
+ 2034 
+ 
+ 
+ 3 
+ 15 
+ 2039 
+ 
+ 
+ 4 
+ 20 
+ 2044 
+ 
+ 
+ 5 
+ 1 
+ none 
+ 
+ 
+  
+ 0x3af54cd subtracts 2025 from the saved year. at 0x3af555e–0x3af5564 the difference must be strictly below the returned limit. we checked both endpoints of event 34 at 0x3af55d4. 
+  tests  restore the manager table entry, use mode 4 and supply two synthetic finish days three days apart. across 1,560 pairs of transitions we reversed the order and varied all three junior stages together over 1, 5, 6, 10 and 11. the season and day serials were varied independently. notifications, intermediate services and team processing at 0x3af5572 were skipped. the fixture reaches the event call without committing it to a calendar. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Season limit and the optional competition check</h3><p>Resolve manager slot +0x70 and the extra competition search from the stored settings before scheduling event 34.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawprestats-185.html" class="card" data-topic="Development" data-find="development isolated tests from preseason setup to the annual performance filter trace configuration 0x52 through league stage and record code, then compare code 9 and code 0 through the season reader.  from preseason setup to the annual performance filter 
+ build 01.003.001. guest addresses.  results . 
+ 0x3acdfa3 sets the manager table to 0xe7b68a8. its +0x20 entry is 0x3af2ba0, which returns manager +0x58. the fixture restored this relocation. mode 4 matches the  saved league layout  and is supplied here. 
+ all five files have key 0x52 equal to 1 for index 0 and 0 for index 1, key 0x87 zero and 0x88 equal to 2 at both indices. for a supplied year above 2025, 0x3aecc6f and 0x3aecdde lead to one of two paired stores on this route. 
+ 
+ 0x3aecdfb–0x3aece05 sets league +0x1b0 to 1 and +0x1b4 to 9 when 0x52 equals 1. 
+ 0x3aecdee stores 2 and 0 otherwise. the  stage 1 transition  through 0x3afac6c also writes 2 and 0 at 0x3afaed7. 
+ 
+ 0x3b1ac20 carries the  record code  into the season input through 0x3b11496. for mode 4 this preserved 9 then 0. for supplied modes 8 and 9 the output was 0 even for stage 1. do not generalize the separation to those modes. 
+  checks  used 2027 for the calendar replay and 2026 for the mode controls. skipped auxiliary services and used an empty team list for the stage transition. inserted the two codes through the  season cache  with synthetic league id 2, identical player, team and year. both records were retrievable. only code 0 contributed to the  annual query  in 24 comparisons. the test joins selected blocks and supplies the rows directly. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From preseason setup to the annual performance filter</h3><p>Trace configuration 0x52 through league stage and record code, then compare code 9 and code 0 through the season reader.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawexempt-184.html" class="card" data-topic="Development" data-find="development isolated tests identifying the preseason exclusion match league +0x1b0 to its stage labels and test both saved team exceptions at the opportunity and appearance branches.  identifying the preseason exclusion 
  build 01.003.001. guest addresses.  implications . 
  stage and game type use different fields 
  key 2 maps to  league +0x1b0 . 0x3af2d63 reads that dword for the name lookup at 0x4d9ef33. table 0xe005228 indexes stage minus one. 
