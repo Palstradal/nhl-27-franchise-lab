@@ -17,9 +17,87 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">58 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">61 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawproject-060.html" class="card" data-topic="Development" data-find="development isolated tests temporary roster counts and selection order trace category 4 to 2, the skater-first allocation and the two selection passes in the temporary signing roster.  temporary roster counts and selection order 
+<div id="reports"><a href="rawround-063.html" class="card" data-topic="Development" data-find="development isolated tests draft round and alternative offer inputs trace the one-based draft round, enhancedkernel table 57 and the two truncations that can change the accepted amount.  draft round and alternative offer inputs 
+ build 01.003.001. guest addresses.  first-contract calculation . 
+ draft numbering 
+ at 0x3a2e902 the zero-based pick counter is at draft object +0x96c. divide by the round size at +0x970, truncate and add 1. the call at 0x3a2e97a supplies this round in argument five and counter + 1 in argument six. at 0x3afd5ab and 0x3afd5b7 the player receives the round at byte +0x15a and pick at word +0xac. with 32 picks per round, 128 is in round four and 129 starts round five. the unsigned comparison at 0x375f13c therefore diverts rounds five and later through 0x3a58fa0. 
+ alternative amount 
+ the caller at 0x3a5909a passes the reference as argument four to 0x3a567b0. the calculation at 0x3cb70d0 reads enhancedkernel resource 9195, zero-based table 57. the first item is at resource offset 54599. this table uses unsigned bytes. for example column 2 row 0 is 140. treating it as −116 corrupts the upper values. 
+  
+ 
+ 
+ input offset 
+ source in 0x3a567b0 
+ 
+ 
+ 
+ 
+ +8, +0xc 
+ upper and lower amounts respectively. one branch uses 104,000,000 and 76,900,000 
+ 
+ 
+ +0x10 
+ team index into the four multipliers. per-team value at +0x678 of the object reached through 0xfa796c8, constrained to 0–3, fallback 1 
+ 
+ 
+ +0x14 
+ x from 0x3a67680 for a valid team, fallback 70, limited to 0–100 
+ 
+ 
+ +0x18 
+ y from 0x3a566a0, limited to 0–100 
+ 
+ 
+ +0x1c 
+ amount z based on a dated team record or zero, limited to 0–1,000,000,000 
+ 
+ 
+  
+ y sets the row using descending column 0. x selects among columns 2–8 using ascending column 1. the interpolation at 0x38c42a0 produces grid value a. a second call to 0x38c3720 returned the same values at all tested grid points. the first result is retained. the x and y labels remain open. 
+ 0x38c14f0 places z within the amount range on a 0–100 scale. columns 9 and 10 map positions 100, 95, 90, 85, 80, 73, 0 to multipliers 95, 100, 105, 110, 112, 115, 120. column 11 supplies 102, 101, 99, 97 for team codes 0–3. 
+ rounding order 
+  b = trunc(a × range_multiplier / 100)
+percent = clamp(trunc(b × team_multiplier / 100), 30, 200)
+money = trunc(reference / 100) × percent
+rounded = 5000 × trunc(money / 5000)
+  
+ use the percentage at output +8. the separately reported grid value at +0x10 is capped at 100 and loses information above that point. at 0x3a56a2a–79 the money calculation limits the rounded value using 0xfa79678 and 0xfa7967c. at 0x375f188 the caller limits it again with 0xfa79678 and 0xfa79680 before  checking acceptance . 
+  checks  cover 665 picks at three round sizes with the current round initialized, all 1,764 combinations of 63 grid points, seven range knots and four team codes, plus selected salary checks across all draw outcomes. the worked example uses x = 83, y = 100, team code 1 and reference 975,000. the rounding example uses x = 67 instead. we supplied team inputs and limits, used the previously verified shortcut at maximum salary and ran the comparison for smaller amounts. these checks do not establish which combinations occur in a save. 
+ for reproducibility the fixture supplies the packed float broadcast of 100 and models the two four-lane multiplies at 0x38c451c and 0x38c394d. the local emulator squared the grid entries when the destination overlapped the second input. after correction, both interpolation routines matched the resource values at all tested knots. interior interpolation was outside this sweep. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Draft round and alternative offer inputs</h3><p>Trace the one-based draft round, enhancedkernel table 57 and the two truncations that can change the accepted amount.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawoffer-062.html" class="card" data-topic="Development" data-find="development isolated tests first-contract term, reference salary and acceptance the first-contract route uses september 15 age, a second rating, seven pay steps and a separate acceptance test.  first-contract term, reference salary and acceptance 
+ build 01.003.001. guest virtual addresses. this is the unsigned pick path after  initial consideration  and the  roster check . 
+ term in years 
+ 0x375f11b calls 0x3afa4d0. birth year is 1900 + unsigned player byte +0x13d. month +0x13b and day +0x13a are zero-based. with a league date present, 0x3995f90 selects the latest september 15 on or before that date, then computes age on that day. it uses packed calendar fields including zero-based month 8 and day 14. 0x3996be0 returns three years through age 21, two for ages 22–24 and one from age 25. this helper has no lower-age eligibility check. 
+ reference salary 
+ at 0x3a13550 and again inside 0x3a13130 the player copy contributes two signed bytes. 
+ 
+ current overall at +0x1c8. 
+ field 10 via 0x3b4aec0, at +0x1dc for position 4 and +0x1e5 otherwise. a  separate writer  can cap it from age 27. no menu label assumed. 
+ 
+ 0x3995ce0 takes the higher value v. l and h are 32-bit amounts at 0xfa79678 and 0xfa79680. for ordinary positive salaries: 
+  v through 72     amount = l
+v from 73 to 78  amount = l + trunc(float32(float32((v − 72) / 7) × (h − l)))
+v from 79        amount = h
+reference = clamp(5000 × floor(amount / 5000), l, h)
+  
+ the final grid step applies even at v = 79. a deliberately unaligned h of 995,999 produced 995,000. a deliberately unaligned l of 800,001 remained 800,001 after the clamp. 
+ decision 
+ 0x375f13c checks the unsigned draft byte at player +0x15a. values below 5 pass the reference through. from 5 up, 0x3a58fa0 calculates a different candidate amount, then 0x3995d80 limits it to l through h. 
+ at 0x3a13158 an offer exactly equal to h immediately returns 2. otherwise the function recomputes the reference, calls 0x3939360 with bound 10 and mode 0 and uses the following test. 
+  threshold = trunc(float32(float32((95 − draw) / 100) × reference))
+result = 2 if offer &gt;= threshold else 0
+  
+ 0x375f1be requires 2 to proceed. for a positive unchanged reference offered in full, all ten draws pass. lower amounts can depend on the draw. the test does not override other rules about which amounts can be offered or whether the transaction completes. 
+  checks  cover 5,280 dates and terms, 2,535 reference calculations across all five positions, 3,360 offer comparisons and 420 route tests. player copies, decoded league dates, limits and draws were supplied. the route tests stop at entry to the alternate branch or before the caller acts on the direct response. the draft field comes from argument five at 0x3afd4bf and 0x3afd5ab.  the draft caller  confirms one-based round numbering. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>First-contract term, reference salary and acceptance</h3><p>The first-contract route uses September 15 age, a second rating, seven pay steps and a separate acceptance test.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="raworder-061.html" class="card" data-topic="Development" data-find="development isolated tests projected roster comparator and ties both projected lists sort on field 7. the optional secondary comparison is disabled on this route.  projected roster comparator and ties 
+ build 01.003.001, guest virtual addresses. in 0x3796a10 the skater route through 0x37955c0 and goalie call at 0x3796a98 both supply selector 12 to 0x37ec980. the pointer array uses 8-byte entries for rows of 200 bytes. the dispatcher 0x37ece10 routes via 0x37ed83b to 0x37ee7c0. at 0x37eee2a both position selectors become zero. the call to the external sort at 0x37ef530 supplies comparator 0x37ec110. 
+ primary key 
+ row +0x48 holds the player pointer. the helper 0x3b4e8a0 takes index zero from 0xdfd13b0 for position 4 and 0xdfd1410 otherwise. both entries contain field id 7. the player virtual slot +0x10 at 0xe7b6be0 resolves to 0x3b4b0e0. its field 7 cases at 0x3b4b149 and 0x3b4bbc2 both sign-extend player +0x1c8,  current slot zero . 
+ the comparator returns the sign of right minus left for ordinary ratings. a special comparison with integer 255 does not turn raw byte ff into zero on this reader. that byte becomes −1 and sorts below zero. 
+ ties 
+ the dispatcher clears 0xfa47719. even with 0xfa47718 enabled, it ands the temporary staffing flag with the low byte of the last argument, zero here. thus the optional row +0x28 lookup through 0xdfc3510 is bypassed. equal ratings return zero. 
+ test boundaries 
+  output  covers both dispatch states with the optional staffing allocation and initialization supplied, 605 pair comparisons across positions 0–4 including 55 ties, and 180 last-place selections. the two players differed in potential group, attributes and row +0x28. the selection test supplies the comparator order to the  original pass , trying both permutations for a tie. both entries are category 2, player +0x158 clear, with one allowance, 21 existing places taken and optional fill off. only a nonzero +0x154 qualifies in that pass. the external sorting implementation and tie stability were not tested. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Projected roster comparator and ties</h3><p>Both projected lists sort on field 7. The optional secondary comparison is disabled on this route.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawproject-060.html" class="card" data-topic="Development" data-find="development isolated tests temporary roster counts and selection order trace category 4 to 2, the skater-first allocation and the two selection passes in the temporary signing roster.  temporary roster counts and selection order 
  build 01.003.001, guest addresses.  examples . the projection path at 0x375f8b5 constructs a scratch organization. the constructor 0x37979b0 uses identifier 0x36b. for an existing candidate, 0x375f8e1 requests category 2, then 0x375f905 requests a roster calculation with arguments 1 and 0. 
  initial category move 
  0x375d9f0 replaces category 4 with 2 on the candidate. the position-specific unsigned count at +0xfcc or +0x10d0 falls by one. the category 2 count at +0xc24 or +0xd28 rises by one. with player +0x158 clear, 0x375e18d or 0x375e1b1 also increments the second excluded count at +0xd2c or +0xd30. the  adjusted total  is unchanged. setting +0x158 to 1 costs a slot in this isolated transition. that comparison is a control because the normal young-player projection requires this field clear. 
