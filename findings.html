@@ -17,9 +17,259 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">65 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawwaiver-067.html" class="card" data-topic="Development" data-find="development isolated tests computing the waiver eligibility year the waiver year uses strict career cutoffs, narrow history windows, different position tables and a stored-year minimum.  computing the waiver eligibility year 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">69 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawcontact-071.html" class="card" data-topic="Scoring" data-find="scoring isolated tests penalty injury bands and the prior-injury switch three weighted selectors and nine simengine columns control the penalty injury decision. test the cutoffs at 83 and 86.  penalty injury bands and the prior-injury switch 
+ build 01.003.001. guest addresses.  worked examples . s denotes the simulation, u = s + 0x6ff0 and r = s + 0xc8 + 0x35f8 × receiving side. use zero-based table indices. 
+ inputs at 0x380f6b4 
+ 0x38edea0 takes u, two attribute arrays, the goalie branch flag, s + 0x54 and the receiving team&#x27;s injury count at r + 0x350. normal arrays start at match player +0x190. if +0x278 is set the caller can refresh them first. on the special path for code 0x11 at 0x380f553 the caller selects the active goalie and sets the flag. an unflagged target in assignment 5 skips the check at 0x380f62e. 
+ return false without drawing if dword u + 0x44 is zero or the existing count reaches simengine 418 table 18 column 5 indexed by s + 0x54. all four stock entries are 2. the count includes events already recorded by the  shared writer . 
+ rating composition 
+ the calls to 0x38ea230 use simgameskernel 5750 table 1, with position −1. use signed rating bytes. sum the products and truncate after dividing by 100. see the  attribute map . 
+  
+ 
+ 
+ selector 
+ slots and weights 
+ result 
+ 
+ 
+ 
+ 
+ 34 
+ 2 × 80, 5 × 20 
+ penalized skater aggressiveness and body checking 
+ 
+ 
+ 35 
+ 9 × 90, 23 × 10 
+ receiving skater durability and strength 
+ 
+ 
+ 36 
+ 5 × 90, 1 × 10 
+ receiving goalie durability and aggressiveness 
+ 
+ 
+  
+ cutoff in simengine table 18 
+ column 2 gives inclusive pairs for selector 34. use selector 35 or 36 as the input to 0x38c3220. all three input columns have knots 36, 75, 80, 85 and 99. 
+  
+ 
+ 
+ band 
+ x column 
+ first skater injury 
+ goalie or earlier injury 
+ 
+ 
+ 
+ 
+ 36–82 
+ 6 
+ 7 → 20, 15, 10, 8, 1 
+ 8 → 4, 3, 2, 1, 0 
+ 
+ 
+ 83–85 
+ 9 
+ 10 → 30, 18, 12, 10, 2 
+ 11 → 5, 4, 2, 1, 0 
+ 
+ 
+ 86–99 
+ 12 
+ 13 → 35, 20, 14, 13, 3 
+ 14 → 6, 5, 2, 1, 0 
+ 
+ 
+  
+ the goalie flag and nonzero previous count are combined with or at 0x38ee072. they cannot apply two reductions. accept strictly below the cutoff at 0x38ee0c3. after the penalty write, the caller tests the saved low byte and calls 0x3812ef0 at 0x380f780 on success. the separate goalie lock can still reject the event. 
+  checks  include 2,304 cases covering the band edges and every receiving score from 36 to 99, 2,500 mixed ratings and switches, and 378 handoffs through the event writer. draws were supplied. the handoff fixture began with preselected players and skipped the penalty scheduling call. it tested the injury marker, count and active goalie slot. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Penalty injury bands and the prior-injury switch</h3><p>Three weighted selectors and nine simengine columns control the penalty injury decision. Test the cutoffs at 83 and 86.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawimpact-070.html" class="card" data-topic="Scoring" data-find="scoring isolated tests slap shot injury calculation and goalie change simengine table 11 supplies two slap shot injury rolls. the shared event writer caps injuries and updates the active goalie.  slap shot injury calculation and goalie change 
+ build 01.003.001. guest addresses and zero-based columns. s is the simulation, u = s + 0x6ff0, r = s + 0xc8 + side × 0x35f8.  examples . 
+ which shots reach the test? 
+ after a failed scoring attempt, the  rebound helper  must return −1 at 0x3801724. at 0x38018f8 the caller tests 0x38ec140 and, on failure, 0x38ec1b0. a success in either leads to 0x3801925. a copy of u + 0x44 from 0x380112a must be nonzero. byte s + 0x6eb2 must be set, which corresponds to  shot type zero . 
+ at 0x3801967–82 the signed inputs are shooter +0x1a4 (slot 20, slap power) and defending goalie +0x195 (slot 5, durability). their record pointers come from s + 0x6e70 and s + 0x6e48 + 8 × defending side. shooter refresh is conditional on +0x278. 
+ helper 0x38ee6d0 
+ use simengine 418 table 11. context c is s + 0x6f00. values above 5 return false without drawing. for 0–5 the first draw must be below column c, row 0. the six cutoffs are 15, 0, 20, 15, 10 and 10. 
+ use 0x38c3220 with endpoint clamping for each pair. the three calls are at 0x38ee77b, 0x38ee79d and 0x38ee7bf. 
+  
+ 
+ 
+ columns 
+ input 
+ breakpoints 
+ outputs 
+ 
+ 
+ 
+ 
+ 6 → 7 
+ power 
+ 36, 57, 78, 99 
+ 0, 33, 50, 100 
+ 
+ 
+ 8 → 9 
+ durability 
+ 36, 57, 80, 99 
+ 0, 33, 95, 100 
+ 
+ 
+ 10 → 11 
+ first output minus second 
+ −100, 0, 25, 50, 75, 100 
+ 0, 3, 5, 8, 15, 20 
+ 
+ 
+  
+ the second draw must be strictly below the final integer output. multiply cutoffs for passing pairs out of 10,000 assuming independent uniform draws. earlier branch probabilities and admission limits are separate. 
+ shared writer 0x3812ef0 
+ reject when signed dword r + 0x350 is already 2 or more. for assignment 5 also reject if byte r + 0x3a9 is set. on admission increment the count. event 0x16 has a separate draw in its +2 word. the writer records the clock at r + 0x384 + 4 × assignment and sets player byte +0x1bd. the meaning of the separate draw downstream remains open. 
+ assignment 5 sets r + 0x3a9, then 0x3824e50 emits 0x12, toggles r + 0x28c and emits 0x13. the caller refreshes the  goalie cache  at 0x38019b8. a successful roll alone cannot override the writer limits. 
+  tests  supplied the random draws. checked 900 first draws and 8,192 second comparisons across all 4,096 rating pairs from 36 to 99 using the game interpolator. another 1,296 cases started at 0x3801925 with refreshed records and traced both sides through the player switch. there were 36 independent admission tests. no full-game injury rate or medical outcome was measured. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Slap shot injury calculation and goalie change</h3><p>Simengine table 11 supplies two slap shot injury rolls. The shared event writer caps injuries and updates the active goalie.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawclear-069.html" class="card" data-topic="Development" data-find="development isolated tests reading and updating waiver clearance two waiver readers use the same unsigned day comparison, signed years and a game byte. the banking event has a different year test.  reading and updating waiver clearance 
+ build 01.003.001, guest addresses.  worked examples . use the franchise player base p here. the readers take p + 8 in rdx, visible at 0x37ed4ed and 0x397103b. the event dispatcher takes p itself in rsi. confusing the two bases turns the game count into an unrelated field. 
+  
+ 
+ 
+ p offset 
+ storage 
+ registered name 
+ getter using p + 8 
+ 
+ 
+ 
+ 
+ +0x12c 
+ u16 
+ waiverschangeleaguedate 
+ 0x430ba50 
+ 
+ 
+ +0x12e 
+ u16 
+ waiverslastcleareddate 
+ 0x430ba60 
+ 
+ 
+ +0x130 
+ i16 
+ yearfirstsigned 
+ 0x430baa0 
+ 
+ 
+ +0x134 
+ i16 
+ yearwaivereligible 
+ 0x430bad0 
+ 
+ 
+ +0x1c0 
+ u8 
+ waiversnhldayssincecleared 
+ 0x430ba70 
+ 
+ 
+ +0x1c1 
+ u8 
+ waiversnhlgamessincecleared 
+ 0x430ba80 
+ 
+ 
+  
+ reader model 
+ at 0x3aa40a0 return false for esi = 1, either signed year negative, or league year below 1900 + stored eligibility year. a nonnegative first signing just passes the presence test. if last cleared is zero, return true. otherwise evaluate 
+  elapsed = u32(bankeddays + low16(leagueday) − changeleagueday)
+needswaivers = elapsed &gt; 30 or nhlgames &gt;= 10
+  
+ league year and day come from +0x18 and +0x1c of the object referenced by 0xfa79880. the jump at 0x3aa40f6 is unsigned. a synthetic future change date with zero days banked underflows and trips it. no claim that this bad date occurs normally. 
+ the copy at 0x3a91da0 also returns false when byte 0xfa796e8 is zero. another caller checks 0x3a423d0 separately at 0x37605fc before calling the first reader with esi zero. the flag alone cannot predict all callers. 
+ writes in 0x3d41b20 
+  
+ 
+ 
+ event 
+ effect 
+ 
+ 
+ 
+ 
+ 0 
+ set first signing to league year minus 1900 if unset (−1) or later than the league year 
+ 
+ 
+ 1, 2 
+ nhl regular and playoff paths meet at 0x3d4218c. increment games if last cleared is nonzero 
+ 
+ 
+ 3, 4 
+ ahl paths bypass that increment 
+ 
+ 
+ 10 
+ set change day to today at 0x3d41e4c 
+ 
+ 
+ 11 
+ at 0x3d41c2a bank elapsed days in the byte only when the gate passes, eligibility year is at least the current year and last cleared is nonzero. always move change day to today 
+ 
+ 
+ 12 
+ set both dates to today and zero both counters 
+ 
+ 
+ 13 
+ clear last cleared and both counters, preserve change day 
+ 
+ 
+  
+ the local gate 0x3a423d0 requires option 126 equal to one, low bit of 0xfa796e8 set and low bit of 0xfa79888 clear for the tested boolean inputs. event 11 uses byte arithmetic. its year comparison at 0x3d41c4b skips banking for an earlier eligibility year. event 0 is a code trace.  tests  cover 60,480 reader evaluations, 24 appearance cases and 288 day and reset cases, plus a split-stint sequence. the option lookup was supplied, persistence disabled and no roster transactions performed. the results do not establish all call conditions for events 10 and 11. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Reading and updating waiver clearance</h3><p>Two waiver readers use the same unsigned day comparison, signed years and a game byte. The banking event has a different year test.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtiming-068.html" class="card" data-topic="Development" data-find="development data checks contract and history event dates identify the two event rows, validate the compound key and separate the scheduled contract date from a conditional history update.  contract and history event dates 
+ build 01.003.001, guest addresses.  consumer tests . read-only checks of the existing franchise calendars found 160 matching event keys across five local records. only the aggregate result and the common schedule date are reported. 
+ calendar row 
+ the database table bmuh uses eight-byte records. bit offsets start at the low bit of the first byte. 
+  
+ 
+ 
+ bits 
+ field 
+ meaning 
+ 
+ 
+ 
+ 
+ 0–15 
+ zpux 
+ upper day 
+ 
+ 
+ 16–31 
+ vhhz 
+ lower day 
+ 
+ 
+ 32–34 
+ zbji 
+ competition index 
+ 
+ 
+ 35–43 
+ vfeq 
+ seven times event number plus competition index 
+ 
+ 
+ 44–49 
+ zpxz 
+ event number 
+ 
+ 
+  
+ at 0x3bc3300 the writer takes the event in argument four. at 0x3bc3345–0x3bc335a it forms the compound key. the reader at 0x3b9b4b0 advances by event number, filters by class in 0xdfd1d80, and checks the lower and upper days inclusively. both events have class 0. we verified the key calculation, row widths, dispatcher targets and the common day conversion via 0x37b86e0. 
+ separate writers 
+ 
+ event 23 goes through 0x3af349b to the annual contract update. the schedule writer at 0x3aedc37–86 uses one day after the local date used for event 9, setting both endpoints alike. this does not imply that the event 9 row remains active. 
+ event 34 goes through 0x3af338c to the history update. in the conditional path at 0x3af5269–0x3af52f1, the current league day at +0x1c is saved. at 0x3af5577–0x3af55d4 the writer uses that saved day plus one for both endpoints, with both league selectors zero. reaching this path depends on league state. the writer can run after the initial calendar has been created. 
+ 
+  checks  include 400 input days for each event, with service calls skipped and the second writer&#x27;s entry conditions supplied. event 23 was present on serial day 46195 in all five primary calendars. no primary event 34 row was present. the samples contain no paired dates that would establish the actual order in later seasons. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Contract and history event dates</h3><p>Identify the two event rows, validate the compound key and separate the scheduled contract date from a conditional history update.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawwaiver-067.html" class="card" data-topic="Development" data-find="development isolated tests computing the waiver eligibility year the waiver year uses strict career cutoffs, narrow history windows, different position tables and a stored-year minimum.  computing the waiver eligibility year 
  build 01.003.001. guest addresses.  practical thresholds . the helper at 0x3d421c0 returns a full year. 0x3d41d9b calls it after an appearance when the stored year is missing or in the future. the caller writes result minus 1900 to player +0x134 at 0x3d41da5. 
  inputs and position tables 
   
