@@ -17,9 +17,70 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">246 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">248 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawsharedpp-248.html" class="card" data-topic="Scoring" data-find="scoring isolated tests full and short assignments through the scoring model follow two unit scores through chemistry reduction, named field export, the count callback and a held five-on-four matchup.  full and short assignments through the scoring model 
+<div id="reports"><a href="rawcoachvalue-250.html" class="card" data-topic="Scoring" data-find="scoring isolated tests separating offense, defense and line fit reproduce 429 fixed-opponent cases and 5,580 paired first-shot calculations with the staffing, skater and scoring routines.  separating offense, defense and line fit 
+ build 01.003.001. guest addresses.  results . 
+ control the inputs 
+ 
+ from the later  opening group  collect current team ids 0–32. sort by descending overall then local id. choose the top center, the next two highest remaining forwards and the first two defensemen. fix positions in that order. take the highest overall goalie. keep all five skaters eligible and rested. 
+ at 0x3c84756 start all six ratings at 6000 on each role. change  role zero  index 0 or 1 to 8000 or 10000. keep all conversation additions zero. use raw 55 in the applicable group and empty other groups at  reduction . the separate fit cases use 70 or 40. 
+  export  and apply the enabled  equal-count path  for nonzero changes. verify all 26 skills including the second clamp on slot 6. supply the resulting ratings at initialization for shooter weights, interruption and all six defender ratings. this condition matters for  cached values . 
+ run 0x38153d0 with third weight zero. normalize the two nonnegative weights. for each unit mix the  first-shot distributions  by the  shooter weight  with supplied role 0, saved tendency, type and hand, minimum weight 1. condition on proceeding to the ordinary shot path. 
+ 
+ two comparisons 
+ in the uniform case, the weights are summed attack minus 285 and 400 minus summed defense. use goalie scores 80, summary 35 and selector zero. for +2 offense, changing the opportunity share first at baseline finishing contributes 0.1833 goals per 100 draws. replacing the finishing and shooter mix then adds 0.5936. defense +5 changes only the share in this control. 
+ for the paired case, omit the two clubs with fewer than six natural defensemen. feed the first six in pairs to  the assignment calculation  and apply the selected row-zero term to the opponent&#x27;s unflagged finishes. use the opponent&#x27;s actual six goalie scores. repeat in both directions. symmetric neutral results average 50% and zero differential. with +1 offense the smallest advantage over +5 defense was 0.088 goals per 100 draws. 
+  checks  use the fixed row selector, ordinary tuning and constructed units. these are matched model comparisons with reused players. they are neither independent season samples nor measured effects of changing a particular named hire. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Separating offense, defense and line fit</h3><p>Reproduce 429 fixed-opponent cases and 5,580 paired first-shot calculations with the staffing, skater and scoring routines.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpacked-249.html" class="card" data-topic="Scoring" data-find="scoring isolated tests four stored adjustments and the skater read order conversation actions 210 through 213 write four independently readable values. trace the duplicated field into actual skater ratings.  four stored adjustments and the skater read order 
+ build 01.003.001. guest addresses.  skill examples  ·  named fields . 
+ reproduce the difference 
+ the dispatch at 0x3e355bd subtracts 14 and indexes 0xdfe0abc. cases 210–213 select indices 7–10 in order. the constructor at 0x3e62460 uses type 21. its initialization branch sets each raw adjustment to 20. the writer 0x3e3c100 clamps a signed argument to −20 through +20 using 0xdfe24f0 and 0xdfe2580, then subtracts the lower bound. returning the last adjustment to zero with flag bits 0–2 clear requests removal at 0x3e3c184. 
+  
+ 
+ 
+ action 
+ selector at 0x3f1f60b 
+ descriptor address 
+ bit start / width 
+ skater addition 
+ 
+ 
+ 
+ 
+ 210 
+ 500 
+ 0xfa47abe 
+ 60 / 6 
+ offense and defense 
+ 
+ 
+ 211 
+ 501 
+ 0xfa47ac0 
+ 66 / 6 
+ skipped 
+ 
+ 
+ 212 
+ 502 
+ 0xfa47ac2 
+ 72 / 6 
+ power play 
+ 
+ 
+ 213 
+ 503 
+ 0xfa47ac4 
+ 78 / 6 
+ penalty kill 
+ 
+ 
+  
+ descriptors at 0x387df01 use 100 × bit start + width. count from the high bit within each little-endian 32-bit word. type uses descriptor 9, the keys 1220 and 3207. at 0x38432a9 the role-zero path provides the first key from node +0x28 bounded to 0–10000. the other comes from the saved rsi argument. a missing first key of −1 bypasses lookup. 0x68699f0 checks both keys via 0x6868f30 and validates the type. 
+ at 0x3843a24 and 0x3843a3b both instructions load 0xfa47abe. each of the four returns loses 20. in internal order the additions are a, a, c, d. the  export permutation  gives a, a, d, c. they enter after the staff and chemistry limits.  the count test  selects which additions reach skills. 
+ limits 
+  checks  run 256 storage trials, including values above the writer&#x27;s ceiling, and 196 writer trials with the record supplied at construction and removal intercepted. the simulation lookup uses a synthetic one-row index. setup and cleanup are skipped. separate export and refresh tests compare all 26 skills in 84 cases. 
+ each opening save produced 21 possible byte matches inside the decompressed database using the three-word layout and checked field ranges. all fell off four-byte boundaries. none qualifies as a verified aligned record. a different serialized format is possible. the repeated load is verified. design intent, actual dialogue availability and frequency are unresolved. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Four stored adjustments and the skater read order</h3><p>Conversation actions 210 through 213 write four independently readable values. Trace the duplicated field into actual skater ratings.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsharedpp-248.html" class="card" data-topic="Scoring" data-find="scoring isolated tests full and short assignments through the scoring model follow two unit scores through chemistry reduction, named field export, the count callback and a held five-on-four matchup.  full and short assignments through the scoring model 
  build 01.003.001. guest addresses.  comparison . 
  construct the change 
  use the  matching and partial cases  with coach 0 and selector 5. pass measured profiles into the game-impact group tests at 0x3c76c60. the matching pair returns 55 and 44. player profile 97 returns 40 and 32. use either the first score alone or both at 0x3c8575b. the  reducer  at 0x3c85e7f sees a single pp sum and count. add no later adjustments. 
