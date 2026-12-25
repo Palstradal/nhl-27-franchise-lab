@@ -17,9 +17,63 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">210 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">214 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawopening-212.html" class="card" data-topic="Development" data-find="development data checks reconciling the opening growth targets across five branches check the target overall and profile data for 4,769 players across five saves and vary age reference and season year separately.  reconciling the opening growth targets across five branches 
+<div id="reports"><a href="rawwindows-216.html" class="card" data-topic="Development" data-find="development isolated tests team draft list construction and rank windows trace the earliest open selection through three team evaluations and scouting table 31 into the actual seven candidate slots.  team draft list construction and rank windows 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a339d0 clears 336 dword slots at +0x278. from +0x948 it scans 20-byte records with +4 equal to −1, round byte +0x0c within the bound and signed owner +0x11 matching the team. it minimizes word +0x0e and adds one after limiting to 0–349. 
+ 0x3990880 queries 0x3cecf40 with fields 12, 14 and 16 in order. take the first returning 1 as the primary position. the last returning 0 sets the secondary position, default forward. category order is forward, defense, goalie. this test supplies the three evaluation results. 
+ at 0x3a33bed, 0x38cbe90 draws 0–99 and tail-calls 0x38cb920. scouting 5315 table 31 uses column 0 for the one-based pick. a primary category k uses lower and upper columns 2 + 2k and 3 + 2k. otherwise compare the draw with column 14 at the secondary category. strictly below gives columns 8 + 2k and 9 + 2k. all six pairs currently agree. if neither applies use the pick through pick plus interpolated column 1. 
+ limit each endpoint to 1–350 and the original width plus one to 1–7. at 0x3a33c79 and 0x3a33cfd scan 30-byte records in board order. require public rank +4 within the inclusive range. with a filter, categories 0 and 1 at +0x1b count as forwards, 2 defense and 3 goalie. skip a special matching id when present. store +0x0c as a dword at +0x278 + 28 × team + 4 × slot. the  selection routine  compacts slots when names disappear. 
+  tests  covered 64 combinations of evaluation codes, the three 100-draw secondary checks and 50 caller cases. board order, earliest pick and evaluation values were supplied. the special id service was absent. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Team draft list construction and rank windows</h3><p>Trace the earliest open selection through three team evaluations and scouting table 31 into the actual seven candidate slots.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshortlist-215.html" class="card" data-topic="Development" data-find="development isolated tests automatic pick fallback and seven candidate slots isolate the team array at +0x278, the scouting table 31 rank-gap test and the second weighted choice at 0x38cbd90.  automatic pick fallback and seven candidate slots 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a2e874 calls 0x3a2e120. the vector at +0x248 through +0x250 holds  30-byte rookie rows . the default is the first row&#x27;s +0x0c id, skipping a matching special id when its service exists. read up to seven signed dwords at +0x278 + 28 × team. compact nonnegative ids in slot order, skipping −1. with no names keep the default. 
+ find the first compacted id and compare public rank words +4. at 0x3a2e331 calculate default minus candidate, limited to −32 through 30. at 0x3a2e38a pass round 1–7 and this difference to 0x38cbcc0. in scouting 5315 table 31 interpolate on column 29 with value column 29 + min(round,4). a draw 0–99  below  the returned value keeps the default. equality accepts the list. the missing-id path bypasses the test and was excluded from the probability examples. 
+ with two or more names the call at 0x3a2e3de supplies mode 1. for n names read column 13 + 2n. subtract each weight from a second draw until negative. select that zero-based index from the compacted list. only the first name was tested against the board. 
+  checks  ran 11,200 gap and round combinations with fixed draws, all 600 second draws over list sizes 2–7, an empty list and distant candidate controls. the service pointer for the special id was null. team arrays, board order and round counters were supplied. execution stopped at 0x3a2e3f6 before updating draft records. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Automatic pick fallback and seven candidate slots</h3><p>Isolate the team array at +0x278, the scouting table 31 rank-gap test and the second weighted choice at 0x38cbd90.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlists-214.html" class="card" data-topic="Development" data-find="development isolated tests both rookie rankings and the post-draft sort key reproduce two complete 1,370-row sorts including ties and separate the post-draft rank word from the actual pick number.  both rookie rankings and the post-draft sort key 
+ build 01.003.001. guest addresses.  opening draft results . 
+ use the  30-byte records  from the opening pool. at 0x3a379d0 copy base +0x0a to signed sort key +0x10. the call at 0x3a379f8 uses 0x3ac2750. start from the overall sort of ascending local ids. this reproduces every rank at +8. starting directly from id order misses 1,058 tied placements. 
+ to reproduce +2, add the  table 44 adjustment  to base using signed word +6, category byte +0x17 and week input zero. all 1,370 match. every other tested week 1–42 fails at least 388. for public rank +4, copy +2 to +0x10 and sort from id order. this matches all rows. starting from overall order misses 1,057. these inputs are sufficient to reproduce the saved tie results. 
+ in both later files exactly 231 records change the +0x10 word. each now holds +4, the public rank. byte +0x13 agrees with the selecting team at padded player +0x15b. use  player +0xac  as the actual selection number. treating +0x10 as the pick would hide 155 departures from public order. 
+  checks  identify the same players and rank fields across all five files. they do not test every possible ordering, identify the selection algorithm or establish a universal window. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Both rookie rankings and the post-draft sort key</h3><p>Reproduce two complete 1,370-row sorts including ties and separate the post-draft rank word from the actual pick number.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawboard-213.html" class="card" data-topic="Development" data-find="development data checks base draft score and the two percentage adjustments read 30-byte rookie rows, join to the eligible pool and reproduce all 1,370 base scores with scouting table 40.  base draft score and the two percentage adjustments 
+ build 01.003.001. guest addresses.  position examples . 
+ the second decompressed frame in this opening save layout contains a 41,108-byte section after its length word. check the count 1,370 and skip the next four bytes. the 30-byte records begin 12 bytes after the start of the length word. validate against the entire  eligible id list . record +0x0c is the unsigned local id, +0x18 the overall byte and +0x1b the position category. base score +0x0a and rank +8 are 16-bit words. 
+ 0x3a37061 bounds list length n to 10–2001. 0x3a37194 through 0x3a37299 feed 0x38c5580. use the one-based  overall order  h capped at 2000. the service at 0x38c4550 uses scouting 5315 table 40. for valid profiles let g be group, j the within-group index, k the position category 0 center, 1 wing, 2 defense, 3 goalie. use integer division for these nonnegative values. 
+  a = clamp(age - 18, 0, 2)
+s = t[g][j] * t[10+k][0] // 100 + overall * t[10+k][1] // 100
+s = s * t[14+k][a] // 100
+q = h * 1000 // n
+p = curve(t[18], t[19+j], q)
+base = clamp(s * p // 100, 1, 2500)
+  
+  
+ 
+ 
+ k 
+ profile and overall weights 
+ age factors 
+ 
+ 
+ 
+ 
+ 0 
+ 100, 95 
+ 100, 80, 50 
+ 
+ 
+ 1, 2 
+ 100, 95 
+ 100, 90, 70 
+ 
+ 
+ 3 
+ 90, 85 
+ 90, 70, 40 
+ 
+ 
+  
+ table columns 0–9 carry six base values each. for example group 2 gives 800, 775, 750, 725, 700, 675. at 0x38c56bc the curve uses knots 0, 111, 222, 333, 444, 555, 1000. for descending endpoints h and l, take 100 minus the percentage across the segment, multiply by h − l + 1, divide by 100, truncate, add l and cap at h. use single precision at each step. 
+  tests  cover 6,006 curve inputs and every opening score. the emulator initially missed 853 rows. at 0x38c3322 it mishandled a subtraction with overlapping input and destination. replacing that operation with explicit single-precision subtraction resolved every miss and agreed with a separate model. all five files have identical base scores and id order. no claim about other builds or save layouts. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Base draft score and the two percentage adjustments</h3><p>Read 30-byte rookie rows, join to the eligible pool and reproduce all 1,370 base scores with scouting table 40.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawopening-212.html" class="card" data-topic="Development" data-find="development data checks reconciling the opening growth targets across five branches check the target overall and profile data for 4,769 players across five saves and vary age reference and season year separately.  reconciling the opening growth targets across five branches 
  build 01.003.001. guest addresses.  interpretation . 
  use the pre-draft snapshot, the  calendar fields  and  padded save offsets . current +0x1cb, target +0x1d4, signed adjustment +0x1db. recompute each target overall from its target attributes. the following partitions describe the opening test, including how the age-26 boundary was checked. 
   
