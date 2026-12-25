@@ -17,9 +17,105 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">214 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">219 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawwindows-216.html" class="card" data-topic="Development" data-find="development isolated tests team draft list construction and rank windows trace the earliest open selection through three team evaluations and scouting table 31 into the actual seven candidate slots.  team draft list construction and rank windows 
+<div id="reports"><a href="rawdepthsort-221.html" class="card" data-topic="Development" data-find="development isolated tests ordered input to the gm depth calculation the gm asks for field 58 but the sort constructor redirects it to evaluation field 87 before the youth filter.  ordered input to the gm depth calculation 
+ build 01.003.001. guest addresses.  effect on replacements . 
+ at 0x3ceff35 the sort request supplies field 58. 0x3995b90 converts it to 87, sets descending order and enables the first key. 0x3995c10 copies the request to list +0x38. at 0x3ceff54 the next key is disabled. 0x39812c0 calls 0x397b960 at 0x398148f and writes the sort key to evaluation +0x288. for the populated evaluation, index 87 gives +0x64 + 4 × 87 = +0x1c0. this is a different structure from the  player role field with the same number . 
+ the insertion comparison starts at 0x3981988. equal keys with the next selector disabled leave the earlier item first. at 0x3981b05 the sort writes the zero-based place and at 0x3981b15 it writes a percentage. the first-key order feeds the  age, rating and role filter . whole overall for the eligibility check remains field 58. 
+  checks  varied field 58 independently of the sort key over 800 shuffled lists of size 1–8. all matched a stable descending sort by +0x1c0. nine controlled lists passed the sorted values into the filter and fixed-divisor calculation. supplied active records, memory allocation and copy helpers. large vector moves and the original membership query were outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Ordered input to the GM depth calculation</h3><p>The GM asks for field 58 but the sort constructor redirects it to evaluation field 87 before the youth filter.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpriority-220.html" class="card" data-topic="Development" data-find="development isolated tests carrying a one-point change into pick probabilities connect the depth filter, gm thresholds, team rank window and automatic candidate choice using the saved central scouting positions.  carrying a one-point change into pick probabilities 
+ build 01.003.001. guest addresses.  interpretation . 
+ use  current status 1 and projected 850  for strategy 3, the opening gm references, ordinal 17 and phase zero. fill the 6/4/2 groups at 0x3cf0d90 with age 22 and 75 overall except for one age-23 player at 78 in each group. use role codes 4, 13 and 22 and matching evaluation and cached ratings. raise one group’s final player to 79 or age him to 24. keep strategy and all other inputs fixed. 
+  
+ 
+ 
+ change 
+ depth f/d/g 
+ codes at 0x3cf0ed0 
+ primary filter 
+ 
+ 
+ 
+ 
+ none 
+ 755/757/765 
+ 2/2/2 
+ none, secondary forward 
+ 
+ 
+ forward 
+ 625/757/765 
+ 1/2/2 
+ forward 
+ 
+ 
+ defense 
+ 755/562/765 
+ 2/1/2 
+ defense 
+ 
+ 
+ goalie 
+ 755/757/375 
+ 2/2/1 
+ goalie 
+ 
+ 
+  
+ use  saved +4 and +0x1b  to supply public rank and position. give the team its earliest remaining pick at 60 or 90 and present candidates in ascending public rank beginning at that pick. at 0x3a33bed enumerate the filter draw. at 0x3a2e120 count the first-name test and the conditional second draw. count unused draws with full weight. total mass is 100 cubed per scenario with independent uniform draws. 
+ at 60, rank 63 starts in slot four of the unfiltered list. that list occurs 60% of the time and slot four has 4% weight. with a defense need the list contains only rank 63. at 90, ranks 92 and 93 make the defense list. the 95% pass and 95% first-slot weights give 90.25%. with the goalie filter that list is empty. 
+  checks  combine isolated helpers. they assume no intervening trades, earlier holes, protected id or previous team list. the chosen projected strength, role codes and roster are controlled inputs. no actual draft was replayed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Carrying a one-point change into pick probabilities</h3><p>Connect the depth filter, GM thresholds, team rank window and automatic candidate choice using the saved Central Scouting positions.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdepth-219.html" class="card" data-topic="Development" data-find="development isolated tests eligibility for the three young-player depth scores trace gm fields 12, 14 and 16 through the age, overall and role checks into a fixed-divisor depth score.  eligibility for the three young-player depth scores 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3cecf6f calls 0x39876f0 with metric index zero and the field id. 0x3ceff00 dispatches via 0xdfd7b1c. for these fields 0x3cf0660 reads a limit via 0x3cf0c60, then jumps to 0x3cf0d90. gm 9539 table 9 starts at resource offset 4504. use column 2 for counts and the first two elements of column 3 for ceilings. 
+  
+ 
+ 
+ field 
+ category +0x2cc 
+ limit 
+ minimum role code 
+ 
+ 
+ 
+ 
+ 12 
+ 0 forward 
+ 6 
+ 4 
+ 
+ 
+ 14 
+ 1 defense 
+ 4 
+ 13 
+ 
+ 
+ 16 
+ 2 goalie 
+ 2 
+ 22 
+ 
+ 
+  
+ at 0x3cf0dfb require evaluation field 1 at +0x68 at most 23. at 0x3cf0e2b require  field 58  at +0x14c at most 78. at 0x3cf0e53 read the  role  via 0x397d920. the cached route reads +0xf0. the refresh route reaches 0x38f1610. compare signed codes at or above the listed threshold and require the requested category. stop when the limit is reached. 
+ 0x3982240 sums unsigned +0x280 for output zero. at 0x39825d2 a positive supplied limit remains the divisor even with fewer entries. return floor(10 × sum / limit). the filter and summation read distinct offsets. 
+  checks  covered 486 single-row boundaries and full, short and overfull lists. the tests supplied ordered evaluations, valid cache flags, allocation, list insertion and zero fill. the counting order matters for an overfull list. no specific real team membership or original evaluation ordering was assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Eligibility for the three young-player depth scores</h3><p>Trace GM fields 12, 14 and 16 through the age, Overall and role checks into a fixed-divisor depth score.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstrategy-218.html" class="card" data-topic="Development" data-find="development isolated tests projected team class and gm strategy selection map gm table 7 from the current status and projected rating to the strategy used by draft need comparisons.  projected team class and gm strategy selection 
+ build 01.003.001. guest addresses.  example . 
+ 0x3987c20 uses team +0x324 when populated. on the calculation route 0x3987cb9 calls 0x3cf14b0. current status comes from +0x320. at 0x3cf1550 a copy goes to  the two-advance projection . 0x3987670 reads index 3 at copy +0x2ac and truncates the float. the class comparisons at 0x3cf1572 use gm +0x28, +0x24, +0x20, +0x1c in descending order. the saved thresholds are 860, 846, 833 and zero. use nonnegative scores here. 
+ 0x3cf15f0 reads gm 9539 table 7, column 2 plus current status, row projected class. the resource starts this table at 4352. columns 2–5 are (2,7,4,4), (2,6,3,3), (1,1,0,0), (1,1,0,0). values below 6 are direct. otherwise use that value as a weight column and add three for the result column. columns 6 and 7 both split 50/50. column 9 maps to 2/3 and column 10 to 2/4. this path cannot select strategy 5 with those inputs. 
+ the weighted route calls 0x3998960 then selects stream 3 at 0x3cf1653 and restores stream 0 at 0x3cf16f7.  tests  supplied the projected rating and draws, skipped cleanup and stream setup, and compared all 3,200 class and strategy returns. three synthetic position vectors then ran through the  threshold  and priority helpers with saved references, phase zero and ordinal 17. a supplied 50/50 draw distribution is not evidence of how often independent franchises repeat a result for the same team. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Projected team class and GM strategy selection</h3><p>Map GM table 7 from the current status and projected rating to the strategy used by draft need comparisons.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawneeds-217.html" class="card" data-topic="Development" data-find="development isolated tests gm position thresholds for team draft lists rebuild gm tables 12 and 14–19 and the strict comparisons that supply the three draft need codes.  gm position thresholds for team draft lists 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3990880 calls 0x3cecf40 for fields 12, 14 and 16. 0x39876f0 supplies the team metric with selector zero. at 0x3cecff5 the caller passes this metric, team +0x324, ordinal from +0x4fe8, a phase and the field to 0x3cf0ed0. from  the opening gm block  use n at gm +8. at +0x2c + 56 × field read reference and spread as consecutive signed dwords. saved pairs are 691/126, 660/134 and 508/241. 
+ 0x3cf11b0 starts with gm 9539 table 14 + strategy. for phase zero the ordinal interval is 1 through n. for phases 1 and 2 use the respective pair in column 0 scaled by n/1000, minimum 1. band b is 2 below, 1 above or 0 within. column 1 + 4b can redirect. zero stops. values 1–3 choose that band minus one. for values 4 and above divide value minus 4 by three. quotient is the new strategy, remainder the band. stop on a self-reference or after 30 checks. 
+ 0x38c3680 reads the pair at twice the field index in column 2 + 4b. for each endpoint v calculate the threshold in signed points. 
+  r = 10 * max(1, v * n // 1000)
+mid = 5 * (n + 1)
+distance = abs(r - mid) * 100 // mid
+delta = curve(table12, 0, 1, distance) * spread // 100
+threshold = reference + delta if r &lt;= mid else reference - delta
+  
+ the smaller endpoint gives the upper threshold. at 0x3cf1126 a metric strictly above it gives 2 only when n × smaller endpoint is at least 2000. otherwise a metric strictly below the lower threshold gives 1 when n × larger endpoint is below 48000. all others give 0. in particular strategy 2 can suppress the high result. only 1 forces a position filter. 
+  tests  used 8,136 boundary comparisons, the original curve interpolation and five matching saved reference sets. phase, team scores and strategy were supplied. negative test values check the signed comparison and do not establish that a real roster reaches them. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>GM position thresholds for team draft lists</h3><p>Rebuild GM tables 12 and 14–19 and the strict comparisons that supply the three draft need codes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawwindows-216.html" class="card" data-topic="Development" data-find="development isolated tests team draft list construction and rank windows trace the earliest open selection through three team evaluations and scouting table 31 into the actual seven candidate slots.  team draft list construction and rank windows 
  build 01.003.001. guest addresses.  examples . 
  0x3a339d0 clears 336 dword slots at +0x278. from +0x948 it scans 20-byte records with +4 equal to −1, round byte +0x0c within the bound and signed owner +0x11 matching the team. it minimizes word +0x0e and adds one after limiting to 0–349. 
  0x3990880 queries 0x3cecf40 with fields 12, 14 and 16 in order. take the first returning 1 as the primary position. the last returning 0 sets the secondary position, default forward. category order is forward, defense, goalie. this test supplies the three evaluation results. 
