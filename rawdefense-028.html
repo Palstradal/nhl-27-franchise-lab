@@ -25,7 +25,7 @@ player = floor((120 × heavy + 75 × other) / 100)
 </code></pre>
 <p>This is stored at S+0x3c + 16 × side. Higher ratings lower the summary. The next curve is descending, so better ratings generally produce a larger defensive adjustment. A summary of zero is the high end of this effect.</p>
 <h2>Where it applies</h2>
-<p>For conversion input 12, 0x38112dc bypasses this adjustment if the first context flag at S+0x6f0c is 1. Otherwise the defender must have exactly five at S+0x6f60 + 4 × d. Both the ordinary and second-flag paths reach that test. At 0x381159f–be the helper 0x38eac80 takes the summary and the defending row index at S+0x3e0 + 0x35f8 × d. This index also appears in the line assignment logic at 0x380d4fd and 0x380dd5e. It chooses simengine table 14 output column 25 + row against input column 24.</p>
+<p>For conversion input 12, 0x38112dc bypasses this adjustment if the first context flag at S+0x6f0c is 1. Otherwise the defender must have exactly five at S+0x6f60 + 4 × d. Both the ordinary and second-flag paths reach that test. At 0x381159f–be the helper 0x38eac80 takes the summary and the defending row index at S+0x3e0 + 0x35f8 × d. This index also appears in the line assignment logic at 0x380d4fd and 0x380dd5e. It chooses simengine table 14 output column 25 + row against input column 24. The <a href="rawstagger-235.html">scheduled change test</a> shows that this row can describe the queued pair.</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>

@@ -17,9 +17,84 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">230 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">233 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrotation-232.html" class="card" data-topic="Scoring" data-find="scoring isolated tests forward and defense selection in coachingsimdecisions resolve coaching decisions through staffing dispatch to tables 27–34. test 2,184 states, 41 weight columns and 1,600 paired opening draws.  forward and defense selection in coachingsimdecisions 
+<div id="reports"><a href="rawstagger-235.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shift expiry and the defense selector test the complete shift timer distribution, the five individual deadlines, the next-unit queue and the shot reader on one shared side record.  shift expiry and the defense selector 
+ build 01.003.001. guest addresses.  worked changes . 
+ timer formula 
+ for ordinary changes with b +0x3aa clear, 0x3823be0 reads the forward row at +0x314. the defense branch at 0x382590c supplies the new pair. both reach 0x38eb1a0. use resource 418 table 17. let r = 0–3 for forwards and 4–6 for defense. clamp goal margin to ±5 and find the matching inclusive pair in column 0. for zero-based band b use column 2 + 5r + b. 
+ subtract weights from a roll of 0–99 until inside bucket j. for j positive, take endpoints a and z from column 1 entries j−1 and j. with u remaining before subtracting the selected weight w, the observed increasing-endpoint rule is 
+  base = min(z, a + floor((z − a + 1) × floor(100 × u / w) / 100))
+slot_offset = −5 + floor(11 × fresh_roll / 100)
+deadline = max(player_entry, group_start + base + slot_offset)
+  
+ the first bucket returns the first endpoint. column 55 gives the five offset ranges read at 0x38eb400. the lowest offset occurs on ten rolls, the rest on nine each. at a tie the base averages 39.44 for all seven units. down four, the first two forward rows average 39.66 and the last two 38.72. 
+ records that change at different times 
+ 0x380e591 and 0x380e5b3 pass the active lists to 0x3814920. this test supplies the ordinary side directly. 0x38246d0 fills the next five slots at b +0x29c. at 0x3814bd7 the current clock is compared with +0x384 indexed by the skater&#x27;s position. 0x3814da1 clears the consumed replacement slot to −1. 0x3822bc0 sets the incoming position and entry clock. the deadline block at 0x3815111 uses the forward or defense start at +0x324 or +0x328, base at +0x31c or +0x320 and offset at +0x354 plus four times position. 
+ after inserting a skater, 0x3814cf0 calls 0x3825560. with +0x291 through +0x293 clear, three empty forward slots or two empty defense slots trigger their respective  coaching decisions . stores at 0x38256f2 and 0x3825766 advance +0x314 and +0x318. the latter is exactly s +0x3e0 for side zero. 0x38115b6 reads it for the  defensive curve  when eligible. the active pointer list has a different lifetime. 
+  checks  cover 10,500 base draws, 500 offsets, three dense versus deadline-only controls and 288 samples of 1,200 clock units. two isolated instruction contexts connect the indirect coach calls to the verified weight routines. the test supplies flags, roll streams, initial assignments and score order. it models a six-id duplicate check, uses the scalar pointer copy and clears unused pointers. the defense reader runs with summary 35 on the same record at every interval. rest scaling, penalties, stoppages and the alternative timer branch are excluded. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shift expiry and the defense selector</h3><p>Test the complete shift timer distribution, the five individual deadlines, the next-unit queue and the shot reader on one shared side record.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawexposure-234.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from assignment scores to expected first-shot goals rebuild line ratings from simengine table 31 and combine the conditional rotation with the opportunity and conversion calculations.  from assignment scores to expected first-shot goals 
+ build 01.003.001. guest addresses.  results . 
+ unit scores 
+ at 0x3809efa through 0x380a353 the caller walks four forward rows followed by three defense rows. for the ordinary rating block at skater +0x190 with +0x278 clear, 0x38ea0f0 selects skill group 3 for forward code 0. resource 418 table 31 columns 0 and 1 give the slots and weights. column 2 has four 100s. 
+  forward = floor((100 × (v14 + v21 + v15 + v19 + v17 + v24) + 65 × (v25 + v20)) / 100)
+defense = floor((120 × (v6 + v18 + v22) + 75 × (v3 + v5 + v21 + v2 + v14)) / 100)
+  
+ add individual integers after truncation. check +0x264 for four forward sums and +0x274 for three pair sums. seven teams had at least one lower forward line outscore the one above it. seven had an inversion on defense. in these lineups the  transition weights  for profiles 1 and 2 were unchanged from the descending control at −2, 0 and +2 with flag zero. 
+ calculation 
+ use the later opening file and current team ids 0–32. take the top four centers, pair the best remaining forwards in order and take the top six defensemen and first goalie. sort by overall then local id. three teams lack the required counts. these are constructed assignments. the wing slots can include spare centers. 
+ 
+ for each of 12 combinations, run the  opportunity draw  at counter zero and equal strength against uniform 80 skaters. divide the first weight by the total. the third weight is zero. 
+ within that side, normalize the five  shooter weights  with role zero, full eligibility, saved style and tendency. apply the  first-shot conversion  in each assigned slot against uniform 80 goalie scores and summary 35, row zero. for the reverse chance, use uniform 80, hand 0, default styles, tendency 7, the team&#x27;s goalie and its  defense term  for the selected pair. this control deliberately matches the defense selector to the pair on the ice. the  clocked path  can use a different selector. 
+ start the forward and defense probability vectors at column 10. at each step weight the combinations by the outer product of the two current vectors. then multiply each vector by its own transition matrix. average the products across steps. this assumes independent rolls and a change of both units every step. 
+ swap the first two trios with their scores, keeping shooting roles fixed. recompute transitions. compare the original players in their new slots. 
+ 
+  checks  include 10, 20 and 50 selections, both profiles changed together and separately, and three score margins. the neutral opponent and one draw per selection isolate relative effects. no estimate of game length, power plays, rebounds or season totals is implied. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From assignment scores to expected first-shot goals</h3><p>Rebuild line ratings from simengine table 31 and combine the conditional rotation with the opportunity and conversion calculations.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdeployment-233.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from standings to coaching profiles trace the two standings lookups and the staffing byte to coaching table 8. verify 95,556 default profile selections.  from standings to coaching profiles 
+ build 01.003.001. guest addresses.  line examples  ·  rotation weights . 
+ inputs at 0x3f46090 
+ 
+ for a nonnegative id below the return from 0x3996650, 0x3f460e3 loads 1 into esi and keeps the team in ebx. the conversion branch instead clears esi. call 0x3f46137 passes esi into 0x3c26730. it survives in r15. mode 1 dispatches through 0x3a2d890 to 0x3a7df30. key 9 reads stats +0x74, the team id written at 0x3bdc25c. the first match supplies key 0xa4, total games, at output +4. the caller ignores the percentage at +0. no match leaves the zeroed games count. 
+ 0x3f46182 requests a separate record for ebx and the manager year. 0x3bdbb50 returns zero without games. otherwise it computes 100 × weighted points divided by games × the regulation win value, with the entire product in the denominator. mode +0x154 equal to 1 uses win count times the regulation win value as numerator before scaling. with 2 for a win and 1 for an overtime loss, a 3–2–1 record gives 58 after truncation versus 50 in wins-only mode. 
+ stats +0x30, 34, 38, 3c, 40, 48 and 4c are the seven count fields. the respective weights are +0x160, 168, 164, 174, 16c, 17c and 178. add the sum of +0x13c and +0x11c times the difference between the weights at +0x170 and +0x16c. 
+ 0x3f462a9 queries staffing by ebx. read the low byte of the returned record +0x10, capped at 100. the  role-zero scheme  comes from 0x3891830 result +0x2a. bound it to 232, games to 0–84 and truncated percentage to 0–100. 
+ 
+ resource 10595, table 8 
+ 0x3f463c1 calls 0x3c76780 with scheme, games, reference and percentage at +8 through +20 decimal. match scheme to the inclusive ranges in column 0. for zero-based range b use columns 5 + 2b for defense and 4 + 2b for forwards. columns 2 and 1 give their respective percentage gap ranges. below the column 3 cutoff of five, both use entry 2. otherwise subtract reference from percentage and use this map. each cell shows defense / forward profile. 
+  
+ 
+ 
+ scheme ids 
+ −100 to −35 
+ −34 to −10 
+ −9 to +9 
+ +10 to +100 or early 
+ 
+ 
+ 
+ 
+ 0–39, 120–159 
+ 2 / 2 
+ 2 / 2 
+ 1 / 2 
+ 1 / 1 
+ 
+ 
+ 40–79 
+ 3 / 3 
+ 2 / 2 
+ 1 / 2 
+ 1 / 2 
+ 
+ 
+ 80–119, 160–232 
+ 2 / 2 
+ 1 / 1 
+ 0 / 1 
+ 0 / 0 
+ 
+ 
+  
+ results at +24 and +28 decimal can change if the second role-zero query succeeds. 0x3f35fd0 checks the service at 0x1054bab8, record lookup and a field bit at 0x3f36067 before reading a replacement. the defense call uses bit 0 and the forward call bit 1. final profile fields are +0x20 and +0x30. 
+  checks  exercise the caller&#x27;s direct-id path with supplied team count, standings and skipped setup and cleanup. the percentage and profile blocks run separately. the latter include all 233 schemes × 201 gaps × two game counts plus 1,890 boundary cases. the tests exclude overrides and do not identify the live reference or league mode. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From standings to coaching profiles</h3><p>Trace the two standings lookups and the staffing byte to coaching table 8. Verify 95,556 default profile selections.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrotation-232.html" class="card" data-topic="Scoring" data-find="scoring isolated tests forward and defense selection in coachingsimdecisions resolve coaching decisions through staffing dispatch to tables 27–34. test 2,184 states, 41 weight columns and 1,600 paired opening draws.  forward and defense selection in coachingsimdecisions 
  build 01.003.001. guest addresses.  examples . 
  on the  coaching branch  the side object +0x35f0 uses table 0xe79f318. slots +0x10, +0x18 and +0x20 resolve to 0x37f5e70, 0x37f5f00 and 0x37f6160. staffing proxy 0x3909a40 creates the service at 0x386d650. interface +0x20 takes table 0xe7a0fb0. follow slots +0x60, +0x68 and +0x70 through 0x383a080, 0x383a0f0 and 0x383a150. 
  the initial route through 0x3f46090 calls 0x3c8b150. coaching 10595 table 31 + defense profile and table 27 + forward profile supply column 10, sampled separately in that order. the caller stores the forward and defense profiles at their respective input +0x68 and a flag at +0x78 when side +0x2e0 equals 3. 
@@ -33,7 +108,7 @@
   checks  vary all four profiles per group, every current unit, margins −6 to +6, both flags and rising, tied or falling scores. all 2,184 table choices and output masks match. all 100 draws per reached column reproduce its weights. the starting test covers 16 profile pairs. staffing values, current unit and requested change were supplied. legacy selection is separate. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Forward and defense selection in CoachingSimDecisions</h3><p>Resolve coaching decisions through staffing dispatch to tables 27–34. Test 2,184 states, 41 weight columns and 1,600 paired opening draws.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawbenchdef-231.html" class="card" data-topic="Scoring" data-find="scoring isolated tests off-ice defense assignments through the conversion threshold connect all 18 assignment records to the six-player summary and replay the resulting first-shot goalie matchup with saved skaters.  off-ice defense assignments through the conversion threshold 
  build 01.003.001. guest addresses.  lineup results . 
  for side b, skater i begins at b + 0x3e8 + 640i. populate signed dword assignments at skater +0x30 + 4j, with −1 unused. in the supplied setup j = 0–3 holds forward slots 0–2, j = 4–6 holds slots 3–4 for defense. run 0x3809da4 through 0x3809ee9. verify all fifteen entries at b + 0x60 through +0x98. the  summary calculation  at 0x380a121 and 0x380a50c gives the same result as assigning each pair to slots 0–1. rotating the three intact pairs leaves this total unchanged. 
- 0x380d4fd stores the selected defense row at b +0x318 and adds four for the assignment index at +0x260. for a five-skater defense, 0x38115be calls 0x38eac80. at 0x3811656 the result adds to the defending matchup. the first flag bypasses this term. for the  cached shot distribution  built at summary 35 and row zero, add the new term minus six to each unflagged matchup before 0x38ead20. leave first-flag cases alone. 
+ 0x380d4fd stores the selected defense row at b +0x318 and adds four for the assignment index at +0x260. for a five-skater defense, 0x38115be calls 0x38eac80. at 0x3811656 the result adds to the defending matchup. the first flag bypasses this term. for the  cached shot distribution  built at summary 35 and row zero, add the new term minus six to each unflagged matchup before 0x38ead20. leave first-flag cases alone. the  timing test  shows that the selector can advance ahead of both substitutions. interpret row zero here as a fixed selector input. 
   checks  group the later opening file by current team 0–32 and sort each position by descending overall then local id. two teams lacked six natural defensemen and six had exactly six. for the other 25, hold the first four fixed. use both goalies and the  split-position shooter mix  with saved hand and tendency. the pooled comparison conditions on shooter selection. it does not model a schedule. 
  across 72 distinct summary and higher-rated goalie combinations, check a uniform 80 shooter against direct 0x3811270 replay, cycling all five slots and three rows. the single center control changed for five teams. the pooled first-row rate changed in 16 goalie cases. the two other row controls each changed in 12 cases. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Off-ice defense assignments through the conversion threshold</h3><p>Connect all 18 assignment records to the six-player summary and replay the resulting first-shot goalie matchup with saved skaters.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawretireorder-230.html" class="card" data-topic="Development" data-find="development isolated tests retirement priority sort and tie handling retirement sorts on evaluation +0x268 after filtering field 41. stable ties and count cutoffs checked across 600 supplied lists.  retirement priority sort and tie handling 
  build 01.003.001. guest addresses.  two-player examples . 
@@ -6223,7 +6298,7 @@ player = floor((120 × heavy + 75 × other) / 100)
   
  this is stored at s+0x3c + 16 × side. higher ratings lower the summary. the next curve is descending, so better ratings generally produce a larger defensive adjustment. a summary of zero is the high end of this effect. 
  where it applies 
- for conversion input 12, 0x38112dc bypasses this adjustment if the first context flag at s+0x6f0c is 1. otherwise the defender must have exactly five at s+0x6f60 + 4 × d. both the ordinary and second-flag paths reach that test. at 0x381159f–be the helper 0x38eac80 takes the summary and the defending row index at s+0x3e0 + 0x35f8 × d. this index also appears in the line assignment logic at 0x380d4fd and 0x380dd5e. it chooses simengine table 14 output column 25 + row against input column 24. 
+ for conversion input 12, 0x38112dc bypasses this adjustment if the first context flag at s+0x6f0c is 1. otherwise the defender must have exactly five at s+0x6f60 + 4 × d. both the ordinary and second-flag paths reach that test. at 0x381159f–be the helper 0x38eac80 takes the summary and the defending row index at s+0x3e0 + 0x35f8 × d. this index also appears in the line assignment logic at 0x380d4fd and 0x380dd5e. it chooses simengine table 14 output column 25 + row against input column 24. the  scheduled change test  shows that this row can describe the queued pair. 
   
  
  
