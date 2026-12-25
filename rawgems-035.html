@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Amateur gem and bust calculation · Franchise Lab</title><meta name="description" content="Scouting table 62 sets rank bands and group gates. The report merge retains an existing gem or bust.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Amateur gem and bust calculation</h1>
+<p>Build 01.003.001. Guest addresses. Zero-based indices. <a href="gems-035.html">Draft interpretation</a></p>
+<h2>Inputs that matter</h2>
+<p>0x397a1cf copies the profile beginning at career player +0x2a8 to evaluation +8. At 0x3f4aece the caller gets that address via 0x397f800. The signed first byte becomes snapshot +0x20 at 0x3f4af58. This is rating group 0–9, field 25 in the <a href="rawprofile-013.html">development profile</a>. Its neighbor +0x2aa on the player is the separate growth curve selector.</p>
+<p>0x3f4ae10 also stores two u16 rank inputs as 32-bit values at snapshot +0x10 and +0x14. Call these A and B. At 0x3f8f8de the second goes into the argument copied at 0x3fdf2d2, then to the report list through the +8 adjustment at 0x3f8fc4b. The name at 0x53f3068 is CSRank. A supplies the base for the noisy ScoutRank at 0x38e2d2e–59. <strong>Use A for band selection</strong>, before the reporting error. The rankings visible in the UI alone may not reproduce the test.</p>
+<p>The caller 0x3f4bd10 packs group, A and B at +0x0c, +0x20 and +0x24 of the calculation input. It calls 0x38e29e0 at 0x3f4bfff. The badge helper at 0x38e2ed0 receives A, B, group, a 1–10 staff value and a week count in the five integer registers after the service pointer. Stack inputs include a flag, an index and two output pointers. The flag and index labels remain open.</p>
+<h2>Scouting kernel table 62</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>A from column 9</th>
+<th>X column</th>
+<th>Y columns</th>
+<th>Bust gate</th>
+<th>Gem gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–30</td>
+<td>10</td>
+<td>11–15</td>
+<td>28, groups 3–9</td>
+<td>29, groups 0–1</td>
+</tr>
+<tr>
+<td>31–128</td>
+<td>16</td>
+<td>17–21</td>
+<td>30, groups 4–9</td>
+<td>31, groups 0–2</td>
+</tr>
+<tr>
+<td>129–1500</td>
+<td>22</td>
+<td>23–27</td>
+<td>32, none</td>
+<td>33, groups 0–1</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are eligibility limits for a <strong>new</strong> badge. The last band has a constant positive base of 5 even for negative rank differences. Its bust gate is entirely zero. Group 2 can qualify for a gem in the middle band only.</p>
+<pre><code class="language-text">band = range_index(column[9], A)
+period = range_index(column[0], weeks)
+score = curve(10 + 6*band, 11 + 6*band + period, B - A)
+if flag:  score += column[34 + band][0]
+if index: score += column[34 + band][index]
+badge = 0
+if score != 0:
+    side = 1 if score &gt; 0 else 0
+    threshold = abs(score) - column[7 + side][staff - 1]
+    if draw100() &lt; threshold:
+        if draw100() &lt; column[28 + 2*band + side][group]:
+            badge = 1 if side else -1
+</code></pre>
+<p>The curve call is at 0x38e3230. The signed branches at 0x38e32e0 use strict comparisons at 0x38e331d and 0x38e33f6. The last draw compares against either 0 or 100 throughout the installed group columns. Earlier, columns 0–6 consume a separate draw and produce the second output at 0x38e30e2. The caller takes the sign of the first output at 0x38e2e8c. The helper's numeric return and its second output are not the badge.</p>
+<h2>Storage and display</h2>
+<p>The new record writer at 0x3f4c39c stores a signed byte at tree node +0x35. The update path at 0x3f4c266 supplies the previous sign. 0x38d2424–41 returns the sign of the old value when nonzero, otherwise the sign of the candidate. 0x3f4c2ed stores it. Both writers set +0x36 to 4. The report reader at 0x3f8f200 loads both, with defaults 0 and 3 when absent. Fields in the 0x178-byte list entry are BustGem at +0x160 and BustGemVariance at +0x170. At 0x62a8da7–f6, −1 maps to bust and +1 to gem. The variance field alone is not a probability.</p>
+<h2>Verification</h2>
+<p>The isolated helper used the same table 62 from both installations. The fixture supplied draws, with first and last set to 50, staff 6, weeks 10 and both extra inputs zero. It swept the intervening draw 0–99 for ten groups and eight rank pairs, 8,000 checks. A=20 and B=30 gives score 5 and threshold 7. A=20 and B=15 gives −10 and threshold 12. A=20 and B=20 skipped both badge draws. Boundaries included 30, 31, 128 and 129.</p>
+<p>All nine old and new sign combinations passed the merge test. The other four merged fields, covering potential and rank with their variance values, stayed fixed across those combinations. A separate run of 0x38be590 on group 1 or 4 and step 2 returned 89 or 76 respectively. This verifies a shared input and separate outputs. It cannot rule out every indirect effect over a career.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="gems-035.html">What a gem or bust tells you</a><small>A scout can flag a real development trait. Changing the scouting roll can leave the same prospect unmarked.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><h3>From the calculation</h3><pre><code class="language-text">band = range_index(column[9], A)
+period = range_index(column[0], weeks)
+score = curve(10 + 6*band, 11 + 6*band + period, B - A)
+if flag:  score += column[34 + band][0]
+if index: score += column[34 + band][index]
+badge = 0
+if score != 0:
+    side = 1 if score &gt; 0 else 0
+    threshold = abs(score) - column[7 + side][staff - 1]
+    if draw100() &lt; threshold:
+        if draw100() &lt; column[28 + 2*band + side][group]:
+            badge = 1 if side else -1
+</code></pre><p><a href="rawgems-035.html">Amateur gem and bust calculation</a></p><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Scouting table 62 sets rank bands and group gates. The report merge retains an existing gem or bust.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><div class="check-note"><a href="rawgems-035.html">Amateur gem and bust calculation</a><p>The isolated helper used the same table 62 from both installations. The fixture supplied draws, with first and last set to 50, staff 6, weeks 10 and both extra inputs zero. It swept the intervening draw 0–99 for ten groups and eight rank pairs, 8,000 checks. A=20 and B=30 gives score 5 and threshold 7. A=20 and B=15 gives −10 and threshold 12. A=20 and B=20 skipped both badge draws. Boundaries included 30, 31, 128 and 129.</p></div><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

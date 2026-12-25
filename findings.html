@@ -17,9 +17,133 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">32 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">34 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawleagues-033.html" class="card" data-topic="Development" data-find="development isolated tests the four competition records behind player usage twelve named accessors identify the nhl and ahl regular-season and playoff counters used in simulation and growth.  the four competition records behind player usage 
+<div id="reports"><a href="rawgems-035.html" class="card" data-topic="Development" data-find="development isolated tests amateur gem and bust calculation scouting table 62 sets rank bands and group gates. the report merge retains an existing gem or bust.  amateur gem and bust calculation 
+ build 01.003.001. guest addresses. zero-based indices.  draft interpretation  
+ inputs that matter 
+ 0x397a1cf copies the profile beginning at career player +0x2a8 to evaluation +8. at 0x3f4aece the caller gets that address via 0x397f800. the signed first byte becomes snapshot +0x20 at 0x3f4af58. this is rating group 0–9, field 25 in the  development profile . its neighbor +0x2aa on the player is the separate growth curve selector. 
+ 0x3f4ae10 also stores two u16 rank inputs as 32-bit values at snapshot +0x10 and +0x14. call these a and b. at 0x3f8f8de the second goes into the argument copied at 0x3fdf2d2, then to the report list through the +8 adjustment at 0x3f8fc4b. the name at 0x53f3068 is csrank. a supplies the base for the noisy scoutrank at 0x38e2d2e–59.  use a for band selection , before the reporting error. the rankings visible in the ui alone may not reproduce the test. 
+ the caller 0x3f4bd10 packs group, a and b at +0x0c, +0x20 and +0x24 of the calculation input. it calls 0x38e29e0 at 0x3f4bfff. the badge helper at 0x38e2ed0 receives a, b, group, a 1–10 staff value and a week count in the five integer registers after the service pointer. stack inputs include a flag, an index and two output pointers. the flag and index labels remain open. 
+ scouting kernel table 62 
+  
+ 
+ 
+ a from column 9 
+ x column 
+ y columns 
+ bust gate 
+ gem gate 
+ 
+ 
+ 
+ 
+ 1–30 
+ 10 
+ 11–15 
+ 28, groups 3–9 
+ 29, groups 0–1 
+ 
+ 
+ 31–128 
+ 16 
+ 17–21 
+ 30, groups 4–9 
+ 31, groups 0–2 
+ 
+ 
+ 129–1500 
+ 22 
+ 23–27 
+ 32, none 
+ 33, groups 0–1 
+ 
+ 
+  
+ these are eligibility limits for a  new  badge. the last band has a constant positive base of 5 even for negative rank differences. its bust gate is entirely zero. group 2 can qualify for a gem in the middle band only. 
+  band = range_index(column[9], a)
+period = range_index(column[0], weeks)
+score = curve(10 + 6*band, 11 + 6*band + period, b - a)
+if flag:  score += column[34 + band][0]
+if index: score += column[34 + band][index]
+badge = 0
+if score != 0:
+    side = 1 if score &gt; 0 else 0
+    threshold = abs(score) - column[7 + side][staff - 1]
+    if draw100() &lt; threshold:
+        if draw100() &lt; column[28 + 2*band + side][group]:
+            badge = 1 if side else -1
+  
+ the curve call is at 0x38e3230. the signed branches at 0x38e32e0 use strict comparisons at 0x38e331d and 0x38e33f6. the last draw compares against either 0 or 100 throughout the installed group columns. earlier, columns 0–6 consume a separate draw and produce the second output at 0x38e30e2. the caller takes the sign of the first output at 0x38e2e8c. the helper&#x27;s numeric return and its second output are not the badge. 
+ storage and display 
+ the new record writer at 0x3f4c39c stores a signed byte at tree node +0x35. the update path at 0x3f4c266 supplies the previous sign. 0x38d2424–41 returns the sign of the old value when nonzero, otherwise the sign of the candidate. 0x3f4c2ed stores it. both writers set +0x36 to 4. the report reader at 0x3f8f200 loads both, with defaults 0 and 3 when absent. fields in the 0x178-byte list entry are bustgem at +0x160 and bustgemvariance at +0x170. at 0x62a8da7–f6, −1 maps to bust and +1 to gem. the variance field alone is not a probability. 
+ verification 
+ the isolated helper used the same table 62 from both installations. the fixture supplied draws, with first and last set to 50, staff 6, weeks 10 and both extra inputs zero. it swept the intervening draw 0–99 for ten groups and eight rank pairs, 8,000 checks. a=20 and b=30 gives score 5 and threshold 7. a=20 and b=15 gives −10 and threshold 12. a=20 and b=20 skipped both badge draws. boundaries included 30, 31, 128 and 129. 
+ all nine old and new sign combinations passed the merge test. the other four merged fields, covering potential and rank with their variance values, stayed fixed across those combinations. a separate run of 0x38be590 on group 1 or 4 and step 2 returned 89 or 76 respectively. this verifies a shared input and separate outputs. it cannot rule out every indirect effect over a career. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Amateur gem and bust calculation</h3><p>Scouting table 62 sets rank bands and group gates. The report merge retains an existing gem or bust.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsplit-034.html" class="card" data-topic="Development" data-find="development isolated tests how the season reader combines records trace the player lookup, packed season key, and addition of scoring counters over 256 synthetic record sets.  how the season reader combines records 
+ build 01.003.001. guest addresses.  worked examples  
+ player lookup 
+ the two calls at 0x3b540ca and 0x3b55ebf dispatch through slot +0x48. the skater path at 0x3b87b6f reaches 0x6827c70 and constructor 0x68265a0. the goalie path at 0x3b8b6af reaches 0x680d570 and constructor 0x680bec0. 
+  
+ 
+ 
+ cache name 
+ name reference 
+ table 
+ slot target 
+ row copy call 
+ 
+ 
+ 
+ 
+ leagueskaterseasonstatscache 
+ 0x68265d1 
+ 0xe8965e0 
+ 0x6826dd0 
+ 0x6826f5e 
+ 
+ 
+ leaguegoalieseasonstatscache 
+ 0x680bef1 
+ 0xe895938 
+ 0x680c6d0 
+ 0x680c85e 
+ 
+ 
+  
+ the range search uses the first u16 of the supplied key. it selects the same player id, then iterates with 0x19a4650. source key and record start at node +0x20 and +0x28. in the returned collection the key is at node +0x28. 
+ selection and sums 
+ the subsequent predicates at 0x3b543ae and 0x3b5616e test year at key +4 (u16), code at +6 and league at +7 (bytes). the word at +2 can vary in the matching set. its exact label remains open. 
+  
+ 
+ 
+ row 
+ counter offsets relative to returned node, u16 
+ reader 
+ packed 32-bit addition 
+ 
+ 
+ 
+ 
+ skater 
+ assists +0x34, goals +0x3e 
+ 0x3b54100 
+ 0x3b5428e 
+ 
+ 
+ goalie 
+ goals against +0x3a, shots against +0x4c 
+ 0x3b55f5d and 0x3b55ffb 
+ 0x3b56118 and 0x3b56120 
+ 
+ 
+  
+  for row in records_for(player_id):
+    if row.year == year and row.code == code and row.league == league:
+        totals += row.counters
+  
+ checks and limits 
+ both paths passed 0–3 matching rows crossed with all 32 subsets of five distractors. the distractors changed the id by one in each direction or changed year, league or code. the test used 1234, year 2027, league 2 and code 0. matching rows varied key +2 from 4 through 6. 
+ the fixture supplied sorted trees, captured the selected records at the copy call and built the temporary collection locally. it interpreted unsupported 256-bit moves and adds. the goalie conversion after aggregation uses the independent float32 model. an emulator spot check of scalar subtraction gave −0.09 instead of 0.91 for nine goals on 100 shots, so that instruction was excluded from verification. neither trade storage nor a live season was exercised. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How the season reader combines records</h3><p>Trace the player lookup, packed season key, and addition of scoring counters over 256 synthetic record sets.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawleagues-033.html" class="card" data-topic="Development" data-find="development isolated tests the four competition records behind player usage twelve named accessors identify the nhl and ahl regular-season and playoff counters used in simulation and growth.  the four competition records behind player usage 
  build 01.003.001. guest addresses. p is the career player base. all offsets below include the eight-byte adjustment made during registration. the earlier  usage table  calls the nhl regular-season row a and the ahl regular-season row b. 
  match names to storage 
  the getter registries add eight at 0x42fe1c2 and 0x4303d45. the setter registries do the same at 0x430bf35 and 0x4314ce5. for example, the name nhlgamesplayedregularseason at 0x4307625 is paired with 0x430b7a0. the function reads an unsigned byte at its argument +0x198. with p+8 as the argument the actual address is p+0x1a0. 
