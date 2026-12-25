@@ -17,9 +17,68 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">161 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">165 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawlift-163.html" class="card" data-topic="Scoring" data-find="scoring isolated tests measuring single-point goalie changes combine role-zero shooter weights with both defense assignments, six goalie scores and the style-specific overall calculation.  measuring single-point goalie changes 
+<div id="reports"><a href="rawextra-167.html" class="card" data-topic="Scoring" data-find="scoring isolated tests valuing a reserved shooter without another shooter draw apply the whistle check twice to a five-on-five sequence and use recovery weights for the second shooter.  valuing a reserved shooter without another shooter draw 
+ build 01.003.001. guest addresses.  results . 
+ take first-shot successes a and  reservations  s per 100 ordinary attempts. with uniform 80 skills, attacking weights for slots 0–4 at 0x38132f0 are 56,48,80,16,28. their total 228 is already included in the recovery probability. normalize by 228 to condition on an attacking win. 
+ for each goalie, evaluate  ordinary rates  per 100 for all five slots at uniform 80. use the same hand for all five and repeat with the other hand. let f be the weighted mean using the recovery weights. the  reservation  skips the ordinary shooter lottery. the rule check at 0x3801336 remains. 
+  g = 0.8 with both rules and no penalties, 1 with neither
+initial per 100 entries = g × a
+additional per 100 entries = g × s × g × f / 100
+  
+  checks  compare each strict first-shot ordering against the sum of these two terms. one original tie is excluded from reversal counts. the calculation assumes independent rolls, unchanged support, no time or lineup interruption and an ordinary second attempt. it does not assign a third shot. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Valuing a reserved shooter without another shooter draw</h3><p>Apply the whistle check twice to a five-on-five sequence and use recovery weights for the second shooter.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreturn-166.html" class="card" data-topic="Scoring" data-find="scoring isolated tests reservation consumption and the penalty comparison follow a reserved index through 0x3816320 and test why the icing veto can disagree with the skater counts.  reservation consumption and the penalty comparison 
+ build 01.003.001. guest addresses.  results . 
+ at 0x38e9950 use dispatch slot 1 for offside and 2 for icing. slot 1 at 0x38e99c6 accepts raw values 1–2. slot 2 at 0x38e9967 accepts 1–3. both store 32-bit booleans. see the  name and table map . 
+ 
+ at 0x3801264 a reservation skips 0x380f8f0. with a valid attacking index and the side flag at +0x473 clear, the caller reaches 0x38012ef. 
+ at 0x381632b the selector copies signed s+0x6e9c into +0x6ef8 and immediately writes −1 to the source. an index other than −1 jumps to 0x38164c1. the selected pointer goes to +0x6e70 and its position to +0x6efc. 
+ at 0x3801336 the normal whistle check still runs. a true result diverts at 0x380133d. the other path passes event 0x2a to 0x38106d0 at 0x3801355. 
+ 
+ for side b = s + 0x35f8 × d, the count loop at 0x38003f9 decrements for entries with bytes +0x2bd equal to 1 and +0x2bc equal to 0 at stride 16. the  icing sum  reads only +0x2bd. the fixture supplied the byte pair (1,1) as a negative control. its occurrence in real play is unverified. 
+  checks  cover 49 raw rule pairs and 24,000 caller trials with both sides, five supplied player pointers per side, six entry lists, four rule combinations and all 100 draws. the list size is deliberately fixed independently of the calculated counts to test every index. the test bypasses final stoppage processing and stops before drawing the shot context. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Reservation consumption and the penalty comparison</h3><p>Follow a reserved index through 0x3816320 and test why the icing veto can disagree with the skater counts.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpre-165.html" class="card" data-topic="Scoring" data-find="scoring isolated tests the draw between shooter selection and context selection reproduce table 19 columns 11 through 19 and the separate player selection for events 0x15 and 0x17.  the draw between shooter selection and context selection 
+ build 01.003.001. guest addresses.  rule comparison . s is the simulation base and u is s+0x6ff0. 
+ at 0x3801336, 0x380fd30 can divert the selected shooter before 0x3801355. at 0x380fd6d it passes s+0x6eac to 0x38ebc20. use simengine table 19,  counter axis  u+0x5c, and the index from 0x38c34a0. read column 11 plus that index. all nine stock columns contain weights 80,10,10. 
+  
+ 
+ 
+ draw 
+ condition for diversion 
+ event 
+ assignment column and position weights 
+ 
+ 
+ 
+ 
+ 0–79 
+ never here 
+ continue 
+ none 
+ 
+ 
+ 80–89 
+ u+0x40 enabled and attacking sum ≤ defending sum 
+ 0x15 icing 
+ 20 gives 15,12,13,30,30 
+ 
+ 
+ 90–99 
+ u+0x3c enabled 
+ 0x17 offside 
+ 22 gives 30,30,30,5,5 
+ 
+ 
+  
+ for each side b = s + 0x35f8 × side, sum the unsigned bytes at b+0x2bd + 16 × j for j below the signed count at b+0x310. compare at 0x3810580. if the condition fails, continue. at 0x380fe27 the helper 0x38ebb10 uses the active position map and redraws for unavailable positions. the event writer at 0x3810683 receives the resulting player id. the final processing call at 0x381069b is bypassed in the fixture. 
+ icing id 0xc6e comes from the name read at 0x52e7c72 followed by the setter at 0x52e7c90. offside follows the same pattern at 0x52e7d2a and 0x52e7d48, id 0xc73. their dispatch calls are 0x3803149 and 0x3803127.  checks  include 4,200 counter and frequency combinations, 4,800 side, rule and entry comparisons and 200 assignment rolls. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>The draw between shooter selection and context selection</h3><p>Reproduce table 19 columns 11 through 19 and the separate player selection for events 0x15 and 0x17.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreserve-164.html" class="card" data-topic="Scoring" data-find="scoring isolated tests rebound control on both sides of the scoring check carry each failed scoring roll through table 13, attacking recovery and table 26 using a common five-on-five recovery contest.  rebound control on both sides of the scoring check 
+ build 01.003.001. guest addresses.  results . 
+ extend the  weighted comparison  by keeping context c in the aggregation key. weight each path by its two early survival probabilities. write c for the final cutoff, r for the rebound cutoff at 0x38eb750, and h for the dot product of class weights and follow-up cutoffs. all inputs here are integer percentages except h which is in units of 1/10,000. 
+  stop = (100 − c) / 100
+rebound = stop × r / 100
+reserved = rebound × 228 / 540 × h / 10000
+  
+ read slot 14 at g+0x19e with s+0x6fe5 clear. use  table 13 class weights and table 26 column 14  with the full five-on-five recovery weights from uniform 80 skills. repeat with slot 14 increased by one, first holding the six scores fixed to isolate the post-stop check, then updating the scores too. 
+  checks  reproduce the original first-shot rate for every goalie and reach of 61.2092 per 100 selections. in 11 of 33 tandems the goalie allowing fewer initial successes also allowed more reservations. to measure the tradeoff, divide the difference in initial successes by the opposing difference in reservations. the smallest such ratio within a team was 0.35235. that would require about 35 extra goals per 100 extra reservations to tie in a model assigning every reservation the same value. the actual follow-up scoring rate remains separate. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Rebound control on both sides of the scoring check</h3><p>Carry each failed scoring roll through table 13, attacking recovery and table 26 using a common five-on-five recovery contest.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlift-163.html" class="card" data-topic="Scoring" data-find="scoring isolated tests measuring single-point goalie changes combine role-zero shooter weights with both defense assignments, six goalie scores and the style-specific overall calculation.  measuring single-point goalie changes 
  build 01.003.001. guest addresses.  results . 
  for each of the 660  skaters , call  0x38ea420  via the writer at 0x3821f95 with role 0, full eligibility, the mapped style and  stored shoot/pass . floor the resulting weight at 1. use a common pool rather than normalizing per line. compare equal exposure, weighted with defense in 3, weighted with defense in 4, and weighted with half exposure in each. in the last test double forward weights and keep both defense entries at full weight, for 50,084 units. 
  for each target k, aggregate by group, first flag and signed input difference before adding its  goalie score . cache each target contribution by its integer score. verify against the full sum for every goalie under each mix. 
