@@ -17,9 +17,58 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">225 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">228 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawlatepick-227.html" class="card" data-topic="Development" data-find="development data checks holding development profile fixed while changing overall compare three player fields across the draft, then reproduce all 1,370 base ranks after varying a single center&#x27;s overall.  holding development profile fixed while changing overall 
+<div id="reports"><a href="rawretireorder-230.html" class="card" data-topic="Development" data-find="development isolated tests retirement priority sort and tie handling retirement sorts on evaluation +0x268 after filtering field 41. stable ties and count cutoffs checked across 600 supplied lists.  retirement priority sort and tie handling 
+ build 01.003.001. guest addresses.  two-player examples . 
+ 0x3a2ae80 runs the organization and free-agent passes. at 0x3a2b519 the latter checks player +0x155 (frame −0x468 plus 0x155) for −1 after 0x39c2f00, so a  status 2 entry  in that reader does not receive another unassigned roll here. successful  candidate checks  write priority and team separately. 
+ 0x397a14c copies category +0x2cc into +0x108, selector 41. 0x3981c80 filters for an exact category. 0x3995bf0 sets key type 3, index 1, descending. 0x3995c10 installs it and the caller disables the second key. 0x39812c0 reads +0x264 + 4 × 1. larger priority sorts first. the order among equals stays intact. team at +0x26c is read later by 0x3a2b5b0. 
+ compare the zero-based index with the  position limit  at 0x3a2b0ff, 0x3a2b19f and 0x3a2b23f. stop on equality or higher. the calls to 0x3a2b5b0 are at 0x3a2b115, 0x3a2b1b4 and 0x3a2b254. 
+  checks  supply 600 shuffled lists of 1–20 evaluations. the harness uses the game&#x27;s scalar move loop for shifts of eight or more, supplies list storage, and records the entries reaching the processing call without committing changes. the two-player calculation weights the possible candidate lists by all 10,000 draw pairs per example. input order is controlled. this does not identify the order of tied players in a live career. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Retirement priority sort and tie handling</h3><p>Retirement sorts on evaluation +0x268 after filtering field 41. Stable ties and count cutoffs checked across 600 supplied lists.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawretirecap-229.html" class="card" data-topic="Development" data-find="development isolated tests league position pressure and retirement limits trace the three position counts into progression table 13, the additive roll modifier and the shared retirement storage limit.  league position pressure and retirement limits 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a2ae42 stores team count n at manager +0xb4. for each organization 0x378fed0 counts position byte +0x1b4 using 0–2 forward, 3 defense, 4 goalie. 0x3a2af6b requests a free-agent array and 0x3a2af98 reads field 0x22c6 to increment the same counters. the three counts at +0xb8, +0xbc and +0xc0 enter 0x38be240 at 0x3a2b030. 
+ for each category k with count m use progression 8530 table 13. compute floor(100 × m / (n × column32[k])). interpolate column 28 + k against column 27. all three curves currently agree. store the signed percentage-point adjustment at +0xd0 + 4k for the  candidate test . 
+  
+ 
+ 
+ count as percent of reference 
+ 50 
+ 75 
+ 100 
+ 108 
+ 116 
+ 125 
+ 
+ 
+ 
+ 
+ points added 
+ −25 
+ −12 
+ 0 
+ 5 
+ 15 
+ 20 
+ 
+ 
+  
+ store max(0, m − n × column33[k]) at +0xc4 + 4k. column 32 is 80, 40, 20. column 33 is 50, 27, 9. sum the three limits as s. at 0x38be408 read unsigned word c for storage key 0x23267fe7, also used by the retirement reader at 0x3b6b603. for s greater than c only, multiply each limit by (0.9 × c) / s using single precision and truncate individually. the roll modifiers stay unchanged. 
+  checks  supply c. for s = 1,782 and c = 1,782 the limits remain 990, 429, 363. lower c by one and they become 890, 385, 326. tested the position counter and 501 limit comparisons. explicitly emulated packed conversion, broadcast, multiply and addition because the emulator rejected the broadcast and misread overlapping operands. no live capacity is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>League position pressure and retirement limits</h3><p>Trace the three position counts into progression table 13, the additive roll modifier and the shared retirement storage limit.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawretire-228.html" class="card" data-topic="Development" data-find="development isolated tests retirement candidate thresholds and priority fields locate the age and rating blend, unassigned adjustment, zero guard, position modifier and two candidate writes in progression table 13.  retirement candidate thresholds and priority fields 
+ build 01.003.001. guest addresses.  examples . 
+ the organization pass at 0x3a2b401 and alternate pass at 0x3a2b550 call 0x38be030. the latter passes −1 after checking a signed byte for −1. both callers also skip an id matching manager +0xa8. the tested helper starts after those filters. 
+ 0x397b960 supplies selector 1 at evaluation +0x68 (age), 38 at +0xfc ( profile potential , from 0x3b4aac0 at 0x397a1e4) and 16 at +0xa4 (current rating, refresh at 0x397ddc0). use category k at +0x2cc, forward 0, defense 1 or goalie 2. use progression 8530 table 13. let c(i) interpolate column i against ages in column 1 via 0x38c3220. 
+  w = c(9)
+score = floor(potential * w / 100) + floor(current * (100 - w) / 100)
+band = count of thresholds reached in [56, 66, 76, 80]
+p = c(2 + band)
+if p == 0 return false
+if team == -1 add floor(c(7) * column8[band] / 100) to p
+add positionadjustment[k] to p
+if draw &gt;= p return false
+priority = c(10 + 5*k + band)
+  
+ 0x38bdeb0 computes the two products separately and uses paired ranges in column 0. column 8 contains 40, 15, 12, 8, 5. the caller&#x27;s position array is manager +0xd0. the signed comparison at 0x38be214 accepts strictly lower draws in 0–99. values over 100 always pass, negative values always fail. on success 0x397cd10 writes priority to evaluation +0x268 and team to +0x26c. the callers then append to a common list. 
+  checks  use the cached rating route, all three categories, supplied organization and −1, three position offsets and 15,484 boundary trials. the four example ages also use all 100 draws for five ratings. percentages assume uniform draws. no final retirements are measured here. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Retirement candidate thresholds and priority fields</h3><p>Locate the age and rating blend, unassigned adjustment, zero guard, position modifier and two candidate writes in progression table 13.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlatepick-227.html" class="card" data-topic="Development" data-find="development data checks holding development profile fixed while changing overall compare three player fields across the draft, then reproduce all 1,370 base ranks after varying a single center&#x27;s overall.  holding development profile fixed while changing overall 
  build 01.003.001. guest addresses.  example . 
  join rookie +0x0c to player +0x94. for each of the  231 selections , current overall +0x1cb, internal potential +0x1ce and opening target +0x1d4 agree before and after. of the 17 prospects at potential 80 or higher, 16 fit the top 231 in the  42-week replay , all 17 at zero weeks. the cutoff is an analytical choice. 
  for pick 173,  profile  group 2 and within-group index 5 supply 675 in table 40. the signed potential adjustment is −1. the base score uses the profile pair. at age 18 and center, 50 overall adds floor(50 × 95 / 100) = 47. the age factor is 100%. overall order 1,303 of 1,370 gives a curve input of 951 and a factor of 45%. floor(722 × 45 / 100) = 324. the −24 category 2 adjustment leaves 300 at week 42 and 319 at week zero. the corresponding public positions are 262 and 178. 
