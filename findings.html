@@ -17,9 +17,21 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">243 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">244 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawaggression-245.html" class="card" data-topic="Scoring" data-find="scoring isolated tests slot 2 in the goalie adjustment resolve skater fields 0xd59 and 0xd5a through the match reader and test selectors 4 and 16 with 31 defenses and 62 goalies.  slot 2 in the goalie adjustment 
+<div id="reports"><a href="rawppscore-246.html" class="card" data-topic="Scoring" data-find="scoring isolated tests position-paired power-play experiment combine both unit timers, rest and elapsed scales, five-on-four opportunity shares and position-specific scoring for 330 skaters.  position-paired power-play experiment 
+ build 01.003.001. guest addresses.  results . use current team ids 0–32 in the later opening roster. hold coaching neutral and read the  saved skills , hand and  shoot/pass field . 
+ players and controls 
+ sort by descending  unit score , then descending stored overall and ascending local id. take the first two centers for slot 0. pool the remaining centers and both wings, sort again and take ranks 1 and 3 for slot 1, 2 and 4 for slot 2. among defensemen pair ranks 1 and 3 for slot 3 and 2 and 4 for slot 4. a five-bit mask exchanges the two members of each pair. mask 0 stacks the first group and 31 reverses it. ties for closest total use the lowest mask. roles stay at zero throughout. 
+ time and weighting 
+ for tied five-on-four, map each ordered pair of scores to its two table 17 columns. the tested groups used (39,44), (44,44) and (44,39). reuse 128 sequences per column pair and opening duration with disjoint units, full initial rest, zero opening offsets and a supplied prior group. subsequent timers and offsets come from the shift routines. sample from time 105 up to but excluding 225. split intervals at individual deadlines and elapsed 31, 60 and 90. use the  rest curve  on each stored gap and 0x38edb30 selector 4 on elapsed. apply the resulting percentage to the  cached shooter weight  and truncate with minimum one. 
+ with opponent attack 320 and defense 228, calculate the  ordinary share  at counter zero. use positive integer arithmetic for the middle steps. 
+  a = max(0, floor(120 × (attack − 228) / 100))
+b = max(0, floor(90 × (320 − defense) / 100))
+goals_per_100 = a / (a + b) × sum(weight × conversion_per_100) / sum(weight)
+  
+ use the  first-shot calculation  with counts 5 and 4, setting 1, input 12, uniform goalie 80 and no overrides. check each of 330 profiles against direct enumeration to four decimals. average by interval length before comparing assignments. no  whistle diversion , rebound, goal release, injury, change of score or prior fatigue. the best result is the maximum in this fixed search, with no claim about untested personnel. 
+  checks  cover 1,056 arrangements at each starting duration. at 35 the gain of stacked over closest ranged from −0.259 to +0.675 goals per 100 draws. at 50 the range was −0.250 to +0.760. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Position-paired power-play experiment</h3><p>Combine both unit timers, rest and elapsed scales, five-on-four opportunity shares and position-specific scoring for 330 skaters.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawaggression-245.html" class="card" data-topic="Scoring" data-find="scoring isolated tests slot 2 in the goalie adjustment resolve skater fields 0xd59 and 0xd5a through the match reader and test selectors 4 and 16 with 31 defenses and 62 goalies.  slot 2 in the goalie adjustment 
  build 01.003.001. guest addresses.  comparison . skater slots are signed bytes at p + 0x190. follow the name paired with each field through the skater reader. 
   
  
