@@ -17,9 +17,104 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">82 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">84 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawlineimpact-084.html" class="card" data-topic="Scoring" data-find="scoring isolated tests measuring chemistry in the opportunity draw feed adjusted skater ratings through the line calculation and enumerate every permitted draw in 39 controlled matchups.  measuring chemistry in the opportunity draw 
+<div id="reports"><a href="rawlinefit-086.html" class="card" data-topic="Scoring" data-find="scoring isolated tests chemistry before the modifier lookup reproduce teammate averages, primary and alternate position selection, scheme curves, four component weights and final slot weights in coaching table 82.  chemistry before the modifier lookup 
+ build 01.003.001. guest addresses. coaching resource 10595, table 82.  forward examples . 
+ two helpers 
+ at 0x3c8e050 take the list pointer at +0x10 and count at +0x6f8. player stride 0x158, active dword +8 equals 1. for each valid type t at +0x14 take column base + t. average the entries for the  other  active types as row indices, dividing by the number included and truncating. the lookup has direction. for example in the forward matrix column 1 row 3 gives 90 while column 3 row 1 gives 110. type indices in this test are 0–9. 
+ 0x3c8e380 takes the coaching object, enable flag, group, scheme input, teammate result, fourth input record, player and output. the first six arrive via registers. signed dwords except for the enable byte and pointers. use player +0x20 as row r. at 0x3c8e51d choose the larger of two position lookups. ties retain the primary. at 0x3c8e4b3 interpolate the scheme against columns base+15 and base+16, with saturating endpoints. all four curves match. input 50 becomes 35 and 100 becomes 99. 
+  
+ 
+ 
+ group 
+ base 
+ alternate column start 
+ player shares in % 
+ teammates, position, scheme, fourth in % 
+ 
+ 
+ 
+ 
+ forward 
+ 0 
+ 88 
+ 34, 33, 33 
+ 25, 25, 25, 25 
+ 
+ 
+ defense 
+ 21 
+ 93 
+ 50, 50 
+ 25, 25, 25, 25 
+ 
+ 
+ pp 
+ 41 
+ 98 
+ 20 each 
+ 25, 10, 25, 40 
+ 
+ 
+ pk 
+ 64 
+ 103 
+ 25 each 
+ 25, 25, 25, 25 
+ 
+ 
+  
+  primary = column[base + 10 + player.primary][r]
+alternate = column[alternatestart + player.alternate][r]
+components = [teammates, max(primary, alternate), curvedscheme, fourthrecord.value]
+weights = column[base + 18 + slot]
+subtotal = sum(truncate(component × weight / 100) for each component)
+contribution = clamp(truncate(subtotal × column[base + 17][slot] / 100), 0, 99)
+  
+ primary and alternate at +0x10 and +0x18. fourth value at +0xc in a 16-byte record. slot equals r for forwards and pp. for defense use 0 if r equals 3 and 1 otherwise. for pk subtract one if r is at least 2. a disabled call contributes zero. output +8 contribution, +0x58 input scheme, +0x60 teammate value, +0x64 position result, +0x68 alternate won, +0x7c fourth value. the stored diagnostics have their own limits. 
+ 0x3c74448 supplies group 0. 0x3c74117 adds the returned contributions. 0x3c74557 returns −1 without three active forwards, otherwise clamps the sum to 0–99 before  conversion . the other group weights above describe the shared helper. 
+  checks  cover 2,992 type multisets, 2,100 component cases, 350 disabled cases and all 216 ordered trios of types 0–5 under three scenarios. the fixture models the unsupported broadcast of 150 for diagnostic clipping. it supplies scheme, positions and fourth inputs and sums forward contributions separately. these checks isolate arithmetic and include artificial lineup combinations. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Chemistry before the modifier lookup</h3><p>Reproduce teammate averages, primary and alternate position selection, scheme curves, four component weights and final slot weights in coaching table 82.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstrength-085.html" class="card" data-topic="Scoring" data-find="scoring isolated tests strength callback and skater enable flag follow both side keys through the strength callback, ordinary skater enable flag and cached rating block.  strength callback and skater enable flag 
+ build 01.003.001. guest addresses.  worked example . 
+ ordinary path 
+ 0x3803e18 calls 0x3add630, testing whether the signed dword at league object +0x58 equals 4. 0x3803e43 and 0x3803eef pass the result to the two teams with side keys 0 and 1. at 0x3809796 the team records its side at +0x2c8. 0x3809955 reloads it. 0x3809990–0x38099ae forwards the enable value and side to 0x3819600. 
+ the position switch at 0x38197d9 treats value 4 separately, clearing player +0x278 in the goalie branch. the ordinary branch writes the flag at 0x3819ba6 after or with a separate player match. the fixture leaves that match inactive. zero modifiers can still disable the calculation later. treat 4 as the exact league field test here. coverage of particular franchise configurations requires matching their initialization. 
+ callback 
+ the copied object uses table 0xe79fe68, copier 0x3830000, invocation 0x3830060, function +8 and simulation pointer +0x20. for m = pointer at player +0x260, m+0xb8 points to the callable, m+0xc0 caches the mode starting at 4 and m+0xc4 stores the side key. at 0x3822ddb the rating getter invokes the callback. 0x380a5c0 compares signed dwords. 
+  own = s[0x6f60 + 4 × side]
+other = s[0x6f60 + 4 × (1 − side)]
+if own &lt; other return 0
+if own == other return 1
+return 2
+  
+  
+ 
+ 
+ return 
+ broad change 
+ extra to slot 6 
+ 
+ 
+ 
+ 
+ 0 
+ m+0x70 pk 
+ 0 
+ 
+ 
+ 1 
+ m+0x6c offense 
+ m+0x68 defense 
+ 
+ 
+ 2 
+ m+0x74 pp 
+ 0 
+ 
+ 
+  
+ the getter returns the byte block at player +0x190. when the mode changes it uses the saved base for  the rating calculation . the numerical return codes belong to this callback. other lookups can number strength differently. 
+  checks  use selected setup blocks with supplied pointers, linked callback entries, position results, four field getters and strength counts. the caller and player frames are reconstructed between blocks. the actual callback and rating getter run together. across 100 gate checks only league value 4 with position 0–3 passed. the 44 rating checks cover both sides, six successive situations and all pairs from 3 through 6. six is a synthetic boundary probe. the test compares all 26 bytes and both scores at +0x1ac and +0x1b0. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Strength callback and skater enable flag</h3><p>Follow both side keys through the strength callback, ordinary skater enable flag and cached rating block.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlineimpact-084.html" class="card" data-topic="Scoring" data-find="scoring isolated tests measuring chemistry in the opportunity draw feed adjusted skater ratings through the line calculation and enumerate every permitted draw in 39 controlled matchups.  measuring chemistry in the opportunity draw 
  build 01.003.001. guest addresses.  matchup results . the  field trace  showed that a +5 line at neutral staff can produce ordinary modifier vector (0, 5, 0, 0) in defense, offense, pk, pp order. this experiment supplies that vector to the  refresh , then transfers all 26 resulting bytes to the  opportunity calculation . 
  the test holds both strength counts at five. in mode 1 each affected skater moves from 80 attack and 57 defense to 85 and 60. these values come from 0x38eb900 with role bit 1 and index 3. for three affected skaters the sums loaded by 0x38153d0 are as follows. 
   a0 = 3 × 85 + 2 × 80 = 415
