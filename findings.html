@@ -17,9 +17,120 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">166 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">169 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawchange-168.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two draws for side-change records trace the side-change caller at 0x380f8f0 through simengine tables 24 and 25 to event ids 0x0b and 0x2c.  two draws for side-change records 
+<div id="reports"><a href="rawcreditmix-171.html" class="card" data-topic="Scoring" data-find="scoring isolated tests one edit and two different denominators compare a skater’s table 20 and 24 credit weights with the a and d inputs to 0x38153d0 for three single-point edits.  one edit and two different denominators 
+ build 01.003.001. guest addresses.  results . 
+ take the later opening  skater set  and raise slots 6, 13 and 8 separately before computing the weights. use primary position for the assignment. set counter zero and five skaters per side with full eligibility. let w be the  new-side participant weight , and a and d the  line input scores . 
+  personal = w / (w + (70 if defense else 60))
+own = a + 35
+opponent = 172 − d
+team = own / (own + opponent)
+  
+ in the position 2 example, the old numerator 2 × 93 + 93 + 87 is 366. dividing by four and truncating gives 91. at 368 it gives 92. both branches change w from 25 to 99. the two previous-side weights stay at 37 and 36. 
+  checks  test each skill in isolation, recompute  whole overall  and exhaust the participant and team draw intervals for the crossing example. this test recalculates weights from edited inputs. a later change in effective ratings can use a different update path. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>One edit and two different denominators</h3><p>Compare a skater’s table 20 and 24 credit weights with the A and D inputs to 0x38153d0 for three single-point edits.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawswitch-170.html" class="card" data-topic="Scoring" data-find="scoring isolated tests four participant weights for the two possession branches recover the four player selection formulas from simgameskernel keys 20–23 and simengine tables 24 and 20.  four participant weights for the two possession branches 
+ build 01.003.001. guest addresses.  examples . the match player p uses skill bytes at +0x190 and assignment at +0x10. 
+ 0x3821ef4 through 0x3821f95 calls 0x38ecb40 four times. each call uses 0x38ea230 with a simgameskernel table 1 key, then 0x38c3220 on a simengine curve. column numbers are zero-based. use  skill slots , integer truncation and endpoint saturation. 
+  
+ 
+ 
+ gap branch and side 
+ key 
+ skill slots and percentages 
+ curve table, columns 
+ weight 
+ 
+ 
+ 
+ 
+ a new 
+ 20 
+ 6,13,8 at 50,25,25 
+ 24, 4→5 
+ p+0x1c4 
+ 
+ 
+ a previous 
+ 21 
+ 3,14,21,23 at 34,34,19,13 
+ 24, 9→10 
+ p+0x1cc 
+ 
+ 
+ b new 
+ 22 
+ 6,13,8 at 50,25,25 
+ 20, 3→4 
+ p+0x1d4 
+ 
+ 
+ b previous 
+ 23 
+ 15,14 at 50,50 
+ 20, 8→9 
+ p+0x1dc 
+ 
+ 
+  
+ keys 20 and 22 scale the input to 50% at positions 3–4. position 5 uses 0. both curves map 36,80,91,92,99 to 10,20,25,99,99. the previous-side curves map 36,51,80,85,99 to 99,85,73,37,36 for a and 99,85,75,37,36 for b. 
+ the  side-change caller  uses  rest selectors  0–3 in the listed order. sum the new side at s+0x6cd0 and previous side at +0x6d10. under full rest the supplied tests enumerate every draw in both lists and check the event player at the writer. 
+  checks  cover 500 generated sets, all 4,291 opening skaters and a separate 660-player team subset. no team possession probability is derived from these personal weights. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Four participant weights for the two possession branches</h3><p>Recover the four player selection formulas from simgameskernel keys 20–23 and simengine tables 24 and 20.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawledger-169.html" class="card" data-topic="Scoring" data-find="scoring isolated tests side-change event to season field map resolve events 0x0b and 0x2c to skater counters 36 and 37, result fields 0xd27 and 0xe49 and season storage.  side-change event to season field map 
+ build 01.003.001. guest addresses.  worked sequence . 
+ the  event writer  stores the type at +0x0f, side at +0x10, credited slot at +0x11 and assignment at +0x13. use a skater slot 0–17 at 0x37f6df1. the skater switch at 0x37fc7d0 uses 0xdfc297c. counter address = a + 0x1b80 × side + 0x160 × slot + 0x9c + 4 × counter. 
+  
+ 
+ 
+ stage 
+ previous side 
+ new side 
+ 
+ 
+ 
+ 
+ type and branch 
+ 0x0b at 0x37fc9dd 
+ 0x2c at 0x37fcad0 
+ 
+ 
+ counter, decimal 
+ 36 
+ 37 
+ 
+ 
+ result field 
+ 0xd27 
+ 0xe49 
+ 
+ 
+ getter selector load 
+ 0x3b12bd5 
+ 0x3b12c7d 
+ 
+ 
+ frame temporary 
+ −0x16108 
+ −0x160e8 
+ 
+ 
+ game record starting at frame −0x156f0 
+ +0xec 
+ +0x28 
+ 
+ 
+ new packed row, u16 
+ +0x14 at 0x3b1bb31 
+ +0x26 at 0x3b1bbbf 
+ 
+ 
+ season query node, u16 
+ +0x3c at 0x3b5417b 
+ +0x4e at 0x3b5425b 
+ 
+ 
+  
+ 0x37fcb67 increments the selected counter. use the 88 skater rows at 0xeefd420, stride 12. both have family 1 and accumulation byte 1. at 0x37f7a00 the previous field value is added before the setter at 0x37f7963. events 0x15 and 0x17 reach the exit at 0x37fcb6f instead. 
+  checks  replay 430 generated events with valid slot numbers and all four event types across both sides and 18 skater slots. the virtual getter and setter use a supplied starting value of nine. the ancillary call at 0x37f79a6 is skipped. a separate  storage fixture  exercises insertion, update and a deliberately oversized total of 65,536 that wraps to zero. 
+ the read at 0x3a7e650 uses selectors 90–93 for faceoff attempts, wins, +0xec and +0x28. a different interface at 0x39ecf60 uses 92–95 for attempts, wins, giveaways and takeaways. that order supports the interpretation, but the two interfaces use different selectors. the unrelated event list at 0x763e1c0 labels 11 as a takeaway and cannot identify this sim event. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Side-change event to season field map</h3><p>Resolve events 0x0b and 0x2c to skater counters 36 and 37, result fields 0xd27 and 0xe49 and season storage.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawchange-168.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two draws for side-change records trace the side-change caller at 0x380f8f0 through simengine tables 24 and 25 to event ids 0x0b and 0x2c.  two draws for side-change records 
  build 01.003.001. guest addresses.  probabilities . 
  0x3801273 calls 0x380f8f0. skip if signed s+0x6e8c is −1 or equals the newly selected side at +0x6eb4. subtract s+0x6e90 from the time argument and pass the signed difference to 0x38ec930. 
  resource 418 table 25 starts at brk offset 5274. control byte 0x88 selects unsigned bytes. the last endpoint in column 0 is  240 . a signed decoder yields −16 and breaks the range selection. clamp to the endpoints and choose the inclusive pair in column 0. column 1 plus the pair index supplies weights a, b, skip. 
