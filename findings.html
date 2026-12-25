@@ -17,11 +17,113 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">189 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">192 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawlimits-191.html" class="card" data-topic="Development" data-find="development isolated tests annual cap calculation and team override event 34 combines two salary schedules with a maximum across cached team rows and writes five league limits.  annual cap calculation and team override 
+<div id="reports"><a href="rawestimate-194.html" class="card" data-topic="Development" data-find="development isolated tests pick estimates before the order lookup rebuild the two pick estimates, calendar thresholds, rank bands and future-year selection in the gm calculation.  pick estimates before the order lookup 
  build 01.003.001. guest addresses.  examples . 
- after the  history shift , 0x3af342a calls 0x3af7cf0. it passes manager +0x18 minus 2025 into 0x3a48240. tested with 0xfa79698 and 0xef03e20 set to 1, igrw key 38 nonzero and key 135 unequal to 9. the last two values match all five opening files. setting 0x1b0 at 0x3a48904 comes from a separate service. the fixture supplies both values. no menu label assigned. 
+ at 0x39887bd, the  pick dispatcher  falls back to 0x3cf9120. offset is pick year minus (manager year + 1). if no rank was supplied, 0x3af1b80 with selector 2 searches league +0x61c, count +0x618. the fixture gives this cache the same date as the manager. group comes from 0x3a21c90, service 0xfa796c8, dword at +0x678 plus four times team index. its invalid-team fallback is 1. 
+ team estimate 
+ gm resource 9539 table 21 column 48 supplies position pairs until offset 3, then column 49. average the two  assigned scores  with integer truncation. future picks stop here. 
+  
+ 
+ 
+ group 
+ offsets 0–2 
+ score in round one 
+ offsets 3 and up 
+ score 
+ 
+ 
+ 
+ 
+ 0 
+ 4 and 6 
+ 199 
+ 5 and 10 
+ 175 
+ 
+ 
+ 1 
+ 7 and 10 
+ 164 
+ 10 and 15 
+ 137 
+ 
+ 
+ 2 
+ 20 and 24 
+ 93 
+ 26 and 27 
+ 81 
+ 
+ 
+ 3 
+ 27 and 30 
+ 76 
+ 28 and 29 
+ 76 
+ 
+ 
+  
+ upcoming draft 
+ 0x39887f0 reads the  full season clock . 0x3cf919c interpolates gm table 21 columns 46 and 47. enhancedkernel table 90 column 0 maps the resulting number into four bands. 
+  
+ 
+ 
+ interpolated number 
+ calculation 
+ 
+ 
+ 
+ 
+ 80–100 
+ team only 
+ 
+ 
+ 51–79 
+ mean of team and rank, supplying 30 to the rank routine 
+ 
+ 
+ 16–50 
+ rank only 
+ 
+ 
+ 0–15 
+ rank only 
+ 
+ 
+  
+ 0x3cbfd10 looks up team count + 1 minus league rank in table 90 column 1. for all positions in the inclusive pair, sum the table 97 scores. multiply by the percentage at table 90 column 1 + round + 7 times band index and row equal to the pair index. divide by pair size and then 100, truncating. all four bands have the same active weights. round one uses 103, 108, 111, 110, 110 and 106 percent. later rounds use 100. the last pair ends at 48 even with 33 teams. do not clip it at the team count. 
+  checks  exercise the original dispatcher with synthetic rank order, staff classes and team groups, active tables and no draft service. the calendar sweep advanced dates 1,461 days while holding the pick offset fixed. another 10,668 checks cover 30, 32 and 33 teams, all rounds, three classes, four phase examples and future offsets 1–4. no trade negotiations were simulated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Pick estimates before the order lookup</h3><p>Rebuild the two pick estimates, calendar thresholds, rank bands and future-year selection in the GM calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpickvalue-193.html" class="card" data-topic="Development" data-find="development isolated tests assigned pick scores in enhancedkernel trace the current draft order lookup, overall index and neutral class multipliers in table 97.  assigned pick scores in enhancedkernel 
+ build 01.003.001. guest addresses.  examples . 
+ 0x39886a0 takes the team identifier used to look up order, round, draft year and optional rank. the caller at 0x3987501 stores the return at evaluation +0x64. 0x3aa0c7d uses the result for an item of type 4 at 0x3aa0cc2. these are intermediate scores. 
+ 0x3988703 defaults class to 1 if staff logic is absent. otherwise 0x3988722 uses 0x3a5b4f0 with manager year minus 2026 plus draft year minus (manager year + 1), giving draft year minus 2027. clamp to 0–24. the  class series  at staff +0x38 uses 0 strong, 1 average and 2 weak. 
+ 0x3aa56c0 tests for the draft service at 0xfa79638. with the service present and draft year equal to manager year + 1, 0x3a32230 searches the order up to count +0x970. the first round uses pointer +0x958, all other rounds +0x960. the result is one-based. the caller clamps the order result to 1–48, so a missing id returning −1 can land on slot 1. tests supplied complete orders. 
+ at 0x39887b3, 0x3cc01e0 receives four dwords at input +8 through +0x14. use enhancedkernel resource 9195 table 97. the first column has 38 rows. that storage width is independent of league size. 
+  index = (round - 1) * teamcount + slot - 1
+base = table97[index div 38][index mod 38]
+percent = table97[11 + class][round - 1]
+score = clamp(truncate(base * percent / 100), -100, 1000)
+  
+  checks  replayed 3,801 assigned scores across 30, 32, 33, 38 and 48 teams, all seven rounds and all three classes. reversing only the later order left first overall alone. in a synthetic in-memory control, changing column 11 alone to 125% moved first overall from 351 to 438 for strong classes alone. all 231 control positions passed. no resources were edited. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Assigned pick scores in EnhancedKernel</h3><p>Trace the current draft order lookup, overall index and neutral class multipliers in table 97.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawclasscap-192.html" class="card" data-topic="Development" data-find="development isolated tests shared setting for draft class quality and annual cap growth compare the two reads of key 0x1b0, all twelve weight columns and the 25-slot draft quality writer.  shared setting for draft class quality and annual cap growth 
+ build 01.003.001. guest addresses.  results . 
+ same lookup, different consumers 
+ 0x3732afb–0x3732b24 registers 0x1b0 as sim_rookie_class_quality and 0x1b1 as sim_rookie_quality. 0x3732f4b–0x3732f63 registers 0x1de as dynasty_nhl_salary_cap_inflation. these are service keys, separate from igrw. 
+ at 0x3a7ad53 and 0x3a48904 the caller uses the same object from 0xfa476d8 and calls 0x37e9fd0 with 0x1b0. the  annual cap path  tests equality to zero at 0x3a4890b. draft setup clamps the value to 0 through 2. this explains why raising 1 to 2 changes class odds while leaving the scheduled increase alone. 
+ draft class series 
+ 0x3acfa5c invokes 0x3a7ac90 when the staff service is present. the array at staff +0x38 holds 25 signed dwords. the name at 0x3a7acd9 identifies yearly draft quality. the loop at 0x3a7adb0–0x3a7ade4 calls 0x3cbfc30. 
+  previous = -1
+repeat 25 times:
+    column = 4 * setting + (3 if previous == -1 else previous)
+    strong, average, weak = resource 9195 table 85 column
+    result = 0 if draw &lt; strong else 1 if draw &lt; strong + average else 2
+    append result
+    previous = result
+  
+ 0x3cbfcda subtracts the first weight, then 0x38c3630 handles the rest. the loop supplies the array to 0x3b9a5b0 at 0x3a7ae03. 0x3a38060 loads via 0x3b9a320 if necessary and selects the manager year minus 2026 clamped to 0 through 24. at 0x3763214 the scout caller uses the result with signed offsets at 0xdfc0bac. in order these resolve to the strong, average and weak draft report strings. 
+  checks  execute both registration fragments, the shared reader with a synthetic settings tree and the original 25-entry loop through the writer boundary. the two virtual profile lookups supply the tree. the harness injects draws 0 through 99 across 1,200 complete series, covering all prior classes. a further 27 combinations vary the three settings independently with identical draws and three  annual tests  per combination. the reader logged only 0x1b0 at the tested sites. the annual tests retain the earlier fixture limits. the menu, database commit and in-game random stream were outside the test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Shared setting for draft class quality and annual cap growth</h3><p>Compare the two reads of key 0x1b0, all twelve weight columns and the 25-slot draft quality writer.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlimits-191.html" class="card" data-topic="Development" data-find="development isolated tests annual cap calculation and team override event 34 combines two salary schedules with a maximum across cached team rows and writes five league limits.  annual cap calculation and team override 
+ build 01.003.001. guest addresses.  examples . 
+ after the  history shift , 0x3af342a calls 0x3af7cf0. it passes manager +0x18 minus 2025 into 0x3a48240. tested with 0xfa79698 and 0xef03e20 set to 1, igrw key 38 nonzero and key 135 unequal to 9. the last two values match all five opening files. setting 0x1b0 at 0x3a48904 comes from a separate service. the fixture supplies both values. no menu label assigned. the  shared settings test  identifies the key and exercises the actual lookup. 
  schedule 
  0x3a48890 invokes 0x3cfdbb0 for selectors 1, 0 and 2. 0x3cfdde0 uses resource 4651 table 1 column 0 as inclusive year-index pairs. table 0 column 0 gives starting floor and cap in $100,000 units. accumulate each year&#x27;s increment in $1,000 units through the current index, clamped above at 25. zero setting selects columns 5 and 6. nonzero selects columns 1 and 2. columns 3 and 4 give the minimum and rookie maximum in thousands directly at that index. code also enforces the minimum on the rookie maximum. 
  team comparison 

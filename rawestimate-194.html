@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Pick estimates before the order lookup · Franchise Lab</title><meta name="description" content="Rebuild the two pick estimates, calendar thresholds, rank bands and future-year selection in the GM calculation.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Pick estimates before the order lookup</h1>
+<p>Build 01.003.001. Guest addresses. <a href="estimate-194.html">Examples</a>.</p>
+<p>At 0x39887bd, the <a href="rawpickvalue-193.html">pick dispatcher</a> falls back to 0x3cf9120. Offset is pick year minus (manager year + 1). If no rank was supplied, 0x3af1b80 with selector 2 searches league +0x61c, count +0x618. The fixture gives this cache the same date as the manager. Group comes from 0x3a21c90, service 0xfa796c8, dword at +0x678 plus four times team index. Its invalid-team fallback is 1.</p>
+<h2>Team estimate</h2>
+<p>GM resource 9539 table 21 column 48 supplies position pairs until offset 3, then column 49. Average the two <a href="rawpickvalue-193.html">assigned scores</a> with integer truncation. Future picks stop here.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Offsets 0–2</th>
+<th>Score in round one</th>
+<th>Offsets 3 and up</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>4 and 6</td>
+<td>199</td>
+<td>5 and 10</td>
+<td>175</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7 and 10</td>
+<td>164</td>
+<td>10 and 15</td>
+<td>137</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20 and 24</td>
+<td>93</td>
+<td>26 and 27</td>
+<td>81</td>
+</tr>
+<tr>
+<td>3</td>
+<td>27 and 30</td>
+<td>76</td>
+<td>28 and 29</td>
+<td>76</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Upcoming draft</h2>
+<p>0x39887f0 reads the <a href="rawcalendar-012.html">full season clock</a>. 0x3cf919c interpolates GM table 21 columns 46 and 47. EnhancedKernel table 90 column 0 maps the resulting number into four bands.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Interpolated number</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80–100</td>
+<td>Team only</td>
+</tr>
+<tr>
+<td>51–79</td>
+<td>Mean of team and rank, supplying 30 to the rank routine</td>
+</tr>
+<tr>
+<td>16–50</td>
+<td>Rank only</td>
+</tr>
+<tr>
+<td>0–15</td>
+<td>Rank only</td>
+</tr>
+</tbody>
+</table></div>
+<p>0x3cbfd10 looks up team count + 1 minus league rank in table 90 column 1. For all positions in the inclusive pair, sum the table 97 scores. Multiply by the percentage at table 90 column 1 + round + 7 times band index and row equal to the pair index. Divide by pair size and then 100, truncating. All four bands have the same active weights. Round one uses 103, 108, 111, 110, 110 and 106 percent. Later rounds use 100. The last pair ends at 48 even with 33 teams. Do not clip it at the team count.</p>
+<p><a href="methods.html">Checks</a> exercise the original dispatcher with synthetic rank order, staff classes and team groups, active tables and no draft service. The calendar sweep advanced dates 1,461 days while holding the pick offset fixed. Another 10,668 checks cover 30, 32 and 33 teams, all rounds, three classes, four phase examples and future offsets 1–4. No trade negotiations were simulated.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="estimate-194.html">When do standings start changing a first-round pick&#x27;s value?</a><small>Before draft order is available, team group and league rank get different weights in October, November and December.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-176.html">Manager day, saved season and two year consumers</a><small>Follow settings 0, 2 and 25 into the manager and compare the two year calculations across 1,440 controlled inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Rebuild the two pick estimates, calendar thresholds, rank bands and future-year selection in the GM calculation.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
