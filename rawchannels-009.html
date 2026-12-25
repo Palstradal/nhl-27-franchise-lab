@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How the game keeps natural and statistical growth separate · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>How the game keeps natural and statistical growth separate</h1>
+<p>A performance increase can appear on the player while the natural development calculation continues from a lower value. The daily calculation subtracts the stored performance change before checking the player's progress and adds it back afterward. The reconciliation call at season end handles that subtraction differently.</p>
+<h2>Five arrays on one player</h2>
+<p>The address helper at 0x3b49af0 accepts the base of the first array and a selector. Its four jump targets add multiples of 33 bytes. In this player layout the first array starts at +0x1c8. The first 26 entries apply to skaters and the first 20 to goalies, including slot zero.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Player offset</th>
+<th>Role in the tested paths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>+0x1c8</td>
+<td>Current values</td>
+</tr>
+<tr>
+<td>1</td>
+<td>+0x1e9</td>
+<td>Natural growth starting values</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+0x20a</td>
+<td>Natural growth targets</td>
+</tr>
+<tr>
+<td>3</td>
+<td>+0x22b</td>
+<td>Flag in slot zero, signed performance differences in the attribute slots</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+0x24c</td>
+<td>Signed adjustment with its own overall difference in slot zero</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final two arrays serve different purposes. <a href="rawattributes-008.html">The two rating scores</a> use selector 4 for the comparison score. <a href="rawdistribution-007.html">Performance distribution</a> supplies the new attribute values used to calculate selector 3.</p>
+<h2>What carries over?</h2>
+<p>At 0x3a1a88f the season routine checks the flag at +0x22b. When set, it subtracts the old performance differences from the attribute slots. It clears that array at 0x3a1a923, then bounds each current attribute between the two natural anchors. This works for a rising or falling target. The subtraction of the separate adjustment array is conditional and occurs earlier.</p>
+<p>A nonzero performance result at 0x397ebd5 copies the distributed slots from growth record +0x3e to both evaluation +0x2e and +0x48. At 0x3a1ac20–3c the game stores each resulting attribute minus the bounded current value, then sets the flag to 1. This happens before the age comparison at 0x3a1ac56. A zero result skips the new difference record.</p>
+<p>For example, a bounded wrist accuracy of 83 and a new value of 85 store +2 at +0x243, which is +0x22b plus slot 24. A decline from 83 to 82 stores −1, or byte 255. The value at +0x22b itself is a flag. At 0x3a1c140–1ae one annual path adds each nonzero signed difference back to current and limits the result to 0–99. A separate branch at 0x3a1c080 can take another path.</p>
+<h2>What happens on a normal day?</h2>
+<p>The core of 0x3a1b4e0 can be expressed per attribute as follows. The caller supplies the final flag at 0x3a1b401 or 0x3a1a61b. The additional adjustment is removed only when its own condition passes.</p>
+<pre><code class="language-text">base = current − active_adjustment
+if final_flag == 0:
+    base = base − stored_stat_change
+base = clamp(base, min(start, target), max(start, target))
+natural = daily_curve(start, target, progress, selector, base, modifier)
+written = clamp(natural + stored_stat_change, 0, 99)
+stored_stat_change = written − natural
+</code></pre>
+<p>The final assignment is needed only if the sum was clipped. The daily curve itself is covered in <a href="natural-002.html">annual and daily development</a>. To isolate the surrounding logic, the test returned its bounded input unchanged.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Current</th>
+<th>Adjustment</th>
+<th>Statistical</th>
+<th>Anchors</th>
+<th>Curve input</th>
+<th>Written before any later reapplication</th>
+<th>Remaining statistical</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>85</td>
+<td>+2</td>
+<td>+3</td>
+<td>70 to 90</td>
+<td>80</td>
+<td>83</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>85</td>
+<td>+2</td>
+<td>+3</td>
+<td>70 to 90</td>
+<td>83</td>
+<td>86</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>99</td>
+<td>0</td>
+<td>+6</td>
+<td>85 to 99</td>
+<td>99</td>
+<td>99</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first case shows why simply adding three to the current rating on every day would overstate growth. The last case shows that a clipped change can be reduced in storage. These examples stop at the per-attribute write. A later caller can reapply the other adjustment.</p>
+<h2>The annual faceoff field is identified</h2>
+<p>At 0x3a1c07b the target array is populated through 0x397c9d0. The annual bonus at 0x3a1c2b5 writes to player +0x215. Subtract the target base +0x20a and the result is <strong>slot 11, faceoffs</strong> on a skater. The direct weight for slot 11 in the performance distribution is zero. This separate annual path can still move its target. Position code 0, the other eligibility checks and the attempts interpretation remain as described in the <a href="natural-002.html">annual tests</a>.</p>
+<h2>Checks</h2>
+<p>Build 01.003.001. The five selector returns were verified directly. For each record length, 128 synthetic cases went through the scalar anchor clamp, evaluation copy, signed storage and reapplication. Another 520 controlled cases exercised the daily input, clipping and carryover instructions with the interpolation result held fixed. These tests verify record arithmetic. They do not establish the effect of save serialization or the frequency of any branch.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

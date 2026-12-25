@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Player attributes and the two evaluation scores · Franchise Lab</title><meta name="description" content="Ratings / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Ratings / Isolated tests / 2026-12-25</div><article><h1>Player attributes and the two evaluation scores</h1>
+<p><strong>Build 01.003.001.</strong> A skater's slot 24 is wrist shot accuracy. Slot 19 is slap shot accuracy. When the <a href="rawdistribution-007.html">performance distribution</a> selects one for an increase it also tests the other. The power ratings form a separate pair.</p>
+<h2>From names to offsets</h2>
+<p>The text selector at 0x3cac5c0 and the attribute edit selector at 0x3d44e8e both accept IDs through 283. Matching their dispatches for IDs 14–55 gives a name, a field ID and a slot for each row. The slot tables are 0xdfda618 for skaters and 0xdfda678 for goalies. The corresponding field tables begin at 0xdfda4c8 and 0xdfda528.</p>
+<p>Each position was checked by changing a single byte in a synthetic player through 0x3b4bcd0, checking every other byte and reading the value back through 0x3b4b0e0. These offsets are relative to <strong>that player object</strong>. Evaluation records and shot simulation records have different bases. Do not copy offsets across them.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Player offset</th>
+<th>Skater</th>
+<th>Field</th>
+<th>Goalie</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>+0x1c9</td>
+<td>Acceleration</td>
+<td>94</td>
+<td>Aggressiveness</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+0x1ca</td>
+<td>Aggressiveness</td>
+<td>2</td>
+<td>Agility</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>+0x1cb</td>
+<td>Agility</td>
+<td>3</td>
+<td>Angles</td>
+<td>101</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+0x1cc</td>
+<td>Balance</td>
+<td>95</td>
+<td>Breakaway</td>
+<td>95</td>
+</tr>
+<tr>
+<td>5</td>
+<td>+0x1cd</td>
+<td>Body checking</td>
+<td>96</td>
+<td>Durability</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>+0x1ce</td>
+<td>Defensive awareness</td>
+<td>97</td>
+<td>Endurance</td>
+<td>5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>+0x1cf</td>
+<td>Deking</td>
+<td>98</td>
+<td>Five hole</td>
+<td>94</td>
+</tr>
+<tr>
+<td>8</td>
+<td>+0x1d0</td>
+<td>Discipline</td>
+<td>99</td>
+<td>Glove high</td>
+<td>97</td>
+</tr>
+<tr>
+<td>9</td>
+<td>+0x1d1</td>
+<td>Durability</td>
+<td>4</td>
+<td>Glove low</td>
+<td>98</td>
+</tr>
+<tr>
+<td>10</td>
+<td>+0x1d2</td>
+<td>Endurance</td>
+<td>5</td>
+<td>Passing</td>
+<td>8</td>
+</tr>
+<tr>
+<td>11</td>
+<td>+0x1d3</td>
+<td>Faceoffs</td>
+<td>100</td>
+<td>Unnamed</td>
+<td>9</td>
+</tr>
+<tr>
+<td>12</td>
+<td>+0x1d4</td>
+<td>Fighting skill</td>
+<td>101</td>
+<td>Poke check</td>
+<td>100</td>
+</tr>
+<tr>
+<td>13</td>
+<td>+0x1d5</td>
+<td>Hand-eye</td>
+<td>102</td>
+<td>Puck playing frequency</td>
+<td>102</td>
+</tr>
+<tr>
+<td>14</td>
+<td>+0x1d6</td>
+<td>Offensive awareness</td>
+<td>103</td>
+<td>Rebound control</td>
+<td>103</td>
+</tr>
+<tr>
+<td>15</td>
+<td>+0x1d7</td>
+<td>Passing</td>
+<td>8</td>
+<td>Recovery</td>
+<td>104</td>
+</tr>
+<tr>
+<td>16</td>
+<td>+0x1d8</td>
+<td>Unnamed</td>
+<td>9</td>
+<td>Speed</td>
+<td>11</td>
+</tr>
+<tr>
+<td>17</td>
+<td>+0x1d9</td>
+<td>Puck control</td>
+<td>104</td>
+<td>Stick high</td>
+<td>105</td>
+</tr>
+<tr>
+<td>18</td>
+<td>+0x1da</td>
+<td>Shot blocking</td>
+<td>105</td>
+<td>Stick low</td>
+<td>106</td>
+</tr>
+<tr>
+<td>19</td>
+<td>+0x1db</td>
+<td>Slap shot accuracy</td>
+<td>106</td>
+<td>Vision</td>
+<td>107</td>
+</tr>
+<tr>
+<td>20</td>
+<td>+0x1dc</td>
+<td>Slap shot power</td>
+<td>107</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>21</td>
+<td>+0x1dd</td>
+<td>Speed</td>
+<td>11</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>22</td>
+<td>+0x1de</td>
+<td>Stick checking</td>
+<td>108</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>23</td>
+<td>+0x1df</td>
+<td>Strength</td>
+<td>109</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>24</td>
+<td>+0x1e0</td>
+<td>Wrist shot accuracy</td>
+<td>110</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>25</td>
+<td>+0x1e1</td>
+<td>Wrist shot power</td>
+<td>111</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two exceptions matter.</strong> The text list puts stick low before stick high, but the goalie record stores high first. Field 9 is absent from the two naming lists. It reads and writes skater slot 16 or goalie slot 11. Poise is a candidate from the separate default attribute names, but that list has a different ordering and does not establish the mapping.</p>
+<h2>What the linked moves mean</h2>
+<ul>
+<li>Skater acceleration, speed, agility and balance move together. The upward group also includes slot 16.</li>
+<li>Passing, puck control, hand-eye and deking are linked. Offensive and defensive awareness form another pair.</li>
+<li>Strength, body checking, aggressiveness, stick checking and shot blocking share a group.</li>
+<li>A goalie group ties rebound control, recovery, angles and vision together. Glove high and low form a pair, as do stick high and low.</li>
+</ul>
+<p>These are links during the season performance adjustment. The direction, attribute limits and draw all matter. The <a href="rawshots-004.html">shot trace</a> uses a separate array at simulation player +0x190. Its slot pairs match these numbers. The mapping here directly verifies the Franchise player and evaluation record.</p>
+<h2>Why the two evaluation scores can disagree</h2>
+<p>At construction the game copies the current attributes to evaluation +0x14 and +0x2e. A separate call to 0x3b4a350 prepares +0x48. The scalar instructions at 0x3b4a430 subtract <strong>signed</strong> adjustments from the corresponding player attributes. The vector instructions at 0x3b4a3c0 perform the same operation in groups of eight.</p>
+<pre><code class="language-text">current[i] = player[0x1c8 + i]
+adjustment[i] = signed_byte(player[0x24c + i])
+comparison[i] = clamp(current[i] − adjustment[i], 0, 99)
+</code></pre>
+<p>This subtraction begins at slot 1. At 0x397cbb1 and 0x397cbcd the game evaluates the two arrays with the same style. It stores the precise scores at +0x1c0 and +0x1dc. The <a href="rawbenchmarks-005.html">benchmark builder</a> ranks the first score and compares an individual against the resulting cutoffs using the second.</p>
+<p>One writer at 0x3a1baf0 saves the old attributes, applies a target change through 0x38c06e0 and records <strong>after − before</strong> in +0x24c. In the enabled zero-change case it clears that array. This caller passes movement limits of 99 and 99. The season performance caller passes 15 and 16. The annual preparation code at 0x3a1c002 saves the existing adjustment at slot 0 and 0x3a1c311 can reapply it after recalculation. The source of the original adjustment remains under investigation.</p>
+<h2>A controlled defense example</h2>
+<p>Set style 6, all attributes at 80, and the first three score cutoffs at 733, 683 and 633. Only the signed adjustment at defensive awareness changes.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Adjustment</th>
+<th>Comparison value</th>
+<th>Pool score</th>
+<th>Comparison score</th>
+<th>Index</th>
+<th>Benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−5</td>
+<td>85</td>
+<td>733</td>
+<td>760</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>0</td>
+<td>80</td>
+<td>733</td>
+<td>733</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>79</td>
+<td>733</td>
+<td>727</td>
+<td>11</td>
+<td>80</td>
+</tr>
+<tr>
+<td>+5</td>
+<td>75</td>
+<td>733</td>
+<td>705</td>
+<td>11</td>
+<td>80</td>
+</tr>
+<tr>
+<td>+10</td>
+<td>70</td>
+<td>733</td>
+<td>678</td>
+<td>12</td>
+<td>60</td>
+</tr>
+</tbody>
+</table></div>
+<p>A positive adjustment can make the current rating higher than the comparison rating. Whether that changes the player's classification depends on where the cutoffs fall. The test used artificial cutoffs placed at the boundary to make this effect visible.</p>
+<h2>Checks</h2>
+<p>The two naming paths matched 42 labels. We exercised 342 named read/write pairs across all five position codes, checked field 9 separately and verified the evaluation copies. The adjustment tests checked 10,710 individual values and 125 round trips through the scalar instructions with controlled lengths. The vectorized prefix was traced separately. None of these tests measured frequencies in a save.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

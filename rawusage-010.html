@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The usage modifier behind daily growth · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>The usage modifier behind daily growth</h1>
+<p><strong>Build 01.003.001.</strong> The daily adjustment depends on an internal role, a per-appearance average and participation. It can affect a declining attribute as well as a rising one. The same extra amount of usage can help one role and reduce the modifier for another.</p>
+<h2>The counters</h2>
+<p>The caller at 0x3a1b5e8 gets a role through 0x3afc790. With a cached value at player +0x2de other than −1, that value can be returned directly. Recalculation reaches the <a href="rawbenchmarks-005.html">25-index classifier</a> at 0x3afcb3c. The comparison with 19 at 0x38c15ee separates goalies from skaters. This resolves the earlier uncertainty over that comparison.</p>
+<p>At 0x3a1b5f2–689 the game reads two sets of counters. Letters A and B here denote the two sources. They do not refer to the two daily attribute anchors.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>A</th>
+<th>B</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opportunity count</td>
+<td>+0x1a4</td>
+<td>+0x139</td>
+<td>Unsigned byte, event 5 or 7</td>
+</tr>
+<tr>
+<td>Appearance count</td>
+<td>+0x1a0</td>
+<td>+0x137</td>
+<td>Unsigned byte, event 1 or 3</td>
+</tr>
+<tr>
+<td>Accumulated usage</td>
+<td>+0x118</td>
+<td>+0xa2</td>
+<td>Unsigned 16-bit word, event 1 or 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The dispatch at 0x3d41b86 uses a relative jump table at 0xdfd944c. Events 5 and 7 increment opportunity counts up to 127. Events 1 and 3 increment their respective appearance counters and add the amount passed in ECX to the associated total. Event 2 instead increments +0x19f and adds to +0x116. Those event 2 fields are absent from this call to 0x38c15a0.</p>
+<p>A separate detail matters for performance growth. At 0x3a1ab3e, the <a href="development-002.html">season performance routine</a> reads <strong>A appearances</strong>. Its tested game-count check does not add B. In a controlled example, 40 events of type 1 and 30 of type 3 give 40 for that check. A combined 70 would change eligibility.</p>
+<h2>Rounding and source identification</h2>
+<p>At 0x3b11a70 a game-result record supplies field 0xbf0. The code at 0x3b11d1b computes floor((field + 30) / 60) for nonnegative inputs. It passes this amount to 0x3d41b20 through 0x3b16ffe when the event qualifies. This is consistent with seconds on ice converted to whole minutes. A separate update at 0x37fe743–7b1 adds an elapsed interval to that same field. We checked every input from 0 through 4,200 against the conversion instructions.</p>
+<p><strong>The order matters.</strong> A raw input of 1,529 contributes 25. An input of 1,530 contributes 26. The later calculation divides the sum of those already rounded values by the number of counted appearances and drops the remainder. Values 25 and 26 together therefore give 25. A displayed season average is insufficient to reconstruct that sum.</p>
+<p>The game result code chooses the event family using the result stored at 0x3b02970 and another flag at 0x3b028b3. At 0x3b11053–9f the values 0 and 1 choose the two opportunity paths. The paired accumulated values are consistent with two levels of league play. The exact league and competition labels, scratches, starts and playoff eligibility still need direct confirmation. The example below uses A and B throughout.</p>
+<h2>Arithmetic</h2>
+<p>For each active source, 0x38c15a0 truncates participation to 100 × appearances / opportunities, using 100 when that denominator is zero. The helper at 0x38c1300 returns zero for no appearances or a disabled role row. Otherwise it truncates total usage / appearances before applying the four boundaries in the table below.</p>
+<ol>
+<li>Below the first boundary or above the fourth, use the outside value. The endpoints themselves remain inside.</li>
+<li>From the second to the third, inclusive, start at 100.</li>
+<li>Between the first and second, scale the input from −100 to 0. Between the third and fourth, scale it from 0 to +100. Drop the remainder when dividing the nonnegative distance by the span. The scale group selects the curve.</li>
+<li>From five appearances onward, apply the participation curve if the percentage differs from 100. Both original curves follow the identity between 0 and 100. Truncate the product divided by 100.</li>
+</ol>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scale</th>
+<th>Value at first</th>
+<th>Middle</th>
+<th>Value at fourth</th>
+<th>Outside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>75</td>
+<td>100</td>
+<td>125</td>
+<td>70</td>
+</tr>
+<tr>
+<td>1</td>
+<td>85</td>
+<td>100</td>
+<td>115</td>
+<td>75</td>
+</tr>
+<tr>
+<td>2</td>
+<td>90</td>
+<td>100</td>
+<td>110</td>
+<td>80</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the second and first ever coincide in a modified table, the middle test takes priority there. A second boundary of zero disables the whole row. These behaviors are important when tuning the low end.</p>
+<h2>All role rows</h2>
+<p>In progression 9, column 1 gives scale groups. A uses column 2 + index, B uses 27 + index. Curve inputs and outputs occupy 52–59. The five-appearance gates and participation curves use 60–67. Outside values are at 73–76. The last column here gives the special fallback from column 0.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Scale</th>
+<th>A boundaries</th>
+<th>B boundaries</th>
+<th>Special fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>13, 14, 18, 25</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>9, 12, 17, 23</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>8, 10, 14, 21</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>8, 10, 14, 16</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0, 1, 10, 15</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>0, 1, 10, 17</td>
+<td>13, 14, 18, 25</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+<td>0, 1, 10, 16</td>
+<td>9, 12, 17, 24</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1</td>
+<td>0, 1, 10, 15</td>
+<td>8, 10, 14, 20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>0, 1, 6, 10</td>
+<td>0, 1, 6, 20</td>
+<td>90</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2</td>
+<td>0, 1, 6, 8</td>
+<td>0, 1, 10, 22</td>
+<td>100</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0</td>
+<td>18, 20, 25, 29</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0</td>
+<td>10, 15, 20, 28</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0</td>
+<td>9, 12, 18, 25</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>13</td>
+<td>0</td>
+<td>0, 1, 11, 25</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>14</td>
+<td>1</td>
+<td>0, 1, 10, 20</td>
+<td>18, 20, 25, 29</td>
+<td>0</td>
+</tr>
+<tr>
+<td>15</td>
+<td>1</td>
+<td>0, 1, 8, 10</td>
+<td>13, 15, 20, 28</td>
+<td>0</td>
+</tr>
+<tr>
+<td>16</td>
+<td>1</td>
+<td>0, 1, 8, 14</td>
+<td>10, 12, 18, 25</td>
+<td>50</td>
+</tr>
+<tr>
+<td>17</td>
+<td>1</td>
+<td>0, 1, 6, 8</td>
+<td>0, 1, 16, 18</td>
+<td>90</td>
+</tr>
+<tr>
+<td>18</td>
+<td>2</td>
+<td>0, 1, 6, 8</td>
+<td>0, 1, 12, 14</td>
+<td>100</td>
+</tr>
+<tr>
+<td>19</td>
+<td>0</td>
+<td>20, 30, 45, 60</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0</td>
+<td>20, 30, 45, 60</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>21</td>
+<td>0</td>
+<td>0, 1, 45, 60</td>
+<td>Disabled</td>
+<td>0</td>
+</tr>
+<tr>
+<td>22</td>
+<td>1</td>
+<td>0, 1, 45, 60</td>
+<td>20, 30, 45, 60</td>
+<td>50</td>
+</tr>
+<tr>
+<td>23</td>
+<td>1</td>
+<td>0, 1, 45, 60</td>
+<td>0, 1, 45, 60</td>
+<td>90</td>
+</tr>
+<tr>
+<td>24</td>
+<td>2</td>
+<td>0, 1, 45, 60</td>
+<td>0, 1, 45, 60</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>When both opportunity counters are zero the daily caller starts with a modifier of 100. If 0x3ada550 returns 11, 12 or 13 it instead reads the special fallback through 0x38c1830. The meaning of those three codes remains open.</p>
+<h2>Combining the two sources</h2>
+<pre><code class="language-text">w = floor(100 × opportunities_A / (opportunities_A + opportunities_B))
+M = floor(w × result_A / 100) + floor((100 − w) × result_B / 100)
+</code></pre>
+<p>With zero opportunities in B, w is 100. The relative weights depend on the opportunity counts. Disabled B rows can still dilute A. For index 0, with 41 opportunities and 41 appearances in each source and an average of 16 in both, A gives 100, B gives zero and the result is 50. Index 5 gives 113, 100 and 106 on those inputs.</p>
+<h2>Where the threshold changes matter</h2>
+<p>With index 0, A only and an average of 16, four appearances out of ten give 100 because the participation check has not started. Five out of ten give 50. Eight give 80. Ten give 100. The daily calculation has a separate participation rule from the minimum games for the season performance adjustment.</p>
+<p>At full participation, with 40 appearances in A, the following are actual returns through 0x38be650 at curve input 100, selector 0 and current equal to the start.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Average</th>
+<th>Modifier</th>
+<th>Starting at 70 toward 80</th>
+<th>Starting at 80 toward 70</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>70</td>
+<td>77</td>
+<td>73</td>
+</tr>
+<tr>
+<td>13</td>
+<td>75</td>
+<td>77</td>
+<td>73</td>
+</tr>
+<tr>
+<td>14–18</td>
+<td>100</td>
+<td>80</td>
+<td>70</td>
+</tr>
+<tr>
+<td>21</td>
+<td>110</td>
+<td>81</td>
+<td>69</td>
+</tr>
+<tr>
+<td>24</td>
+<td>121</td>
+<td>82</td>
+<td>68</td>
+</tr>
+<tr>
+<td>25</td>
+<td>125</td>
+<td>82</td>
+<td>68</td>
+</tr>
+<tr>
+<td>26</td>
+<td>70</td>
+<td>77</td>
+<td>73</td>
+</tr>
+</tbody>
+</table></div>
+<p>A higher modifier can move a rating past its target inside this helper. <a href="rawchannels-009.html">The later anchor clamp and statistical changes</a> matter when interpreting a final rating. The value 100 here is a curve input, without a confirmed calendar date.</p>
+<h2>Test coverage</h2>
+<p>Checked 6,680 component cases and 1,000 blends, using original interpolation for reference curve values. The counter tests exercised the original event dispatch through each counter write. Tests used synthetic counts, role rows and daily curve inputs. No live month or season was sampled.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

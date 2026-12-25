@@ -15,9 +15,54 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">8 reports</span></div>
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">9 reports</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="benchmarks-005.html" class="card" data-topic="Development" data-find="development isolated tests when 50 points earns growth and when it costs a point with 50 points in 82 games, the same forward profile returned −1, 0 or +2. see how the game selects the standard for a season.  when 50 points earns growth and when it costs a point 
+<div id="reports"><a href="usage-010.html" class="card" data-topic="Development" data-find="development isolated tests why more ice time can stop helping a prospect more playing time can help one player and slow another. see how role, appearances and the direction of growth interact.  why more ice time can stop helping a prospect 
+ a player can have two different development questions in the same season. did his production beat expectations? did he get the usage his role calls for? the game calculates these separately. the first can change the performance adjustment. the second changes how far attributes move along the natural development curve. 
+ three players at the same usage 
+ the game uses different ranges for different  internal roles . the example assumes full participation in the first set of counters, with the second set empty. the usage input is consistent with whole minutes per appearance. the exact names of the two competitions are still open. 
+  
+ 
+ 
+ player 
+ average 16 
+ average 21 
+ average 25 
+ average 26 
+ 
+ 
+ 
+ 
+ forward index 0 
+ 100% 
+ 110% 
+ 125% 
+ 70% 
+ 
+ 
+ forward index 1 
+ 100% 
+ 120% 
+ 70% 
+ 70% 
+ 
+ 
+ forward index 5 
+ 113% 
+ 75% 
+ 75% 
+ 75% 
+ 
+ 
+  
+ the surprising part is the drop after the upper boundary. the top return for the first player comes at 25. above 25, he gets the same modifier as a player below 13. the other two examples cross their upper boundaries sooner. the internal index depends on the player pool and evaluation scores. assigning someone to the first line does not by itself establish index 0. 
+  a 125% modifier does not mean a 25% higher overall rating.  it scales movement along a curve. in an isolated example starting at 70 and targeting 80, the high modifier returned 82 at the last tested input. the 70% modifier returned 77. reverse the direction from 80 toward 70 and the results become 68 and 73. extra movement can accelerate decline too. the game can still apply  bounds and performance adjustments . 
+ playing regularly matters separately 
+ for a forward at index 0 with an average of 16 in the first set of counters, the participation adjustment starts at five counted appearances. four in ten returned 100%, five in ten returned 50%, eight in ten returned 80%, and ten in ten returned 100%. these values are snapshots of the calculation. they do not establish that sitting out the fifth game helps a player. 
+ the two sets of counters also carry different weights. some roles have no growth contribution from the second set, even when it accounts for half their opportunities. the  season performance calculation  has another distinction. its minimum-games check uses the first appearance counter. combining both in a spreadsheet could put a player over the threshold when the game still has him below it. 
+ what to track 
+ for a controlled comparison, keep the starting attributes, style and role fixed. record appearances, eligible opportunities and usage separately for each competition. keep the per-game values if possible. the game rounds each amount before adding it to the total, then drops the remainder after dividing by appearances. two players with the same displayed average can land in different ranges. 
+ see  the full role table, rounding and test cases . this describes build 01.003.001 and controlled calculations. it does not establish an optimal lineup for an entire season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Why more ice time can stop helping a prospect</h3><p>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="benchmarks-005.html" class="card" data-topic="Development" data-find="development isolated tests when 50 points earns growth and when it costs a point with 50 points in 82 games, the same forward profile returned −1, 0 or +2. see how the game selects the standard for a season.  when 50 points earns growth and when it costs a point 
  two forwards can have the same style, current rating and scoring rate and still face different expectations. the game assigns each player an internal index and looks up a performance benchmark. that benchmark chooses which scoring targets apply. 
  one season line, three results 
  we supplied the same 50 points, 82 qualifying games, style group 0 and current internal rating of 85 to the season calculation. the rate becomes 60 because the game drops the fractional part of 100 × 50 / 82. we changed the evaluation inputs that determine the index. 

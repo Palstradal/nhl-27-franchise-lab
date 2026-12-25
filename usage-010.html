@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Why more ice time can stop helping a prospect · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Why more ice time can stop helping a prospect</h1>
+<p>A player can have two different development questions in the same season. Did his production beat expectations? Did he get the usage his role calls for? The game calculates these separately. The first can change the performance adjustment. The second changes how far attributes move along the natural development curve.</p>
+<h2>Three players at the same usage</h2>
+<p>The game uses different ranges for different <a href="benchmarks-005.html">internal roles</a>. The example assumes full participation in the first set of counters, with the second set empty. The usage input is consistent with whole minutes per appearance. The exact names of the two competitions are still open.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Average 16</th>
+<th>Average 21</th>
+<th>Average 25</th>
+<th>Average 26</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward index 0</td>
+<td>100%</td>
+<td>110%</td>
+<td>125%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>Forward index 1</td>
+<td>100%</td>
+<td>120%</td>
+<td>70%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>Forward index 5</td>
+<td>113%</td>
+<td>75%</td>
+<td>75%</td>
+<td>75%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The surprising part is the drop after the upper boundary. The top return for the first player comes at 25. Above 25, he gets the same modifier as a player below 13. The other two examples cross their upper boundaries sooner. The internal index depends on the player pool and evaluation scores. Assigning someone to the first line does not by itself establish index 0.</p>
+<p><strong>A 125% modifier does not mean a 25% higher overall rating.</strong> It scales movement along a curve. In an isolated example starting at 70 and targeting 80, the high modifier returned 82 at the last tested input. The 70% modifier returned 77. Reverse the direction from 80 toward 70 and the results become 68 and 73. Extra movement can accelerate decline too. The game can still apply <a href="rawchannels-009.html">bounds and performance adjustments</a>.</p>
+<h2>Playing regularly matters separately</h2>
+<p>For a forward at index 0 with an average of 16 in the first set of counters, the participation adjustment starts at five counted appearances. Four in ten returned 100%, five in ten returned 50%, eight in ten returned 80%, and ten in ten returned 100%. These values are snapshots of the calculation. They do not establish that sitting out the fifth game helps a player.</p>
+<p>The two sets of counters also carry different weights. Some roles have no growth contribution from the second set, even when it accounts for half their opportunities. The <a href="development-002.html">season performance calculation</a> has another distinction. Its minimum-games check uses the first appearance counter. Combining both in a spreadsheet could put a player over the threshold when the game still has him below it.</p>
+<h2>What to track</h2>
+<p>For a controlled comparison, keep the starting attributes, style and role fixed. Record appearances, eligible opportunities and usage separately for each competition. Keep the per-game values if possible. The game rounds each amount before adding it to the total, then drops the remainder after dividing by appearances. Two players with the same displayed average can land in different ranges.</p>
+<p>See <a href="rawusage-010.html">the full role table, rounding and test cases</a>. This describes build 01.003.001 and controlled calculations. It does not establish an optimal lineup for an entire season.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

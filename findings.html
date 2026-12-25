@@ -17,9 +17,854 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">6 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button></div>
-<div id="reports"><a href="rawdistribution-007.html" class="card" data-topic="Development" data-find="development isolated tests how a performance change reaches individual attributes trace the 10,000-way attribute pick, linked changes, per-slot limits and the rating check after each accepted step.  how a performance change reaches individual attributes 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">10 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Scoring</button></div>
+<div id="reports"><a href="rawice-011.html" class="card" data-topic="Development" data-find="development isolated tests which minutes count toward development? trace four time-on-ice counters from result codes to average ice time and compare them with daily growth.  which minutes count toward development? 
+  build 01.003.001, guest virtual addresses.  a report field named  average_time_on_ice  pools four counters. only two of them feed the daily usage modifier. this resolves the units in the  role tables . 
+ same average, different development 
+ two controlled forward profiles have index 0 and 40 counted appearances. each has 20 opportunities on each of the first two rows below with full participation. both total 1,020 minutes. the reporting routine gives 1,530 seconds (25 minutes 30 seconds) in both cases. 
+  
+ 
+ 
+ minutes per appearance in row 1 
+ minutes per appearance in row 2 
+ daily usage modifier 
+ 
+ 
+ 
+ 
+ 25 
+ 26 
+ 125% 
+ 
+ 
+ 26 
+ 25 
+ 70% 
+ 
+ 
+  
+ row 2 disappears from the growth calculation. the jump occurs because  index 0 crosses its upper boundary  at 26. the reporting helper is one consumer of these counters. other menus may draw from other records. the test isolates the calculation without assuming these exact schedules occur. 
+ counters relative to the player 
+  
+ 
+ 
+ row 
+ setting 0x86 
+ group bit 
+ event ids for appearance / opportunity 
+ appearances u8 
+ minutes u16 
+ opportunities u8 
+ opportunity cap 
+ daily 
+ 
+ 
+ 
+ 
+ 1 
+ 0 
+ 0 
+ 1 / 5 
+ +0x1a0 
+ +0x118 
+ +0x1a4 
+ 127 
+ a 
+ 
+ 
+ 2 
+ 0 
+ 1 
+ 2 / 6 
+ +0x19f 
+ +0x116 
+ +0x1a3 
+ 31 
+ excluded 
+ 
+ 
+ 3 
+ 1 
+ 0 
+ 3 / 7 
+ +0x137 
+ +0xa2 
+ +0x139 
+ 127 
+ b 
+ 
+ 
+ 4 
+ 1 
+ 1 
+ 4 / 8 
+ +0x136 
+ +0xa0 
+ +0x138 
+ 31 
+ excluded 
+ 
+ 
+  
+ at 0x3d41b20 the opportunity increments stop when the stored count exceeds 126 or 30 respectively. appearance and minute increments use the storage width without that check. forced 255 appearances and 65,535 minutes followed by one more of each wrapped to zero in all four isolated write sections. this describes field behavior at artificial limits. 
+ from a result to an event 
+ 
+ 0x3b02016 reads field 0x4c2. at 0x3b0289b the low byte of the group flag becomes one for  7, 8, 9, 10, 84, 85, 89  and zero otherwise. the shorter 31-game caps suggest a postseason grouping. the competition names still require independent evidence. 
+ 0x3b0295e calls 0x3bbd8b0 for 0x86 with two indices. 0x3af2bc0 resolves a record index. when enabled and present, the value is a 32-bit word at settings base + 8 + 0x32c × index + 4 × setting id. a zero-initialized result can also select the first pair. avoid equating a zero value with a verified league name. 
+ 0x3b0ff41–0x3b100aa builds the event ids. when the mode word copied at 0x3b02568 equals 1 or the combined exclusion flag at frame −0x15f9d is set, both writes are gated off. that flag combines checks at 0x3b0317d, including comparisons with values from 0x3973e90 for settings 0x69 and 0x6a. 
+ the opportunity loop at 0x3b10fc5–0x3b110b5 iterates ids in a team list at +0x1e with length at +0x11a0. at 0x3b16fc9–0x3b16ffe the appearance write also requires the low bit of bl. both routes accept only 0 or 1 for the unsigned setting. a positive time test is stored at 0x3b11a9a. several subsequent branches reuse that stack location and one sets bl directly at 0x3b15802. the test controls the final bit separately. zero ice time alone cannot be used to infer the outcome on every path. 
+ 
+ rounding and aggregation 
+ field 0xbf0 is fetched at 0x3b11a70. at 0x3b11d1b–0x3b11d4e, nonnegative seconds are converted to whole minutes  per result . the seconds in the report below have already lost this precision. 
+  added_minutes = floor((seconds + 30) / 60)
+reported_seconds = floor(60 × sum(minutes for rows 1–4) / sum(appearances for rows 1–4))
+daily_a = floor(minutes_1 / appearances_1)
+daily_b = floor(minutes_3 / appearances_3)
+  
+ the report returns zero with no appearances. 0x39d743c calls 0x3b4b050 and passes its formatted result to the field named at 0x39d7476. the adjacent helper at 0x3b4b0b0 sums the same four counts. empty daily rows and the no-opportunity fallback have their own  rules . 
+ with all 40 results on row 1, 25 minutes 29 seconds each returned 25 minutes in the report and a 125% modifier. adding one second to each result returned 26 minutes and 70%. with 20 results each on rows 1 and 3, all exactly 25 minutes, the report stayed at 25 minutes but the modifier fell to 62%. index 0 has zero contribution from row 3 and the blend truncates each weighted component. 
+ verification 
+ 12,800 routing comparisons across codes 0–127, five setting values, five mode values and both boolean inputs. separate tests joined the selected ids, rounding, counter increments, integer reporting calculation and daily blend. verified the four caps including attempted increments above each. the fixture stops before the reporting conversion to float, at the empty branch for zero games and before unrelated bookkeeping. no whole-season or live roster test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Which minutes count toward development?</h3><p>Trace four time-on-ice counters from result codes to average ice time and compare them with daily growth.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawusage-010.html" class="card" data-topic="Development" data-find="development isolated tests the usage modifier behind daily growth map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.  the usage modifier behind daily growth 
+  build 01.003.001.  the daily adjustment depends on an internal role, a per-appearance average and participation. it can affect a declining attribute as well as a rising one. the same extra amount of usage can help one role and reduce the modifier for another. 
+ the counters 
+ the caller at 0x3a1b5e8 gets a role through 0x3afc790. with a cached value at player +0x2de other than −1, that value can be returned directly. recalculation reaches the  25-index classifier  at 0x3afcb3c. the comparison with 19 at 0x38c15ee separates goalies from skaters. this resolves the earlier uncertainty over that comparison. 
+ at 0x3a1b5f2–689 the game reads two sets of counters. letters a and b here denote the two sources. they do not refer to the two daily attribute anchors. 
+  
+ 
+ 
+ quantity 
+ a 
+ b 
+ storage 
+ 
+ 
+ 
+ 
+ opportunity count 
+ +0x1a4 
+ +0x139 
+ unsigned byte, event 5 or 7 
+ 
+ 
+ appearance count 
+ +0x1a0 
+ +0x137 
+ unsigned byte, event 1 or 3 
+ 
+ 
+ accumulated usage 
+ +0x118 
+ +0xa2 
+ unsigned 16-bit word, event 1 or 3 
+ 
+ 
+  
+ the dispatch at 0x3d41b86 uses a relative jump table at 0xdfd944c. events 5 and 7 increment opportunity counts up to 127. events 1 and 3 increment their respective appearance counters and add the amount passed in ecx to the associated total. event 2 instead increments +0x19f and adds to +0x116. those event 2 fields are absent from this call to 0x38c15a0. 
+ a separate detail matters for performance growth. at 0x3a1ab3e, the  season performance routine  reads  a appearances . its tested game-count check does not add b. in a controlled example, 40 events of type 1 and 30 of type 3 give 40 for that check. a combined 70 would change eligibility. 
+ rounding and source identification 
+ at 0x3b11a70 a game-result record supplies field 0xbf0. the code at 0x3b11d1b computes floor((field + 30) / 60) for nonnegative inputs. it passes this amount to 0x3d41b20 through 0x3b16ffe when the event qualifies. this is consistent with seconds on ice converted to whole minutes. a separate update at 0x37fe743–7b1 adds an elapsed interval to that same field. we checked every input from 0 through 4,200 against the conversion instructions. 
+  the order matters.  a raw input of 1,529 contributes 25. an input of 1,530 contributes 26. the later calculation divides the sum of those already rounded values by the number of counted appearances and drops the remainder. values 25 and 26 together therefore give 25. a displayed season average is insufficient to reconstruct that sum. 
+ the game result code chooses the event family using the result stored at 0x3b02970 and another flag at 0x3b028b3. at 0x3b11053–9f the values 0 and 1 choose the two opportunity paths. the paired accumulated values are consistent with two levels of league play. the exact league and competition labels, scratches, starts and playoff eligibility still need direct confirmation. the example below uses a and b throughout. 
+ arithmetic 
+ for each active source, 0x38c15a0 truncates participation to 100 × appearances / opportunities, using 100 when that denominator is zero. the helper at 0x38c1300 returns zero for no appearances or a disabled role row. otherwise it truncates total usage / appearances before applying the four boundaries in the table below. 
+ 
+ below the first boundary or above the fourth, use the outside value. the endpoints themselves remain inside. 
+ from the second to the third, inclusive, start at 100. 
+ between the first and second, scale the input from −100 to 0. between the third and fourth, scale it from 0 to +100. drop the remainder when dividing the nonnegative distance by the span. the scale group selects the curve. 
+ from five appearances onward, apply the participation curve if the percentage differs from 100. both original curves follow the identity between 0 and 100. truncate the product divided by 100. 
+ 
+  
+ 
+ 
+ scale 
+ value at first 
+ middle 
+ value at fourth 
+ outside 
+ 
+ 
+ 
+ 
+ 0 
+ 75 
+ 100 
+ 125 
+ 70 
+ 
+ 
+ 1 
+ 85 
+ 100 
+ 115 
+ 75 
+ 
+ 
+ 2 
+ 90 
+ 100 
+ 110 
+ 80 
+ 
+ 
+  
+ if the second and first ever coincide in a modified table, the middle test takes priority there. a second boundary of zero disables the whole row. these behaviors are important when tuning the low end. 
+ all role rows 
+ in progression 9, column 1 gives scale groups. a uses column 2 + index, b uses 27 + index. curve inputs and outputs occupy 52–59. the five-appearance gates and participation curves use 60–67. outside values are at 73–76. the last column here gives the special fallback from column 0. 
+  
+ 
+ 
+ index 
+ scale 
+ a boundaries 
+ b boundaries 
+ special fallback 
+ 
+ 
+ 
+ 
+ 0 
+ 0 
+ 13, 14, 18, 25 
+ disabled 
+ 0 
+ 
+ 
+ 1 
+ 0 
+ 9, 12, 17, 23 
+ disabled 
+ 0 
+ 
+ 
+ 2 
+ 0 
+ 8, 10, 14, 21 
+ disabled 
+ 0 
+ 
+ 
+ 3 
+ 0 
+ 8, 10, 14, 16 
+ disabled 
+ 0 
+ 
+ 
+ 4 
+ 0 
+ 0, 1, 10, 15 
+ disabled 
+ 0 
+ 
+ 
+ 5 
+ 1 
+ 0, 1, 10, 17 
+ 13, 14, 18, 25 
+ 0 
+ 
+ 
+ 6 
+ 1 
+ 0, 1, 10, 16 
+ 9, 12, 17, 24 
+ 0 
+ 
+ 
+ 7 
+ 1 
+ 0, 1, 10, 15 
+ 8, 10, 14, 20 
+ 50 
+ 
+ 
+ 8 
+ 1 
+ 0, 1, 6, 10 
+ 0, 1, 6, 20 
+ 90 
+ 
+ 
+ 9 
+ 2 
+ 0, 1, 6, 8 
+ 0, 1, 10, 22 
+ 100 
+ 
+ 
+ 10 
+ 0 
+ 18, 20, 25, 29 
+ disabled 
+ 0 
+ 
+ 
+ 11 
+ 0 
+ 10, 15, 20, 28 
+ disabled 
+ 0 
+ 
+ 
+ 12 
+ 0 
+ 9, 12, 18, 25 
+ disabled 
+ 0 
+ 
+ 
+ 13 
+ 0 
+ 0, 1, 11, 25 
+ disabled 
+ 0 
+ 
+ 
+ 14 
+ 1 
+ 0, 1, 10, 20 
+ 18, 20, 25, 29 
+ 0 
+ 
+ 
+ 15 
+ 1 
+ 0, 1, 8, 10 
+ 13, 15, 20, 28 
+ 0 
+ 
+ 
+ 16 
+ 1 
+ 0, 1, 8, 14 
+ 10, 12, 18, 25 
+ 50 
+ 
+ 
+ 17 
+ 1 
+ 0, 1, 6, 8 
+ 0, 1, 16, 18 
+ 90 
+ 
+ 
+ 18 
+ 2 
+ 0, 1, 6, 8 
+ 0, 1, 12, 14 
+ 100 
+ 
+ 
+ 19 
+ 0 
+ 20, 30, 45, 60 
+ disabled 
+ 0 
+ 
+ 
+ 20 
+ 0 
+ 20, 30, 45, 60 
+ disabled 
+ 0 
+ 
+ 
+ 21 
+ 0 
+ 0, 1, 45, 60 
+ disabled 
+ 0 
+ 
+ 
+ 22 
+ 1 
+ 0, 1, 45, 60 
+ 20, 30, 45, 60 
+ 50 
+ 
+ 
+ 23 
+ 1 
+ 0, 1, 45, 60 
+ 0, 1, 45, 60 
+ 90 
+ 
+ 
+ 24 
+ 2 
+ 0, 1, 45, 60 
+ 0, 1, 45, 60 
+ 100 
+ 
+ 
+  
+ when both opportunity counters are zero the daily caller starts with a modifier of 100. if 0x3ada550 returns 11, 12 or 13 it instead reads the special fallback through 0x38c1830. the meaning of those three codes remains open. 
+ combining the two sources 
+  w = floor(100 × opportunities_a / (opportunities_a + opportunities_b))
+m = floor(w × result_a / 100) + floor((100 − w) × result_b / 100)
+  
+ with zero opportunities in b, w is 100. the relative weights depend on the opportunity counts. disabled b rows can still dilute a. for index 0, with 41 opportunities and 41 appearances in each source and an average of 16 in both, a gives 100, b gives zero and the result is 50. index 5 gives 113, 100 and 106 on those inputs. 
+ where the threshold changes matter 
+ with index 0, a only and an average of 16, four appearances out of ten give 100 because the participation check has not started. five out of ten give 50. eight give 80. ten give 100. the daily calculation has a separate participation rule from the minimum games for the season performance adjustment. 
+ at full participation, with 40 appearances in a, the following are actual returns through 0x38be650 at curve input 100, selector 0 and current equal to the start. 
+  
+ 
+ 
+ average 
+ modifier 
+ starting at 70 toward 80 
+ starting at 80 toward 70 
+ 
+ 
+ 
+ 
+ 12 
+ 70 
+ 77 
+ 73 
+ 
+ 
+ 13 
+ 75 
+ 77 
+ 73 
+ 
+ 
+ 14–18 
+ 100 
+ 80 
+ 70 
+ 
+ 
+ 21 
+ 110 
+ 81 
+ 69 
+ 
+ 
+ 24 
+ 121 
+ 82 
+ 68 
+ 
+ 
+ 25 
+ 125 
+ 82 
+ 68 
+ 
+ 
+ 26 
+ 70 
+ 77 
+ 73 
+ 
+ 
+  
+ a higher modifier can move a rating past its target inside this helper.  the later anchor clamp and statistical changes  matter when interpreting a final rating. the value 100 here is a curve input, without a confirmed calendar date. 
+ test coverage 
+ checked 6,680 component cases and 1,000 blends, using original interpolation for reference curve values. the counter tests exercised the original event dispatch through each counter write. tests used synthetic counts, role rows and daily curve inputs. no live month or season was sampled. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The usage modifier behind daily growth</h3><p>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawchannels-009.html" class="card" data-topic="Development" data-find="development isolated tests how the game keeps natural and statistical growth separate trace five attribute arrays, the carryover of performance changes and the exact slot used by the annual faceoff branch.  how the game keeps natural and statistical growth separate 
+ a performance increase can appear on the player while the natural development calculation continues from a lower value. the daily calculation subtracts the stored performance change before checking the player&#x27;s progress and adds it back afterward. the reconciliation call at season end handles that subtraction differently. 
+ five arrays on one player 
+ the address helper at 0x3b49af0 accepts the base of the first array and a selector. its four jump targets add multiples of 33 bytes. in this player layout the first array starts at +0x1c8. the first 26 entries apply to skaters and the first 20 to goalies, including slot zero. 
+  
+ 
+ 
+ selector 
+ player offset 
+ role in the tested paths 
+ 
+ 
+ 
+ 
+ 0 
+ +0x1c8 
+ current values 
+ 
+ 
+ 1 
+ +0x1e9 
+ natural growth starting values 
+ 
+ 
+ 2 
+ +0x20a 
+ natural growth targets 
+ 
+ 
+ 3 
+ +0x22b 
+ flag in slot zero, signed performance differences in the attribute slots 
+ 
+ 
+ 4 
+ +0x24c 
+ signed adjustment with its own overall difference in slot zero 
+ 
+ 
+  
+ the final two arrays serve different purposes.  the two rating scores  use selector 4 for the comparison score.  performance distribution  supplies the new attribute values used to calculate selector 3. 
+ what carries over? 
+ at 0x3a1a88f the season routine checks the flag at +0x22b. when set, it subtracts the old performance differences from the attribute slots. it clears that array at 0x3a1a923, then bounds each current attribute between the two natural anchors. this works for a rising or falling target. the subtraction of the separate adjustment array is conditional and occurs earlier. 
+ a nonzero performance result at 0x397ebd5 copies the distributed slots from growth record +0x3e to both evaluation +0x2e and +0x48. at 0x3a1ac20–3c the game stores each resulting attribute minus the bounded current value, then sets the flag to 1. this happens before the age comparison at 0x3a1ac56. a zero result skips the new difference record. 
+ for example, a bounded wrist accuracy of 83 and a new value of 85 store +2 at +0x243, which is +0x22b plus slot 24. a decline from 83 to 82 stores −1, or byte 255. the value at +0x22b itself is a flag. at 0x3a1c140–1ae one annual path adds each nonzero signed difference back to current and limits the result to 0–99. a separate branch at 0x3a1c080 can take another path. 
+ what happens on a normal day? 
+ the core of 0x3a1b4e0 can be expressed per attribute as follows. the caller supplies the final flag at 0x3a1b401 or 0x3a1a61b. the additional adjustment is removed only when its own condition passes. 
+  base = current − active_adjustment
+if final_flag == 0:
+    base = base − stored_stat_change
+base = clamp(base, min(start, target), max(start, target))
+natural = daily_curve(start, target, progress, selector, base, modifier)
+written = clamp(natural + stored_stat_change, 0, 99)
+stored_stat_change = written − natural
+  
+ the final assignment is needed only if the sum was clipped. the daily curve itself is covered in  annual and daily development . to isolate the surrounding logic, the test returned its bounded input unchanged. 
+  
+ 
+ 
+ flag 
+ current 
+ adjustment 
+ statistical 
+ anchors 
+ curve input 
+ written before any later reapplication 
+ remaining statistical 
+ 
+ 
+ 
+ 
+ 0 
+ 85 
+ +2 
+ +3 
+ 70 to 90 
+ 80 
+ 83 
+ +3 
+ 
+ 
+ 1 
+ 85 
+ +2 
+ +3 
+ 70 to 90 
+ 83 
+ 86 
+ +3 
+ 
+ 
+ 1 
+ 99 
+ 0 
+ +6 
+ 85 to 99 
+ 99 
+ 99 
+ 0 
+ 
+ 
+  
+ the first case shows why simply adding three to the current rating on every day would overstate growth. the last case shows that a clipped change can be reduced in storage. these examples stop at the per-attribute write. a later caller can reapply the other adjustment. 
+ the annual faceoff field is identified 
+ at 0x3a1c07b the target array is populated through 0x397c9d0. the annual bonus at 0x3a1c2b5 writes to player +0x215. subtract the target base +0x20a and the result is  slot 11, faceoffs  on a skater. the direct weight for slot 11 in the performance distribution is zero. this separate annual path can still move its target. position code 0, the other eligibility checks and the attempts interpretation remain as described in the  annual tests . 
+ checks 
+ build 01.003.001. the five selector returns were verified directly. for each record length, 128 synthetic cases went through the scalar anchor clamp, evaluation copy, signed storage and reapplication. another 520 controlled cases exercised the daily input, clipping and carryover instructions with the interpolation result held fixed. these tests verify record arithmetic. they do not establish the effect of save serialization or the frequency of any branch. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How the game keeps natural and statistical growth separate</h3><p>Trace five attribute arrays, the carryover of performance changes and the exact slot used by the annual faceoff branch.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawattributes-008.html" class="card" data-topic="Ratings" data-find="ratings isolated tests player attributes and the two evaluation scores cross-check 42 skater and goalie attributes against the field readers and follow two different scores into season expectations.  player attributes and the two evaluation scores 
+  build 01.003.001.  a skater&#x27;s slot 24 is wrist shot accuracy. slot 19 is slap shot accuracy. when the  performance distribution  selects one for an increase it also tests the other. the power ratings form a separate pair. 
+ from names to offsets 
+ the text selector at 0x3cac5c0 and the attribute edit selector at 0x3d44e8e both accept ids through 283. matching their dispatches for ids 14–55 gives a name, a field id and a slot for each row. the slot tables are 0xdfda618 for skaters and 0xdfda678 for goalies. the corresponding field tables begin at 0xdfda4c8 and 0xdfda528. 
+ each position was checked by changing a single byte in a synthetic player through 0x3b4bcd0, checking every other byte and reading the value back through 0x3b4b0e0. these offsets are relative to  that player object . evaluation records and shot simulation records have different bases. do not copy offsets across them. 
+  
+ 
+ 
+ slot 
+ player offset 
+ skater 
+ field 
+ goalie 
+ field 
+ 
+ 
+ 
+ 
+ 1 
+ +0x1c9 
+ acceleration 
+ 94 
+ aggressiveness 
+ 2 
+ 
+ 
+ 2 
+ +0x1ca 
+ aggressiveness 
+ 2 
+ agility 
+ 3 
+ 
+ 
+ 3 
+ +0x1cb 
+ agility 
+ 3 
+ angles 
+ 101 
+ 
+ 
+ 4 
+ +0x1cc 
+ balance 
+ 95 
+ breakaway 
+ 95 
+ 
+ 
+ 5 
+ +0x1cd 
+ body checking 
+ 96 
+ durability 
+ 4 
+ 
+ 
+ 6 
+ +0x1ce 
+ defensive awareness 
+ 97 
+ endurance 
+ 5 
+ 
+ 
+ 7 
+ +0x1cf 
+ deking 
+ 98 
+ five hole 
+ 94 
+ 
+ 
+ 8 
+ +0x1d0 
+ discipline 
+ 99 
+ glove high 
+ 97 
+ 
+ 
+ 9 
+ +0x1d1 
+ durability 
+ 4 
+ glove low 
+ 98 
+ 
+ 
+ 10 
+ +0x1d2 
+ endurance 
+ 5 
+ passing 
+ 8 
+ 
+ 
+ 11 
+ +0x1d3 
+ faceoffs 
+ 100 
+ unnamed 
+ 9 
+ 
+ 
+ 12 
+ +0x1d4 
+ fighting skill 
+ 101 
+ poke check 
+ 100 
+ 
+ 
+ 13 
+ +0x1d5 
+ hand-eye 
+ 102 
+ puck playing frequency 
+ 102 
+ 
+ 
+ 14 
+ +0x1d6 
+ offensive awareness 
+ 103 
+ rebound control 
+ 103 
+ 
+ 
+ 15 
+ +0x1d7 
+ passing 
+ 8 
+ recovery 
+ 104 
+ 
+ 
+ 16 
+ +0x1d8 
+ unnamed 
+ 9 
+ speed 
+ 11 
+ 
+ 
+ 17 
+ +0x1d9 
+ puck control 
+ 104 
+ stick high 
+ 105 
+ 
+ 
+ 18 
+ +0x1da 
+ shot blocking 
+ 105 
+ stick low 
+ 106 
+ 
+ 
+ 19 
+ +0x1db 
+ slap shot accuracy 
+ 106 
+ vision 
+ 107 
+ 
+ 
+ 20 
+ +0x1dc 
+ slap shot power 
+ 107 
+ — 
+ — 
+ 
+ 
+ 21 
+ +0x1dd 
+ speed 
+ 11 
+ — 
+ — 
+ 
+ 
+ 22 
+ +0x1de 
+ stick checking 
+ 108 
+ — 
+ — 
+ 
+ 
+ 23 
+ +0x1df 
+ strength 
+ 109 
+ — 
+ — 
+ 
+ 
+ 24 
+ +0x1e0 
+ wrist shot accuracy 
+ 110 
+ — 
+ — 
+ 
+ 
+ 25 
+ +0x1e1 
+ wrist shot power 
+ 111 
+ — 
+ — 
+ 
+ 
+  
+  two exceptions matter.  the text list puts stick low before stick high, but the goalie record stores high first. field 9 is absent from the two naming lists. it reads and writes skater slot 16 or goalie slot 11. poise is a candidate from the separate default attribute names, but that list has a different ordering and does not establish the mapping. 
+ what the linked moves mean 
+ 
+ skater acceleration, speed, agility and balance move together. the upward group also includes slot 16. 
+ passing, puck control, hand-eye and deking are linked. offensive and defensive awareness form another pair. 
+ strength, body checking, aggressiveness, stick checking and shot blocking share a group. 
+ a goalie group ties rebound control, recovery, angles and vision together. glove high and low form a pair, as do stick high and low. 
+ 
+ these are links during the season performance adjustment. the direction, attribute limits and draw all matter. the  shot trace  uses a separate array at simulation player +0x190. its slot pairs match these numbers. the mapping here directly verifies the franchise player and evaluation record. 
+ why the two evaluation scores can disagree 
+ at construction the game copies the current attributes to evaluation +0x14 and +0x2e. a separate call to 0x3b4a350 prepares +0x48. the scalar instructions at 0x3b4a430 subtract  signed  adjustments from the corresponding player attributes. the vector instructions at 0x3b4a3c0 perform the same operation in groups of eight. 
+  current[i] = player[0x1c8 + i]
+adjustment[i] = signed_byte(player[0x24c + i])
+comparison[i] = clamp(current[i] − adjustment[i], 0, 99)
+  
+ this subtraction begins at slot 1. at 0x397cbb1 and 0x397cbcd the game evaluates the two arrays with the same style. it stores the precise scores at +0x1c0 and +0x1dc. the  benchmark builder  ranks the first score and compares an individual against the resulting cutoffs using the second. 
+ one writer at 0x3a1baf0 saves the old attributes, applies a target change through 0x38c06e0 and records  after − before  in +0x24c. in the enabled zero-change case it clears that array. this caller passes movement limits of 99 and 99. the season performance caller passes 15 and 16. the annual preparation code at 0x3a1c002 saves the existing adjustment at slot 0 and 0x3a1c311 can reapply it after recalculation. the source of the original adjustment remains under investigation. 
+ a controlled defense example 
+ set style 6, all attributes at 80, and the first three score cutoffs at 733, 683 and 633. only the signed adjustment at defensive awareness changes. 
+  
+ 
+ 
+ adjustment 
+ comparison value 
+ pool score 
+ comparison score 
+ index 
+ benchmark 
+ 
+ 
+ 
+ 
+ −5 
+ 85 
+ 733 
+ 760 
+ 10 
+ 100 
+ 
+ 
+ 0 
+ 80 
+ 733 
+ 733 
+ 10 
+ 100 
+ 
+ 
+ +1 
+ 79 
+ 733 
+ 727 
+ 11 
+ 80 
+ 
+ 
+ +5 
+ 75 
+ 733 
+ 705 
+ 11 
+ 80 
+ 
+ 
+ +10 
+ 70 
+ 733 
+ 678 
+ 12 
+ 60 
+ 
+ 
+  
+ a positive adjustment can make the current rating higher than the comparison rating. whether that changes the player&#x27;s classification depends on where the cutoffs fall. the test used artificial cutoffs placed at the boundary to make this effect visible. 
+ checks 
+ the two naming paths matched 42 labels. we exercised 342 named read/write pairs across all five position codes, checked field 9 separately and verified the evaluation copies. the adjustment tests checked 10,710 individual values and 125 round trips through the scalar instructions with controlled lengths. the vectorized prefix was traced separately. none of these tests measured frequencies in a save. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Isolated tests</span><h3>Player attributes and the two evaluation scores</h3><p>Cross-check 42 skater and goalie attributes against the field readers and follow two different scores into season expectations.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdistribution-007.html" class="card" data-topic="Development" data-find="development isolated tests how a performance change reaches individual attributes trace the 10,000-way attribute pick, linked changes, per-slot limits and the rating check after each accepted step.  how a performance change reaches individual attributes 
  on ppsa34063 build 01.003.001 the season adjustment gives a  target rating . a second calculation changes individual attributes and recomputes the rating until it reaches or crosses that target, or exits on a rejection limit. a target increase of one can therefore move a number of attributes together. 
  from the target to the working copy 
  at 0x397ed55 the program gets the  performance result . a zero difference skips distribution. otherwise it copies 26 bytes from evaluation +0x2e to a reference array at record +0x24 and a working array at +0x3e. the call at 0x397eda8 supplies the style, working array, current and target ratings, −1 and the two constants 15 and 16 to 0x38c06e0. these constants are movement limits. the tuning tables used for linked changes are separately selected. 

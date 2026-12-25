@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which minutes count toward development? · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Which minutes count toward development?</h1>
+<p><strong>Build 01.003.001, guest virtual addresses.</strong> A report field named <code>AVERAGE_TIME_ON_ICE</code> pools four counters. Only two of them feed the daily usage modifier. This resolves the units in the <a href="rawusage-010.html">role tables</a>.</p>
+<h2>Same average, different development</h2>
+<p>Two controlled forward profiles have index 0 and 40 counted appearances. Each has 20 opportunities on each of the first two rows below with full participation. Both total 1,020 minutes. The reporting routine gives 1,530 seconds (25 minutes 30 seconds) in both cases.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Minutes per appearance in row 1</th>
+<th>Minutes per appearance in row 2</th>
+<th>Daily usage modifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>26</td>
+<td>125%</td>
+</tr>
+<tr>
+<td>26</td>
+<td>25</td>
+<td>70%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Row 2 disappears from the growth calculation. The jump occurs because <a href="usage-010.html">index 0 crosses its upper boundary</a> at 26. The reporting helper is one consumer of these counters. Other menus may draw from other records. The test isolates the calculation without assuming these exact schedules occur.</p>
+<h2>Counters relative to the player</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Setting 0x86</th>
+<th>Group bit</th>
+<th>Event IDs for appearance / opportunity</th>
+<th>Appearances u8</th>
+<th>Minutes u16</th>
+<th>Opportunities u8</th>
+<th>Opportunity cap</th>
+<th>Daily</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1 / 5</td>
+<td>+0x1a0</td>
+<td>+0x118</td>
+<td>+0x1a4</td>
+<td>127</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>2 / 6</td>
+<td>+0x19f</td>
+<td>+0x116</td>
+<td>+0x1a3</td>
+<td>31</td>
+<td>Excluded</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>3 / 7</td>
+<td>+0x137</td>
+<td>+0xa2</td>
+<td>+0x139</td>
+<td>127</td>
+<td>B</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>4 / 8</td>
+<td>+0x136</td>
+<td>+0xa0</td>
+<td>+0x138</td>
+<td>31</td>
+<td>Excluded</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0x3d41b20 the opportunity increments stop when the stored count exceeds 126 or 30 respectively. Appearance and minute increments use the storage width without that check. Forced 255 appearances and 65,535 minutes followed by one more of each wrapped to zero in all four isolated write sections. This describes field behavior at artificial limits.</p>
+<h2>From a result to an event</h2>
+<ul>
+<li>0x3b02016 reads field 0x4c2. At 0x3b0289b the low byte of the group flag becomes one for <strong>7, 8, 9, 10, 84, 85, 89</strong> and zero otherwise. The shorter 31-game caps suggest a postseason grouping. The competition names still require independent evidence.</li>
+<li>0x3b0295e calls 0x3bbd8b0 for 0x86 with two indices. 0x3af2bc0 resolves a record index. When enabled and present, the value is a 32-bit word at settings base + 8 + 0x32c × index + 4 × setting ID. A zero-initialized result can also select the first pair. Avoid equating a zero value with a verified league name.</li>
+<li>0x3b0ff41–0x3b100aa builds the event IDs. When the mode word copied at 0x3b02568 equals 1 or the combined exclusion flag at frame −0x15f9d is set, both writes are gated off. That flag combines checks at 0x3b0317d, including comparisons with values from 0x3973e90 for settings 0x69 and 0x6a.</li>
+<li>The opportunity loop at 0x3b10fc5–0x3b110b5 iterates IDs in a team list at +0x1e with length at +0x11a0. At 0x3b16fc9–0x3b16ffe the appearance write also requires the low bit of BL. Both routes accept only 0 or 1 for the unsigned setting. A positive time test is stored at 0x3b11a9a. Several subsequent branches reuse that stack location and one sets BL directly at 0x3b15802. The test controls the final bit separately. Zero ice time alone cannot be used to infer the outcome on every path.</li>
+</ul>
+<h2>Rounding and aggregation</h2>
+<p>Field 0xbf0 is fetched at 0x3b11a70. At 0x3b11d1b–0x3b11d4e, nonnegative seconds are converted to whole minutes <strong>per result</strong>. The seconds in the report below have already lost this precision.</p>
+<pre><code class="language-text">added_minutes = floor((seconds + 30) / 60)
+reported_seconds = floor(60 × sum(minutes for rows 1–4) / sum(appearances for rows 1–4))
+daily_A = floor(minutes_1 / appearances_1)
+daily_B = floor(minutes_3 / appearances_3)
+</code></pre>
+<p>The report returns zero with no appearances. 0x39d743c calls 0x3b4b050 and passes its formatted result to the field named at 0x39d7476. The adjacent helper at 0x3b4b0b0 sums the same four counts. Empty daily rows and the no-opportunity fallback have their own <a href="rawusage-010.html">rules</a>.</p>
+<p>With all 40 results on row 1, 25 minutes 29 seconds each returned 25 minutes in the report and a 125% modifier. Adding one second to each result returned 26 minutes and 70%. With 20 results each on rows 1 and 3, all exactly 25 minutes, the report stayed at 25 minutes but the modifier fell to 62%. Index 0 has zero contribution from row 3 and the blend truncates each weighted component.</p>
+<h2>Verification</h2>
+<p>12,800 routing comparisons across codes 0–127, five setting values, five mode values and both boolean inputs. Separate tests joined the selected IDs, rounding, counter increments, integer reporting calculation and daily blend. Verified the four caps including attempted increments above each. The fixture stops before the reporting conversion to float, at the empty branch for zero games and before unrelated bookkeeping. No whole-season or live roster test.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
