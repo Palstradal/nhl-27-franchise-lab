@@ -17,9 +17,103 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">112 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">116 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawfirstyear-114.html" class="card" data-topic="Development" data-find="development isolated tests opening-year evidence and the direct decrement use two calendar events as an independent check of the opening year and exercise the contract decrement for y equal to 2026.  opening-year evidence and the direct decrement 
+<div id="reports"><a href="rawrank-118.html" class="card" data-topic="Development" data-find="development isolated tests unsigned release comparator and evaluation field zero selector 259 requests evaluation field zero and compares signed row dwords at +0x6c.  unsigned release comparator and evaluation field zero 
+ build 01.003.001. guest addresses.  examples . 
+ from player id to sort key 
+ the  release loop  uses 0x37ec980 with selector 0x103 and both final flags zero. the dispatcher at 0x37ece10 branches at 0x37ed117 to 0x37ed646. each 200-byte row supplies player pointer +0x48 and local id at player +0x94. 0x37ed683 calls 0x39798b0 with that id and flag zero. 0x37ed68d requests field zero via 0x397b960 and stores the result in row +0x6c. 
+ at 0x397ba6b the field reads evaluation +0x64. the sentinel −1 invokes 0x397ceb0. the calculation calls 0x3d022a0 at 0x397d80e and reads its output dword +8. when evaluation byte +0x307 equals one the store at 0x397d82e uses half the value, truncating toward zero. the setup at 0x3979b16 clears that byte. an artificial flag test establishes arithmetic only. 
+ comparison 
+ dispatcher 0x37ee7c0 selects 0x37f11b0. it compares signed right and left dwords at +0x6c and returns their ordering, highest first. on equality the optional lookup at 0x37f11d0 is disabled with 0xfa47719 clear in the tested state. the reverse walk therefore selects the lowest scores. 
+  checks  supplied two cached evaluations, bypassed construction and destruction and stopped before the external sort. called the selected comparator directly on 144 pairs, including 12 ties. player bytes at +0x1c8 and +0x2a8 and selection +0xac differed. separately tested 21 result and flag combinations at the final store. no reconstruction of live tie ordering. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Unsigned release comparator and evaluation field zero</h3><p>Selector 259 requests evaluation field zero and compares signed row dwords at +0x6c.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcuts-117.html" class="card" data-topic="Development" data-find="development isolated tests how many unsigned players does the gm release? reproduce enhancedkernel table 59 and the reverse walk of the sorted category 4 list after the rights decision.  how many unsigned players does the gm release? 
+ build 01.003.001. guest virtual addresses.  examples . 
+ count and curve 
+ after  selector 1  at 0x3aded4f, 0x375c4f0 adds organization dwords +0xfcc and +0x10d0. they count the two  category 4  groups. clamp the sum to 0–100. at 0x3adedb6 pass this in input +8 to 0x3cb6d90. it uses resource 9195 enhancedkernel, table 59, column ids 5900000 and 5900001. 
+  
+ 
+ 
+ column 
+ integer rows 
+ 
+ 
+ 
+ 
+ 0, count 
+ 0, 10, 15, 20, 25, 30, 50 
+ 
+ 
+ 1, cuts 
+ 0, 1, 2, 3, 4, 5, 6 
+ 
+ 
+  
+ 0x38c3220 runs with final argument zero. round the interpolated positive values to nearest, halves up, within the knots. clamp the result to 0–100 at output +8. inputs 51–100 returned zero in isolation. their reachability is unknown. 
+ which entries are visited? 
+ 0x3adedc4 calls 0x375c5e0. a nonpositive request exits. 0x375c6c3 sorts organization +0x10e8 with selector 0x103. for each 200-byte row, read index i at +0x60. require i below organization +0xe4d8 and category dword at +0xdc + 4i equal to four. append the unsigned id word at +0x26 + 2i. 
+ 0x375c99b–9a7 takes ids from the tail. for each, look up the roster slot and request status −1 from  0x39c39e0  at 0x375c9fa, passing through current team +0x122. the alternate path after 0x3adef8b reaches the count only when the low byte of the 0x3740040 result is nonzero. that helper tests the pointer at 0xfa45ec0. 
+  checks  execute the curve, category filter and reverse selection for 1,326 skater/goalie splits plus eight branch cases. supplied an existing roster, preordered entries, temporary storage and the alternate flag. captured requests before writes and skipped roster mutation. the paired data check uses prior organization or draft team and excludes later signings. it compares counts, with one excess prediction at ordinal 32. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How many unsigned players does the GM release?</h3><p>Reproduce enhancedkernel table 59 and the reverse walk of the sorted category 4 list after the rights decision.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpicks-116.html" class="card" data-topic="Development" data-find="development data checks draft history versus current rights in paired rosters check draft metadata, age filters and organization fields against all selections and all junior league changes.  draft history versus current rights in paired rosters 
+ build 01.003.001.  results . use the  early field mapping  to read the following career player offsets. addresses refer to guest code. 
+ picks 
+ start with +0x176 equal to one. select rows where this clears and +0x15c becomes or remains 126. unsigned word +0xac covers 1–231 exactly once. byte +0x15a equals 1 + floor((pick − 1) / 33). draft team +0x15b is 0–32. all 231 later +0x159 bytes equal the earlier +0x180 as expected from  0x3afd57e . 
+ for status +0x155 of 0 or 1, organization +0x1b7 equals the draft team. the seven status-zero rows have term +0x154 equal to three. for status −1 the organization byte is 255 and term is zero. the  status writer  can produce that combination without clearing the pick. separately, of 173 earlier status-one rows already with teams, 155 still have status one, ten have zero and eight have −1. all started with year byte 125 or 126. 
+ two age checks 
+ for rows without picks in the flagged pool the birth-year byte threshold of 106 or lower predicts every flag removal. these rows also have −1 at current team +0x122, 255 in the draft team, year, league and organization bytes and status −1. see  0x3adf176 . 
+ for reassignment at  0x3adf48d , use the earlier junior league and birthday but the later status and organization as proxies for the post-decision state. compare the entire predicted set with the ids whose +0x180 changed. the two league 11 players went to league/team 3/203 and 6/243. the two league 12 players went to 5/232 and 32/337. each has current team −1 and the destination at +0xe8. 
+  aggregate checks  use paired observations. they do not identify the exact time or caller of each change. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Draft history versus current rights in paired rosters</h3><p>Check draft metadata, age filters and organization fields against all selections and all junior league changes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmatched-115.html" class="card" data-topic="Development" data-find="development data checks opening contract records and row boundaries parse the mixed skater and goalie records and compare term changes against stable nhl games counters.  opening contract records and row boundaries 
+ build 01.003.001.  results . guest addresses for the  annual term writer  start at 0x3b3b130. the offsets here refer to the decoded save. 
+ locating the players 
+ in the 5,104,292-byte frame read two little-endian u32 values at offsets 0 and 4. the first is 4,564,816 and the second is 4,769. begin at byte 8. for each row read position at row +0x1ac. advance by 896 bytes for value 4 and 964 otherwise. the cursor after 478 goalies and 4,291 skaters equals the first word plus four. 
+  
+ 
+ 
+ field 
+ row offset 
+ career player offset 
+ 
+ 
+ 
+ 
+ local id, u32 
+ +0x8c 
+ +0x94 
+ 
+ 
+ birth year since 1900 
+ +0x135 
+ +0x13d 
+ 
+ 
+ term in years 
+ +0x14c 
+ +0x154 
+ 
+ 
+ status, signed byte 
+ +0x14d 
+ +0x155 
+ 
+ 
+ extension years 
+ +0x157 
+ +0x15f 
+ 
+ 
+ five nhl games bytes 
+ +0x196 through +0x19a 
+ +0x19e through +0x1a2 
+ 
+ 
+ organization 
+ +0x1af 
+ +0x1b7 
+ 
+ 
+  
+ other than id and status the fields above are unsigned bytes. the test prepends eight bytes to each row for these early fields. do not extrapolate that adjustment to the ratings block. 
+ controls 
+ ids run from 0 through 4,768. compare the first 116 row bytes, date block and position at each id. group by the earliest date among  daily jobs  with nonnegative ids. june 18, 2026 has three samples and june 30 has two. these dates label queues. they do not timestamp individual writes. 
+  checks  require agreement within groups on the selected fields. across groups 1,567 terms differ. for the 1,361 status-zero rows starting at two years or more every later status stays zero and every term falls by one. the young subset additionally requires organization 0–32, birth byte 106–108, term 3, extension 0 and last-season games below 10. all five  games bytes  are stable across all rows. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Opening contract records and row boundaries</h3><p>Parse the mixed skater and goalie records and compare term changes against stable NHL games counters.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfirstyear-114.html" class="card" data-topic="Development" data-find="development isolated tests opening-year evidence and the direct decrement use two calendar events as an independent check of the opening year and exercise the contract decrement for y equal to 2026.  opening-year evidence and the direct decrement 
  build 01.003.001. guest addresses.  results for players . 
  calendar evidence 
  0x3aecc8f saves manager +0x18 at frame −0x164. manager +0x58 goes to frame −0x160 and has its low bit cleared at 0x3aed15c. at 0x3aed763 require this result to equal 4 and the combined coordinates to be zero. 
