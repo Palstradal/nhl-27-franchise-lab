@@ -17,9 +17,161 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">127 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">131 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawdecline-129.html" class="card" data-topic="Development" data-find="development data checks testing a common reference for stored decline ages sweep all 365 age references against field 21, separating which values fit from the eligibility to assign a new threshold.  testing a common reference for stored decline ages 
+<div id="reports"><a href="rawrounding-133.html" class="card" data-topic="Development" data-find="development isolated tests the last point on a daily curve map the starting skills, test all five selectors in both directions and recalculate overall for the 231 selected players.  the last point on a daily curve 
+ build 01.003.001. guest addresses.  results . the ordinary caller at 0x3a1b3e0 passes player +0x1c8 as argument four. 0x3a1b51a reads signed byte +0xe2 from that base, player +0x2aa or saved field 24. it reaches argument five of 0x38be650 at 0x3a1b793. the last argument is the usage modifier m. 
+ starting values 
+ use the same  field base and slot order  as for targets. player +0x1e9 maps to field 49 at 0x3b4d237 and 0x3b4dcf5. read the following decimal fields. 
+  skater 49 173 45 46 174 175 176 177 178 47 48 179 180 181 182 50 51 183 184 185 186 53 187 188 189 190
+goalie 49 45 46 154 149 47 48 148 151 152 50 51 153 155 156 157 53 158 159 160
+  
+ all 4,769 starting vectors equal the current vectors in both opening states. for each nonzero gap use the  daily interpolation  at 0x38be79a. with current equal to start and p the interpolated integer percentage, the effective movement is truncate toward zero of gap × floor(p × m / 100) / 100. apply the rating limits. the 100% branch uses p directly. recalculate overall from the individual slots using style weights, ignoring the projected slot-zero value. 
+ earliest clock to move one point 
+  
+ 
+ 
+ m 
+ up, selector 0 
+ up, selector 1 
+ up, selectors 2–4 
+ down, all 
+ 
+ 
+ 
+ 
+ 100 or 101 
+ 98 
+ 98 
+ 98 
+ 98 
+ 
+ 
+ 102 
+ 84 
+ 84 
+ 84 
+ 84 
+ 
+ 
+ 105 
+ 69 
+ 69 
+ 69 
+ 69 
+ 
+ 
+ 110 
+ 30 
+ 39 
+ 62 
+ 62 
+ 
+ 
+ 115 
+ 29 
+ 33 
+ 59 
+ 59 
+ 
+ 
+ 125 
+ 27 
+ 29 
+ 56 
+ 56 
+ 
+ 
+  
+  checks  use 70 to 71 and 70 to 69. then apply the original helper to the draft vectors. at 125% and clock 94, 28 projections exceeded target overall. no performance, morale, carryover, eligibility or subsequent reconciliation is applied. this tests a single evaluation at the given clock. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The last point on a daily curve</h3><p>Map the starting skills, test all five selectors in both directions and recalculate overall for the 231 selected players.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsaved-132.html" class="card" data-topic="Development" data-find="development data checks reconstructing the natural target from a save map field 16 and all 44 target skill slots and validate the one-year look-ahead against the opening roster.  reconstructing the natural target from a save 
+ build 01.003.001. guest addresses.  results . use the  decoded row . field numbers are decimal offsets from a at unpadded row +0x1bc. do not use player object offsets on that row. 
+ target vector 
+ 0x3b4d0cc and 0x3b4db8a read player +0x20a, selector 2 slot zero, and write field 16. follow the other byte copies from +0x20b onward, including the skater block at 0x3b4dffe. read the following fields in  skill order , overall first. 
+  skater 16 112 12 13 113 114 115 116 117 14 15 118 119 120 121 17 18 122 123 124 125 20 126 127 128 129
+goalie 16 12 13 115 110 14 15 109 112 113 17 18 114 116 117 118 20 119 120 121
+  
+ recompute with the current style&#x27;s  rating weights . all 4,291 skaters and 478 goalies match, including 194 decreases. the five snapshots agree on every target vector. they represent one opening roster, not five separate seasons. 
+ independent check for ages 26+ 
+ use current field 7, threshold field 21, group 25, position in range 22 and selector 24. the saved profile already reflects the state used for this check. do  not  run the replacement draw again. for this cohort the only active steps are 0 and 1. 
+  step = birthday_age + 1 − threshold
+if threshold == 0 or step &lt; 0: return current
+goal = profile_score(group, position_in_range)
+pct = progression[3][20 + selector][step]
+return min(current, current + truncate_toward_zero((goal − current) × pct / 100))
+  
+  checks  use the  profile score  without adding field 23. forcing step 0 on players at threshold misses 15. forcing step 1 on players one year short misses 59. the actual assignment gives zero misses. the date sweep holds the june 18 cohort fixed. june 30 misses five even though later snapshots retain the same target bytes. this identifies a compatible age window, not the exact job date. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Reconstructing the natural target from a save</h3><p>Map field 16 and all 44 target skill slots and validate the one-year look-ahead against the opening roster.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawveterans-131.html" class="card" data-topic="Development" data-find="development isolated tests decline requests versus recalculated overall carry the decline request into skill distribution and compare 4,368 calculated outcomes with their requested overall losses.  decline requests versus recalculated overall 
+ build 01.003.001. guest addresses.  examples . 
+ use the  initialization test  with each saved vector and style. start once at threshold and once at threshold minus one. in each pair use state 18 and six more initial states per player, indexed by roster order within the sample. these are controlled inputs, with no probability weighting. 
+ at 0x397f462 read the request. values above current skip distribution. at 0x397f48c capture the destination rating and retain the shared random state. start 0x38c06e0 on the saved vector with both limits 99 and key −1. use the  same mask, bounds and scoring substitutions  as the prospect tests. count losses on slots 1–25 or 1–19 separately from slot 0. index 0 in the hit summaries is the count of declining trials. 
+  
+ 
+ 
+ start 
+ no loss 
+ −1 
+ −2 
+ −3 
+ −4 or more 
+ 
+ 
+ 
+ 
+ at threshold 
+ 1,939 
+ 196 
+ 42 
+ 7 
+ 0 
+ 
+ 
+ threshold minus one 
+ 572 
+ 1,202 
+ 356 
+ 29 
+ 13 
+ 
+ 
+  
+ all lower requests matched the recalculated loss. one-point losses at threshold cost 1–26 total points and the other group cost 1–33. both included changes to as many as 17 skills. in the second group the largest overall loss was eight.  output  includes per-slot counts for each position family. the isolated loop does not apply daily changes or other season adjustments. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Decline requests versus recalculated overall</h3><p>Carry the decline request into skill distribution and compare 4,368 calculated outcomes with their requested overall losses.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtiming-130.html" class="card" data-topic="Development" data-find="development isolated tests when the decline profile gets replaced follow the zero-step initializer, both replacement calls and the copy of the five profile bytes back to player data.  when the decline profile gets replaced 
+ build 01.003.001. guest addresses.  worked cases . 
+ the age is incremented before the test 
+ 0x3979d8e reads birthday age and 0x3979d9f stores the sign-extended byte at evaluation +0x68. the profile at player +0x2a8 goes to evaluation +8 at 0x397a1cf. 0x397ace0 points growth +0x58 there and copies age to growth +8. at 0x397aec0 the working age at +4 starts at this age. stage at +0x20 starts at 1 with step +0xc zero, except when age is at most 26 and the adjusted profile score exceeds the rating. then stage is 0 and step is age minus 18. 
+ 0x397af07 calls the evaluator with advance zero. 0x397ef1e subsequently passes one per iteration. both update age before testing the stage. an advancing stage 0 with step above 8 switches to stage 1 at 0x397f2a0. stage 1 calls 0x3b4ab30, which fills a zero signed profile byte +4 from age 27. a completed profile at or past a nonzero threshold enters stage 2. 
+  
+ 
+ 
+ entry condition 
+ reset site 
+ next calculation 
+ 
+ 
+ 
+ 
+ positive advance reaches threshold 
+ 0x397f43d 
+ step 0 
+ 
+ 
+ initialized exactly at threshold 
+ neither 
+ no request at initialization, then step 1 with original profile 
+ 
+ 
+ initialized 1–4 years late 
+ 0x397f3d6 
+ no request at initialization, then next step 
+ 
+ 
+ initialized at least 5 years late 
+ 0x397f3d6 
+ terminal check even on zero advance 
+ 
+ 
+  
+ stage 2 step is age minus threshold at entry. at step 5 or above 0x397f40a switches to stage 3. below 5, 0x397f426 requires a positive advance. only step zero gets the second reset site. at 0x397f46b a higher request skips distribution. see  replacement draws . 
+ copy and test limits 
+ in the ordinary annual branch 0x3a1c2ce gets evaluation +8 and copies 12 bytes to frame −0x2d8, which is +0x2a8 within the player at frame −0x580. 0x3a1be65 calls the record writer. this is a static trace of the copy. the  isolated test  runs initialization and the advance with rating callbacks supplied, skill distribution intercepted and state 18 restarted per player. the 26-year-old group split into 163 initial stage 0 and 52 stage 1. the age 32 example starts at profile 1/2/2/0/32. the exact-age june test returned 35 lower, 149 equal and 128 higher requests. no specific live save creation date is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>When the decline profile gets replaced</h3><p>Follow the zero-step initializer, both replacement calls and the copy of the five profile bytes back to player data.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdecline-129.html" class="card" data-topic="Development" data-find="development data checks testing a common reference for stored decline ages sweep all 365 age references against field 21, separating which values fit from the eligibility to assign a new threshold.  testing a common reference for stored decline ages 
  build 01.003.001. guest addresses.  counts . read field 21 at  attribute block  +0x15. the save writer at 0x3b4d103 or 0x3b4dbc1 copies player +0x2ac. all opening values were stable across the paired rosters. exclude 3,239 zeros from the value test. 
  two constraints 
  the  threshold calculation  at 0x3b4ab30 preserves a nonzero value. for an eligible blank entry it uses max(age, draw). for each calendar day and each nonzero record, calculate birthday-adjusted age a. 
