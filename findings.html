@@ -17,9 +17,180 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">71 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawcall-073.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from a selected pair to a penalty call the ordinary call gate reads index 15 after the fight branch. trace penaltylevel, discipline and separate fighting fields.  from a selected pair to a penalty call 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">74 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawunassigned-076.html" class="card" data-topic="Development" data-find="development isolated tests alternate prospect growth and organization rights resolve the two fields in the alternate annual growth path and carry a draft write through the evaluation copy into the score request.  alternate prospect growth and organization rights 
+ build 01.003.001, guest addresses.  example . p denotes the franchise player and r is the evaluation. this resolves the open inputs in  annual targets . 
+  
+ 
+ 
+ player value 
+ write or read 
+ evaluation field 
+ 
+ 
+ 
+ 
+ signed byte p + 0x155, contractstatus 
+ setter 0x4318590 with base p + 8. copy at 0x3979ee5 
+ r + 0x1b8, signed dword 
+ 
+ 
+ signed byte p + 0x1b7, proteam 
+ setter 0x43197e0 with base p + 8. copy at 0x3979ce1 
+ r + 0x1b0, signed dword 
+ 
+ 
+ unsigned bytes +0x13b, +0x13a, +0x13d 
+ copy at 0x3979d4d–76 
+ r + 0x21c, +0x220, +0x224. zero-based month and day, full year after adding 1900 
+ 
+ 
+  
+ the setters are registered at 0x430e005 and 0x4316e19. the  draft writer  sets p + 0x1b7 to the team and, with its final flag set, writes 0x0100 at +0x154. that is length zero and status one. calls at 0x3a2e97a and 0x3a2f6c4 supply one. the flag is zero at 0x3a2ea4b. do not infer a unique player category from status 1. 
+ branch within stage zero 
+ after advancing one year, the counter must be 0–8 and the protected player comparison at 0x397f117 must not take the bypass. the regular player constructor clears r + 0x306 at 0x3979b16. a different constructor at 0x397a625 sets it. the byte&#x27;s full meaning is unresolved. 
+ at 0x397f12a–18e require byte r + 0x306 clear, contractstatus 1 and proteam −1. let b be full birth year and y be league +0x18. compute d = b + 18 through september 15 and b + 19 otherwise. only d = y − 2 or d = y − 1 takes the alternate path. this matches 0x397f8d0. the check does not read the draft year, current team assignment or contract length directly. 
+ 0x38be830 adds progression 8530 table 6 column 28 interpolated on column 27 to the starting score. knots are 36, 60, 70, 80, 90, 99 and outputs are 6, 3, 2, 1, 1, 0. the following ranges were observed with profile score 89. 
+  
+ 
+ 
+ input 
+ added 
+ 
+ 
+ 
+ 
+ 36–42 
+ 6 
+ 
+ 
+ 43–48 
+ 5 
+ 
+ 
+ 49–54 
+ 4 
+ 
+ 
+ 55–65 
+ 3 
+ 
+ 
+ 66–75 
+ 2 
+ 
+ 
+ 76–88 
+ 1 
+ 
+ 
+  
+ the other path reaches 0x38be870. both continue at 0x397f2d5, before distribution. in the controlled example group 1, within-range index 2, selector 0 and adjustment 0 give 89. with subsequent draws fixed at 50, the 28 first rolls requesting 87 kept the adjustment at zero. the three requesting 72 left −3. the alternate request of 72 kept zero without those draws. 
+  checks  cover 1,152 team, status, date and flag combinations. the fixture varied age separately to isolate the date rule. it used actual setter and evaluation copy instructions, two team assignments through a supplied successful draft lookup, a no-team control, and the clear-team write at 0x3ad3052. the last write reactivated the alternate calculation with status held fixed. its execution in a specific roster transaction remains open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Alternate prospect growth and organization rights</h3><p>Resolve the two fields in the alternate annual growth path and carry a draft write through the evaluation copy into the score request.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrelease-075.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goal-triggered release in the penalty queue the shared goal routine gates each team separately and checks a single queue entry. follow the double minor restart.  goal-triggered release in the penalty queue 
+ build 01.003.001. guest addresses.  worked examples . s denotes the simulation and r = s + 0xc8 + 0x35f8 × side. timer fields and clock seconds are signed dwords unless marked. see the  queue layout . 
+ rule and path selection 
+ 0x52e7cce–cf3 assigns the field named jailbreak to 0xc70. 0x380317b–18d supplies it to slot 4 of 0x38e9950. the setter at 0x38e9967 collapses inputs 1, 2 and 3 to one, and 0 and 4 to zero. this slot is u + 0x48 or s + 0x7038. the downstream check accepts stored values 1–3. the tests used the setter. 
+ 0x38128ce clears edx for the ordinary scoring call at 0x38128d5. the extra attempt from 0x380f8a9 uses a different route. on success 0x3815c35 sets edx to one for the call at 0x3815c3a. both enter 0x3815ef0. this is a flag on the scoring path, separate from the rule setting. 
+ two independent checks 
+  
+ 
+ 
+ team 
+ source 
+ test before release 
+ call 
+ 
+ 
+ 
+ 
+ scoring 
+ s + 0x6eb8 
+ rule passes, queue nonempty and first entry byte +14 equals one 
+ 0x3815fd2, reason 1 
+ 
+ 
+ defending 
+ s + 0x6ebc 
+ same rule, queue nonempty, byte +14 nonzero and scoring flag zero 
+ 0x38160a9, reason 0 
+ 
+ 
+  
+ byte +14 is r + 0x1f6 in the first entry. a two-minute timer sets it, both halves of a double minor set it, and a five or ten leaves it clear. neither side scans beyond an ineligible first entry here. 
+ at 0x3823eb0 remove the first entry and shift the rest. the player&#x27;s unavailable count at +0x1b4 drops unless the player flag at +0x1bc is set. with the tested minor flags and a qualifying goal, a remaining same-player segment can be rescheduled. the loop at 0x3824027 excludes 300-second segments. the restart clears byte +12, sets start to goal time and end to goal time + 120 and can reorder the queue. expiration by clock uses a separate reason 2, outside this goal test. 
+  checks  ran 1,500 combinations of penalties on both teams, raw rule inputs 0–4, both scoring sides, both path flags and three early goal times. separate cases covered a second goal and two same-side overlapping penalties. these were direct executions of the setting, scheduling, score update and release routines with synthetic records. the five opening saves have not established the effective match rule. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Goal-triggered release in the penalty queue</h3><p>The shared goal routine gates each team separately and checks a single queue entry. Follow the double minor restart.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawminutes-074.html" class="card" data-topic="Scoring" data-find="scoring isolated tests penalty type, minutes and the timer list reproduce the nested type and duration draws, two time overrides and the sorted penalty queue.  penalty type, minutes and the timer list 
+ build 01.003.001. guest addresses.  examples . s is the simulation, u = s + 0x6ff0, r = s + 0xc8 + 0x35f8 × side, p the match player. columns are zero-based in simengine 418 table 22. 
+ three draws 
+ at 0x380f4e1 the ordinary branch calls 0x38ed750. three draws in 0–99 select a group, a type within the group and a duration. for each draw subtract weights in order until the remainder is negative. 
+  
+ 
+ 
+ column 0 weight 
+ type column 
+ add to local type 
+ duration column 
+ 
+ 
+ 
+ 
+ 65 
+ 1 
+ 0 
+ 2 + local type 
+ 
+ 
+ 30 
+ 10 
+ 8 
+ 11 + local type 
+ 
+ 
+ 5 
+ 22 
+ 19 
+ 23 + local type 
+ 
+ 
+  
+ 0x38ed530 selects a duration index from the last column above. at 0x38e98fe–21 the four dwords at 0xdeed670 populate u + 0x20 with 2, 4, 5 and 15 minutes. none of the stock distributions tested gives the last entry any weight. global type 21 overrides the duration to 10 at 0x38ed82d. for each reachable combination multiply its three weights and sum by final duration. the masses out of 1,000,000 are 944720, 39000, 15780 and 500 for 2, 4, 5 and 10. 
+ categories 4 and 12 from the  earlier draw  can also set a separate flag using columns 27–29. column 30 clears it on 95 of 100 draws for a receiving player with +0x14 equal to 3 or 4, zero of 100 otherwise. the first group&#x27;s local type 0 retained it on 50 versus 1,000 out of 10,000 paired draws. a later code 17 branch can clear it. at 0x380f895 the surviving flag can invoke 0x3815b10. 
+ caller changes 
+ 0x380f4e6–548 first reduces a four-minute result to two if r14b is zero, preserving type. otherwise a duration of at least four becomes two with type 0 when s + 0x6f98 is 1 at clock 3301 or later, or 4 at clock 3540 or later. see  tiebreaker translation . a separate flag can also change the duration at 0x380f6c6. no stock duration drew index 3 to set that flag here. 
+ queue at 0x3823ce0 
+ 0x38164f0 increments p + 0x1b4 by two for a double minor, one otherwise. each entry at r + 0x1e8 + 16 × index has three signed dwords (player index, start second, end second) followed by four bytes. count is at r + 0x248. insert before the first strictly later end time. 
+  
+ 
+ 
+ input 
+ four bytes 
+ 
+ 
+ 
+ 
+ 2 minutes 
+ 0, 1, 1, 1 
+ 
+ 
+ 4 minutes 
+ 0, 1, 1, 1 then 1, 1, 1, 1 
+ 
+ 
+ 5 minutes, ordinary 
+ 0, 1, 0, 0 
+ 
+ 
+ 5 minutes, fight type 22 
+ 0, 0, 0, 0 
+ 
+ 
+ 10 minutes 
+ 0, 0, 0, 0 
+ 
+ 
+  
+ the second byte causes an event 0x4e at the start time. the original event 0x1a stores the type and minutes as separate words at +2 and +4. 
+  checks  tested 204 boundaries of positive-weight combinations, 60,000 extra flag cases, 120 caller cases, five queue patterns and an overlapping pair. the fixture used supplied rolls. the duration distribution is exact for the tested picker given uniform independent inputs. the clock fixture ended before injury and scheduling. separate tests ran the event and queue writers. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Penalty type, minutes and the timer list</h3><p>Reproduce the nested type and duration draws, two time overrides and the sorted penalty queue.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcall-073.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from a selected pair to a penalty call the ordinary call gate reads index 15 after the fight branch. trace penaltylevel, discipline and separate fighting fields.  from a selected pair to a penalty call 
  build 01.003.001. guest addresses, zero-based columns.  examples . s is the simulation, u = s + 0x6ff0 and p is the selected skater record. ratings are signed bytes and scores are signed dwords. 
  resolving the indexed read 
  the  selection test  ended with two players. later, in the ordinary branch at 0x380f2f3, esi = 15 goes to 0x3816120. the reads are indexed. p + 0x1c4 + 8 × 15 is p + 0x23c, exactly where the discipline result went. p + 0x1c0 + 8 × 15 is its scale p + 0x238. a search for literal displacements alone misses this link. 
@@ -3479,7 +3650,7 @@ difference = clamp(change − reference, −5, 5)
  when the difference is negative, the code draws once per point against table 6 column 26, starting at index 4 and moving down. the successive thresholds are  95, 85, 75, 15, 5 . a draw strictly below its threshold subtracts one from profile +3. the positive path starts at index 6 with 94, 85, 75, 15, 5 and adds one per success. positive differences are not expected for a positive gap with these rate curves. the adjusted byte is bounded to −16 through +15 after the loop. the zero-difference path skips the loop. 
  for a 19-year-old at 70, group 1, position 2, selector 0 and initial adjustment zero, the profile score starts at 89. with each follow-up draw fixed at 50, first draws 0, 50 and 99 requested  72, 85 and 87 . the stored adjustments became  −3, −2 and 0 . this isolates the feedback inside the profile. it does not establish how long that profile remains in use or that the requests turn into completed overall changes. 
  a second branch 
- with evaluation +0x306 clear, +0x1b8 equal to 1 and +0x1b0 equal to −1, the code checks the birth date. it adds 18 to the birth year through september 15, or 19 from september 16 onward. if that year minus league +0x18 equals −2 or −1, 0x38be830 uses column 27 for the input score and 28 for the gain. a 70 input asks for 72 and 80 asks for 81. the two evaluation fields come from player +0x155 and +0x1b7. their labels still need confirmation. 
+ with evaluation +0x306 clear, +0x1b8 equal to 1 and +0x1b0 equal to −1, the code checks the birth date. it adds 18 to the birth year through september 15, or 19 from september 16 onward. if that year minus league +0x18 equals −2 or −1, 0x38be830 uses column 27 for the input score and 28 for the gain. a 70 input asks for 72 and 80 asks for 81. the  field and draft checks  identify player +0x155 as contract status and +0x1b7 as pro team. status 1 by itself does not select this branch. 
  test scope 
  13,500 combinations checked the request, follow-up draw thresholds and profile adjustment. inputs used controlled draws, the original weight interpolator and no player-specific random stream. checked 64 alternate scores, 128 initializations, 14 one-step branches and 120 synthetic birth-date cases. each case starts fresh. the fixtures end before attribute distribution. the experiments do not assume an uninterrupted career or a specific annual update date. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual targets for young players</h3><p>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreset-015.html" class="card" data-topic="Development" data-find="development isolated tests what the game changes when decline starts separate the effects of current score and previous profile when a player enters the decline calculation.  what the game changes when decline starts 
  at the  age threshold , two equally rated players can receive different decline targets. one draw depends on the rating going in. two others depend on the  old group , even though that group is about to be overwritten. 
