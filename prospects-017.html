@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Why two prospects with the same rating can develop differently · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Why two prospects with the same rating can develop differently</h1>
+<p>For the youngest players, the game checks position and how far the current rating is below an internal development score. A 16-year-old forward can receive a much larger growth request than a defenseman with the same gap.</p>
+<h2>Three 16-year-olds starting at 60</h2>
+<p>Hold the starting rating at 60 and the internal score at 90. Give each player a one-year advance through the same early development calculation.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Increase requested</th>
+<th>Rating requested</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward</td>
+<td>+15</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Defenseman</td>
+<td>+4</td>
+<td>64</td>
+</tr>
+<tr>
+<td>Goalie</td>
+<td>+7</td>
+<td>67</td>
+</tr>
+</tbody>
+</table></div>
+<p>The game still needs to <a href="rawdistribution-007.html">spread the change across attributes</a>. These numbers describe what the calculation asks for. They cannot predict an exact final overall.</p>
+<p>For the 15-year-old goalie there is an unusual exception. A gap of 20 requests six points. A larger gap of 25 requests only five. The <a href="rawjunior-017.html">position tables and age checks</a> confirm this reversal.</p>
+<h2>What changes at 17</h2>
+<p>The ordinary one-year advance from 17 to 18 switches to a different calculation. Its first input is zero, which produced no gain in the tested example. The next two advances can make much larger requests. Other development paths can still change ratings.</p>
+<p>For a separate example, take a 19-year-old at 70 with an internal score of 89 and the fastest growth setting. Keep everything fixed except the first random draw. The game asked for 72, 85 or 87 in three tests. The weaker results also reduced the profile score by three or two points in those tests. The strongest result left it unchanged.</p>
+<p>Starting at age 20, the upper limit on the ordinary annual increase falls to five in this build. It drops to four at 23, three at 24 and one at 25. These limits apply to this annual request. <a href="development-002.html">Statistical adjustments</a>, <a href="usage-010.html">playing time</a> and <a href="aging-014.html">the birthday check</a> are separate.</p>
+<h2>What to compare</h2>
+<p>Record the player's exact age at the time of the calculation, position, current rating, profile score, growth setting and existing adjustment. Comparing only potential labels and end-of-season overall misses several decisions the game makes. See <a href="rawprofile-013.html">profile generation</a> and <a href="rawearly-016.html">the annual formula and alternate path</a> for the underlying fields.</p>
+<p>These are isolated calculations on build 01.003.001. The annual examples use separate starting states and are not consecutive seasons of a tracked player.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

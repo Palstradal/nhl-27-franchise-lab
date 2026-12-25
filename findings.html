@@ -17,9 +17,1102 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">10 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">18 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Scoring</button></div>
-<div id="reports"><a href="rawice-011.html" class="card" data-topic="Development" data-find="development isolated tests which minutes count toward development? trace four time-on-ice counters from result codes to average ice time and compare them with daily growth.  which minutes count toward development? 
+<div id="reports"><a href="rawrealized-019.html" class="card" data-topic="Development" data-find="development isolated tests does the requested overall survive attribute distribution? compare 120 target requests with recalculated ratings, then force a failed distribution to test the retry limit.  does the requested overall survive attribute distribution? 
+ all 120 ordinary controlled trials reached the requested score. the number of points added across individual attributes varied substantially. a forced failure showed that the game can stop short when it cannot find eligible attributes. 
+ results 
+ build 01.003.001. ten supplied draw sequences per style and target. the first three requests come from the  age-16 comparison . the 70 to 87 request is an  annual example . these tests feed the requests into the distribution loop separately. 
+  
+ 
+ 
+ style indices 
+ start 
+ request 
+ final 
+ total attribute points moved 
+ 
+ 
+ 
+ 
+ forwards 0, 1, 2 
+ 60 
+ 75 
+ 75 
+ 164–249 
+ 
+ 
+ defense 6, 7 
+ 60 
+ 64 
+ 64 
+ 28–73 
+ 
+ 
+ goalies 10, 11 
+ 60 
+ 67 
+ 67 
+ 67–74 
+ 
+ 
+ forwards 0, 1, 2 
+ 70 
+ 87 
+ 87 
+ 186–271 
+ 
+ 
+ defense 6 
+ 90 
+ 88 
+ 88 
+ 6–31 
+ 
+ 
+ goalie 10 
+ 90 
+ 88 
+ 88 
+ 8–14 
+ 
+ 
+  
+ the starting vectors had uniform values of 72, 78 or 90, giving the listed starting scores for these styles. each total counts unit changes to attributes, including  linked movements . in one forward style alone, moving from 60 to 75 took between 173 and 249 points. do not infer the size of an overall move from a count of attribute changes alone. 
+ stopping condition 
+ at 0x38c0c9f the loop recalculates the rating. the comparison at 0x38c0cb0–0x38c0cce stops on reaching or crossing the requested score in the original direction. the rejected-pick path at 0x38c0e30 exits if the retry counter is already above 999. it otherwise increments the counter and checks again. the count of rejections is separate from the count of successful changes. 
+ for a deliberate stress test, set the per-slot limit to three and keep picking the same weighted interval with draw 1. for a 60 to 75 request, style 0 stopped at 61 and styles 6 and 10 stopped at 60. each reached a retry counter of 1,000 after three recalculations. that test changes both the selection sequence and a limit. the normal trials used limits of 99 and the original weights. none of them needed the retry exit. 
+ scope 
+ the fixture entered the loop at 0x38c0bca using the previously checked eligibility masks, supplied deterministic draws and used a model of  the weighted rating  for the callback. it checked every initial and final vector with the original rating instructions. it stopped at 0x38c0905 before cleanup and verified the vectors were already within bounds. these are isolated requests. season changes, lineup effects and subsequent adjustments can change the eventual displayed overall. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Does the requested overall survive attribute distribution?</h3><p>Compare 120 target requests with recalculated ratings, then force a failed distribution to test the retry limit.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawretention-018.html" class="card" data-topic="Development" data-find="development isolated tests a successful profile change can leave the score unchanged see when a performance roll changes a development profile, when its score stays flat and which bytes go back to the player.  a successful profile change can leave the score unchanged 
+ at a statistical change of +3, 20 of 100 controlled draws passed the under-27 test. starting from group 1, position 1, every passing draw changed the profile to group 1, position 0.  both compute to 91.  in the opposite direction, a change of −3 and starting profile (1, 0) gave 24 changes to (1, 1), also leaving 91 unchanged. 
+ the two states can behave differently later. for example, with a first draw of 12 in the  annual request , position 0 gives a mixing weight of 100 while position 1 gives 50. 
+ input to the second roll 
+ build 01.003.001. at 0x397ed55–0x397ed60 the statistical target minus the starting score is saved  before  the distribution attempt at 0x397eda8. 0x397edb1 returns that difference. 0x397ebcd and 0x397ec73 preserve it for the caller at 0x3a1abd1. a zero result skips the follow-up. 
+ the game stores actual per-attribute differences and sets the flag at player +0x22b. it checks age at 0x3a1ac56. below 27, 0x38c17e0 converts the requested difference using progression table 10 columns 95 and 96. the subsequent roll uses that difference even when individual attribute changes do not translate to the same overall movement. 
+  
+ 
+ 
+ requested difference 
+ −5 or less 
+ −4 
+ −3 
+ −2 
+ −1 
+ +1 
+ +2 
+ +3 
+ +4 
+ +5 
+ +6 
+ +7 
+ +8 
+ +9 
+ +10 or more 
+ 
+ 
+ 
+ 
+ passing draws out of 100 
+ 25 
+ 24 
+ 24 
+ 16 
+ 8 
+ 5 
+ 13 
+ 20 
+ 22 
+ 24 
+ 26 
+ 27 
+ 29 
+ 32 
+ 35 
+ 
+ 
+  
+ 0x38c16b0 compares strictly against the magnitude of the signed threshold. the table includes artificial boundary inputs. it does not prove all those inputs occur in a season. 
+ which bytes move 
+ for valid profile groups 0–9 and positions 0–5, the  two fields  act like a single index = 6 × group + position. on a successful draw, add the corresponding movement from progression table 9 then bound the result to 0–59 and split it into group and position again. 
+  
+ 
+ 
+ direction 
+ column 
+ movements in position order 
+ 
+ 
+ 
+ 
+ positive performance change 
+ 71 
+ −4, −1, −1, −1, −1, −1 
+ 
+ 
+ negative performance change 
+ 72 
+ +1, +1, +1, +1, +1, +3 
+ 
+ 
+  
+ for example (1, 0) can improve to (0, 2), shifting the computed score from 91 to 93. at the upper endpoint (0, 0), improvement returns false. the selector, signed adjustment and threshold age do not change in this helper. 
+ at 0x3a1ac94, the game compares the new score with the secondary value in the target and the current overall. if the new score exceeds  either  one, the game writes it at player +0x227 for skaters or +0x21e for goalies. the comparison controls this additional copy. a successful group or position change has already occurred. for example, when the current overall is 60 and the previous target copy is 99, a new score of 83 replaces 99. 
+ which changes return to the player 
+ at 0x397a1cf the game copies 12 bytes from player +0x2a8 into evaluation +8. annual preparation returns the evaluation profile to the same player field in two branches, at 0x3a1c0b2 and 0x3a1c2e4 with the trailing four bytes at 0x3a1c0b8 and 0x3a1c2ea. the signed adjustment from annual growth therefore has a route back to the record. 
+ the target array at player +0x20a takes a separate route through 0x397c9d0. it copies the evaluation attributes at +0x2e for 26 or 20 bytes, then copies the low byte of evaluation +0xfc to target slot 29 or 20 respectively. that secondary value is a separate field from the profile itself. 
+  
+ 
+ 
+ meaning 
+ player 
+ save-side record in memory 
+ 
+ 
+ 
+ 
+ stored threshold age 
+ +0x2ac 
+ +0x15 
+ 
+ 
+ position in rating range 
+ +0x2a9 
+ +0x16 
+ 
+ 
+ signed adjustment 
+ +0x2ab 
+ +0x17 
+ 
+ 
+ curve selector 
+ +0x2aa 
+ +0x18 
+ 
+ 
+ rating group 
+ +0x2a8 
+ +0x19 
+ 
+ 
+  
+ the write section at 0x3b4d103 preserved an adjustment of −2 as byte 254. these are offsets within the objects tested. a game save on disk can use a different layout. 
+ verification 
+ 4,080 strict-boundary checks and ten complete 100-draw tests. checked 64 age and secondary-value cases and four skater or goalie copy cases across both branches. fixtures exercised separate code sections using synthetic data. no save was opened, edited or reloaded. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>A successful profile change can leave the score unchanged</h3><p>See when a performance roll changes a development profile, when its score stays flat and which bytes go back to the player.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawjunior-017.html" class="card" data-topic="Development" data-find="development isolated tests how position changes the growth request before 18 trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.  how position changes the growth request before 18 
+  build 01.003.001.  for a qualifying 16-year-old with a rating of 60 and a profile score of 90, the early routine requests a move to  75 for a forward, 64 for a defenseman and 67 for a goalie . this is the request sent to  attribute distribution . a player may finish with a different rating. 
+ why the age-17 rows need care 
+ the  age advance  begins with a counter of age minus 18 when the profile score exceeds the starting score and the initial age is at most 26. at 0x397f0a2 the routine keeps the starting age in ecx, then advances both age and counter. at 0x397f0ed a still-negative counter takes the young-player path. 
+ 
+ starting at 15 gives −2 after a one-year advance. the helper receives 15. 
+ starting at 16 gives −1. the helper receives 16. 
+ starting at 17 gives zero. the normal path selects input zero and  skips  the young-player function. 
+ 
+ at 0x3d01ce0 the helper itself accepts ages 15, 16 and 17. the table therefore contains three age-17 curves. testing that function alone would overstate their reachability in this caller. inputs below 15 give zero here. 
+ inputs and score increases 
+ at 0x3979b38–0x3979bb8 the player position at +0x1b4 becomes category 0 for positions 0–2, 1 for position 3 or 2 for position 4. the category goes to evaluation +0x2cc. the caller at 0x397f1ca packs category, starting age, current score and growth state +0x60. it bounds these to 0–2, 12–17, 0–99 and 0–99. 
+ legacybrkfeatureskernel, directory key 4651, table 78. column 0 is the score gap. the value column is 1 + 3 × category + age − 15. a nonpositive gap returns zero. positive gaps use the original integer interpolation at 0x38c3220 with the endpoint option enabled. the increase is clamped to 0–25. above 40 the last value is retained. 
+  
+ 
+ 
+ group and starting age 
+ column 
+ gap 10 
+ 15 
+ 20 
+ 25 
+ 30 
+ 35 
+ 40+ 
+ 
+ 
+ 
+ 
+ forward 15 
+ 1 
+ 2 
+ 3 
+ 6 
+ 10 
+ 15 
+ 23 
+ 25 
+ 
+ 
+ forward 16 
+ 2 
+ 2 
+ 3 
+ 6 
+ 10 
+ 15 
+ 23 
+ 25 
+ 
+ 
+ forward 17, helper only 
+ 3 
+ 2 
+ 3 
+ 6 
+ 8 
+ 9 
+ 11 
+ 12 
+ 
+ 
+ defense 15 
+ 4 
+ 1 
+ 2 
+ 2 
+ 3 
+ 3 
+ 4 
+ 4 
+ 
+ 
+ defense 16 
+ 5 
+ 1 
+ 2 
+ 3 
+ 3 
+ 4 
+ 4 
+ 5 
+ 
+ 
+ defense 17, helper only 
+ 6 
+ 1 
+ 2 
+ 3 
+ 3 
+ 4 
+ 5 
+ 6 
+ 
+ 
+ goalie 15 
+ 7 
+ 2 
+ 3 
+ 6 
+ 5 
+ 7 
+ 11 
+ 12 
+ 
+ 
+ goalie 16 
+ 8 
+ 2 
+ 2 
+ 3 
+ 5 
+ 7 
+ 11 
+ 12 
+ 
+ 
+ goalie 17, helper only 
+ 9 
+ 2 
+ 3 
+ 6 
+ 8 
+ 9 
+ 11 
+ 12 
+ 
+ 
+  
+ the age-15 goalie curve goes  down  from 6 at gap 20 to 5 at gap 25. preserve that reversal when reproducing the lookup. the next point at 30 rises to 7. 
+ at 0x397f213–0x397f245 a zero increase skips distribution. otherwise the caller adds the increase to the current score and passes both scores to 0x38c06e0. points, team results and time on ice do not occur as direct inputs to this lookup. they may matter in other parts of development. 
+ verification 
+ 55 position and style checks, 1,890 direct inputs, and 425 executions through the age advance up to the skip or the distribution call. the reference uses original interpolation with the input capped at 40. the first reference failed at gap 41 because it omitted endpoint handling. the production call keeps the last value. no full season, prospect class or final attribute distribution is represented by these figures. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How position changes the growth request before 18</h3><p>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawearly-016.html" class="card" data-topic="Development" data-find="development isolated tests annual targets for young players trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.  annual targets for young players 
+ the annual calculation can change two things at once. it asks for a rating increase and can adjust the player&#x27;s profile score for future calculations. the adjustment draws happen after the requested increase has already been computed. this is a separate calculation from  daily growth . 
+ starting age and the annual step 
+ on build 01.003.001, 0x3a1c067 asks for one advance. 0x3979d8e reads the age through 0x3ae3500 and 0x3995da0. the birthday-adjusted age goes to evaluation +0x68 and from there to growth state +8 and +4. the profile is at evaluation +8, referenced by growth state +0x58. 
+ at 0x397aec0–0x397af07, the initial stage defaults to 1. it becomes 0 when age is at most 26 and the adjusted  profile score  exceeds the input score. stage 0 starts with counter = age − 18. the initial call uses zero advancement. the loop at 0x397ef09 passes one to 0x397ef80, which increments age and counter  before  selecting the calculation. 
+  
+ 
+ 
+ starting age 
+ advanced age 
+ counter 
+ normal branch 
+ 
+ 
+ 
+ 
+ 15–16 
+ 16–17 
+ −2, −1 
+ separate young player calculation 
+ 
+ 
+ 17 
+ 18 
+ 0 
+ input 0 
+ 
+ 
+ 18 
+ 19 
+ 1 
+ input 12 
+ 
+ 
+ 19 
+ 20 
+ 2 
+ input 25 
+ 
+ 
+ 20–22 
+ 21–23 
+ 3–5 
+ inputs 37, 50, 62 
+ 
+ 
+ 23–25 
+ 24–26 
+ 6–8 
+ inputs 75, 87, 100 
+ 
+ 
+ 26 
+ 27 
+ 9 
+ switch to stage 1 
+ 
+ 
+  
+ this describes the one-step branch with the initial score check passed. a separate identity comparison can bypass the request. the final 25-to-26 advance and the  daily eligibility change on the 26th birthday  operate at different points. 
+ the normal request 
+ 0x397f2af computes floor(125 × counter / 10). 0x38be870 uses progression table 6. there are three independent inputs here. the selector controls a rate curve. the position within the rating range controls how the random draw is transformed. the group and position together give the base profile score. 
+  
+ 
+ 
+ input 
+ 0 
+ 12 
+ 25 
+ 37 
+ 50 
+ 62 
+ 75 
+ 87 
+ 100 
+ 
+ 
+ 
+ 
+ rate 0 
+ 0 
+ 60 
+ 92 
+ 94 
+ 96 
+ 97 
+ 98 
+ 99 
+ 100 
+ 
+ 
+ rate 1 
+ 0 
+ 60 
+ 75 
+ 83 
+ 92 
+ 97 
+ 98 
+ 99 
+ 100 
+ 
+ 
+ rate 2 
+ 0 
+ 35 
+ 40 
+ 55 
+ 75 
+ 92 
+ 98 
+ 99 
+ 100 
+ 
+ 
+ rate 3 
+ 0 
+ 30 
+ 40 
+ 50 
+ 70 
+ 85 
+ 95 
+ 97 
+ 100 
+ 
+ 
+ rate 4 
+ 0 
+ 20 
+ 30 
+ 40 
+ 60 
+ 80 
+ 90 
+ 95 
+ 100 
+ 
+ 
+ first cap 
+ 24 
+ 23 
+ 22 
+ 5 
+ 5 
+ 5 
+ 4 
+ 3 
+ 1 
+ 
+ 
+ second rate 
+ 0 
+ 11 
+ 12 
+ 13 
+ 14 
+ 15 
+ 16 
+ 17 
+ 18 
+ 
+ 
+ second cap 
+ 10 
+ 9 
+ 8 
+ 4 
+ 4 
+ 3 
+ 2 
+ 2 
+ 1 
+ 
+ 
+  
+ these are evaluated values. columns 2–6 and 7 interpolate on column 1, which has a point at  99  instead of 87. columns 9–13 and 14 use column 8, which includes 87. the five second-rate columns currently match. 
+ draw 0–99 at 0x38be9a1 is transformed using column 16 and column 17 + position. table 6 uses unsigned bytes. its final ordinate is  155 . with position 2, draws 0, 50 and 99 returned weights 0, 85 and 151. treating that byte as signed would corrupt the upper end. 
+ for the installed curves, use the same weight for the rate and cap. a zero weight selects the lower value. a weight of at least 100 selects the higher. between them the return is low + floor((high − low + 1) × weight / 100). apply this separately to the two rate values and the two caps. 
+  gap = clamp(profile_score + signed_adjustment, 0, 99) − current
+change = min(mixed_cap, truncate(gap × mixed_rate / 100))
+reference = min(mixed_cap, truncate(gap × first_rate / 100))
+request = current + change
+difference = clamp(change − reference, −5, 5)
+  
+ the caller only distributes increases for a request above current. it uses 0x38c06e0, so  the achieved result  is a separate question. 
+ effect on the next profile score 
+ when the difference is negative, the code draws once per point against table 6 column 26, starting at index 4 and moving down. the successive thresholds are  95, 85, 75, 15, 5 . a draw strictly below its threshold subtracts one from profile +3. the positive path starts at index 6 with 94, 85, 75, 15, 5 and adds one per success. positive differences are not expected for a positive gap with these rate curves. the adjusted byte is bounded to −16 through +15 after the loop. the zero-difference path skips the loop. 
+ for a 19-year-old at 70, group 1, position 2, selector 0 and initial adjustment zero, the profile score starts at 89. with each follow-up draw fixed at 50, first draws 0, 50 and 99 requested  72, 85 and 87 . the stored adjustments became  −3, −2 and 0 . this isolates the feedback inside the profile. it does not establish how long that profile remains in use or that the requests turn into completed overall changes. 
+ a second branch 
+ with evaluation +0x306 clear, +0x1b8 equal to 1 and +0x1b0 equal to −1, the code checks the birth date. it adds 18 to the birth year through september 15, or 19 from september 16 onward. if that year minus league +0x18 equals −2 or −1, 0x38be830 uses column 27 for the input score and 28 for the gain. a 70 input asks for 72 and 80 asks for 81. the two evaluation fields come from player +0x155 and +0x1b7. their labels still need confirmation. 
+ test scope 
+ 13,500 combinations checked the request, follow-up draw thresholds and profile adjustment. inputs used controlled draws, the original weight interpolator and no player-specific random stream. checked 64 alternate scores, 128 initializations, 14 one-step branches and 120 synthetic birth-date cases. each case starts fresh. the fixtures end before attribute distribution. the experiments do not assume an uninterrupted career or a specific annual update date. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual targets for young players</h3><p>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreset-015.html" class="card" data-topic="Development" data-find="development isolated tests what the game changes when decline starts separate the effects of current score and previous profile when a player enters the decline calculation.  what the game changes when decline starts 
+ at the  age threshold , two equally rated players can receive different decline targets. one draw depends on the rating going in. two others depend on the  old group , even though that group is about to be overwritten. 
+ three draws 
+ for build 01.003.001, calls at 0x397f3d6 and 0x397f43d reach 0x38bfae0. the former handles entering the stage past the stored threshold. the latter handles step zero with positive advancement. treat them as alternative paths. the trace does not show a reroll on every later step. 
+ 
+  new rating group.  find the current score&#x27;s band in progression table 6 column 23. the draw at 0x38bfd08 uses table 3 columns 1–4. all four give 95 values out of 100 that add one to this band and five that add two. cap the result at group 9. a 90 input starts in band 1 and goes to group 2 or 3. 
+  new position in the range.  table 3 column 5 classifies 10 minus the previous group. columns 6–9 supply the weights at 0x38bfe98. 
+  new curve selector.  the draw at 0x38bff2c uses that same previous-group classification and columns 10–13. here the selector controls the fraction of the gap requested at each  decline step . 
+ 
+  
+ 
+ 
+ old group 
+ new position weights, 0–5 
+ new selector weights, 0–4 
+ 
+ 
+ 
+ 
+ 0 
+ 16, 16, 17, 17, 17, 17 
+ 0, 5, 90, 5, 0 
+ 
+ 
+ 1–3 
+ 16, 16, 17, 17, 17, 17 
+ 2, 10, 73, 10, 5 
+ 
+ 
+ 4–5 
+ 5, 5, 5, 25, 25, 35 
+ 3, 10, 72, 10, 5 
+ 
+ 
+ 6–9 
+ 100, 0, 0, 0, 0, 0 
+ 3, 10, 72, 10, 5 
+ 
+ 
+  
+ the call at 0x38bffb4 passes the three results to 0x3b43b00. it replaces bytes 0–2 of the profile, clears the signed adjustment at +3 and keeps the age at +4. the score uses the  group and position table . this path passes zero for the optional selector conversion. it has no goalie minimum in the tested writer. 
+ same rating and same draws 
+ with input 90 and controlled draw values 40, 50 and 50, the rating band becomes group 2 and the selector is 2. changing the original group changes the position within the new range. 
+  
+ 
+ 
+ old group 
+ new position 
+ new score 
+ step zero request 
+ 
+ 
+ 
+ 
+ 0 
+ 3 
+ 82 
+ 88 
+ 
+ 
+ 4 
+ 4 
+ 81 
+ 88 
+ 
+ 
+ 7 
+ 0 
+ 86 
+ 89 
+ 
+ 
+  
+ a lower band does not always give a lower target at the bottom of the scale. at score 50 and old group 7, the same draws give a new score of 56 and a step-zero request of 51. at 0x397f468–0x397f46b the caller skips the decline distribution when the request is above the current score. a positive return from this helper is insufficient evidence for a gain. 
+ tested 1,920 combinations of score, previous group and draw triples, then varied one draw at a time over 1,200 cases. each case started from a fresh profile with an adjustment of 7 and stored age 33. the tests checked the five resulting bytes, the group score and a separate call for step zero. no roster frequencies or realized season losses are inferred. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>What the game changes when decline starts</h3><p>Separate the effects of current score and previous profile when a player enters the decline calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawaging-014.html" class="card" data-topic="Development" data-find="development isolated tests daily eligibility and the stored decline age identify the signed threshold age, birthday check, stored profile requirement and five decline steps.  daily eligibility and the stored decline age 
+  build 01.003.001.  field 21, signed byte at player +0x2ac, is a threshold age. it sits immediately after the four  development profile fields . the copy at 0x3b4d103 writes it to record +0x15. the age comparison in the daily caller uses the player&#x27;s birthday. 
+ the exact daily check 
+ at 0x3a1b3c2, a false result from 0x3b4ae40 skips the daily calculation for that player. 0x3995da0 uses the player&#x27;s birth year at +0x13d plus 1900, month at +0x13b and day at +0x13a. both month and day are zero-based in this comparison. it subtracts one from the year difference before the birthday. 
+  complete = group != −1 and position_in_range != −1
+reached = complete and stored_age != 0 and age &gt;= stored_age
+different = current[0] != natural_target[0]
+eligible = performance[0] == 1 or (different and (age &lt; 26 or reached))
+  
+ the slot-zero bytes above are player +0x1c8, +0x20a and +0x22b. this explains how two players with identical overall gaps can receive different treatment. toggling just one individual attribute without changing slot zero does not satisfy the overall difference test. a performance flag of 2 also fails the equality test. the  five arrays  have different meanings for slot zero. 
+ assignment is separate 
+ at 0x3a1a64f the season path supplies the profile, age and current slot-zero value to 0x3b4ab30. another caller is at 0x397f39a. a nonzero stored age returns unchanged. with zero and age below 27 the stored value stays zero. otherwise the routine saves the larger of the player&#x27;s age and a draw from 0x38bf850. a second implementation at 0x3b4fe18 has the same age and existing-value checks. 
+ the draw first finds the input rating band in progression table 6 column 23. table 3 column 0 groups 10 minus the band index. column 14 supplies the base age 30. draws 0–99 select offsets 0–5 from columns 15 through 18. 
+  
+ 
+ 
+ rating 
+ table 3 column 
+ weights for ages 30, 31, 32, 33, 34, 35 
+ 
+ 
+ 
+ 
+ 87–99 
+ 15 
+ 0, 0, 15, 50, 30, 5 
+ 
+ 
+ 81–86 
+ 16 
+ 2, 5, 25, 50, 13, 5 
+ 
+ 
+ 69–80 
+ 17 
+ 5, 15, 37, 25, 13, 5 
+ 
+ 
+ 36–68 
+ 18 
+ 5, 15, 37, 25, 13, 5 
+ 
+ 
+  
+ the last two columns are numerically identical in this build. a mod changing only one could split the two ranges. 
+ decline score requests 
+ inside 0x397ef80, stage 1 checks 0x3b4ab10 at 0x397f3aa. it uses the same complete-profile and reached-age tests. on success it sets stage 2 and sets the step to age minus stored age. the step can advance on later calls. for steps 0–4 the branch at 0x397f426 needs a positive advance. 0x38bfae0 can first  replace the profile . use the resulting group, position in range and selector to evaluate 0x38c0090. 
+  goal = profile_score(group, position_in_range)
+fraction = progression[3][20 + selector][step]
+requested = score + truncate_toward_zero((goal − score) × fraction / 100)
+  
+ the computation uses the  table 6 score  directly. the caller bypasses distribution when the requested value exceeds the input. the following examples all start at 90 with goal 80 for each independent evaluation. 
+  
+ 
+ 
+ selector 
+ fractions for steps 0–4 
+ requested scores 
+ 
+ 
+ 
+ 
+ 0 
+ 40, 50, 66, 90, 100 
+ 86, 85, 84, 81, 80 
+ 
+ 
+ 1 
+ 35, 43, 58, 82, 100 
+ 87, 86, 85, 82, 80 
+ 
+ 
+ 2 
+ 30, 37, 50, 75, 100 
+ 87, 87, 85, 83, 80 
+ 
+ 
+ 3 
+ 25, 33, 47, 72, 100 
+ 88, 87, 86, 83, 80 
+ 
+ 
+ 4 
+ 20, 25, 33, 50, 100 
+ 88, 88, 87, 85, 80 
+ 
+ 
+  
+ at step 5 or higher, 0x397f40a sets stage 3. 0x38bf7f0 requests max(50, score − 2), capped at 99, using table 3 columns 25–26. it returns true only if the request is lower. stage 3 skips further adjustment at 0x397f0b9 on the same state. repeating a two-point loss indefinitely is unsupported. requests still pass through  attribute distribution . 
+ a different writer at 0x3b4aee0 caps a supplied secondary value at the current rating from age 27. it stores the secondary value at  player  +0x1dc for goalies or +0x1e5 for skaters. the skater&#x27;s +0x1dc has another use. the  evaluation  object&#x27;s +0x1dc is a different address again. 
+ verification 
+ 7,560 inputs each for eligibility and threshold checks, nine birthday dates, 6,400 controlled age draws, 336 checks for age floors and reuse, 7,500 step requests, 64 late requests and 135 secondary writes. the secondary test stops before the tail jump. the caller sequence is a code trace. the component tests do not run a full season or establish the frequency of advancement. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Daily eligibility and the stored decline age</h3><p>Identify the signed threshold age, birthday check, stored profile requirement and five decline steps.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawprofile-013.html" class="card" data-topic="Development" data-find="development isolated tests how the game fills in a missing development profile recover how missing profiles get a rating range, a value within it and an independent growth curve setting.  how the game fills in a missing development profile 
+  build 01.003.001, guest addresses.  the generation path selects a rating range and a value within it. it makes another draw for when natural growth arrives. two prospects with identical starting attributes and the same computed score can follow different curves. 
+ when it runs 
+ 0x3b4fce0 checks two signed bytes. if either of the first two entries below is −1, it calls 0x3b4a5a0 with the destination at player +0x2a8. existing values in both bypass that call. a roster with both values already set need not follow the generation weights. the path at 0x3b4a61f calculates an input score with 0x397def0, then gets age from 0x3995da0 before calling 0x38bf0c0. 
+  
+ 
+ 
+ player 
+ field id 
+ meaning in this calculation 
+ normal tested values 
+ 
+ 
+ 
+ 
+ +0x2a8 
+ 25 
+ rating group 
+ 0–9 
+ 
+ 
+ +0x2a9 
+ 22 
+ position within the rating range 
+ 0–5 
+ 
+ 
+ +0x2aa 
+ 24 
+ growth curve selector 
+ 0–4 
+ 
+ 
+ +0x2ab 
+ 23 
+ signed addition to the computed score 
+ cleared by this writer 
+ 
+ 
+  
+ these ids work with 0x3b4b0e0 for both skaters and goalies. the save-side copy at 0x3b4d10e uses a different order. for example the selector goes to record +0x18, and 0x3b3c2b7 reads it back. these are record offsets in memory. 
+ age and input rating 
+ if the group is missing, progression table 4 column 0 selects an age band. interpolate on column 1 using the value column below, then subtract the result from 10. the last three columns give examples  before  any correction. 
+  
+ 
+ 
+ ages 
+ column 
+ input 70 
+ input 80 
+ input 90 
+ 
+ 
+ 
+ 
+ 15–19 
+ 2 
+ 4 
+ 2 
+ 1 
+ 
+ 
+ 20–21 
+ 3 
+ 4 
+ 2 
+ 1 
+ 
+ 
+ 22–27 
+ 4 
+ 5 
+ 4 
+ 3 
+ 
+ 
+ 28–35 
+ 5 
+ 7 
+ 5 
+ 4 
+ 
+ 
+ 36–50 
+ 6 
+ 8 
+ 7 
+ 6 
+ 
+ 
+  
+ for an existing group the initial age lookup is skipped. on this generation path the next draw still selects a position in the range. table 4 column 7 groups the result of 10 minus the group. 0x38bf338 is the normal draw site used here. each row below gives the counts for controlled draws 0–99 in position order 0 to 5. 
+  
+ 
+ 
+ initial group 
+ column 
+ counts 
+ 
+ 
+ 
+ 
+ 0 
+ 8 
+ 20, 50, 30, 0, 0, 0 
+ 
+ 
+ 1–2 
+ 9 
+ 7, 7, 80, 2, 2, 2 
+ 
+ 
+ 3–9 
+ 10 
+ 10, 21, 39, 20, 5, 5 
+ 
+ 
+  
+ rating computation and correction 
+ progression table 6 column 0 stores high and low pairs. column 15 supplies 100, 80, 40, 30, 10 or 0 for position 0 through 5. for these data, 0x38be590 gives the following. 
+  score = min(high, low + floor((high − low + 1) × percentage / 100))
+  
+  
+ 
+ 
+ group 
+ 0 
+ 1 
+ 2 
+ 3 
+ 4 
+ 5 
+ 
+ 
+ 
+ 
+ 0 
+ 95 
+ 95 
+ 93 
+ 93 
+ 92 
+ 92 
+ 
+ 
+ 1 
+ 91 
+ 91 
+ 89 
+ 88 
+ 87 
+ 87 
+ 
+ 
+ 2 
+ 86 
+ 85 
+ 83 
+ 82 
+ 81 
+ 81 
+ 
+ 
+ 3 
+ 80 
+ 80 
+ 79 
+ 78 
+ 78 
+ 78 
+ 
+ 
+ 4 
+ 77 
+ 77 
+ 76 
+ 75 
+ 75 
+ 75 
+ 
+ 
+ 5 
+ 74 
+ 73 
+ 71 
+ 70 
+ 69 
+ 69 
+ 
+ 
+ 6 
+ 68 
+ 68 
+ 66 
+ 66 
+ 65 
+ 65 
+ 
+ 
+ 7 
+ 64 
+ 64 
+ 62 
+ 62 
+ 61 
+ 61 
+ 
+ 
+ 8 
+ 60 
+ 60 
+ 58 
+ 58 
+ 57 
+ 57 
+ 
+ 
+ 9 
+ 56 
+ 52 
+ 44 
+ 42 
+ 38 
+ 36 
+ 
+ 
+  
+ when the computed score falls below the input, 0x38bf47d calls 0x38bf650. it reselects the group via table 6 column 23 using the input score, keeps the position and recalculates once. most ranges match column 0, with three differences. group 0 accepts up to 99, group 4 starts at 73 and group 5 ends at 72. at age 15, input 76 and first draw 70, group 4 position 3 returns 75. the retry selects group 4 again and still returns 75. this helper does not guarantee a minimum equal to the current rating. its score alone cannot establish a final career ceiling. 
+ when gains arrive 
+ the next draw at 0x38bf5db uses the  corrected group . table 4 column 11 has different boundaries from column 7. 
+  
+ 
+ 
+ final group 
+ column 
+ selector 0 
+ 1 
+ 2 
+ 3 
+ 4 
+ 
+ 
+ 
+ 
+ 0 
+ 12 
+ 70 
+ 30 
+ 0 
+ 0 
+ 0 
+ 
+ 
+ 1 
+ 13 
+ 10 
+ 30 
+ 50 
+ 5 
+ 5 
+ 
+ 
+ 2–9 
+ 14 
+ 5 
+ 5 
+ 80 
+ 5 
+ 5 
+ 
+ 
+  
+ at 0x3b4a66e–0x3b4a6a3, position 4 raises any selector below 2 to  2 . for a group 0 goalie both possible draws therefore land on selector 2. direct writes through 0x3b4bcd0 preserved 0 and 1 even for goalies. loading or editing a stored profile and generating one are different paths. 
+ 0x3a1b51a reads the signed selector. for a nonzero attribute gap, 0x38be650 uses table 15 for gains or 14 for losses. the value column is 2 + 5 × selector + floor((10 − min(10, absolute gap)) / 2). each set of five columns currently contains identical curves. changing only one of them would affect only one gap band. 
+ at  curve input 30  with a neutral  usage modifier , the gain fractions are 91%, 85%, 45%, 45%, 45%. a rating moving from 70 toward 80 returns  79, 78, 74, 74, 74 . the falling curves all use 45%, so 80 toward 70 returns 76 in every case. the fast profiles separate early gains from slower ones. a faster setting by itself adds no points to the computed group score. 
+ coverage 
+ 60 score returns, 1,500 profile writes and direct setter checks, 1,000 paired draw boundaries, 9,600 age, rating and draw combinations and 3,300 curve selections. of the 9,600 selected cases, 4,300 triggered correction and 2,150 still returned below the input. the sample deliberately emphasizes boundaries. those fractions do not measure roster prevalence. the fixtures supply the draws and the input score. the age reference uses the native interpolator. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How the game fills in a missing development profile</h3><p>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcalendar-012.html" class="card" data-topic="Development" data-find="development isolated tests what a growth curve input of 30 means match calendar dates to growth curve inputs and separate the date helper from the daily job.  what a growth curve input of 30 means 
+  build 01.003.001.  january 19 is the first day the traced calendar helper returns 30 in its short form. on the fastest rising curve this means 91% of the distance from the starting attribute to the target. on the falling curve it means 45%. two players can be the same distance from their respective targets in october and move at very different rates through winter. 
+ what receives this date 
+ at guest va 0x3a1a555 the reconciliation path calls 0x3af02c0 with argument zero, then stores the result at frame −0xad8. it passes this to 0x3a1b4e0 at 0x3a1a61b. that function reads its ninth argument at 0x3a1b790 and supplies it to 0x38be650. another calculation at 0x3a22fa0 passes the same short form to 0x38c0e50. 
+ the regular daily path at 0x3a1b1d0 takes argument 2 of job 0x11 from 0x3c4bcc0, passes it through 0x3a1b250 and uses the same ninth argument at 0x3a1b401. the origin of the job payload is still open. the calendar examples below use the confirmed date conversion with the growth helper. they do not establish a scheduled update on every date or a guaranteed rating on january 19. 
+ season clock 
+ 0x3cfd6a2 identifies the legacybrkfeatureskernel instance stored at 0xfa79c48. the getter at 0x3cb7c10 and arithmetic at 0x3d00bf0 connect to table 46. directory key 4651 has a matching format 3 table, including the 12 month lengths and 13 monthly values. the 39,947-byte resource matched in both installations, sha-256 prefix 6287218143f1fff6. 
+ the league record begins its date at +0x1c. 0x37b86e0 converts the serial day when needed. the packed word at date +2 uses low 12 bits for year, 4 bits starting at bit 12 for month and 5 starting at bit 16 for day. month and day start at zero. the conversion caches by serial day. changing the packed date alone can leave the cached result in use. 
+  
+ 
+ 
+ first day 
+ full value 
+ short value 
+ first day 
+ full value 
+ short value 
+ 
+ 
+ 
+ 
+ october 
+ 0 
+ 0 
+ april 
+ 430 
+ 43 
+ 
+ 
+ november 
+ 84 
+ 8 
+ may 
+ 560 
+ 56 
+ 
+ 
+ december 
+ 167 
+ 16 
+ june 
+ 645 
+ 64 
+ 
+ 
+ january 
+ 252 
+ 25 
+ july 
+ 750 
+ 75 
+ 
+ 
+ february 
+ 336 
+ 33 
+ august 
+ 832 
+ 83 
+ 
+ 
+ march 
+ 380 
+ 38 
+ september 
+ 917 
+ 91 
+ 
+ 
+  
+  portion = min(100, floor(100 × zero_based_day / table46[0][month]))
+base = table46[1][month]
+next = table46[1][month + 1] or 1000
+full = clamp(base + truncate((next − base) × portion / 100), 0, 1000)
+short = floor(full / 10)
+  
+ the zero next value in september is treated as 1,000. september 30 gives 996 and 99. october 1 resets to zero. an input of 100 is useful for endpoint tests but this ordinary date sequence never supplies it. february uses 28 in the table even in a leap year. february 29 and march 1 both return 380 and 38. with league count zero the tested fallback returns 10 and 1. 
+ one attribute, two directions 
+ these are independent evaluations with selector zero and current rating equal to the starting rating. the usage modifier comes from  two sets of time-on-ice counters . the final player record can also include  statistical changes . 
+  
+ 
+ 
+ date 
+ input 
+ 70 toward 80 at 100% 
+ 80 toward 70 at 100% 
+ 70 toward 80 at 70% 
+ 70 toward 80 at 125% 
+ 
+ 
+ 
+ 
+ oct 1 
+ 0 
+ 70 
+ 80 
+ 70 
+ 70 
+ 
+ 
+ nov 29 
+ 16 
+ 74 
+ 77 
+ 72 
+ 75 
+ 
+ 
+ jan 1 
+ 25 
+ 77 
+ 76 
+ 75 
+ 79 
+ 
+ 
+ jan 19 
+ 30 
+ 79 
+ 76 
+ 76 
+ 81 
+ 
+ 
+ apr 1 
+ 43 
+ 79 
+ 74 
+ 76 
+ 81 
+ 
+ 
+ jun 23 
+ 72 
+ 79 
+ 71 
+ 76 
+ 82 
+ 
+ 
+ sep 30 
+ 99 
+ 80 
+ 70 
+ 77 
+ 82 
+ 
+ 
+  
+ tested 1,461 consecutive days beginning at serial 46,000. compared serial conversion, the prepacked date route, a cached read and independent arithmetic. tested the growth function separately. the calendar itself and the rising and falling curves live in different resources. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>What a growth curve input of 30 means</h3><p>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawice-011.html" class="card" data-topic="Development" data-find="development isolated tests which minutes count toward development? trace four time-on-ice counters from result codes to average ice time and compare them with daily growth.  which minutes count toward development? 
   build 01.003.001, guest virtual addresses.  a report field named  average_time_on_ice  pools four counters. only two of them feed the daily usage modifier. this resolves the units in the  role tables . 
  same average, different development 
  two controlled forward profiles have index 0 and 40 counted appearances. each has 20 opportunities on each of the first two rows below with full participation. both total 1,020 minutes. the reporting routine gives 1,530 seconds (25 minutes 30 seconds) in both cases. 

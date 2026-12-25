@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What a growth curve input of 30 means · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>What a growth curve input of 30 means</h1>
+<p><strong>Build 01.003.001.</strong> January 19 is the first day the traced calendar helper returns 30 in its short form. On the fastest rising curve this means 91% of the distance from the starting attribute to the target. On the falling curve it means 45%. Two players can be the same distance from their respective targets in October and move at very different rates through winter.</p>
+<h2>What receives this date</h2>
+<p>At guest VA 0x3a1a555 the reconciliation path calls 0x3af02c0 with argument zero, then stores the result at frame −0xad8. It passes this to 0x3a1b4e0 at 0x3a1a61b. That function reads its ninth argument at 0x3a1b790 and supplies it to 0x38be650. Another calculation at 0x3a22fa0 passes the same short form to 0x38c0e50.</p>
+<p>The regular daily path at 0x3a1b1d0 takes argument 2 of job 0x11 from 0x3c4bcc0, passes it through 0x3a1b250 and uses the same ninth argument at 0x3a1b401. The origin of the job payload is still open. The calendar examples below use the confirmed date conversion with the growth helper. They do not establish a scheduled update on every date or a guaranteed rating on January 19.</p>
+<h2>Season clock</h2>
+<p>0x3cfd6a2 identifies the LegacyBrkFeaturesKernel instance stored at 0xfa79c48. The getter at 0x3cb7c10 and arithmetic at 0x3d00bf0 connect to table 46. Directory key 4651 has a matching format 3 table, including the 12 month lengths and 13 monthly values. The 39,947-byte resource matched in both installations, SHA-256 prefix 6287218143f1fff6.</p>
+<p>The league record begins its date at +0x1c. 0x37b86e0 converts the serial day when needed. The packed word at date +2 uses low 12 bits for year, 4 bits starting at bit 12 for month and 5 starting at bit 16 for day. Month and day start at zero. The conversion caches by serial day. Changing the packed date alone can leave the cached result in use.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First day</th>
+<th>Full value</th>
+<th>Short value</th>
+<th>First day</th>
+<th>Full value</th>
+<th>Short value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>October</td>
+<td>0</td>
+<td>0</td>
+<td>April</td>
+<td>430</td>
+<td>43</td>
+</tr>
+<tr>
+<td>November</td>
+<td>84</td>
+<td>8</td>
+<td>May</td>
+<td>560</td>
+<td>56</td>
+</tr>
+<tr>
+<td>December</td>
+<td>167</td>
+<td>16</td>
+<td>June</td>
+<td>645</td>
+<td>64</td>
+</tr>
+<tr>
+<td>January</td>
+<td>252</td>
+<td>25</td>
+<td>July</td>
+<td>750</td>
+<td>75</td>
+</tr>
+<tr>
+<td>February</td>
+<td>336</td>
+<td>33</td>
+<td>August</td>
+<td>832</td>
+<td>83</td>
+</tr>
+<tr>
+<td>March</td>
+<td>380</td>
+<td>38</td>
+<td>September</td>
+<td>917</td>
+<td>91</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-text">portion = min(100, floor(100 × zero_based_day / table46[0][month]))
+base = table46[1][month]
+next = table46[1][month + 1] or 1000
+full = clamp(base + truncate((next − base) × portion / 100), 0, 1000)
+short = floor(full / 10)
+</code></pre>
+<p>The zero next value in September is treated as 1,000. September 30 gives 996 and 99. October 1 resets to zero. An input of 100 is useful for endpoint tests but this ordinary date sequence never supplies it. February uses 28 in the table even in a leap year. February 29 and March 1 both return 380 and 38. With league count zero the tested fallback returns 10 and 1.</p>
+<h2>One attribute, two directions</h2>
+<p>These are independent evaluations with selector zero and current rating equal to the starting rating. The usage modifier comes from <a href="rawice-011.html">two sets of time-on-ice counters</a>. The final player record can also include <a href="rawchannels-009.html">statistical changes</a>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Input</th>
+<th>70 toward 80 at 100%</th>
+<th>80 toward 70 at 100%</th>
+<th>70 toward 80 at 70%</th>
+<th>70 toward 80 at 125%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oct 1</td>
+<td>0</td>
+<td>70</td>
+<td>80</td>
+<td>70</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Nov 29</td>
+<td>16</td>
+<td>74</td>
+<td>77</td>
+<td>72</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Jan 1</td>
+<td>25</td>
+<td>77</td>
+<td>76</td>
+<td>75</td>
+<td>79</td>
+</tr>
+<tr>
+<td>Jan 19</td>
+<td>30</td>
+<td>79</td>
+<td>76</td>
+<td>76</td>
+<td>81</td>
+</tr>
+<tr>
+<td>Apr 1</td>
+<td>43</td>
+<td>79</td>
+<td>74</td>
+<td>76</td>
+<td>81</td>
+</tr>
+<tr>
+<td>Jun 23</td>
+<td>72</td>
+<td>79</td>
+<td>71</td>
+<td>76</td>
+<td>82</td>
+</tr>
+<tr>
+<td>Sep 30</td>
+<td>99</td>
+<td>80</td>
+<td>70</td>
+<td>77</td>
+<td>82</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tested 1,461 consecutive days beginning at serial 46,000. Compared serial conversion, the prepacked date route, a cached read and independent arithmetic. Tested the growth function separately. The calendar itself and the rising and falling curves live in different resources.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

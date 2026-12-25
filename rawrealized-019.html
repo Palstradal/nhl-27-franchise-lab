@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Does the requested overall survive attribute distribution? · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Does the requested overall survive attribute distribution?</h1>
+<p>All 120 ordinary controlled trials reached the requested score. The number of points added across individual attributes varied substantially. A forced failure showed that the game can stop short when it cannot find eligible attributes.</p>
+<h2>Results</h2>
+<p>Build 01.003.001. Ten supplied draw sequences per style and target. The first three requests come from the <a href="rawjunior-017.html">age-16 comparison</a>. The 70 to 87 request is an <a href="rawearly-016.html">annual example</a>. These tests feed the requests into the distribution loop separately.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Style indices</th>
+<th>Start</th>
+<th>Request</th>
+<th>Final</th>
+<th>Total attribute points moved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forwards 0, 1, 2</td>
+<td>60</td>
+<td>75</td>
+<td>75</td>
+<td>164–249</td>
+</tr>
+<tr>
+<td>Defense 6, 7</td>
+<td>60</td>
+<td>64</td>
+<td>64</td>
+<td>28–73</td>
+</tr>
+<tr>
+<td>Goalies 10, 11</td>
+<td>60</td>
+<td>67</td>
+<td>67</td>
+<td>67–74</td>
+</tr>
+<tr>
+<td>Forwards 0, 1, 2</td>
+<td>70</td>
+<td>87</td>
+<td>87</td>
+<td>186–271</td>
+</tr>
+<tr>
+<td>Defense 6</td>
+<td>90</td>
+<td>88</td>
+<td>88</td>
+<td>6–31</td>
+</tr>
+<tr>
+<td>Goalie 10</td>
+<td>90</td>
+<td>88</td>
+<td>88</td>
+<td>8–14</td>
+</tr>
+</tbody>
+</table></div>
+<p>The starting vectors had uniform values of 72, 78 or 90, giving the listed starting scores for these styles. Each total counts unit changes to attributes, including <a href="rawdistribution-007.html">linked movements</a>. In one forward style alone, moving from 60 to 75 took between 173 and 249 points. Do not infer the size of an overall move from a count of attribute changes alone.</p>
+<h2>Stopping condition</h2>
+<p>At 0x38c0c9f the loop recalculates the rating. The comparison at 0x38c0cb0–0x38c0cce stops on reaching or crossing the requested score in the original direction. The rejected-pick path at 0x38c0e30 exits if the retry counter is already above 999. It otherwise increments the counter and checks again. The count of rejections is separate from the count of successful changes.</p>
+<p>For a deliberate stress test, set the per-slot limit to three and keep picking the same weighted interval with draw 1. For a 60 to 75 request, style 0 stopped at 61 and styles 6 and 10 stopped at 60. Each reached a retry counter of 1,000 after three recalculations. That test changes both the selection sequence and a limit. The normal trials used limits of 99 and the original weights. None of them needed the retry exit.</p>
+<h2>Scope</h2>
+<p>The fixture entered the loop at 0x38c0bca using the previously checked eligibility masks, supplied deterministic draws and used a model of <a href="rawratings-004.html">the weighted rating</a> for the callback. It checked every initial and final vector with the original rating instructions. It stopped at 0x38c0905 before cleanup and verified the vectors were already within bounds. These are isolated requests. Season changes, lineup effects and subsequent adjustments can change the eventual displayed overall.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

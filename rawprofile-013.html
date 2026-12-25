@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How the game fills in a missing development profile · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>How the game fills in a missing development profile</h1>
+<p><strong>Build 01.003.001, guest addresses.</strong> The generation path selects a rating range and a value within it. It makes another draw for when natural growth arrives. Two prospects with identical starting attributes and the same computed score can follow different curves.</p>
+<h2>When it runs</h2>
+<p>0x3b4fce0 checks two signed bytes. If either of the first two entries below is −1, it calls 0x3b4a5a0 with the destination at player +0x2a8. Existing values in both bypass that call. A roster with both values already set need not follow the generation weights. The path at 0x3b4a61f calculates an input score with 0x397def0, then gets age from 0x3995da0 before calling 0x38bf0c0.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Field ID</th>
+<th>Meaning in this calculation</th>
+<th>Normal tested values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0x2a8</td>
+<td>25</td>
+<td>Rating group</td>
+<td>0–9</td>
+</tr>
+<tr>
+<td>+0x2a9</td>
+<td>22</td>
+<td>Position within the rating range</td>
+<td>0–5</td>
+</tr>
+<tr>
+<td>+0x2aa</td>
+<td>24</td>
+<td>Growth curve selector</td>
+<td>0–4</td>
+</tr>
+<tr>
+<td>+0x2ab</td>
+<td>23</td>
+<td>Signed addition to the computed score</td>
+<td>Cleared by this writer</td>
+</tr>
+</tbody>
+</table></div>
+<p>These IDs work with 0x3b4b0e0 for both skaters and goalies. The save-side copy at 0x3b4d10e uses a different order. For example the selector goes to record +0x18, and 0x3b3c2b7 reads it back. These are record offsets in memory.</p>
+<h2>Age and input rating</h2>
+<p>If the group is missing, progression table 4 column 0 selects an age band. Interpolate on column 1 using the value column below, then subtract the result from 10. The last three columns give examples <strong>before</strong> any correction.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Ages</th>
+<th>Column</th>
+<th>Input 70</th>
+<th>Input 80</th>
+<th>Input 90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15–19</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>20–21</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>22–27</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>28–35</td>
+<td>5</td>
+<td>7</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>36–50</td>
+<td>6</td>
+<td>8</td>
+<td>7</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an existing group the initial age lookup is skipped. On this generation path the next draw still selects a position in the range. Table 4 column 7 groups the result of 10 minus the group. 0x38bf338 is the normal draw site used here. Each row below gives the counts for controlled draws 0–99 in position order 0 to 5.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Initial group</th>
+<th>Column</th>
+<th>Counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>20, 50, 30, 0, 0, 0</td>
+</tr>
+<tr>
+<td>1–2</td>
+<td>9</td>
+<td>7, 7, 80, 2, 2, 2</td>
+</tr>
+<tr>
+<td>3–9</td>
+<td>10</td>
+<td>10, 21, 39, 20, 5, 5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Rating computation and correction</h2>
+<p>Progression table 6 column 0 stores high and low pairs. Column 15 supplies 100, 80, 40, 30, 10 or 0 for position 0 through 5. For these data, 0x38be590 gives the following.</p>
+<pre><code class="language-text">score = min(high, low + floor((high − low + 1) × percentage / 100))
+</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>95</td>
+<td>95</td>
+<td>93</td>
+<td>93</td>
+<td>92</td>
+<td>92</td>
+</tr>
+<tr>
+<td>1</td>
+<td>91</td>
+<td>91</td>
+<td>89</td>
+<td>88</td>
+<td>87</td>
+<td>87</td>
+</tr>
+<tr>
+<td>2</td>
+<td>86</td>
+<td>85</td>
+<td>83</td>
+<td>82</td>
+<td>81</td>
+<td>81</td>
+</tr>
+<tr>
+<td>3</td>
+<td>80</td>
+<td>80</td>
+<td>79</td>
+<td>78</td>
+<td>78</td>
+<td>78</td>
+</tr>
+<tr>
+<td>4</td>
+<td>77</td>
+<td>77</td>
+<td>76</td>
+<td>75</td>
+<td>75</td>
+<td>75</td>
+</tr>
+<tr>
+<td>5</td>
+<td>74</td>
+<td>73</td>
+<td>71</td>
+<td>70</td>
+<td>69</td>
+<td>69</td>
+</tr>
+<tr>
+<td>6</td>
+<td>68</td>
+<td>68</td>
+<td>66</td>
+<td>66</td>
+<td>65</td>
+<td>65</td>
+</tr>
+<tr>
+<td>7</td>
+<td>64</td>
+<td>64</td>
+<td>62</td>
+<td>62</td>
+<td>61</td>
+<td>61</td>
+</tr>
+<tr>
+<td>8</td>
+<td>60</td>
+<td>60</td>
+<td>58</td>
+<td>58</td>
+<td>57</td>
+<td>57</td>
+</tr>
+<tr>
+<td>9</td>
+<td>56</td>
+<td>52</td>
+<td>44</td>
+<td>42</td>
+<td>38</td>
+<td>36</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the computed score falls below the input, 0x38bf47d calls 0x38bf650. It reselects the group via table 6 column 23 using the input score, keeps the position and recalculates once. Most ranges match column 0, with three differences. Group 0 accepts up to 99, group 4 starts at 73 and group 5 ends at 72. At age 15, input 76 and first draw 70, group 4 position 3 returns 75. The retry selects group 4 again and still returns 75. This helper does not guarantee a minimum equal to the current rating. Its score alone cannot establish a final career ceiling.</p>
+<h2>When gains arrive</h2>
+<p>The next draw at 0x38bf5db uses the <strong>corrected group</strong>. Table 4 column 11 has different boundaries from column 7.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Final group</th>
+<th>Column</th>
+<th>Selector 0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>12</td>
+<td>70</td>
+<td>30</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>13</td>
+<td>10</td>
+<td>30</td>
+<td>50</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2–9</td>
+<td>14</td>
+<td>5</td>
+<td>5</td>
+<td>80</td>
+<td>5</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0x3b4a66e–0x3b4a6a3, position 4 raises any selector below 2 to <strong>2</strong>. For a group 0 goalie both possible draws therefore land on selector 2. Direct writes through 0x3b4bcd0 preserved 0 and 1 even for goalies. Loading or editing a stored profile and generating one are different paths.</p>
+<p>0x3a1b51a reads the signed selector. For a nonzero attribute gap, 0x38be650 uses table 15 for gains or 14 for losses. The value column is 2 + 5 × selector + floor((10 − min(10, absolute gap)) / 2). Each set of five columns currently contains identical curves. Changing only one of them would affect only one gap band.</p>
+<p>At <a href="rawcalendar-012.html">curve input 30</a> with a neutral <a href="rawusage-010.html">usage modifier</a>, the gain fractions are 91%, 85%, 45%, 45%, 45%. A rating moving from 70 toward 80 returns <strong>79, 78, 74, 74, 74</strong>. The falling curves all use 45%, so 80 toward 70 returns 76 in every case. The fast profiles separate early gains from slower ones. A faster setting by itself adds no points to the computed group score.</p>
+<h2>Coverage</h2>
+<p>60 score returns, 1,500 profile writes and direct setter checks, 1,000 paired draw boundaries, 9,600 age, rating and draw combinations and 3,300 curve selections. Of the 9,600 selected cases, 4,300 triggered correction and 2,150 still returned below the input. The sample deliberately emphasizes boundaries. Those fractions do not measure roster prevalence. The fixtures supply the draws and the input score. The age reference uses the native interpolator.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

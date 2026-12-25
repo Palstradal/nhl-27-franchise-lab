@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How position changes the growth request before 18 · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>How position changes the growth request before 18</h1>
+<p><strong>Build 01.003.001.</strong> For a qualifying 16-year-old with a rating of 60 and a profile score of 90, the early routine requests a move to <strong>75 for a forward, 64 for a defenseman and 67 for a goalie</strong>. This is the request sent to <a href="rawdistribution-007.html">attribute distribution</a>. A player may finish with a different rating.</p>
+<h2>Why the age-17 rows need care</h2>
+<p>The <a href="rawearly-016.html">age advance</a> begins with a counter of age minus 18 when the profile score exceeds the starting score and the initial age is at most 26. At 0x397f0a2 the routine keeps the starting age in ECX, then advances both age and counter. At 0x397f0ed a still-negative counter takes the young-player path.</p>
+<ul>
+<li>Starting at 15 gives −2 after a one-year advance. The helper receives 15.</li>
+<li>Starting at 16 gives −1. The helper receives 16.</li>
+<li>Starting at 17 gives zero. The normal path selects input zero and <strong>skips</strong> the young-player function.</li>
+</ul>
+<p>At 0x3d01ce0 the helper itself accepts ages 15, 16 and 17. The table therefore contains three age-17 curves. Testing that function alone would overstate their reachability in this caller. Inputs below 15 give zero here.</p>
+<h2>Inputs and score increases</h2>
+<p>At 0x3979b38–0x3979bb8 the player position at +0x1b4 becomes category 0 for positions 0–2, 1 for position 3 or 2 for position 4. The category goes to evaluation +0x2cc. The caller at 0x397f1ca packs category, starting age, current score and growth state +0x60. It bounds these to 0–2, 12–17, 0–99 and 0–99.</p>
+<p>LegacyBrkFeaturesKernel, directory key 4651, table 78. Column 0 is the score gap. The value column is 1 + 3 × category + age − 15. A nonpositive gap returns zero. Positive gaps use the original integer interpolation at 0x38c3220 with the endpoint option enabled. The increase is clamped to 0–25. Above 40 the last value is retained.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group and starting age</th>
+<th>Column</th>
+<th>Gap 10</th>
+<th>15</th>
+<th>20</th>
+<th>25</th>
+<th>30</th>
+<th>35</th>
+<th>40+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward 15</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>10</td>
+<td>15</td>
+<td>23</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Forward 16</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>10</td>
+<td>15</td>
+<td>23</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Forward 17, helper only</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>8</td>
+<td>9</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Defense 15</td>
+<td>4</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Defense 16</td>
+<td>5</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Defense 17, helper only</td>
+<td>6</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Goalie 15</td>
+<td>7</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>5</td>
+<td>7</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Goalie 16</td>
+<td>8</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+<td>11</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Goalie 17, helper only</td>
+<td>9</td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>8</td>
+<td>9</td>
+<td>11</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p>The age-15 goalie curve goes <strong>down</strong> from 6 at gap 20 to 5 at gap 25. Preserve that reversal when reproducing the lookup. The next point at 30 rises to 7.</p>
+<p>At 0x397f213–0x397f245 a zero increase skips distribution. Otherwise the caller adds the increase to the current score and passes both scores to 0x38c06e0. Points, team results and time on ice do not occur as direct inputs to this lookup. They may matter in other parts of development.</p>
+<h2>Verification</h2>
+<p>55 position and style checks, 1,890 direct inputs, and 425 executions through the age advance up to the skip or the distribution call. The reference uses original interpolation with the input capped at 40. The first reference failed at gap 41 because it omitted endpoint handling. The production call keeps the last value. No full season, prospect class or final attribute distribution is represented by these figures.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Daily eligibility and the stored decline age · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Daily eligibility and the stored decline age</h1>
+<p><strong>Build 01.003.001.</strong> Field 21, signed byte at player +0x2ac, is a threshold age. It sits immediately after the four <a href="rawprofile-013.html">development profile fields</a>. The copy at 0x3b4d103 writes it to record +0x15. The age comparison in the daily caller uses the player's birthday.</p>
+<h2>The exact daily check</h2>
+<p>At 0x3a1b3c2, a false result from 0x3b4ae40 skips the daily calculation for that player. 0x3995da0 uses the player's birth year at +0x13d plus 1900, month at +0x13b and day at +0x13a. Both month and day are zero-based in this comparison. It subtracts one from the year difference before the birthday.</p>
+<pre><code class="language-text">complete = group != −1 and position_in_range != −1
+reached = complete and stored_age != 0 and age &gt;= stored_age
+different = current[0] != natural_target[0]
+eligible = performance[0] == 1 or (different and (age &lt; 26 or reached))
+</code></pre>
+<p>The slot-zero bytes above are player +0x1c8, +0x20a and +0x22b. This explains how two players with identical overall gaps can receive different treatment. Toggling just one individual attribute without changing slot zero does not satisfy the overall difference test. A performance flag of 2 also fails the equality test. The <a href="rawchannels-009.html">five arrays</a> have different meanings for slot zero.</p>
+<h2>Assignment is separate</h2>
+<p>At 0x3a1a64f the season path supplies the profile, age and current slot-zero value to 0x3b4ab30. Another caller is at 0x397f39a. A nonzero stored age returns unchanged. With zero and age below 27 the stored value stays zero. Otherwise the routine saves the larger of the player's age and a draw from 0x38bf850. A second implementation at 0x3b4fe18 has the same age and existing-value checks.</p>
+<p>The draw first finds the input rating band in progression table 6 column 23. Table 3 column 0 groups 10 minus the band index. Column 14 supplies the base age 30. Draws 0–99 select offsets 0–5 from columns 15 through 18.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>Table 3 column</th>
+<th>Weights for ages 30, 31, 32, 33, 34, 35</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>87–99</td>
+<td>15</td>
+<td>0, 0, 15, 50, 30, 5</td>
+</tr>
+<tr>
+<td>81–86</td>
+<td>16</td>
+<td>2, 5, 25, 50, 13, 5</td>
+</tr>
+<tr>
+<td>69–80</td>
+<td>17</td>
+<td>5, 15, 37, 25, 13, 5</td>
+</tr>
+<tr>
+<td>36–68</td>
+<td>18</td>
+<td>5, 15, 37, 25, 13, 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two columns are numerically identical in this build. A mod changing only one could split the two ranges.</p>
+<h2>Decline score requests</h2>
+<p>Inside 0x397ef80, stage 1 checks 0x3b4ab10 at 0x397f3aa. It uses the same complete-profile and reached-age tests. On success it sets stage 2 and sets the step to age minus stored age. The step can advance on later calls. For steps 0–4 the branch at 0x397f426 needs a positive advance. 0x38bfae0 can first <strong>replace the profile</strong>. Use the resulting group, position in range and selector to evaluate 0x38c0090.</p>
+<pre><code class="language-text">goal = profile_score(group, position_in_range)
+fraction = progression[3][20 + selector][step]
+requested = score + truncate_toward_zero((goal − score) × fraction / 100)
+</code></pre>
+<p>The computation uses the <a href="rawprofile-013.html">table 6 score</a> directly. The caller bypasses distribution when the requested value exceeds the input. The following examples all start at 90 with goal 80 for each independent evaluation.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Fractions for steps 0–4</th>
+<th>Requested scores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>40, 50, 66, 90, 100</td>
+<td>86, 85, 84, 81, 80</td>
+</tr>
+<tr>
+<td>1</td>
+<td>35, 43, 58, 82, 100</td>
+<td>87, 86, 85, 82, 80</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30, 37, 50, 75, 100</td>
+<td>87, 87, 85, 83, 80</td>
+</tr>
+<tr>
+<td>3</td>
+<td>25, 33, 47, 72, 100</td>
+<td>88, 87, 86, 83, 80</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20, 25, 33, 50, 100</td>
+<td>88, 88, 87, 85, 80</td>
+</tr>
+</tbody>
+</table></div>
+<p>At step 5 or higher, 0x397f40a sets stage 3. 0x38bf7f0 requests max(50, score − 2), capped at 99, using table 3 columns 25–26. It returns true only if the request is lower. Stage 3 skips further adjustment at 0x397f0b9 on the same state. Repeating a two-point loss indefinitely is unsupported. Requests still pass through <a href="rawdistribution-007.html">attribute distribution</a>.</p>
+<p>A different writer at 0x3b4aee0 caps a supplied secondary value at the current rating from age 27. It stores the secondary value at <strong>player</strong> +0x1dc for goalies or +0x1e5 for skaters. The skater's +0x1dc has another use. The <strong>evaluation</strong> object's +0x1dc is a different address again.</p>
+<h2>Verification</h2>
+<p>7,560 inputs each for eligibility and threshold checks, nine birthday dates, 6,400 controlled age draws, 336 checks for age floors and reuse, 7,500 step requests, 64 late requests and 135 secondary writes. The secondary test stops before the tail jump. The caller sequence is a code trace. The component tests do not run a full season or establish the frequency of advancement.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

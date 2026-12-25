@@ -15,9 +15,98 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">9 reports</span></div>
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">11 reports</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="usage-010.html" class="card" data-topic="Development" data-find="development isolated tests why more ice time can stop helping a prospect more playing time can help one player and slow another. see how role, appearances and the direction of growth interact.  why more ice time can stop helping a prospect 
+<div id="reports"><a href="prospects-017.html" class="card" data-topic="Development" data-find="development isolated tests why two prospects with the same rating can develop differently compare young players across positions, then follow the transition to the age-based growth rolls.  why two prospects with the same rating can develop differently 
+ for the youngest players, the game checks position and how far the current rating is below an internal development score. a 16-year-old forward can receive a much larger growth request than a defenseman with the same gap. 
+ three 16-year-olds starting at 60 
+ hold the starting rating at 60 and the internal score at 90. give each player a one-year advance through the same early development calculation. 
+  
+ 
+ 
+ position 
+ increase requested 
+ rating requested 
+ 
+ 
+ 
+ 
+ forward 
+ +15 
+ 75 
+ 
+ 
+ defenseman 
+ +4 
+ 64 
+ 
+ 
+ goalie 
+ +7 
+ 67 
+ 
+ 
+  
+ the game still needs to  spread the change across attributes . these numbers describe what the calculation asks for. they cannot predict an exact final overall. 
+ for the 15-year-old goalie there is an unusual exception. a gap of 20 requests six points. a larger gap of 25 requests only five. the  position tables and age checks  confirm this reversal. 
+ what changes at 17 
+ the ordinary one-year advance from 17 to 18 switches to a different calculation. its first input is zero, which produced no gain in the tested example. the next two advances can make much larger requests. other development paths can still change ratings. 
+ for a separate example, take a 19-year-old at 70 with an internal score of 89 and the fastest growth setting. keep everything fixed except the first random draw. the game asked for 72, 85 or 87 in three tests. the weaker results also reduced the profile score by three or two points in those tests. the strongest result left it unchanged. 
+ starting at age 20, the upper limit on the ordinary annual increase falls to five in this build. it drops to four at 23, three at 24 and one at 25. these limits apply to this annual request.  statistical adjustments ,  playing time  and  the birthday check  are separate. 
+ what to compare 
+ record the player&#x27;s exact age at the time of the calculation, position, current rating, profile score, growth setting and existing adjustment. comparing only potential labels and end-of-season overall misses several decisions the game makes. see  profile generation  and  the annual formula and alternate path  for the underlying fields. 
+ these are isolated calculations on build 01.003.001. the annual examples use separate starting states and are not consecutive seasons of a tracked player. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Why two prospects with the same rating can develop differently</h3><p>Compare young players across positions, then follow the transition to the age-based growth rolls.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="aging-014.html" class="card" data-topic="Development" data-find="development isolated tests what happens at 26, at 27 and in a player&#x27;s thirties? separate the birthday cutoff for daily development from performance changes and the later start of decline.  what happens at 26, at 27 and in a player&#x27;s thirties? 
+ a 26th birthday can interrupt the ordinary daily change toward a natural target. it does  not  freeze every rating or start automatic decline. those effects have separate checks. 
+ consider a player with an overall of 80, a target of 82, a complete development profile and a stored threshold age of 32. in an isolated test the player was eligible for the daily calculation on june 14, the day before his 26th birthday. he failed that check on june 15. keeping all the other inputs fixed, the gate opened again when he turned 32. the direction of movement then depends on the target in use at that time. 
+ a performance flag can reopen that same daily calculation even when the age test fails or the overall already equals the target. the game can also process  season performance  separately. a change after 26 is therefore compatible with this cutoff. 
+ how the later age is chosen 
+ when the stored age is missing, a routine used at season reconciliation can assign it from age 27 onward. higher ratings shift the distribution later. these are the counts across 100 possible draw values before applying the player&#x27;s current age as a minimum. 
+  
+ 
+ 
+ rating input 
+ 30 
+ 31 
+ 32 
+ 33 
+ 34 
+ 35 
+ 
+ 
+ 
+ 
+ 87–99 
+ 0 
+ 0 
+ 15 
+ 50 
+ 30 
+ 5 
+ 
+ 
+ 81–86 
+ 2 
+ 5 
+ 25 
+ 50 
+ 13 
+ 5 
+ 
+ 
+ 36–80 
+ 5 
+ 15 
+ 37 
+ 25 
+ 13 
+ 5 
+ 
+ 
+  
+ for an 87-rated player, 85 of the 100 possible draws gave age 33 or later. at 86, that count was 68. an existing age stays in place. raising a player from 86 to 87 after the age has been assigned does not reroll it through this helper. 
+ how much can change 
+ the later calculation works toward a new score over several steps. for example, with a current 90 and a new score of 80, the first step can request anything from 86 to 88 depending on the profile. that is a requested score. the game still has to distribute changes among attributes, recalculate the overall and apply the daily progression rules. 
+ these tests cover build 01.003.001. they isolate the birthday checks, age draws and score requests. the draw counts describe the calculation and cannot predict how many players in a particular save will decline in a given year. see the  field map, branches and step formulas . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>What happens at 26, at 27 and in a player&#x27;s thirties?</h3><p>Separate the birthday cutoff for daily development from performance changes and the later start of decline.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="usage-010.html" class="card" data-topic="Development" data-find="development isolated tests why more ice time can stop helping a prospect more playing time can help one player and slow another. see how role, appearances and the direction of growth interact.  why more ice time can stop helping a prospect 
  a player can have two different development questions in the same season. did his production beat expectations? did he get the usage his role calls for? the game calculates these separately. the first can change the performance adjustment. the second changes how far attributes move along the natural development curve. 
  three players at the same usage 
  the game uses different ranges for different  internal roles . the example assumes full participation in the first set of counters, with the second set empty. the usage input is consistent with whole minutes per appearance. the exact names of the two competitions are still open. 

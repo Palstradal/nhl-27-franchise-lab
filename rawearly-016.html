@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Annual targets for young players · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Annual targets for young players</h1>
+<p>The annual calculation can change two things at once. It asks for a rating increase and can adjust the player's profile score for future calculations. The adjustment draws happen after the requested increase has already been computed. This is a separate calculation from <a href="rawusage-010.html">daily growth</a>.</p>
+<h2>Starting age and the annual step</h2>
+<p>On build 01.003.001, 0x3a1c067 asks for one advance. 0x3979d8e reads the age through 0x3ae3500 and 0x3995da0. The birthday-adjusted age goes to evaluation +0x68 and from there to growth state +8 and +4. The profile is at evaluation +8, referenced by growth state +0x58.</p>
+<p>At 0x397aec0–0x397af07, the initial stage defaults to 1. It becomes 0 when age is at most 26 and the adjusted <a href="rawprofile-013.html">profile score</a> exceeds the input score. Stage 0 starts with counter = age − 18. The initial call uses zero advancement. The loop at 0x397ef09 passes one to 0x397ef80, which increments age and counter <strong>before</strong> selecting the calculation.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Starting age</th>
+<th>Advanced age</th>
+<th>Counter</th>
+<th>Normal branch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15–16</td>
+<td>16–17</td>
+<td>−2, −1</td>
+<td>Separate young player calculation</td>
+</tr>
+<tr>
+<td>17</td>
+<td>18</td>
+<td>0</td>
+<td>Input 0</td>
+</tr>
+<tr>
+<td>18</td>
+<td>19</td>
+<td>1</td>
+<td>Input 12</td>
+</tr>
+<tr>
+<td>19</td>
+<td>20</td>
+<td>2</td>
+<td>Input 25</td>
+</tr>
+<tr>
+<td>20–22</td>
+<td>21–23</td>
+<td>3–5</td>
+<td>Inputs 37, 50, 62</td>
+</tr>
+<tr>
+<td>23–25</td>
+<td>24–26</td>
+<td>6–8</td>
+<td>Inputs 75, 87, 100</td>
+</tr>
+<tr>
+<td>26</td>
+<td>27</td>
+<td>9</td>
+<td>Switch to stage 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>This describes the one-step branch with the initial score check passed. A separate identity comparison can bypass the request. The final 25-to-26 advance and the <a href="rawaging-014.html">daily eligibility change on the 26th birthday</a> operate at different points.</p>
+<h2>The normal request</h2>
+<p>0x397f2af computes floor(125 × counter / 10). 0x38be870 uses progression table 6. There are three independent inputs here. The selector controls a rate curve. The position within the rating range controls how the random draw is transformed. The group and position together give the base profile score.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>0</th>
+<th>12</th>
+<th>25</th>
+<th>37</th>
+<th>50</th>
+<th>62</th>
+<th>75</th>
+<th>87</th>
+<th>100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rate 0</td>
+<td>0</td>
+<td>60</td>
+<td>92</td>
+<td>94</td>
+<td>96</td>
+<td>97</td>
+<td>98</td>
+<td>99</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Rate 1</td>
+<td>0</td>
+<td>60</td>
+<td>75</td>
+<td>83</td>
+<td>92</td>
+<td>97</td>
+<td>98</td>
+<td>99</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Rate 2</td>
+<td>0</td>
+<td>35</td>
+<td>40</td>
+<td>55</td>
+<td>75</td>
+<td>92</td>
+<td>98</td>
+<td>99</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Rate 3</td>
+<td>0</td>
+<td>30</td>
+<td>40</td>
+<td>50</td>
+<td>70</td>
+<td>85</td>
+<td>95</td>
+<td>97</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Rate 4</td>
+<td>0</td>
+<td>20</td>
+<td>30</td>
+<td>40</td>
+<td>60</td>
+<td>80</td>
+<td>90</td>
+<td>95</td>
+<td>100</td>
+</tr>
+<tr>
+<td>First cap</td>
+<td>24</td>
+<td>23</td>
+<td>22</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Second rate</td>
+<td>0</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+<td>16</td>
+<td>17</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Second cap</td>
+<td>10</td>
+<td>9</td>
+<td>8</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are evaluated values. Columns 2–6 and 7 interpolate on column 1, which has a point at <strong>99</strong> instead of 87. Columns 9–13 and 14 use column 8, which includes 87. The five second-rate columns currently match.</p>
+<p>Draw 0–99 at 0x38be9a1 is transformed using column 16 and column 17 + position. Table 6 uses unsigned bytes. Its final ordinate is <strong>155</strong>. With position 2, draws 0, 50 and 99 returned weights 0, 85 and 151. Treating that byte as signed would corrupt the upper end.</p>
+<p>For the installed curves, use the same weight for the rate and cap. A zero weight selects the lower value. A weight of at least 100 selects the higher. Between them the return is low + floor((high − low + 1) × weight / 100). Apply this separately to the two rate values and the two caps.</p>
+<pre><code class="language-text">gap = clamp(profile_score + signed_adjustment, 0, 99) − current
+change = min(mixed_cap, truncate(gap × mixed_rate / 100))
+reference = min(mixed_cap, truncate(gap × first_rate / 100))
+request = current + change
+difference = clamp(change − reference, −5, 5)
+</code></pre>
+<p>The caller only distributes increases for a request above current. It uses 0x38c06e0, so <a href="rawdistribution-007.html">the achieved result</a> is a separate question.</p>
+<h2>Effect on the next profile score</h2>
+<p>When the difference is negative, the code draws once per point against table 6 column 26, starting at index 4 and moving down. The successive thresholds are <strong>95, 85, 75, 15, 5</strong>. A draw strictly below its threshold subtracts one from profile +3. The positive path starts at index 6 with 94, 85, 75, 15, 5 and adds one per success. Positive differences are not expected for a positive gap with these rate curves. The adjusted byte is bounded to −16 through +15 after the loop. The zero-difference path skips the loop.</p>
+<p>For a 19-year-old at 70, group 1, position 2, selector 0 and initial adjustment zero, the profile score starts at 89. With each follow-up draw fixed at 50, first draws 0, 50 and 99 requested <strong>72, 85 and 87</strong>. The stored adjustments became <strong>−3, −2 and 0</strong>. This isolates the feedback inside the profile. It does not establish how long that profile remains in use or that the requests turn into completed overall changes.</p>
+<h2>A second branch</h2>
+<p>With evaluation +0x306 clear, +0x1b8 equal to 1 and +0x1b0 equal to −1, the code checks the birth date. It adds 18 to the birth year through September 15, or 19 from September 16 onward. If that year minus league +0x18 equals −2 or −1, 0x38be830 uses column 27 for the input score and 28 for the gain. A 70 input asks for 72 and 80 asks for 81. The two evaluation fields come from player +0x155 and +0x1b7. Their labels still need confirmation.</p>
+<h2>Test scope</h2>
+<p>13,500 combinations checked the request, follow-up draw thresholds and profile adjustment. Inputs used controlled draws, the original weight interpolator and no player-specific random stream. Checked 64 alternate scores, 128 initializations, 14 one-step branches and 120 synthetic birth-date cases. Each case starts fresh. The fixtures end before attribute distribution. The experiments do not assume an uninterrupted career or a specific annual update date.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
