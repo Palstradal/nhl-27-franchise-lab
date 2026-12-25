@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Computing the waiver eligibility year · Franchise Lab</title><meta name="description" content="The waiver year uses strict career cutoffs, narrow history windows, different position tables and a stored-year minimum.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Computing the waiver eligibility year</h1>
+<p>Build 01.003.001. Guest addresses. <a href="waiver-067.html">Practical thresholds</a>. The helper at 0x3d421c0 returns a full year. 0x3d41d9b calls it after an appearance when the stored year is missing or in the future. The caller writes result minus 1900 to player +0x134 at 0x3d41da5.</p>
+<h2>Inputs and position tables</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Player field</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0x134</td>
+<td>Signed word yearwaivereligible, −1 unset. Accessors 0x430bad0 and 0x4319970 use P + 8</td>
+</tr>
+<tr>
+<td>+0x15c</td>
+<td>Unsigned draft year byte. Value 255 falls back to signed pro debut word +0x132</td>
+</tr>
+<tr>
+<td>+0x178</td>
+<td>Nonzero islegend forces starting year 2026</td>
+</tr>
+<tr>
+<td>+0x13d</td>
+<td>Unsigned birth year byte</td>
+</tr>
+<tr>
+<td>+0x1b4</td>
+<td>Position 4 uses goalie table 0xdfd9fe0. Others use 0xdfda080</td>
+</tr>
+<tr>
+<td>+0x114</td>
+<td>Unsigned career NHL games word, getter 0x430b770</td>
+</tr>
+</tbody>
+</table></div>
+<p>Stored years above use a 1900 base. Let Y = league +0x18 and B = full birth year. If the prior eligible year exists and is at or before Y, return it. Otherwise subtract B from the starting year, clamp to 18–25 and select the matching row. Rows are five signed dwords. Offsets 0, 4 and 8 hold age, years and career limit. The last two columns are not used by this helper.</p>
+<p>At 0x3d423a2 the candidate is Y if career games strictly exceed the limit, otherwise starting year plus table years. If that candidate is already due, skip the history tests. For an existing eligibility year, keep the earlier of it and the final candidate.</p>
+<h2>Exact eleven-game tests</h2>
+<p>Let N = NHL regular + playoff appearances this season. H1, H2 and H3 are the <a href="rawroll-066.html">three history bytes</a> in order from most recent. The jump table is 0xdfd9484. Each test needs at least eleven. Try the second only if the first misses.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Y − B</th>
+<th>First</th>
+<th>Second</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18 or less</td>
+<td>N + H1 + H2 + H3</td>
+<td>None</td>
+</tr>
+<tr>
+<td>19</td>
+<td>H1 + H2 + H3</td>
+<td>N</td>
+</tr>
+<tr>
+<td>20</td>
+<td>H2 + H3</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>21</td>
+<td>H3</td>
+<td>H2</td>
+</tr>
+<tr>
+<td>22</td>
+<td>None</td>
+<td>H3</td>
+</tr>
+<tr>
+<td>23 or more</td>
+<td>None</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first success replaces the candidate with B + 21 for skaters or B + 22 for goalies. The second uses B + 22 or B + 23. Earlier stored years still win. These windows differ from the <a href="rawslide-065.html">junior count flag</a>, which tests each past season separately.</p>
+<p><a href="methods.html">Checks</a> cover 1,815 career and prior-year boundaries, 50,000 history cases, 144 starting-year and legend cases, and 1,200 separate event-to-storage checks. NHL appearance events 1 and 2 update career games before testing the limit. AHL events 3 and 4 can trigger a recalculation but do not increment those NHL totals. The tests used synthetic records and did not simulate a waiver claim or a full assignment decision.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="waiver-067.html">When does a young player become waiver eligible?</a><small>An 18-year-old skater can move from five years to three. The eleventh NHL appearance and position both matter.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · The waiver year uses strict career cutoffs, narrow history windows, different position tables and a stored-year minimum.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
