@@ -17,9 +17,66 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">253 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">255 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawstafflist-255.html" class="card" data-topic="Development" data-find="development isolated tests current-team selection for coachattributelevel trace the two team keys through teamrosterdata, the active index list and the 40-player teaching input.  current-team selection for coachattributelevel 
+<div id="reports"><a href="rawhiring-257.html" class="card" data-topic="Development" data-find="development isolated tests free-agent level conversion and staff writes follow the free-agent level bytes through six draws, exact interpolation, signed staff fields and two different rating lookups.  free-agent level conversion and staff writes 
+ build 01.003.001. guest addresses.  hiring examples . 
+ for a found record, 0x38398cd supplies node +0x20. the list builder from 0x38398d7 reads six unsigned bytes at node +0x58 through +0x5d. each item has stride 0x58, index at +0x10 and level at +0x30. the direct numerical field at +0x20 is zero here. 
+ at 0x3f29977, 0x3f2b078 and 0x3f2cc31 a successful lookup passes node +0x24 as argument two to 0x3c0ee80. its +0x34 through +0x39 are the same six offsets. starting at 0x3c0f071 clamp each byte to 1–10. at 0x3c0f1c3 call 0x3c72c90. the order is offense, defense, pp, pk, teaching, influence. 
+ per slot 
+ 
+ at 0x3c8de70 use resource 10595 table 0 column 75 pair level − 1. read the low and high limits with 0x38c3680. 
+ the fourth argument is zero for all six calls. table 90 columns 0–5 are all zero, so no further narrowing applies. columns 6–11 belong to a different path. 
+ with a draw from 0 to 99, return low + floor((high − low + 1) × draw / 100) through 0x38bedd0. clamp to −30 through 11,000. level 10 yields 9,489 at roll 16 and 9,507 at 17, straddling the  game cutoff  of 9,501.  teaching  uses column 75 again. 
+ the matching-key branch at 0x3bf8af4 returns staff node +0x28. at 0x3c0f4e2 and 0x3c0f4e7 the six packed signed words land at staff node +0x30 through +0x3a. role and scheme land at +0x50 and +0x52. 
+ 
+  checks  cover every input byte in each slot, 100 controlled draws for each level and slot, and 500 conversions each with two settings. with a present context at 0xfa478b0 and its +8 set to 0, the original 0x3939360 advanced the ordinary stream from seed 1,234. setting +8 to 2 selected 0x37b8c00, which returned zero. these settings do not identify a menu option. 
+ the fixture supplies allocation, record pointers, the coaching service and matching keys. it runs the list, conversion and packing blocks separately, skipping unrelated contract and morale work. it checks stored words against the formula, uses the game modifier calculation and compares teaching with the previously tested odds model. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Free-agent level conversion and staff writes</h3><p>Follow the free-agent level bytes through six draws, exact interpolation, signed staff fields and two different rating lookups.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstaffreport-256.html" class="card" data-topic="Development" data-find="development isolated tests coach attribute reporting versus direct inputs compare getcoachattributes, the six stored skater-game inputs and the year-end teaching reader. test the two truncation stages behind the report.  coach attribute reporting versus direct inputs 
+ build 01.003.001. guest addresses.  paired coaches . 
+ morale inputs 
+ 0x3838950 uses the staff node plus 0x20 when the lookup has a result. 0x3838a43 supplies another eight bytes of displacement to 0x3839360. this takes four bytes at argument +0x18 to +0x1b, corresponding to node +0x40 through +0x43. each is capped at 99. the control selects the four-input branch at 0x3839436. resource 6053, tables 2–8, supplies four weights of 25 in each tested row. at 0x3d21ff0 each product is divided by 100 before summing. four 99 values give 96. the return through 0x3839564 supplies the first input. 
+ the second input comes from the team query at 0x3838aab using node byte +0x2c. the result at frame −0x200 is provided in these tests. both inputs are bounded to 0–99. at 0x3c729b0 use coaching table 80 column 0. add floor(first × 80 / 100) and floor(second × 20 / 100). two values of 81 give 80. the second query also uses the morale kernel at 0x3f275e5. 
+ three outputs per rating 
+ use column 1 for the combined score band. interpolate column 2 against the selected column using 0x38c3220 with final argument zero. column 8 enables conversion in all five bands. 
+  
+ 
+ 
+ combined score 
+ column 
+ change for 800–10000 
+ 
+ 
+ 
+ 
+ 0–20 
+ 7 
+ −400 
+ 
+ 
+ 21–40 
+ 6 
+ −200 
+ 
+ 
+ 41–59 
+ 5 
+ 0 
+ 
+ 
+ 60–80 
+ 4 
+ +200 
+ 
+ 
+ 81–100 
+ 3 
+ +400 
+ 
+ 
+  
+ at 0x3c72b40 match the converted value to table 0 column 75. the report stores the value, one-based level and distance to the next minimum via pointers at +0x10, +0x70 and +0xc0. level 10 gets distance zero. the caller repacks all three at 0x3838ec5. use the full interpolation near the ends of the range. 
+ for the same node, 0x38432ea reads six original signed words at +0x30 through +0x3a for the  game calculation , which uses column 74. the  year-end reader  uses the fifth word and column 75. the report&#x27;s own level calculation cannot substitute for either input. 
+  checks  include 603 personal morale cases, 10,000 supplied input pairs, all 11,031 integer ratings in each of five representative conditions and paired raw inputs. the game, report and year-end blocks run separately. the evidence is specific to these readers. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Coach attribute reporting versus direct inputs</h3><p>Compare GetCoachAttributes, the six stored skater-game inputs and the year-end Teaching reader. Test the two truncation stages behind the report.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstafflist-255.html" class="card" data-topic="Development" data-find="development isolated tests current-team selection for coachattributelevel trace the two team keys through teamrosterdata, the active index list and the 40-player teaching input.  current-team selection for coachattributelevel 
  build 01.003.001. guest addresses.  results . 
  two keys 
  0x3bf81c0 sends the primary ordinal to 0x3bf8410. at 0x3bf8224 the second loop calls 0x3ae91a0 with league 0, member 1 and the ordinal. when active, this reads the linked team at +0x1bc + 4 × ordinal, guarded by +0x27c. call 0x3bf824c passes the returned id to the same processor. byte +0x1c of the staff query at 0x3bf8442 and the team argument at 0x3bf85f7 use this selected id. 
