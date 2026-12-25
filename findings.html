@@ -17,9 +17,65 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">56 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">58 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawsign-058.html" class="card" data-topic="Development" data-find="development isolated tests unsigned pick decision and organization goalie limit reproduce enhancedkernel table 58, the deadline override, extra draw and goalie count block in the automatic signing pass.  unsigned pick decision and organization goalie limit 
+<div id="reports"><a href="rawproject-060.html" class="card" data-topic="Development" data-find="development isolated tests temporary roster counts and selection order trace category 4 to 2, the skater-first allocation and the two selection passes in the temporary signing roster.  temporary roster counts and selection order 
+ build 01.003.001, guest addresses.  examples . the projection path at 0x375f8b5 constructs a scratch organization. the constructor 0x37979b0 uses identifier 0x36b. for an existing candidate, 0x375f8e1 requests category 2, then 0x375f905 requests a roster calculation with arguments 1 and 0. 
+ initial category move 
+ 0x375d9f0 replaces category 4 with 2 on the candidate. the position-specific unsigned count at +0xfcc or +0x10d0 falls by one. the category 2 count at +0xc24 or +0xd28 rises by one. with player +0x158 clear, 0x375e18d or 0x375e1b1 also increments the second excluded count at +0xd2c or +0xd30. the  adjusted total  is unchanged. setting +0x158 to 1 costs a slot in this isolated transition. that comparison is a control because the normal young-player projection requires this field clear. 
+ allowances 
+ the first argument after the object at 0x37964d0 selects the limited branch. at 0x37967d6 let s and g denote the skater and goalie tallies already counted by that scan. 
+ 
+ skater allowance at 0x3796840 = max(0, min(45 − s, 50 − s − g)). 
+ goalie allowance at 0x37968f1 = max(0, min(6 − g, 50 − s − g − skater spaces used)). 
+ 
+ the first pass returns the number used via frame −0x1c0. the second subtracts that number, not the entire initial allowance. 
+ ordered selection 
+ the helper at 0x3796a10 walks 200-byte rows with organization indices at +0x5798 for skaters and +0x9de8 for goalies. it accepts projected categories 1 or 2. only category 2 with player +0x158 clear consumes this allowance. when its allowance is exhausted it skips that row and can still take other eligible rows. accepted entries become category 0. 
+ first-pass candidates have nonzero player +0x154. the pass stops at 22 total, 20 skaters or five goalies. a second pass requires a separate enable byte and enough entries to reach the position target. it selects from +0x154 equal to zero, up to 18 skaters or two goalies and still at most 22 combined. the byte labels and the source of roster order need separate evidence. 
+  checks  cover 250 category transitions using mode 4, 1,082 allowances with controlled first-pass usage and 2,400 selection cases with supplied ordering. we exercised the actual move and count comparisons, the allowance calculation and the two selection loops separately. the copied roster, sorting and surrounding transaction were not run end to end. this check does not establish who signs or receives ice time. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Temporary roster counts and selection order</h3><p>Trace category 4 to 2, the skater-first allocation and the two selection passes in the temporary signing roster.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlimit-059.html" class="card" data-topic="Development" data-find="development isolated tests roster space after the unsigned pick roll test both position limits, two roster exclusions and a separate age-based route after the ai&#x27;s initial pick evaluation.  roster space after the unsigned pick roll 
+ build 01.003.001, guest addresses.  practical examples . these tests begin at 0x375f720, called at 0x375f10b. the fixture supplies an existing organization entry with a matching local id. the missing-player branch has different checks. 
+ two limits must pass 
+ at 0x375f843–875, 0x3791b10 gets count selector 0 and scope 2 first, then scope 1 for skaters or 0 for goalies. argument four is 1 for the matching entry, skipping a separate raw capacity check. the signed result of 0x3756c70 must be strictly below the limit from 0x3791850. 
+  
+ 
+ 
+ count 
+ raw dword 
+ subtract these dwords 
+ ordinary limit 
+ shared limit 
+ 
+ 
+ 
+ 
+ all 
+ +0x518 
+ +0xfcc, +0x10d0, +0xd2c, +0xd30 
+ 50 
+ 36 
+ 
+ 
+ skaters 
+ +0x684 
+ +0xfcc, +0xd2c 
+ 45 
+ 45 
+ 
+ 
+ goalies 
+ +0x7f0 
+ +0x10d0, +0xd30 
+ 6 
+ 4 
+ 
+ 
+  
+ the  organization loop  puts category 4 into the first exclusion pair. that category includes status 1. the second pair includes category 3 and category 2 when player +0x158 is zero. the categories are broader than just unsigned draft picks. at 0x3791924 and 0x3791984 the shared affiliate helper selects the tighter goalie and total limits. the  earlier raw count  was tested separately. 
+ player exception 
+ the helper at 0x3997ba0 receives player +8. with active league data, signed player byte +0x180 in 11–14 and league +0x58 equal to 4 or 5, form a = league year − (1900 + unsigned player byte +0x13d). ordinarily the age test is a ≤ 19. if league +0x94 equals 1, add one to a when 0x3aeb850 returns at least 8, then require a below 20. player +0x158 must also be zero for the alternate branch at 0x375f841. 
+ with an active league, the low bit at 0xeefd180 selects a bypass through 0x3974a20. otherwise 0x375f8b5–905 constructs a temporary roster. at 0x375f90a–975 the projected adjusted total must be at most 50 and the projected position count at most 45 skaters or six goalies. the formula subtracts the same two category pairs. the shared flag is absent from this final comparison. 
+  checks  cover 5,760 ordinary cases, 768 age and route combinations and 200 supplied projections. they vary the shared helper result, controlled counts, season ages 18–21, modes 3–6, current codes 10–15 and phase values 7 and 8. the tests supplied the post-change counts directly, skipping roster construction and destruction. the real projection, later contract processing and the frequency of each branch are unverified. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Roster space after the unsigned pick roll</h3><p>Test both position limits, two roster exclusions and a separate age-based route after the AI&#x27;s initial pick evaluation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsign-058.html" class="card" data-topic="Development" data-find="development isolated tests unsigned pick decision and organization goalie limit reproduce enhancedkernel table 58, the deadline override, extra draw and goalie count block in the automatic signing pass.  unsigned pick decision and organization goalie limit 
  build 01.003.001. guest addresses. resource 9195, enhancedkernel table 58.  worked examples . 
  input record at frame −0x5a8 
  at 0x375ef25–0x375f08b, the candidate player copy starts at frame −0x468. offsets in this table are relative to the smaller decision record. 
