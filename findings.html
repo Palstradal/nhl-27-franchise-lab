@@ -17,9 +17,73 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">220 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">225 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="raworgdepth-222.html" class="card" data-topic="Development" data-find="development data checks organization membership in gm draft depth test the organization selectors used for team draft evaluations and reconstruct 32 depth lists from the pre-draft roster.  organization membership in gm draft depth 
+<div id="reports"><a href="rawlatepick-227.html" class="card" data-topic="Development" data-find="development data checks holding development profile fixed while changing overall compare three player fields across the draft, then reproduce all 1,370 base ranks after varying a single center&#x27;s overall.  holding development profile fixed while changing overall 
+ build 01.003.001. guest addresses.  example . 
+ join rookie +0x0c to player +0x94. for each of the  231 selections , current overall +0x1cb, internal potential +0x1ce and opening target +0x1d4 agree before and after. of the 17 prospects at potential 80 or higher, 16 fit the top 231 in the  42-week replay , all 17 at zero weeks. the cutoff is an analytical choice. 
+ for pick 173,  profile  group 2 and within-group index 5 supply 675 in table 40. the signed potential adjustment is −1. the base score uses the profile pair. at age 18 and center, 50 overall adds floor(50 × 95 / 100) = 47. the age factor is 100%. overall order 1,303 of 1,370 gives a curve input of 951 and a factor of 45%. floor(722 × 45 / 100) = 324. the −24 category 2 adjustment leaves 300 at week 42 and 319 at week zero. the corresponding public positions are 262 and 178. 
+  checks  change one rating in the id-ordered pool, run the  overall sort , recompute every  base score , then sort by the new scores. at 50 all original base ranks match. at each alternative rating the selected row also matches 0x38c5580 directly. retain the original ages, positions and profiles. no new adjustment draws or cpu choices are simulated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Holding development profile fixed while changing Overall</h3><p>Compare three player fields across the draft, then reproduce all 1,370 base ranks after varying a single center&#x27;s Overall.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdrift-226.html" class="card" data-topic="Development" data-find="development data checks time-only replay of the full central scouting board re-sort 1,370 saved prospects at each integer week from 42 to zero, holding every base score, signed offset and decay category fixed.  time-only replay of the full central scouting board 
+ build 01.003.001. guest addresses.  worked examples . 
+ for each 30-byte row keep the base word at +0x0a,  signed adjustment  at +6 and category at +0x17. for each week 42 down to 0, call  0x38c53e0  with the adjustment, category and week. add the result to base and use the low word as the signed sort key at +0x10. start each pass in local id order and run  0x3ac2750 . rejoin by +0x0c. week zero reproduces all saved +4 rank words. 
+  
+ 
+ 
+ cut 
+ ever inside 
+ inside at every setting 
+ crossed at least twice 
+ 
+ 
+ 
+ 
+ 10 
+ 11 
+ 9 
+ 2 
+ 
+ 
+ 33 
+ 35 
+ 31 
+ 0 
+ 
+ 
+ 99 
+ 118 
+ 80 
+ 7 
+ 
+ 
+ 231 
+ 254 
+ 208 
+ 12 
+ 
+ 
+  
+  checks  use inclusive cuts and count changes in membership between adjacent settings. at week zero 626 of 681 positive adjustments and 53 of 106 negative adjustments still affect sorting points. all 583 zero adjustments remain zero. the defenseman who fell 127 spots has category 4. the center who gained 70 has base 361, adjustment −22 and category 2. 
+ this holds tie inputs fixed and evaluates 43 possible times. it does not determine how often franchise refreshes the board, or which prospects would have different attributes earlier in a live season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Time-only replay of the full Central Scouting board</h3><p>Re-sort 1,370 saved prospects at each integer week from 42 to zero, holding every base score, signed offset and decay category fixed.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawnoise-225.html" class="card" data-topic="Development" data-find="development isolated tests scouting adjustment magnitude, side and decay category trace scouting table 3 through all three draws into the signed adjustment word and category byte. verify 10,000 position and score combinations.  scouting adjustment magnitude, side and decay category 
+ build 01.003.001. guest addresses.  examples . 
+ at 0x3a372e9 call 0x38c4fd0 with dwords +8, +0x0c and +0x10 holding within-group index j (0–5), category k (0–3) and  base score  (1–2,500). use resource 5315 table 3. draws x, y, z are integers 0–99 at 0x38c50bf, 0x38c51cf and 0x38c530c on the tested path. 
+ 
+ interpolate column 1 + 2k for the upper endpoint and 2 + 2k for the lower, against descending column 0. calls at 0x38c5051 and 0x38c507c use 0x38c3220. on intervals of at most 100 points, truncate the percentage measured from the lower score. wider intervals use single precision. clamp beyond the knots. 
+ apply x to pair j in column 9. in order the inclusive percentage ranges are 10–20, 12–24, 15–34, 17–45, 20–70 and 25–100. choose the lower endpoint for y below 50 and upper otherwise. scale from zero to that endpoint by the resulting percentage. 
+ for each scale from a to b, reverse p to 100 − p if a exceeds b. add floor((abs(a − b) + 1) × p / 100) to the smaller endpoint and cap at the larger. this also applies to the endpoint interpolation. 
+ if the result is positive, subtract the weights in column 10 + 2j from z until negative and add 3 to the zero-based slot. otherwise use column 11 + 2j and add zero. category 3 can occur on either side. clamp adjustment to ±400 and category to 0–6. 
+ 
+ 0x3a37309 stores the signed word at rookie +6 and 0x3a3730f the category byte at +0x17.  table 44  subsequently reduces the adjustment. 
+  checks  replay a compatible triple for each saved record, cover every score and position with varying draws and test both sides of 49/50 for all 100 magnitude rolls at six profile indices. includes the  single-precision subtraction correction . actual random draws remain unknown. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Scouting adjustment magnitude, side and decay category</h3><p>Trace scouting table 3 through all three draws into the signed adjustment word and category byte. Verify 10,000 position and score combinations.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfilters-224.html" class="card" data-topic="Development" data-find="development data checks testing which draft filters a saved sequence requires replay saved choices under four possible shortlist modes and retain the states that can still explain each repeat selection.  testing which draft filters a saved sequence requires 
+ build 01.003.001. guest addresses.  examples . 
+ start with 1,370 public ranks. for each selecting team within each 33-pick round, use its first observed pick number for 0x38cb920. test no filter and categories 0–2. scan  the round-start list  in ascending public rank and cap it before removing later picks. the implementation builds the list at the first selection using round-start availability. discard intervening selections without backfilling. keep any  rejected list  as an alternative to a cleared list if both outcomes fit. 
+ use 0x3a2e120 to read the rejection threshold at draw zero. for a compatible list slot, supply draw 99 and the sum of all previous slot weights as the second draw when needed. verify the chosen rank. the first pick of each team and round leaves 82 groups compatible with all four modes and 93 with just two modes after checking repeat picks. 
+  checks  also sum conditional probabilities of skipping the best rank on those 175 initial picks. with an empty list use zero. otherwise multiply acceptance by one minus the first slot&#x27;s probability if that slot is the best rank, or by one if it isn&#x27;t. the unrestricted sum is 101.51 against 93 observed. this fixes the actual preceding choices at each step. it is not an independent simulation of 175 picks. 
+ assumes fixed ownership as seen at selection, no midround rebuild, no special id, automatic choices and uniform independent draws for the percentages. does not establish actual filter usage or recover random seeds. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Testing which draft filters a saved sequence requires</h3><p>Replay saved choices under four possible shortlist modes and retain the states that can still explain each repeat selection.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrepeat-223.html" class="card" data-topic="Development" data-find="development isolated tests automatic draft board order and shortlist lifetime follow the ascending rank sort, retirement of a selected id across 336 slots and the conditional seven-slot clear for the selecting team.  automatic draft board order and shortlist lifetime 
+ build 01.003.001. guest addresses.  saved comparison . 
+ 0x3a31f14 passes the vector at manager +0x248 to 0x3a31fb0. at 0x3a3214a the limit supplied to 0x3a7a300 is −1. from 0x3a7a4ed copy each 30-byte row&#x27;s public rank word +4 to key +0x10. call 0x3ac36d0 at 0x3a7a536. replaying this block on all 1,370 saved records returns keys 1 through 1,370 in ascending order.  both rankings  survive separately. 
+ at 0x3a2e605 the automatic path can rebuild the lists when the pick counter at +0x96c is divisible by the round size at +0x970 and the stored round +0x938 differs. in 0x3a2e120 the flag in bl starts at 1. failing the  gap test  sets it to 0 at 0x3a2e573. 
+ after recording the pick, 0x3a2e4b0 through 0x3a2e51f masks matches of the selected id to −1 across 336 signed dwords at +0x278. if the original flag was 1 and the unsigned team index is below 48, two overlapping 16-byte stores at 0x3a2e542 and 0x3a2e548 clear exactly 28 bytes at +0x278 + 28 × team. 
+  checks  execute the sort, the selector and the conditional team clear. the test skips recording and the global vector stores, reads the latter statically and uses names distinct from the rejected default. saved comparison groups by selecting team and 33-pick round. trades, manual choices and additional rebuilds are not inferred from the result. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Automatic draft board order and shortlist lifetime</h3><p>Follow the ascending rank sort, retirement of a selected ID across 336 slots and the conditional seven-slot clear for the selecting team.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="raworgdepth-222.html" class="card" data-topic="Development" data-find="development data checks organization membership in gm draft depth test the organization selectors used for team draft evaluations and reconstruct 32 depth lists from the pre-draft roster.  organization membership in gm draft depth 
  build 01.003.001. guest addresses.  results . 
  the draft builder at 0x3a33b56 calls 0x3985030. at 0x39851b1 the call to 0x3797830 initializes an organization reader. 0x39851c6 calls 0x39843c0 with selectors 3 and 2. 0x3756c70 returns organization data +0x518, the full count. 0x3756e40 returns the unmodified index at 0x3757128. at 0x3984731 the category is copied into the evaluation. the  organization categories  are not a filter at this step. the path through 0x3986220 reaches 0x3983c60 for all players. 
   checks  passed one of each category through the two selectors at all five positions. for the reconstruction group by  padded +0x1b7  and use the 32 populated ordinals. none exceeded the 90-row copy limit. use june 18 ages, current ratings, 33 teams for the league role benchmarks and the organization plus free-agent pool. use  the evaluation classifier  for forwards. defense and goalies use their rating tier. the lowest role codes observed were 4, 13 and 22, exactly the  minimums . 
@@ -5487,7 +5551,7 @@ else:
  
  
   
- at 0x3a78b2f the helper 0x38c53e0 reads scouting table 44. for a positive adjustment use block 22 and category minus 3. otherwise use block 0 and the category unchanged. the test uses categories 0–3 for nonpositive and 3–6 for positive adjustments. the upstream assignment is still open. 
+ at 0x3a78b2f the helper 0x38c53e0 reads scouting table 44. for a positive adjustment use block 22 and category minus 3. otherwise use block 0 and the category unchanged. the  three scouting draws  assign categories 0–3 for nonpositive and 3–6 for positive adjustments. 
   band = range_index(column[block + 1], adjustment)
 percentage = curve(block, block + 2 + 5 * category_in_block + band, weeks)
 change = clamp(truncate(adjustment * percentage / 100), -400, 400)
@@ -5543,7 +5607,7 @@ sort_score = base + change
  
  
   
- the numbers are sorting scores. the same inputs can trade places without a new point, goal or attribute change. testing covered 960 curve endpoints, all 120 permutations of five distinct signed scores and three movements. the checks used synthetic records. they leave large-list ties, the source of each base score and the calendar trigger open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How Central Scouting changes its draft order</h3><p>Central Scouting scales a signed adjustment by time before sorting prospects. A fixed set of players can swap places.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawgems-035.html" class="card" data-topic="Development" data-find="development isolated tests amateur gem and bust calculation scouting table 62 sets rank bands and group gates. the report merge retains an existing gem or bust.  amateur gem and bust calculation 
+ the numbers are sorting scores. the same inputs can trade places without a new point, goal or attribute change. testing covered 960 curve endpoints, all 120 permutations of five distinct signed scores and three movements. the checks used synthetic records. they leave large-list ties, the source of each base score and the calendar trigger open. later checks reproduce the  base score  and  full sorts including ties . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How Central Scouting changes its draft order</h3><p>Central Scouting scales a signed adjustment by time before sorting prospects. A fixed set of players can swap places.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawgems-035.html" class="card" data-topic="Development" data-find="development isolated tests amateur gem and bust calculation scouting table 62 sets rank bands and group gates. the report merge retains an existing gem or bust.  amateur gem and bust calculation 
  build 01.003.001. guest addresses. zero-based indices.  draft interpretation  
  inputs that matter 
  0x397a1cf copies the profile beginning at career player +0x2a8 to evaluation +8. at 0x3f4aece the caller gets that address via 0x397f800. the signed first byte becomes snapshot +0x20 at 0x3f4af58. this is rating group 0–9, field 25 in the  development profile . its neighbor +0x2aa on the player is the separate growth curve selector. 
