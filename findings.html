@@ -17,9 +17,120 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">74 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">77 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawunassigned-076.html" class="card" data-topic="Development" data-find="development isolated tests alternate prospect growth and organization rights resolve the two fields in the alternate annual growth path and carry a draft write through the evaluation copy into the score request.  alternate prospect growth and organization rights 
+<div id="reports"><a href="rawattempts-079.html" class="card" data-topic="Development" data-find="development isolated tests faceoff stat ids and the season accumulator match faceoffstaken and faceoffswon to result ids, packed team records, the season sum and the annual bonus.  faceoff stat ids and the season accumulator 
+ build 01.003.001. guest addresses.  trade and win-rate examples . this resolves the volume field from  annual preparation . 
+  
+ 
+ 
+ step 
+ faceoffstaken 
+ faceoffswon 
+ 
+ 
+ 
+ 
+ named read, service offset +0x38 
+ 0x545fc9e, id 0xd24 
+ 0x545fcc1, id 0xd25 
+ 
+ 
+ name reference 
+ 0x545fca6 
+ 0x545fcc9 
+ 
+ 
+ skater result read and temporary 
+ 0x3b12b8d, frame −0x16120 
+ 0x3b12ba5, frame −0x16118 
+ 
+ 
+ result write relative to frame −0x156f0 
+ 0x3b13295, +0xe4 
+ 0x3b132a3, +0xe8 
+ 
+ 
+ new packed row 
+ 0x3b1baff, +0x10 
+ 0x3b1bb0a, +0x12 
+ 
+ 
+ update relative to node 
+ 0x3b1b33d, +0x38 
+ 0x3b1b348, +0x3a 
+ 
+ 
+ season read relative to node 
+ 0x3b54121, +0x38 
+ 0x3b54130, +0x3a 
+ 
+ 
+  
+ each team record stores the low 16 bits. loading them zero-extends each value into a 32-bit lane. a deliberately out-of-range single record with 65,536 attempts returned zero. two separate 40,000 rows summed to 80,000. these controls distinguish storage widths and have no intended hockey interpretation. 
+ the  team query  uses mask 0x3f and combines the returned counters with the current game. the  season query  uses 0x2f and retains different teams. at frame −0x730 in the annual caller, +0xe4 lands at −0x64c and +0xe8 at −0x648. only −0x64c is loaded on success at 0x3a1c23a and 0x3a1c27c. the sum at 0x3a1c291 goes into edx. 
+ verification 
+  results  use the original selector loads with supplied result values, selected game-add, storage, player lookup and season filter instructions. the test materializes the selected nodes locally and models wide vector moves and additions as in the earlier season checks. both measured counters from each league are supplied to the annual fixture. each of five win rates uses four first-stage outcomes and 100 second draws. the summed targets for the four groups were 7,262, 7,352, 7,441 and 7,531 at every win rate. this test isolates code 0 against code 1. it does not assign competition names from the numbers alone. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Faceoff stat IDs and the season accumulator</h3><p>Match FaceoffsTaken and FaceoffsWon to result IDs, packed team records, the season sum and the annual bonus.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfaceoff-078.html" class="card" data-topic="Development" data-find="development isolated tests both annual writes to the faceoff target position thresholds, slot 11 copy order, previous-season query fields and combined faceoff targets.  both annual writes to the faceoff target 
+ build 01.003.001. guest addresses.  worked example  ·  first-stage eligibility  ·  attribute arrays . 
+ after distribution 
+ 0x3979b38 loads position from player +0x1b4. 0x38294a0 groups codes 0, 1/2, 3 and 4 into 0, 1, 2 and 3 respectively. 0x397a136 copies evaluation +4 into +0xf8. the helper reads the latter through growth object +0x18. it changes signed byte growth +0x49, index 11 from +0x3e. 
+ the ordinary and alternate requests converge at 0x397f2d5. if current is at least the request, skip both distribution and this roll. otherwise 0x397f2f8 distributes points, 0x397f307 saves the returned score and 0x397f30d calls 0x397f810. the earlier age branch tests for a nonzero delta at 0x397f21d and has an inline version at 0x397f257. these are alternatives for the first roll. 
+  class 0    add (r &gt;= 30) + (r &gt;= 65) + (r &gt;= 90)
+class 1    add (r &lt; 10)
+class 2/3  skip draw
+  
+ the draw domain is 0–99. 0x3829480 clamps additions to 0–99. the evaluation loop at 0x397eddf transfers the boosted byte to +0x39 and +0x53. 0x397c9d0 copies +0x39 to player +0x215 at frame −0x36b. the ordinary path at 0x3a1c140 transfers statistical changes into the current array, leaving this target intact. 
+ previous-season query 
+ 0x3ada490 returns league +0x18 minus 2026. the test at 0x3a1c1b0 needs a positive result and position zero from 0x3a1bf10. the other preparation route at 0x3a1c088 bypasses this test. this eligibility is independent of whether the first roll ran. 
+ 0x3a1bdc4 decrements the league year. at the two 0x3afef60 calls, the  query  at frame −0x730 has six dwords starting at +0x180, in order 0, resolved league id, player id, 1, 0, year minus one. mask 0x2f. 0x3ad78b0 resolves types 0 and 1 separately. successful rows contribute dword +0xe4. missing rows contribute zero. 0x3a1c29d calls  progression table 5  with the updated faceoffs target, sum, age and signed tier byte from player +0x2a8. write at 0x3a1c2b5. 
+ checks and limits 
+  isolated results  cover 4,000 first-stage checks across both implementations, a weighted enumeration of second draws for each first outcome and 1,200 cap checks. the fixture joins selected instruction ranges. it supplies age, lookup results, synthetic league ids 106 and 107, zero carryover and bounded draws. it skips unrelated constructors. it does not run a season or establish draw independence. the age-27 control forces a first-stage input solely to test the later age cutoff.  the game-result writer  identifies volume as faceoffstaken. the league type numbers are distinct from the ids stored in each season record. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Both annual writes to the faceoff target</h3><p>Position thresholds, slot 11 copy order, previous-season query fields and combined faceoff targets.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawattain-077.html" class="card" data-topic="Development" data-find="development isolated tests from annual request to recalculated attribute score replay 416 annual target distributions across 13 style indices and compare equal targets with different profile feedback.  from annual request to recalculated attribute score 
+ build 01.003.001. guest addresses.  examples . this links the  annual branch  with the  distribution loop  and  rating model . 
+ controlled inputs 
+ four independent score requests used starting age 19, score 70, group 1, within-range index 2, selector 0 and adjustment 0. the unassigned case used the alternate birthday window. the other three used a draft assignment to team 5, with subsequent adjustment draws held at 50. 
+  
+ 
+ 
+ branch 
+ initial draw 
+ requested 
+ profile adjustment 
+ 
+ 
+ 
+ 
+ unassigned 
+ skipped 
+ 72 
+ 0 
+ 
+ 
+ ordinary 
+ 0 
+ 72 
+ −3 
+ 
+ 
+ ordinary 
+ 50 
+ 85 
+ −2 
+ 
+ 
+ ordinary 
+ 99 
+ 87 
+ 0 
+ 
+ 
+  
+ at 0x397f2d5 a higher request reaches the distribution call at 0x397f2f8. the cap arguments on the stack are both 99 for this path. the annual score request and attribute distribution were executed as separate stages. each request was replayed against all 13 style indices, eight seeds per index. this isolates the effect of changing the distribution style with a fixed request. 
+ matching the starting rating 
+ uniform 78s give a starting score of 70 for 12 styles. for style 9 they give 71. we reduced defensive awareness alone from 78 to 77 for that style to obtain 70. comparisons across the two 72 requests always use identical starting arrays within each style. 
+ at 0x38c0bca use progression 8530 table 7 column equal to the style for gains. the slot mask is enhancedkernel 9195 table 112 column 9 × style + 4, testing each entry for nonzero. primary draws use 0–9999, linked draws 0–99. the same seeded sequence starts fresh for every run. it does not reproduce the game&#x27;s random stream. 
+ 0x38c0c85 applies changes through 0x38c01f0. count the accepted rating checks at 0x38c0c9f separately from the total number of added attribute points at frame −0x188. the forward style 0 example at 85 ended with both awareness ratings 94 and both shot power ratings 90. defense style 6 stopped with awareness 91 and the same two power ratings at 90. 
+ verification boundary 
+  checks  used a model for the inner rerating callback. the original 0x3cbc440 and conversion at 0x3c7246e checked all initial and terminal ratings and all 2,279 intermediate recalculations for seed zero. two unused float constant loads were skipped for the stock linked curves. the two 72 paths matched byte for byte in 104 paired comparisons with the same supplied draws. different random consumption before distribution means identical arrays are not guaranteed in a live save. the fixture stops at 0x38c0905 before subsequent processing, including separate faceoff changes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From annual request to recalculated attribute score</h3><p>Replay 416 annual target distributions across 13 style indices and compare equal targets with different profile feedback.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawunassigned-076.html" class="card" data-topic="Development" data-find="development isolated tests alternate prospect growth and organization rights resolve the two fields in the alternate annual growth path and carry a draft write through the evaluation copy into the score request.  alternate prospect growth and organization rights 
  build 01.003.001, guest addresses.  example . p denotes the franchise player and r is the evaluation. this resolves the open inputs in  annual targets . 
   
  

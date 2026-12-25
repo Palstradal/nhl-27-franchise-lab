@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How a center can gain six faceoff points · Franchise Lab</title><meta name="description" content="A center can get two faceoff increases in one growth calculation. Wings qualify for the first, smaller chance.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>How a center can gain six faceoff points</h1>
+<p>A 24-year-old center with 70 faceoffs reached a target of <strong>72 to 76</strong> in one annual calculation. This example uses a successful growth request, year 2027, 1,000 combined counts from the previous season and tier code 0. It measures the annual target. The <a href="natural-002.html">daily growth process</a> determines how quickly a player moves toward it.</p>
+<h2>First comes a position roll</h2>
+<p>After the game <a href="attain-077.html">distributes an increase</a> on the tested prospect path, it saves the resulting overall and then rolls for faceoffs. The first roll doesn't use season stats.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>No change</th>
+<th>+1</th>
+<th>+2</th>
+<th>+3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Center</td>
+<td>30</td>
+<td>35</td>
+<td>25</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Either wing</td>
+<td>90</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Defense and goalie</td>
+<td>Skip</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are counts out of 100 possible draws, before the 99 cap. A center averages +1.15 and a wing +0.10 under uniform draws. A player has to reach the roll first. A stalled request on the ordinary prospect path skips it.</p>
+<h2>Then comes a center-only check</h2>
+<p>On the ordinary preparation path in a year above 2026, the game looks up two league records from the previous season. A missing record adds zero. The calculation uses <a href="attempts-079.html">faceoffs taken</a>. Changing the number won had no effect.</p>
+<p>The second gain depends on the rating <strong>after</strong> the first roll. In the 24-year-old example, getting the full +3 first cuts the chance of another +3 in half.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First target</th>
+<th>Second gain of +2</th>
+<th>Second gain of +3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70</td>
+<td>38</td>
+<td>62</td>
+</tr>
+<tr>
+<td>71</td>
+<td>48</td>
+<td>52</td>
+</tr>
+<tr>
+<td>72</td>
+<td>59</td>
+<td>41</td>
+</tr>
+<tr>
+<td>73</td>
+<td>69</td>
+<td>31</td>
+</tr>
+</tbody>
+</table></div>
+<p>Weighting these outcomes by the first roll gives an average target of <strong>73.65</strong>. Only 3.1% of equally weighted draw pairs reach 76. At age 25 the same setup averages 72.40. With no records, the first roll alone averages 71.15. This does not establish how often a player gets the opportunity in a season.</p>
+<p><a href="rawfaceoff-078.html">Calculation and test boundaries</a> · <a href="natural-002.html">Age and usage curves</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li><li><a href="aging-014.html">What happens at 26, at 27 and in a player&#x27;s thirties?</a><small>Separate the birthday cutoff for daily development from performance changes and the later start of decline.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><h3>From the calculation</h3><pre><code>class 0    add (r &gt;= 30) + (r &gt;= 65) + (r &gt;= 90)
+class 1    add (r &lt; 10)
+class 2/3  skip draw
+</code></pre><p><a href="rawfaceoff-078.html">Both annual writes to the faceoff target</a></p><ul class="readlist"><li><a href="rawfaceoff-078.html">Both annual writes to the faceoff target</a><small>Position thresholds, slot 11 copy order, previous-season query fields and combined faceoff targets.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · A center can get two faceoff increases in one growth calculation. Wings qualify for the first, smaller chance.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><div class="check-note"><a href="rawfaceoff-078.html">Both annual writes to the faceoff target</a><p><a href="methods.html">Isolated results</a> cover 4,000 first-stage checks across both implementations, a weighted enumeration of second draws for each first outcome and 1,200 cap checks. The fixture joins selected instruction ranges. It supplies age, lookup results, synthetic league IDs 106 and 107, zero carryover and bounded draws. It skips unrelated constructors. It does not run a season or establish draw independence. The age-27 control forces a first-stage input solely to test the later age cutoff. <a href="rawattempts-079.html">The game-result writer</a> identifies volume as FaceoffsTaken. The league type numbers are distinct from the IDs stored in each season record.</p></div><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
