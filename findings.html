@@ -17,9 +17,205 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">29 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrebounds-030.html" class="card" data-topic="Scoring" data-find="scoring isolated tests rebound control and the next shooter trace rebound generation, both teams’ recovery weights, follow-up probability and reuse of the recovered player index.  rebound control and the next shooter 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">31 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawpoints-032.html" class="card" data-topic="Development" data-find="development isolated tests season counters and point thresholds map named game stats into the season record and test 960 point thresholds including the caps on larger gains.  season counters and point thresholds 
+ build 01.003.001. guest addresses. the named game result fields and the aggregated stat record use different layouts. all aggregate offsets below refer to 32-bit counters.  player-facing thresholds  
+  
+ 
+ 
+ name 
+ field id 
+ name reference 
+ aggregate offset 
+ 
+ 
+ 
+ 
+ assists 
+ 0xb84 
+ 0x4feca0d 
+ +0x00 
+ 
+ 
+ goals 
+ 0xb8a 
+ 0x4fec9ea 
+ +0x18 
+ 
+ 
+ goalsagainst 
+ 0x4e7 
+ 0x4fecaad 
+ +0x144 
+ 
+ 
+ shotsagainst 
+ 0x5d7 
+ 0x4fecac6 
+ +0x168 
+ 
+ 
+  
+ 0x4feca4b–53 also explicitly pairs field 0xbf0 with icetimeinseconds. this confirms the unit used by the  per-game rounding calculation . 
+ read and accumulate 
+ at 0x3b11a95 and 0x3b11ab5 the result processor requests goals and assists. the values go to frame offsets −0x160d8 and −0x16300. the temporary stat array starts at −0x156f0. 0x3b13254 writes assists there and 0x3b132f2 writes goals at −0x156d8. the vector addition at 0x3b13793 includes both. a separate branch writes the same pair at 0x3b13f16 and 0x3b13f50. 
+ the goalie branch also reads 0x4e7 and 0x5d7 at 0x3b13a26 and 0x3b13a3e. it stores the values at −0x155ac and −0x15588. the stat service at 0x38285b0 uses the corresponding two counters for save fraction. 
+ at 0x3b53c30 and 0x3b53cba a compact skater source uses unsigned words +0x34 and +0x3e for assists and goals. at 0x3b55b9d and 0x3b55c3b a goalie source uses +0x3a and +0x4c for goals and shots against. these source layouts are branch-specific. do not treat them as universal save offsets. 
+ isolate the skater request 
+ at 0x3a1abc0 selector 2 at 0x3b1e2d0 returns goals + assists. use the  a appearance counter  at player +0x1a0 for games. at zero the outer path skips the call. for positive games, 0x397ed36 uses integer division. 
+  rate = floor(100 × (goals + assists) / games)
+benchmark = enhancedkernel[82][class][role]
+requested = progression_target(style, benchmark, current, games, rate) − current
+  
+ use the  progression table 10 curves and caps  at 0x38c1070. at 0x397ed60 r12d already holds the signed difference. the following entries are minimum point totals for +2, +3 and +4 respectively at current 85. the +1 and break-even thresholds are in the  companion table . 
+  
+ 
+ 
+ role 
+ style indices 
+ 50 games 
+ 82 games 
+ 
+ 
+ 
+ 
+ 0 
+ 0–5 
+ 54 / 57 / 64 
+ 88 / 94 / 105 
+ 
+ 
+ 1 
+ 0–5 
+ 49 / 52 / 60 
+ 80 / 86 / 98 
+ 
+ 
+ 2–3 
+ 0–5 
+ 28 / 31 / 40 
+ 46 / 51 / 65 
+ 
+ 
+ 4 
+ 0, 5 
+ 28 / 31 / 37 
+ 46 / 51 / 60 
+ 
+ 
+ 4 
+ 1–4 
+ 28 / 31 / 39 
+ 46 / 51 / 64 
+ 
+ 
+ 5–9 
+ 0, 5 
+ 19 / 22 / 29 
+ 31 / 37 / 47 
+ 
+ 
+ 5–9 
+ 1–4 
+ 19 / 22 / 32 
+ 31 / 37 / 52 
+ 
+ 
+ 10 
+ 6–9 
+ 44 / 47 / 54 
+ 72 / 78 / 88 
+ 
+ 
+ 11 
+ 6–9 
+ 36 / 38 / 45 
+ 59 / 63 / 74 
+ 
+ 
+ 12 
+ 6–9 
+ 28 / 31 / 39 
+ 46 / 51 / 64 
+ 
+ 
+ 13–18 
+ 6–9 
+ 28 / 31 / 35 
+ 46 / 51 / 58 
+ 
+ 
+  
+ verification 
+ checked all five name references, varied 96 counters individually and swapped goal and assist totals 2,400 times. used cached indices, stock tables and a supplied evaluation service. checked 960 threshold boundaries including the preceding integer when available. swept 0–160 points for representative styles to verify monotonicity. storage mappings use code traces. the tests start at aggregate counters and stop before distribution. they do not establish which competitions feed each saved season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Season counters and point thresholds</h3><p>Map named game stats into the season record and test 960 point thresholds including the caps on larger gains.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawassists-031.html" class="card" data-topic="Scoring" data-find="scoring isolated tests assist count and recipient selection resolve assist weights, count floors, goalie credit, duplicate rejection and the original shooter&#x27;s priority on a rebound.  assist count and recipient selection 
+ build 01.003.001. guest addresses. s is the simulation state. p is an active skater record. the ordinary successful conversion at 0x380160a leads to 0x38120f0 when s+0x6f69 is clear.  player examples  
+ generate a weight 
+ at 0x3821fc9 the record constructor calls 0x38ec050, storing its signed 32-bit result at p+0x1ec. read signed rating bytes from p+0x190. the weighted skill calculation uses simgameskernel table 1, key 17, columns 86–87. position comes from p+0x10, with 5 mapped to 0. use the  decoded style index  at p+0x0c. 
+  x = floor((34 × offensive_awareness + 33 × passing + 33 × poise) / 100)
+i = 9 if position is 3 or 4 else 7
+y = integer_curve(table1[i], table1[i + 1], x)
+y = floor(y × table1[6][position] / 100)
+base = max(1, floor(y × table1[12][style] / 100))
+  
+ here table1 in the last three lines means  simengine  table 1. skill slots 14, 15, 16 correspond to match offsets +0x19e, +0x19f and +0x1a0. column 6 is 100 across the five positions. the major position difference comes from the two curves. column 12 factors for  styles 0–9  are 70, 100, 85, 80, 85, 50, 90, 100, 90 and 100 percent. shoot/pass does not enter this helper. 
+ draw the count 
+ at 0x3812274 compare the two computed skater counts. the code rebuilds them from side fields including +0x40c, +0x35b and the active penalty entries. it does not simply reuse the two s+0x6f60 values. 0x38ebf10 uses a 0–99 draw on simengine table 1. 
+  
+ 
+ 
+ attacking count 
+ column 
+ zero 
+ one 
+ two 
+ one with floor 1 
+ two with floor 1 
+ 
+ 
+ 
+ 
+ lower 
+ 0 
+ 15 
+ 20 
+ 65 
+ 35 
+ 65 
+ 
+ 
+ equal 
+ 1 
+ 7 
+ 15 
+ 78 
+ 22 
+ 78 
+ 
+ 
+ higher 
+ 2 
+ 3 
+ 15 
+ 82 
+ 18 
+ 82 
+ 
+ 
+  
+ if the initial draw returns two, a separate roll below column 11 at the same strength index marks the attacking goalie for the second assist. all three cutoffs are 1 out of 100. the goalie is read at s+0x6e48 + 8 × attacking side. this branch still needs enough eligible skaters to keep the count at two. 
+ 0x3812291–ad takes the maximum of the draw, a floor of one when signed s+0x6ef4 differs from −1, and s+0x60. the last value comes from the shot type writer 0x38ea9f0, simengine table 32 column 9 indexed by exact shot type. only type 4 sets it to one. on the stock columns this type has positive weight only in context 1. 
+ choose recipients 
+ 
+ the list comes from s+0x6de8 + 48 × attacking side. at 0x381233b, an assignment equal to the scorer&#x27;s p+0x10 gets weight zero. this is a position comparison. a supplied second skater with the same assignment was excluded too. 
+ negative elapsed time gives zero. otherwise use p+0x1e8 and  rest selector 5  at 0x3812366. scale the base by the percentage below 100, truncating, and promote zero to one. cap the number awarded at the number of positive skater weights. 
+ draw at 0x38124a1. a repeated skater index triggers a redraw. on the first eligible selection, 0x38124ab reads +0x6ef4. if present, it clears that field and substitutes its old value when different from +0x6ef8. even a substituted pick consumes the ordinary random draw. on a marked second assist, the goalie path skips the skater draw. 
+ 0x38124ef stores the recipient pointer at s+0x6e68. the event writer at 0x3812616 uses type 0 and player id from p+4. tests read the id at +0x11 in each 22-byte event. 
+ 
+ the  ordinary selection  writes the same index to +0x6ef4 and +0x6ef8. a  reserved follow-up  overwrites only +0x6ef8. that difference explains the prior shooter&#x27;s priority. it depends on the stored list index still referring to the same player. the non-rebound path at 0x38018fb clears +0x6ef4. 
+ checks and scope 
+ compared 2,400 generated rating vectors with the formula using the original interpolator. tested 900 shot-type rolls, 900 combinations of count roll and stored state, 300 goalie rolls, duplicate assignments, exhausted lists and elapsed time. a separate 720-case test linked the shooter selector, shot type, successful conversion and assist writer in one state. both sides, all five scorer positions, ordinary and reserved picks, both third-flag values and count rolls 0, 7 and 22 were included. 
+ the linked fixture supplied an equal-strength matchup, fixed shot context, successful roll and stable list. it modeled two vector broadcasts and skipped the clock bookkeeping call at 0x38112d7. it did not play through intervening possession changes, every scoring path or season stat aggregation. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Assist count and recipient selection</h3><p>Resolve assist weights, count floors, goalie credit, duplicate rejection and the original shooter&#x27;s priority on a rebound.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrebounds-030.html" class="card" data-topic="Scoring" data-find="scoring isolated tests rebound control and the next shooter trace rebound generation, both teams’ recovery weights, follow-up probability and reuse of the recovered player index.  rebound control and the next shooter 
  build 01.003.001. guest addresses, zero-based columns. s is the simulation state, u = s+0x6ff0 and p is a match player record.  worked examples  
  rebound generation 
  a false return at 0x380160f branches to 0x38016ef. the caller passes context c at s+0x6f00, target k at +0x6f04, the opposing goalie&#x27;s signed rebound control byte at g+0x19e and a byte at s+0x6fe5 to 0x38eb750. this is a direct read from the goalie record. it is separate from the  six cached goalie scores . 

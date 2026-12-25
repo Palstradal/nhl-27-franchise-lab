@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Season counters and point thresholds · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Season counters and point thresholds</h1>
+<p>Build 01.003.001. Guest addresses. The named game result fields and the aggregated stat record use different layouts. All aggregate offsets below refer to 32-bit counters. <a href="points-032.html">Player-facing thresholds</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Field ID</th>
+<th>Name reference</th>
+<th>Aggregate offset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assists</td>
+<td>0xb84</td>
+<td>0x4feca0d</td>
+<td>+0x00</td>
+</tr>
+<tr>
+<td>Goals</td>
+<td>0xb8a</td>
+<td>0x4fec9ea</td>
+<td>+0x18</td>
+</tr>
+<tr>
+<td>GoalsAgainst</td>
+<td>0x4e7</td>
+<td>0x4fecaad</td>
+<td>+0x144</td>
+</tr>
+<tr>
+<td>ShotsAgainst</td>
+<td>0x5d7</td>
+<td>0x4fecac6</td>
+<td>+0x168</td>
+</tr>
+</tbody>
+</table></div>
+<p>0x4feca4b–53 also explicitly pairs field 0xbf0 with IceTimeInSeconds. This confirms the unit used by the <a href="rawice-011.html">per-game rounding calculation</a>.</p>
+<h2>Read and accumulate</h2>
+<p>At 0x3b11a95 and 0x3b11ab5 the result processor requests goals and assists. The values go to frame offsets −0x160d8 and −0x16300. The temporary stat array starts at −0x156f0. 0x3b13254 writes assists there and 0x3b132f2 writes goals at −0x156d8. The vector addition at 0x3b13793 includes both. A separate branch writes the same pair at 0x3b13f16 and 0x3b13f50.</p>
+<p>The goalie branch also reads 0x4e7 and 0x5d7 at 0x3b13a26 and 0x3b13a3e. It stores the values at −0x155ac and −0x15588. The stat service at 0x38285b0 uses the corresponding two counters for save fraction.</p>
+<p>At 0x3b53c30 and 0x3b53cba a compact skater source uses unsigned words +0x34 and +0x3e for assists and goals. At 0x3b55b9d and 0x3b55c3b a goalie source uses +0x3a and +0x4c for goals and shots against. These source layouts are branch-specific. Do not treat them as universal save offsets.</p>
+<h2>Isolate the skater request</h2>
+<p>At 0x3a1abc0 selector 2 at 0x3b1e2d0 returns goals + assists. Use the <a href="rawusage-010.html">A appearance counter</a> at player +0x1a0 for games. At zero the outer path skips the call. For positive games, 0x397ed36 uses integer division.</p>
+<pre><code class="language-text">rate = floor(100 × (goals + assists) / games)
+benchmark = enhancedkernel[82][class][role]
+requested = progression_target(style, benchmark, current, games, rate) − current
+</code></pre>
+<p>Use the <a href="development-002.html">progression table 10 curves and caps</a> at 0x38c1070. At 0x397ed60 R12D already holds the signed difference. The following entries are minimum point totals for +2, +3 and +4 respectively at current 85. The +1 and break-even thresholds are in the <a href="points-032.html">companion table</a>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Style indices</th>
+<th>50 games</th>
+<th>82 games</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0–5</td>
+<td>54 / 57 / 64</td>
+<td>88 / 94 / 105</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0–5</td>
+<td>49 / 52 / 60</td>
+<td>80 / 86 / 98</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>0–5</td>
+<td>28 / 31 / 40</td>
+<td>46 / 51 / 65</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0, 5</td>
+<td>28 / 31 / 37</td>
+<td>46 / 51 / 60</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1–4</td>
+<td>28 / 31 / 39</td>
+<td>46 / 51 / 64</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>0, 5</td>
+<td>19 / 22 / 29</td>
+<td>31 / 37 / 47</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>1–4</td>
+<td>19 / 22 / 32</td>
+<td>31 / 37 / 52</td>
+</tr>
+<tr>
+<td>10</td>
+<td>6–9</td>
+<td>44 / 47 / 54</td>
+<td>72 / 78 / 88</td>
+</tr>
+<tr>
+<td>11</td>
+<td>6–9</td>
+<td>36 / 38 / 45</td>
+<td>59 / 63 / 74</td>
+</tr>
+<tr>
+<td>12</td>
+<td>6–9</td>
+<td>28 / 31 / 39</td>
+<td>46 / 51 / 64</td>
+</tr>
+<tr>
+<td>13–18</td>
+<td>6–9</td>
+<td>28 / 31 / 35</td>
+<td>46 / 51 / 58</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Verification</h2>
+<p>Checked all five name references, varied 96 counters individually and swapped goal and assist totals 2,400 times. Used cached indices, stock tables and a supplied evaluation service. Checked 960 threshold boundaries including the preceding integer when available. Swept 0–160 points for representative styles to verify monotonicity. Storage mappings use code traces. The tests start at aggregate counters and stop before distribution. They do not establish which competitions feed each saved season.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

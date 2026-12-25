@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How many points does a prospect need? · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>How many points does a prospect need?</h1>
+<p><strong>A goal and an assist count equally in the skater's season performance calculation.</strong> Moving points between those two columns gave the same result in 2,400 comparisons. The player's internal role and the number of qualifying appearances can change that result dramatically.</p>
+<p>For a playmaker at internal rating 85 in role 0, hold the total at 50 points. The season adjustment is zero through 49 games, +1 at 50–53, zero at 54–78 and −1 at 79–82. At the same rating in role 2, those 50 points still request +2 after 82 games.</p>
+<h2>Point thresholds at a starting rating of 85</h2>
+<p>The table shows the <strong>minimum total points</strong> for each outcome. Each pair of columns is a separate season length. “Hold” means avoiding a negative statistical adjustment. “Gain” means at least +1.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Internal role</th>
+<th>Style</th>
+<th>Hold in 50</th>
+<th>Gain in 50</th>
+<th>Hold in 82</th>
+<th>Gain in 82</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F 0</td>
+<td>All</td>
+<td>32</td>
+<td>47</td>
+<td>53</td>
+<td>77</td>
+</tr>
+<tr>
+<td>F 1</td>
+<td>All</td>
+<td>27</td>
+<td>40</td>
+<td>44</td>
+<td>66</td>
+</tr>
+<tr>
+<td>F 2–3</td>
+<td>All</td>
+<td>15</td>
+<td>23</td>
+<td>25</td>
+<td>37</td>
+</tr>
+<tr>
+<td>F 4</td>
+<td>All</td>
+<td>12</td>
+<td>20</td>
+<td>19</td>
+<td>33</td>
+</tr>
+<tr>
+<td>F 5–9</td>
+<td>All</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+<td>14</td>
+</tr>
+<tr>
+<td>D 10</td>
+<td>Defensive or enforcer</td>
+<td>1</td>
+<td>21</td>
+<td>1</td>
+<td>34</td>
+</tr>
+<tr>
+<td>D 10</td>
+<td>Offensive or two-way</td>
+<td>14</td>
+<td>29</td>
+<td>23</td>
+<td>48</td>
+</tr>
+<tr>
+<td>D 11</td>
+<td>Defensive or enforcer</td>
+<td>1</td>
+<td>17</td>
+<td>1</td>
+<td>28</td>
+</tr>
+<tr>
+<td>D 11</td>
+<td>Offensive or two-way</td>
+<td>12</td>
+<td>24</td>
+<td>19</td>
+<td>40</td>
+</tr>
+<tr>
+<td>D 12</td>
+<td>Defensive or enforcer</td>
+<td>1</td>
+<td>13</td>
+<td>1</td>
+<td>22</td>
+</tr>
+<tr>
+<td>D 12</td>
+<td>Offensive or two-way</td>
+<td>8</td>
+<td>18</td>
+<td>13</td>
+<td>29</td>
+</tr>
+<tr>
+<td>D 13</td>
+<td>Defensive or enforcer</td>
+<td>1</td>
+<td>13</td>
+<td>1</td>
+<td>22</td>
+</tr>
+<tr>
+<td>D 13</td>
+<td>Offensive or two-way</td>
+<td>4</td>
+<td>15</td>
+<td>7</td>
+<td>25</td>
+</tr>
+<tr>
+<td>D 14</td>
+<td>All</td>
+<td>1</td>
+<td>13</td>
+<td>1</td>
+<td>22</td>
+</tr>
+<tr>
+<td>D 15–18</td>
+<td>All</td>
+<td>0</td>
+<td>13</td>
+<td>0</td>
+<td>22</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="rawbenchmarks-005.html">role index</a> is an internal evaluation. Assigning a player to a particular line does not establish that index. Row 8 was tested by supplying it directly. The <a href="rawsecondary-006.html">refreshed forward classifier</a> could not reach it with stock values.</p>
+<h2>What changes for a stronger player?</h2>
+<p>A playmaker in role 0 with 100 points in 82 qualifying games requested +3 at starting ratings 60, 70, 80 or 85. At 90 the request fell to +2. At 95 it fell to +1 and at 99 to zero.</p>
+<p>These requests go through <a href="rawrealized-019.html">attribute distribution</a>. They are separate from <a href="usage-010.html">daily development</a> and the <a href="rawretention-018.html">profile roll</a> for players below 27. Sitting a prospect to protect their points rate can also cut participation, which matters for daily growth.</p>
+<p><a href="rawpoints-032.html">Field IDs, exact thresholds through +4 and test scope</a></p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

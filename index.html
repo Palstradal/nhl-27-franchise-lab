@@ -15,9 +15,225 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">19 reports</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="rebounds-030.html" class="card" data-topic="Scoring" data-find="scoring isolated tests what rebound control does after a save rebound control limits second chances. puck control, awareness, hand-eye, position and fatigue determine who recovers.  what rebound control does after a save 
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">21 reports</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
+<div id="reports"><a href="points-032.html" class="card" data-topic="Development" data-find="development isolated tests how many points does a prospect need? find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.  how many points does a prospect need? 
+  a goal and an assist count equally in the skater&#x27;s season performance calculation.  moving points between those two columns gave the same result in 2,400 comparisons. the player&#x27;s internal role and the number of qualifying appearances can change that result dramatically. 
+ for a playmaker at internal rating 85 in role 0, hold the total at 50 points. the season adjustment is zero through 49 games, +1 at 50–53, zero at 54–78 and −1 at 79–82. at the same rating in role 2, those 50 points still request +2 after 82 games. 
+ point thresholds at a starting rating of 85 
+ the table shows the  minimum total points  for each outcome. each pair of columns is a separate season length. “hold” means avoiding a negative statistical adjustment. “gain” means at least +1. 
+  
+ 
+ 
+ internal role 
+ style 
+ hold in 50 
+ gain in 50 
+ hold in 82 
+ gain in 82 
+ 
+ 
+ 
+ 
+ f 0 
+ all 
+ 32 
+ 47 
+ 53 
+ 77 
+ 
+ 
+ f 1 
+ all 
+ 27 
+ 40 
+ 44 
+ 66 
+ 
+ 
+ f 2–3 
+ all 
+ 15 
+ 23 
+ 25 
+ 37 
+ 
+ 
+ f 4 
+ all 
+ 12 
+ 20 
+ 19 
+ 33 
+ 
+ 
+ f 5–9 
+ all 
+ 0 
+ 8 
+ 0 
+ 14 
+ 
+ 
+ d 10 
+ defensive or enforcer 
+ 1 
+ 21 
+ 1 
+ 34 
+ 
+ 
+ d 10 
+ offensive or two-way 
+ 14 
+ 29 
+ 23 
+ 48 
+ 
+ 
+ d 11 
+ defensive or enforcer 
+ 1 
+ 17 
+ 1 
+ 28 
+ 
+ 
+ d 11 
+ offensive or two-way 
+ 12 
+ 24 
+ 19 
+ 40 
+ 
+ 
+ d 12 
+ defensive or enforcer 
+ 1 
+ 13 
+ 1 
+ 22 
+ 
+ 
+ d 12 
+ offensive or two-way 
+ 8 
+ 18 
+ 13 
+ 29 
+ 
+ 
+ d 13 
+ defensive or enforcer 
+ 1 
+ 13 
+ 1 
+ 22 
+ 
+ 
+ d 13 
+ offensive or two-way 
+ 4 
+ 15 
+ 7 
+ 25 
+ 
+ 
+ d 14 
+ all 
+ 1 
+ 13 
+ 1 
+ 22 
+ 
+ 
+ d 15–18 
+ all 
+ 0 
+ 13 
+ 0 
+ 22 
+ 
+ 
+  
+ the  role index  is an internal evaluation. assigning a player to a particular line does not establish that index. row 8 was tested by supplying it directly. the  refreshed forward classifier  could not reach it with stock values. 
+ what changes for a stronger player? 
+ a playmaker in role 0 with 100 points in 82 qualifying games requested +3 at starting ratings 60, 70, 80 or 85. at 90 the request fell to +2. at 95 it fell to +1 and at 99 to zero. 
+ these requests go through  attribute distribution . they are separate from  daily development  and the  profile roll  for players below 27. sitting a prospect to protect their points rate can also cut participation, which matters for daily growth. 
+  field ids, exact thresholds through +4 and test scope  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How many points does a prospect need?</h3><p>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="assists-031.html" class="card" data-topic="Scoring" data-find="scoring isolated tests who gets the assists? assist credit depends on passing, awareness, poise and style. a different rebound scorer can give the first assist to the original shooter.  who gets the assists? 
+ a playmaker and a sniper can have the same  chance of being picked to shoot  and different odds of getting an assist.  passing alone accounts for only a third of the assist rating.  offensive awareness gets 34%, passing 33% and poise 33%. drop the fraction before the next lookup. 
+ what the ratings buy 
+ the sim turns that combined rating into a draw weight. the jump from 89 to 90 is especially valuable for a defenseman. with full rest, offensive d goes from 15 to 31. with the same three skills, a playmaker goes from 50 to 62. 
+  
+ 
+ 
+ combined rating 
+ playmaker 
+ sniper 
+ offensive d 
+ defensive d 
+ 
+ 
+ 
+ 
+ 80 
+ 13 
+ 11 
+ 7 
+ 6 
+ 
+ 
+ 85 
+ 34 
+ 28 
+ 10 
+ 9 
+ 
+ 
+ 89 
+ 50 
+ 42 
+ 15 
+ 13 
+ 
+ 
+ 90 
+ 62 
+ 52 
+ 31 
+ 27 
+ 
+ 
+ 94 
+ 99 
+ 84 
+ 40 
+ 36 
+ 
+ 
+ 95 
+ 99 
+ 84 
+ 42 
+ 37 
+ 
+ 
+ 99 
+ 99 
+ 84 
+ 99 
+ 89 
+ 
+ 
+  
+ these are weights. to get the chance of the first ordinary pick, divide by the sum for all eligible players. for example, if the other skaters contribute 80 weight together, a defenseman going from 15 to 31 moves from 15.8% to 27.9%. fatigue can reduce the weights before the draw. 
+ a useful threshold test is a defenseman with 90 awareness, 90 passing and 89 poise. the combined result is 89.67, which the sim reduces to 89. raising poise by one gets the player to 90. raising passing by one instead also gets there. 
+ rebound goals follow a different rule 
+ suppose player 4 takes a shot, the goalie makes the save and player 2 wins the  rebound and reserved follow-up . if player 2 scores with the original index intact,  player 4 takes the first assist , even if the normal pick landed on another teammate. if player 4 scores on their own rebound, the normal pick stands. the next skater pick cannot repeat the first. 
+ how many assists? 
+ at equal strength the initial lottery gives zero, one or two assists on 7, 15 and 78 draws out of 100. but a stored shooter index can lift the zero to one, even when it matches the scorer. the ordinary shooter selector itself writes that index. in the linked equal-strength tests with enough eligible teammates and the index intact, the resulting split was  22 one-assist outcomes and 78 two-assist outcomes per 100 draws . 
+ that is a conditional split, not a season-wide claim about unassisted goals. the simulation has paths that clear the index or bypass this routine. a second assist can also go to the attacking goalie. 
+  build 01.003.001, count floors, style factors, checks and limitations  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Who gets the assists?</h3><p>Assist credit depends on passing, awareness, poise and style. A different rebound scorer can give the first assist to the original shooter.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rebounds-030.html" class="card" data-topic="Scoring" data-find="scoring isolated tests what rebound control does after a save rebound control limits second chances. puck control, awareness, hand-eye, position and fatigue determine who recovers.  what rebound control does after a save 
  raising rebound control from 80 to 90 barely changed  the first scoring roll  in this matchup. its bigger effect came  after the goalie stopped the shot . the chance of generating a rebound fell from 10% to 7% on the ordinary path with the extra multiplier off. 
  where the second chances go 
  start with 100 selections of the same position 0 forward. hold both five-skater groups at 80 in every skill, fully rested, with assignments 0 through 4. the goalie also has 80 in every other skill. assume enough time remains to contest each rebound. 

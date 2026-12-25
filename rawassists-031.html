@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Assist count and recipient selection · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Assist count and recipient selection</h1>
+<p>Build 01.003.001. Guest addresses. S is the simulation state. P is an active skater record. The ordinary successful conversion at 0x380160a leads to 0x38120f0 when S+0x6f69 is clear. <a href="assists-031.html">Player examples</a></p>
+<h2>Generate a weight</h2>
+<p>At 0x3821fc9 the record constructor calls 0x38ec050, storing its signed 32-bit result at P+0x1ec. Read signed rating bytes from P+0x190. The weighted skill calculation uses simgameskernel table 1, key 17, columns 86–87. Position comes from P+0x10, with 5 mapped to 0. Use the <a href="rawshooter-023.html">decoded style index</a> at P+0x0c.</p>
+<pre><code class="language-text">x = floor((34 × offensive_awareness + 33 × passing + 33 × poise) / 100)
+i = 9 if position is 3 or 4 else 7
+y = integer_curve(table1[i], table1[i + 1], x)
+y = floor(y × table1[6][position] / 100)
+base = max(1, floor(y × table1[12][style] / 100))
+</code></pre>
+<p>Here table1 in the last three lines means <strong>simengine</strong> table 1. Skill slots 14, 15, 16 correspond to match offsets +0x19e, +0x19f and +0x1a0. Column 6 is 100 across the five positions. The major position difference comes from the two curves. Column 12 factors for <a href="rawratings-004.html">styles 0–9</a> are 70, 100, 85, 80, 85, 50, 90, 100, 90 and 100 percent. Shoot/pass does not enter this helper.</p>
+<h2>Draw the count</h2>
+<p>At 0x3812274 compare the two computed skater counts. The code rebuilds them from side fields including +0x40c, +0x35b and the active penalty entries. It does not simply reuse the two S+0x6f60 values. 0x38ebf10 uses a 0–99 draw on simengine table 1.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Attacking count</th>
+<th>Column</th>
+<th>Zero</th>
+<th>One</th>
+<th>Two</th>
+<th>One with floor 1</th>
+<th>Two with floor 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower</td>
+<td>0</td>
+<td>15</td>
+<td>20</td>
+<td>65</td>
+<td>35</td>
+<td>65</td>
+</tr>
+<tr>
+<td>Equal</td>
+<td>1</td>
+<td>7</td>
+<td>15</td>
+<td>78</td>
+<td>22</td>
+<td>78</td>
+</tr>
+<tr>
+<td>Higher</td>
+<td>2</td>
+<td>3</td>
+<td>15</td>
+<td>82</td>
+<td>18</td>
+<td>82</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the initial draw returns two, a separate roll below column 11 at the same strength index marks the attacking goalie for the second assist. All three cutoffs are 1 out of 100. The goalie is read at S+0x6e48 + 8 × attacking side. This branch still needs enough eligible skaters to keep the count at two.</p>
+<p>0x3812291–ad takes the maximum of the draw, a floor of one when signed S+0x6ef4 differs from −1, and S+0x60. The last value comes from the shot type writer 0x38ea9f0, simengine table 32 column 9 indexed by exact shot type. Only type 4 sets it to one. On the stock columns this type has positive weight only in context 1.</p>
+<h2>Choose recipients</h2>
+<ol>
+<li>The list comes from S+0x6de8 + 48 × attacking side. At 0x381233b, an assignment equal to the scorer's P+0x10 gets weight zero. This is a position comparison. A supplied second skater with the same assignment was excluded too.</li>
+<li>Negative elapsed time gives zero. Otherwise use P+0x1e8 and <a href="rawrecovery-024.html">rest selector 5</a> at 0x3812366. Scale the base by the percentage below 100, truncating, and promote zero to one. Cap the number awarded at the number of positive skater weights.</li>
+<li>Draw at 0x38124a1. A repeated skater index triggers a redraw. On the first eligible selection, 0x38124ab reads +0x6ef4. If present, it clears that field and substitutes its old value when different from +0x6ef8. Even a substituted pick consumes the ordinary random draw. On a marked second assist, the goalie path skips the skater draw.</li>
+<li>0x38124ef stores the recipient pointer at S+0x6e68. The event writer at 0x3812616 uses type 0 and player ID from P+4. Tests read the ID at +0x11 in each 22-byte event.</li>
+</ol>
+<p>The <a href="rawshooter-023.html">ordinary selection</a> writes the same index to +0x6ef4 and +0x6ef8. A <a href="rawrebounds-030.html">reserved follow-up</a> overwrites only +0x6ef8. That difference explains the prior shooter's priority. It depends on the stored list index still referring to the same player. The non-rebound path at 0x38018fb clears +0x6ef4.</p>
+<h2>Checks and scope</h2>
+<p>Compared 2,400 generated rating vectors with the formula using the original interpolator. Tested 900 shot-type rolls, 900 combinations of count roll and stored state, 300 goalie rolls, duplicate assignments, exhausted lists and elapsed time. A separate 720-case test linked the shooter selector, shot type, successful conversion and assist writer in one state. Both sides, all five scorer positions, ordinary and reserved picks, both third-flag values and count rolls 0, 7 and 22 were included.</p>
+<p>The linked fixture supplied an equal-strength matchup, fixed shot context, successful roll and stable list. It modeled two vector broadcasts and skipped the clock bookkeeping call at 0x38112d7. It did not play through intervening possession changes, every scoring path or season stat aggregation.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
