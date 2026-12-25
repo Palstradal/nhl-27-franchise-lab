@@ -17,9 +17,78 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">155 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">159 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawsavedshot-157.html" class="card" data-topic="Scoring" data-find="scoring isolated tests reintroducing shooting controls one at a time substitute the saved tendency at field 172 and hand at +0x166 into the first-attempt team comparison.  reintroducing shooting controls one at a time 
+<div id="reports"><a href="rawplateau-161.html" class="card" data-topic="Scoring" data-find="scoring isolated tests final matchup columns and integer plateaus decode simengine table 28 columns 14 through 31 and test 8,676 combinations against the final conversion helper.  final matchup columns and integer plateaus 
+ build 01.003.001. guest addresses.  examples . 
+ the  ordinary route  supplies input 12. at 0x3811674 it reads the first flag from s+0x6f0c. at 0x381169a a signed position of at least 3 selects the defense group. the call to 0x38ead20 at 0x38116a5 receives the accumulated opposition value, raw shooter score, group bit, first flag and defending team term. exclude the override at 0x38116aa. 
+  x = clamp(opposition − raw_shooter + team_term, −100, 100)
+base = 14 + 6 × setting + 3 × defense_group
+cutoff = interpolate(table 28, base, base + 1 + first_flag, x)
+  
+ the setting here is u+0x54. the lookup at 0x38ead73 calls 0x38c3220 with saturation. the  team term  arrives in r9d. a draw below the resulting cutoff passes. 
+  
+ 
+ 
+ setting 
+ forward columns 
+ defense columns 
+ longest unflagged defense band 
+ 
+ 
+ 
+ 
+ 0 
+ 14–16 
+ 17–19 
+ −2 through 70 gives 3 
+ 
+ 
+ 1 
+ 20–22 
+ 23–25 
+ −2 through 66 gives 5 
+ 
+ 
+ 2 
+ 26–28 
+ 29–31 
+ −2 through 66 gives 5 
+ 
+ 
+  
+  checks  use 241 integer inputs from −120 through 120, three opponent/shooter/team splits, both groups, both flags and three settings. within −100 through 100, the ordinary defense cutoff exceeded the forward cutoff at 56 inputs for setting 0, six inputs for setting 1 and none for setting 2. in setting 1 those six are −21 through −16. no frequency is assigned to the matchup values. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Final matchup columns and integer plateaus</h3><p>Decode simengine table 28 columns 14 through 31 and test 8,676 combinations against the final conversion helper.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawposition-160.html" class="card" data-topic="Scoring" data-find="scoring isolated tests position inputs between selection and the conversion roll decompose five-on-five conversion by applying all 24 orders of four position-dependent changes.  position inputs between selection and the conversion roll 
+ build 01.003.001. guest addresses.  examples . 
+ for  ordinary conversion , vary four positional inputs independently. these partial substitutions are diagnostic. the live path normally supplies one position throughout. 
+ 
+ context distribution in simengine table 34 column 8 + position at equal strength. 
+ flag bases 23 and 29 plus position with the  strength factors . 
+ interruption cutoffs from 0x38ecdb0. the first flag bypasses this test. 
+ final matchup at 0x3811270, including the comparison with 3 at 0x381169a and scoring curve at 0x38ead20. 
+ 
+ keep goalie skills 80, summary 35, row 0, team input 70 and setting 1. enumerate contexts, flag branches, wrist or slap and eligible targets. require full probability mass and compare each ordinary endpoint with the original finishing test. compute all 16 combinations, then average the marginal effect of each input over all 24 possible switch orders. their sum must equal the endpoint difference. 
+  checks  use slots 0 to 3, 1 to 3, 2 to 4 and 3 to 4 with both hand bits and uniform shooting inputs 70, 80 and 90. for 0 to 3, hand zero and 80, the endpoints are 6.65430 and 2.71394. the changes are −0.40930, −0.33485, −0.56025 and −2.63595. 
+ for 3 to 4 only the context mix changed the result. at 80, hand zero lost 0.03446 and hand one gained 0.03446 conversions per 100 selections. this does not identify the assignment of real defense pairs or a preferred side on every lineup. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Position inputs between selection and the conversion roll</h3><p>Decompose five-on-five conversion by applying all 24 orders of four position-dependent changes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawunits-159.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shoot/pass break-even conditions compare a player&#x27;s own conversion rate to the weighted rate and assist-producing rate of four teammates.  shoot/pass break-even conditions 
+ build 01.003.001. guest addresses.  worked example . 
+ use the  five-position assist model  with one skater from the later team range 0–32 at a time. keep that candidate at the opening position code 0–3. fill assignments 0–2 from the corresponding forward positions and 3–4 from defense. exclude the candidate from the other choices. choose highest or lowest field 7 at each position with ascending local id breaking ties. confirm five distinct players on the same team. 
+ use  saved hand and tendency , actual styles and skills, row 0, five skaters each, unmodified weights, summary 35, goalie skills 80, attacking side zero and full eligibility. sweep the candidate&#x27;s tendency from 0 through 15. leave all others fixed. 
+ let w be the candidate&#x27;s shooter weight and c the candidate&#x27;s conversions per 100 selections. let d be the sum of the other four weights. let t be the sum of their weights times their individual conversion rates. let a be that same sum with each term also multiplied by the candidate&#x27;s chance of receiving an assist on that player&#x27;s goal. 
+  team rate = (w × c + t) / (w + d)
+personal points = (w × c + a) / (w + d)
+  
+ increasing w helps the team when c exceeds t / d and helps personal points when c exceeds a / d. between the two, the player can gain points while the team loses first-attempt scoring. 
+  checks  verify direction across 21,120 setting combinations. with higher-rated teammates, 55 forwards and 216 defensemen gained points while team scoring fell. with lower-rated teammates, 196 defensemen did. the candidate&#x27;s input position is held fixed while teammates use their assigned slots. these tests omit line chemistry, tactics, time adjustments, forced shooter choices and second chances. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shoot/pass break-even conditions</h3><p>Compare a player&#x27;s own conversion rate to the weighted rate and assist-producing rate of four teammates.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawbias-158.html" class="card" data-topic="Scoring" data-find="scoring isolated tests individual and team returns to shoot/pass join weighted shooter selection and first-shot conversion with the two assist draws and duplicate rejection.  individual and team returns to shoot/pass 
+ build 01.003.001. guest addresses.  worked example . 
+ use the  later opening skaters  at team ids 0–32. fix the other four positions at 80 with default styles, hand zero and shoot/pass 7. use assignments 0 through 4. the tested defenseman occupies 3. supply each player&#x27;s own hand, style and ratings. test tendency 0, the saved byte and 15. use the  ordinary shooter and conversion controls . condition on a team opportunity so the side draw drops out. 
+ assists per converted shot 
+ for each scorer exclude that assignment. compute  assist weights  with 0x38ec050 and verify against an independent calculation using the original interpolation. use full eligibility, equal strength and a previous index equal to the scorer. this forces at least one assist without replacing the first recipient. two credits occur on 78 of 100 count draws, with one goalie draw in 100 taking the second. 
+ with eligible weights a and sum t, the probability of player i receiving a skater credit is 
+  first(i) = a[i] / t
+second(i) = sum over j other than i of first(j) × a[i] / (t − a[j])
+credit(i) = first(i) + 0.78 × 0.99 × second(i)
+  
+ set the scorer&#x27;s credit to zero. the second formula conditions on rejection of the first recipient. both selection distributions summed to one. multiply each teammate&#x27;s conversion contribution by the candidate&#x27;s credit on that teammate&#x27;s goals and sum. add personal goals for points. 
+  checks  give five outputs plus shooter weight for each example. the fifth output is assist weight. it stayed fixed between the endpoint settings. individual conversion rates use four decimals. this model treats successive rolls as independent, excludes rebounds and does not extrapolate to a season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Individual and team returns to shoot/pass</h3><p>Join weighted shooter selection and first-shot conversion with the two assist draws and duplicate rejection.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsavedshot-157.html" class="card" data-topic="Scoring" data-find="scoring isolated tests reintroducing shooting controls one at a time substitute the saved tendency at field 172 and hand at +0x166 into the first-attempt team comparison.  reintroducing shooting controls one at a time 
  build 01.003.001. guest addresses.  worked example . 
  reproduce  the scoring margin  with five distinct assignment codes 0 through 4. the substituted defenseman occupies 3. leave all neutral teammates and opponents at tendency 7 and hand 0. change only the two candidates, one per lineup. 
  
