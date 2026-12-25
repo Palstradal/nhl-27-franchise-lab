@@ -17,9 +17,102 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">205 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">210 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawfit-207.html" class="card" data-topic="Development" data-find="development data checks testing the generated-player marker with skill ranges intersect all feasible skill inputs per player, then replay one solution for each of 248 records and compare all 6,050 skill bytes.  testing the generated-player marker with skill ranges 
+<div id="reports"><a href="rawopening-212.html" class="card" data-topic="Development" data-find="development data checks reconciling the opening growth targets across five branches check the target overall and profile data for 4,769 players across five saves and vary age reference and season year separately.  reconciling the opening growth targets across five branches 
+ build 01.003.001. guest addresses.  interpretation . 
+ use the pre-draft snapshot, the  calendar fields  and  padded save offsets . current +0x1cb, target +0x1d4, signed adjustment +0x1db. recompute each target overall from its target attributes. the following partitions describe the opening test, including how the age-26 boundary was checked. 
+  
+ 
+ 
+ players 
+ test 
+ 
+ 
+ 
+ 
+ 1,532 
+ age 26 or above. use the saved threshold and  decline calculation , without rolling a replacement profile. 
+ 
+ 
+ 162 
+ younger with initial profile score at or below current. require unchanged target and zero adjustment. 
+ 
+ 
+ 146 
+ remaining ages below 17. replay 0x3d01ce0 and the  junior caller . 
+ 
+ 
+ 307 
+  alternate branch  at 0x397f12a. require status 1, pro team −1, first eligible year one or two below manager year. replay 0x38be830. 
+ 
+ 
+ 2,622 
+  ordinary request  at 0x38be870. require a joint match for target and signed adjustment and replay one compatible sequence per player. 
+ 
+ 
+  
+ for the last three groups start with a zero adjustment. require it to remain zero for junior and alternate requests. use the regular constructor with the bypass clear. the 162 unchanged cases are a consistency check on stored outputs. they do not identify a particular instruction path. 
+  results  include a 92-day age sweep holding the season year at 2025, then a 2023–2028 season sweep on the 1,770 flagged rows holding age at june 18. only 2025 fits all flagged records. do not add one here as in the  draft filter . all five saves match on every target vector and padded bytes +0x1d9 through +0x1dd. the comparison does not independently generate the full target vectors, recover actual draws or time a season rollover. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Reconciling the opening growth targets across five branches</h3><p>Check the target Overall and profile data for 4,769 players across five saves and vary age reference and season year separately.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfeedback-211.html" class="card" data-topic="Development" data-find="development isolated tests checking the initial potential adjustment against the annual request replay the paired target and potential change for each generated player, then compare the observed losses with the full draw distribution.  checking the initial potential adjustment against the annual request 
+ build 01.003.001. guest addresses.  results . 
+ 0x3a373c2 clears r8d before 0x3b43b00 writes signed profile +3. for each  generated player  start with zero there. use padded fields +0x1dd, +0x1da and +0x1dc for group, position and curve. field +0x1cb is current overall. check +0x1ce against initial potential plus signed +0x1db. the  target  is +0x1d4. 
+ at 0x38be870 use  step age minus 17  on june 18 and test all 100 first draws. keep a draw if it requests the saved target and permits at least as many deductions as recorded. at 0x38bed4e choose zero for the required successes then 99 for failures. replay both outputs together. the decrement at 0x38bed5c affects the profile, while 0x38bedab returns the already calculated request. 
+ for the independent expectation, start each first draw with mass one at loss zero. at each threshold t send t percent of each mass to one more point lost, keeping the rest in place. average over the first draws, then sum over players. 
+  
+ 
+ 
+ points lost 
+ observed 
+ expected 
+ 
+ 
+ 
+ 
+ 0 
+ 105 
+ 104.39 
+ 
+ 
+ 1 
+ 38 
+ 39.07 
+ 
+ 
+ 2 
+ 51 
+ 46.94 
+ 
+ 
+ 3 
+ 49 
+ 49.92 
+ 
+ 
+ 4 
+ 5 
+ 7.45 
+ 
+ 
+ 5 
+ 0 
+ 0.23 
+ 
+ 
+  
+  checks  matched 248 joint outputs. dates june 16–26 also fit this group in the may–july sweep. this assumes a fresh profile, the ordinary branch and independent uniform rolls for expectations. the replay supplies compatible rolls and stops before skill distribution. it cannot recover the original rolls, establish the precise day or show a full season of growth. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Checking the initial potential adjustment against the annual request</h3><p>Replay the paired target and potential change for each generated player, then compare the observed losses with the full draw distribution.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpoolrank-210.html" class="card" data-topic="Development" data-find="development isolated tests using the saved profile pair to check rookie ranks replay 1,488 exact draft profile pairs after sorting the eligible pool and test three alternative lists against the saved players.  using the saved profile pair to check rookie ranks 
+ build 01.003.001. guest addresses.  comparison . 
+ at 0x3a34f2e the existing-player path reads wrapper +0x31d. at 0x3a35043 the growing vector receives the score at +0x10. the new-player path uses the same offsets at 0x3a35f52 and 0x3a35faf.  sort test . we used saved padded +0x1cb as the proxy and ascending local id as input order. the full original insertion order is unconfirmed. 
+ for score v, possible ranks run from one plus the number strictly above v through the number at least v. for each rank, read  table 85 and table 86 + quality . require positive weight for both +0x1dd and +0x1da in the appropriate skater or goalie columns. check each tie interval independently. a zero failure count here alone cannot prove a joint assignment. 
+ for a simultaneous test, sort 30-byte rows through 0x3a79b24 with the saved scores. use the sum of all preceding weights as the draw for each desired bucket. with the eligible list, the six combinations of average or weak and quality 0–2 reproduced all 248 pairs each. strong missed one 63 overall player at rank 112 in a tie spanning 93–154. a different tie order could change that result. 
+  checks  used constructed draws. they verify feasibility, without estimating likelihood or testing the later signed adjustment. no picks or scout rankings were used as inputs. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Using the saved profile pair to check rookie ranks</h3><p>Replay 1,488 exact draft profile pairs after sorting the eligible pool and test three alternative lists against the saved players.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlate-209.html" class="card" data-topic="Development" data-find="development data checks testing the opening skill block against 248 vectors compare saved skill vectors with all 15 table 102 columns and weight the overall distributions by the observed style counts.  testing the opening skill block against 248 vectors 
+ build 01.003.001. guest addresses.  expected counts . 
+ at 0x3a35511 the  opening slot rule  and  existing count  imply zero-based slots 1122 through 1369. the quotient at 0x3cbe330 reaches the cap of 4 even for 48 teams. that selects columns 12, 13 or 14 of enhancedkernel 9195 table 102. 
+ for each player, intersect the  permitted common points  with the points of positive mass under that player&#x27;s type and each candidate column. reject a column for that player only when the intersection is empty. columns 0–2 each fail 142 players, columns 3–11 each fail seven and columns 12–14 fail none. the earlier columns were applied to everyone as controls. a real later draft can mix blocks. 
+ for threshold h, sum the count of each type times its  exact probability  of overall at least h. use the same type counts for each class. columns 13 and 14 are identical. all comparisons condition on the mix, with independent uniform draws and no later skill changes.  results . these checks do not identify the saved class or the true slot permutation. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Testing the opening skill block against 248 vectors</h3><p>Compare saved skill vectors with all 15 table 102 columns and weight the Overall distributions by the observed style counts.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawvolume-208.html" class="card" data-topic="Development" data-find="development data checks draft eligibility and the seven league counters reconstruct the draft pool using the date test and league jump table, then check the number of created players against three saves.  draft eligibility and the seven league counters 
+ build 01.003.001. guest addresses.  opening counts . offsets below use the padded player view in  the save comparison . 
+ 0x3a34cf2 calls 0x3afd0a0 for manager +0x18 plus one. the tested year is 2026. 0x3ae9170 checks storage +0x16e, corresponding to player +0x176. at 0x3afd295 the eligibility filter uses 0x397f8d0 and unsigned date bytes. compute first year as 1900 plus byte +0x13d plus 18, adding one if the zero-based month/day pair at +0x13b and +0x13a exceeds (8,14). keep flagged rows where first year ≤ 2026 &lt; first year + 3 and byte +0x15c ≤ 126. 
+ 0x3a34e20 reads wrapper +0x1e8, player +0x180. the jump table at 0xdfccbbc indexes league minus two. groups 2 through 8 correspond to the rows in the example table in order. unlisted ids default to group 6. the increment is at 0x3a34f27. 
+  checks  replayed the flag, date and league slices. removing +0x1b9 equal to 2 from the 1,370 qualifying players gave 1,122 existing. the  table 95 calculation  predicted 248 additions at both 32 and 33 teams. only after that check did we supply draws compatible with the observed extra counts and style counts. multiple draw sequences fit. this reconstructs the input from a later snapshot and does not recover the random sequence or execute the full manager. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Draft eligibility and the seven league counters</h3><p>Reconstruct the draft pool using the date test and league jump table, then check the number of created players against three saves.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfit-207.html" class="card" data-topic="Development" data-find="development data checks testing the generated-player marker with skill ranges intersect all feasible skill inputs per player, then replay one solution for each of 248 records and compare all 6,050 skill bytes.  testing the generated-player marker with skill ranges 
  build 01.003.001. use the padded  opening player layout ,  skill slots  and  template ids . 
  for each player, read the position, style and all non-summary skills. for each skill, keep a common point p from 0 through 100 if at least one adjustment from −2 to +2 can produce the saved value from the  type range . intersect these sets across 25 or 19 skills. the marker, overall and potential are absent from this test. 
  in each file, 248 nonempty intersections coincided exactly with player +0x1b9 equal to 2. the remaining 4,521 intersections were empty. only 46 players had one possible common point. for each matching record, take the smallest feasible point and one compatible roll per skill. the isolated generator reproduced 6,050 non-summary skills, including 25 goalie records. this establishes compatibility. it does not identify the original random sequence or prove that each point is available in every  generation group . 
