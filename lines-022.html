@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How a line earns a shot opportunity · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>How a line earns a shot opportunity</h1>
+<p>The sim adds up the attacking skills of the skaters on one side and subtracts the defensive contribution of the opponents on the ice. It repeats that calculation in the other direction. Those results compete with a third option that skips the ordinary shooter selection.</p>
+<p><strong>Passing and offensive awareness matter even before the sim chooses a shooter.</strong> Each gets 15% of a skater's attack score. Puck control and the four wrist and slap ratings each get 14%. On defense, the sim averages defensive awareness, body checking, shot blocking, stick checking and strength, drops the fraction, then takes 72% and drops the fraction again.</p>
+<p>That makes two kinds of upgrades useful. Adding attack raises your side's weight. Adding defense cuts the other side's weight. In this calculation, speed, overall and the goalie do not enter either sum directly. Other stages can still use them.</p>
+<h2>What a five-point difference buys</h2>
+<p>Each row below uses synthetic skaters with the same value in every rating on their side. All examples use the same pace counter of 36, with the extra side adjustment off. The percentages give the shares of the three possible results at this draw.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skaters</th>
+<th>Ratings</th>
+<th>First side</th>
+<th>Second side</th>
+<th>Skip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 vs 5</td>
+<td>80 vs 80</td>
+<td>37.1%</td>
+<td>37.1%</td>
+<td>25.8%</td>
+</tr>
+<tr>
+<td>5 vs 5</td>
+<td>85 vs 80</td>
+<td>44.4%</td>
+<td>30.2%</td>
+<td>25.4%</td>
+</tr>
+<tr>
+<td>5 vs 4</td>
+<td>80 vs 80</td>
+<td>69.4%</td>
+<td>10.4%</td>
+<td>20.2%</td>
+</tr>
+<tr>
+<td>5 vs 3</td>
+<td>80 vs 80</td>
+<td>82.0%</td>
+<td>0.0%</td>
+<td>18.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>At equal strength, five 80s produce 400 attack and 285 defense. Each team gets 115 tickets in a draw with 80 more for a skip. Raising all five skaters on one side to 85 raises their attack to 425 and defense to 305. The draw becomes 140, 95 and 80.</p>
+<p>The smaller line loses twice in the unequal examples. There are fewer contributions to add, then the sim scales its result down by 10% and the larger side's up by 20%. At five against three the smaller side starts at 240 − 285. Its negative weight becomes zero. That applies to this draw alone. Different players, alternate events and later checks can still produce shorthanded chances.</p>
+<h2>Why the pace changes</h2>
+<p>Keep both five-skater groups at 80. As the internal counter climbs from 35 to 36 to 37, the skip weight climbs from 18 to 80 to 160. The share skipped rises from 7.3% to 25.8% to 41.0%. A separate branch can halve the counter, so 36 should not be interpreted as a fixed shots-per-game limit.</p>
+<p>The three shot-frequency settings changed a <strong>timing range</strong> at counter zero. The mean time increments from 100 supplied rolls were 26.28, 22.80 and 18.84 in internal units. The ordinary skip curve was identical across settings at every integer tested from 0 through 65.</p>
+<p><a href="rawlines-022.html">Reproduce the line draw and pace checks</a> · <a href="rawmodifiers-021.html">Individual skater formulas</a> · <a href="net-020.html">How the shooter faces the goalie</a></p>
+<p>Build 01.003.001. Controlled offline calculations. These percentages describe the selection step before shooter choice, shot resolution or scoring.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

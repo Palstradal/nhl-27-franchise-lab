@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which shots reach the goalie calculation? · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Which shots reach the goalie calculation?</h1>
+<p>At equal strength, the ordinary forward path uses slap ratings on <strong>30.25%</strong> of selections. The two defense positions use them on <strong>85.07%</strong>. That gap changes the value of an accuracy upgrade even after the shooter has been chosen.</p>
+<p>I combined the tested branches for a skater with 80 wrist accuracy, wrist power, slap accuracy, slap power and offensive awareness. Each row changes one input from 80 to 90. The numbers show how often a selected opportunity reaches the final scoring check, assuming independent uniform draws.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input raised</th>
+<th>Forward position 0</th>
+<th>Defense position 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>61.14%</td>
+<td>53.56%</td>
+</tr>
+<tr>
+<td>Wrist accuracy</td>
+<td>63.16%</td>
+<td>53.98%</td>
+</tr>
+<tr>
+<td>Wrist power</td>
+<td>62.12%</td>
+<td>53.78%</td>
+</tr>
+<tr>
+<td>Slap accuracy</td>
+<td>62.04%</td>
+<td>55.94%</td>
+</tr>
+<tr>
+<td>Slap power</td>
+<td>61.59%</td>
+<td>54.85%</td>
+</tr>
+<tr>
+<td>Offensive awareness</td>
+<td>62.57%</td>
+<td>55.07%</td>
+</tr>
+</tbody>
+</table></div>
+<p>For this forward the largest increase came from wrist accuracy, about 2.02 percentage points. For this defense position it came from slap accuracy, about 2.38 points. The <a href="shooter-023.html">shooter draw</a> also uses wrist skill when choosing a player, so a defenseman can benefit from wrist ratings even if most of his chosen attempts use slap ratings.</p>
+<h2>Skater counts change the mix</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shooting side</th>
+<th>Forward 0 slap share</th>
+<th>Forward 1 or 2</th>
+<th>Defense 3 or 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer skaters</td>
+<td>68.70%</td>
+<td>70.40%</td>
+<td>62.40%</td>
+</tr>
+<tr>
+<td>Equal skaters</td>
+<td>30.25%</td>
+<td>30.25%</td>
+<td>85.07%</td>
+</tr>
+<tr>
+<td>More skaters</td>
+<td>29.10%</td>
+<td>29.10%</td>
+<td>62.15%</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a shorthanded forward in this path, slap ratings come up more than twice as often as they do at equal strength. That says how the sim resolves a chosen shot. The team has to <a href="lines-022.html">earn the opportunity</a> first.</p>
+<p>The figures apply to the ordinary event with hand bit 0 and eligible players. The model stops before the goalie matchup. It does not predict goals or official shots on goal. The slap and wrist descriptions identify which ratings the code uses. Other kinds of events can follow separate paths.</p>
+<p><a href="rawroutes-026.html">Context weights, conditional flags and arithmetic</a> · <a href="blocking-025.html">Defender credit</a> · <a href="net-020.html">Goalie matchup</a></p>
+<p>Build 01.003.001. Calculated shares from tested helpers and tuning tables. No season sample.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

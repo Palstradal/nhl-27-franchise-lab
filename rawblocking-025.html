@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Shot interruption and opposing player credit · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Shot interruption and opposing player credit</h1>
+<p>Build 01.003.001 · guest virtual addresses · zero-based columns. S is the sim, P the player and B = S + side × 0x35f8. The identified outcome is event 3 for the opponent plus an edit of the original shot to 0x26. The interpretation as a block follows from the shot branch and the credit weights. Verification against named season statistics is open.</p>
+<h2>Shooter cutoff</h2>
+<p>0x3821fd4–0x3822005 builds two 32-bit thresholds using 0x38ecdb0. Shot flag S+0x6eb2 chooses one at 0x3810b4e. The scale and threshold pairs are +0x1f0/+0x1f4 for slap and +0x1f8/+0x1fc for wrist. Both scale selectors 6 and 7 map to <a href="rawrecovery-024.html">group 0</a>. A negative elapsed time forces the threshold to zero at 0x3810bed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shot</th>
+<th>simgameskernel table 1 key</th>
+<th>Slot and weight columns</th>
+<th>Accuracy, power, offensive awareness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slap</td>
+<td>25</td>
+<td>126, 127</td>
+<td>Slots 19, 20, 14</td>
+</tr>
+<tr>
+<td>Wrist</td>
+<td>26</td>
+<td>131, 132</td>
+<td>Slots 24, 25, 14</td>
+</tr>
+</tbody>
+</table></div>
+<p>For either shot, use the appropriate ratings and compute the following.</p>
+<pre><code class="language-text">total = 2 × accuracy + power + offensive awareness
+score = floor(total / 5) for positions 3 or 4
+score = floor(total / 4) otherwise
+cutoff = curve(simengine table 3, columns 14 and 15, score)
+</code></pre>
+<p>Position 5 is remapped to 0. The position factor and weighted sum are combined <strong>before division</strong> at 0x38f0b5a. For 36 accuracy, 36 power and 99 awareness at position 3, the correct score is 41 and cutoff 57. Rounding the unscaled score first would yield 40 and cutoff 59. The intermediate output at 0x38f0ae4 is unsuitable for reapplying the factor.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>36</th>
+<th>51</th>
+<th>67</th>
+<th>83</th>
+<th>99</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cutoff</td>
+<td>65</td>
+<td>40</td>
+<td>27</td>
+<td>17</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>The caller at 0x380137d enters 0x3810f10. Nonzero S+0x6f0c bypasses the check. Otherwise a roll from 0 through 99 must be strictly below S+0x6f10. Only then does the opposing list enter the calculation. A successful return sends the original event to code 0x26 at 0x3801392. Failure can reach the separate +0x6f14 comparison at 0x38014ec, then either 0x27 or the conversion call at 0x380160a. Do not multiply these thresholds together as if every branch were mandatory.</p>
+<h2>Who gets credit?</h2>
+<p>0x38ecc40 draws a group from simengine table 3 column S+0x6f00. Subtract the weights in order and use the first negative remainder. The result selects a column from 18 through 23. A nonzero opposing B+0x35a substitutes column 24, which is 100 at all five positions.</p>
+<p>0x38eccf0 uses simgameskernel table 1 selector 24, columns 121/122. For each candidate, use integer arithmetic in this order.</p>
+<ol>
+<li>Compute floor((3 × shot blocking + defensive awareness) / 4) using slots 18 and 6.</li>
+<li>Multiply by the selected column at position P+0x10 and divide by 100. Position 5 maps to 0. Store at P+0x204.</li>
+<li>For eligible players, apply selector 8 with initial scale P+0x200 and the elapsed time. Drop the fraction. A zero value becomes 1 even if the position factor was zero. Negative elapsed time gives zero and bypasses that minimum.</li>
+<li>Draw among the resulting weights at 0x3811133. The selected player pointer goes to S+0x6e68 and its ID is used in the call at 0x381124b with event code 3.</li>
+</ol>
+<p>With five 80s and group 0 the weights are 4, 80, 1, 80 and 48. With column 24 forced they are all 80. Varying only the first candidate's blocking to 36 or 99 gives 47 or 94 under column 24. Varying only awareness to 36 or 99 gives 69 or 84.</p>
+<h2>Checks and scope</h2>
+<p>540 threshold comparisons, 900 group rolls, 1,000 cutoff and bypass cases and all credit rolls for six groups with and without the override. Ten additional single-player changes replayed the 100 cutoff rolls and every credit roll in each scenario. The model shares the original interpolator. The fixture supplies random draws, emulates a vector broadcast of 1 for count bookkeeping and intercepts the last event writer. See <a href="blocking-025.html">the roster comparison</a> for the earlier line effect as well.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Context and branch probabilities before conversion · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Context and branch probabilities before conversion</h1>
+<p>Build 01.003.001. Guest addresses, zero-based simengine columns. This model follows event 0x2a after shooter selection, with nonnegative elapsed time. It excludes special entries 0x29 and 0x30.</p>
+<h2>Context and flags</h2>
+<p>0x38107f6 subtracts opponent strength from shooter strength at S+0x6f60 + 4 × side. 0x38ea570 maps zero, positive and negative differences to strength indices 0, 1, 2 respectively. A two-skater advantage uses the same index as a one-skater advantage. Position p comes from S+0x6efc. Position 5 maps to 0 here.</p>
+<p>Use simengine table 34. The first draw uses column 8 + 5 × strength + p. Count through the weights in order, subtracting from a draw of 0 through 99. Position 0 at equal strength yields 20, 27, 11, 20, 11, 11 for contexts 0 through 5. Position 3 yields 3, 3, 3, 3, 10, 78. All ordinary columns tested gave zero weight to contexts 6–8. The caller's retry for context 8 therefore never fired in these cases.</p>
+<p>For each of the three flags, choose a base column from the table below. Compute floor(table34[base + p][context] × table34[base + 5][strength] / 100). A zero base value skips its draw.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flag in S</th>
+<th>Base</th>
+<th>Scale column</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0x6f0c</td>
+<td>23</td>
+<td>28</td>
+<td>Success sets the first and third flags, skips both remaining draws</td>
+</tr>
+<tr>
+<td>+0x6f0d</td>
+<td>29</td>
+<td>34</td>
+<td>Checked when the first flag is clear</td>
+</tr>
+<tr>
+<td>+0x6f0e</td>
+<td>35</td>
+<td>40</td>
+<td>Checked separately after the second flag, even when the second succeeds</td>
+</tr>
+</tbody>
+</table></div>
+<p>For eligible uniform draws, with conditional cutoffs a, b and d expressed as fractions, the marginal rates are a, (1 − a)b and a + (1 − a)d. At position 0 and equal strength these give 4.01%, 3.4399% and 21.384%. Adding these rates together would double-count overlapping flags. The third flag is read after the conversion roll at 0x3811777. This calculation ends before it matters.</p>
+<h2>Combine the two early exits</h2>
+<ol>
+<li>Use the <a href="rawnet-020.html">goalie target table</a> and <a href="rawshots-004.html">shot type table</a> separately for the selected context. The slap chance is table 32 row 0. Add all other rows for wrist.</li>
+<li>Use the <a href="rawblocking-025.html">interruption threshold</a> for that shot and position. Force it to zero when the first flag is set. Call the resulting cutoff B.</li>
+<li>Use 0x38ea8a0 for the next cutoff M. Series comes from table 30. In table 29 the input axis is column 0. The output column is 14 × series + 3 + 6 × hand bit + target. Use the selected shot's accuracy. The first flag scales the result to 70%, the second to 140%, with truncation. The five-hole target has a zero cutoff on the tested curves.</li>
+<li>The shares out of 10,000 paired draws are 100 × B for event 0x26, (100 − B) × M for event 0x27 and (100 − B) × (100 − M) for entry to the scoring helper. These shares always sum to 10,000. The second comparison at 0x38014ec only runs after the first one fails.</li>
+</ol>
+<p>Weight each triple by the context, the conditional flags, shot type and target. The <a href="routes-026.html">position comparison</a> uses this enumeration. No claims about the live random stream or correlations are required to reproduce the model.</p>
+<h2>Checks</h2>
+<p>Tested all 3,000 initial rolls over six position codes and five strength differences. Replayed 3,420 conditional boundary combinations and checked the three resulting bytes. The route fixture used the original threshold helpers and checked total mass on every scenario. It is a mathematical composition of isolated checks, without an end-to-end season.</p>
+<p>The same pass checked every skater style against the actual position/style decoder. <a href="rawshooter-023.html">Shooter weights</a> now include the corrected 50% factor for index 5 and all four forward role values.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

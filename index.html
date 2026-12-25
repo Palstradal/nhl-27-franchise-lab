@@ -15,9 +15,468 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">12 reports</span></div>
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">19 reports</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="net-020.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which goalie ratings face the shooter? how stick, glove, five-hole and poise ratings enter a shot matchup, and why wrist accuracy matters twice.  which goalie ratings face the shooter? 
+<div id="reports"><a href="rebounds-030.html" class="card" data-topic="Scoring" data-find="scoring isolated tests what rebound control does after a save rebound control limits second chances. puck control, awareness, hand-eye, position and fatigue determine who recovers.  what rebound control does after a save 
+ raising rebound control from 80 to 90 barely changed  the first scoring roll  in this matchup. its bigger effect came  after the goalie stopped the shot . the chance of generating a rebound fell from 10% to 7% on the ordinary path with the extra multiplier off. 
+ where the second chances go 
+ start with 100 selections of the same position 0 forward. hold both five-skater groups at 80 in every skill, fully rested, with assignments 0 through 4. the goalie also has 80 in every other skill. assume enough time remains to contest each rebound. 
+  
+ 
+ 
+ goalie rebound control 
+ first shot scores 
+ rebounds 
+ offense recovers 
+ shooter reserved for follow-up 
+ 
+ 
+ 
+ 
+ 68 
+ 6.66 
+ 6.54 
+ 2.76 
+ 1.46 
+ 
+ 
+ 80 
+ 6.65 
+ 5.45 
+ 2.30 
+ 1.22 
+ 
+ 
+ 84 
+ 6.65 
+ 4.90 
+ 2.07 
+ 1.10 
+ 
+ 
+ 90 
+ 6.64 
+ 3.81 
+ 1.61 
+ 0.85 
+ 
+ 
+ 95 
+ 6.64 
+ 2.18 
+ 0.92 
+ 0.49 
+ 
+ 
+ 99 
+ 6.64 
+ 1.63 
+ 0.69 
+ 0.37 
+ 
+ 
+  
+ read each row from left to right. a rebound can occur only on a stopped shot. an offensive recovery is a subset of rebounds, and only some recoveries reserve the next shooter. a reservation skips the ordinary shooter lottery if the next selection uses it. it does  not  guarantee another shot or goal. 
+ who gets the puck? 
+ both sides enter one weighted draw.  puck control counts for 40%, awareness for 32% and hand-eye for 28%.  attackers use offensive awareness. defenders use defensive awareness. the sim then adjusts for the player&#x27;s current position and fatigue. 
+ with every skater at 80, the offense gets 228 of the 540 possible draw values, or 42.22%. position 2 alone gets 80 of them on offense. position 3 gets just 16 on offense but 80 on defense. these are on-ice assignments, so check where a player actually lines up. 
+ once the offense wins, the rebound category matters. two categories reserve the winner 80% of the time. another reserves the winner only 20% of the time. the original shot&#x27;s target changes how often these categories occur. 
+ these are conditional expectations from isolated calculations. a separate mode byte doubles the initial rebound cutoff when enabled. its connection to a particular franchise setting is unresolved. no season totals or live mode frequencies are implied. 
+  build 01.003.001, table locations, test counts and formulas  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>What rebound control does after a save</h3><p>Rebound control limits second chances. Puck control, awareness, hand-eye, position and fatigue determine who recovers.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="finishing-029.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which shooting upgrade helps most? wrist accuracy and slap accuracy can lead at different stages. compare 10-point changes through the scoring roll.  which shooting upgrade helps most? 
+ in this controlled matchup,  wrist accuracy gave the biggest increase in scoring-roll successes for both tested positions . that was true even for the defense position, where the sim selected slap ratings 85.07% of the time. 
+ the reason to track both stages is visible in the defense numbers. raising slap accuracy to 90 sent more attempts to the goalie calculation than raising wrist accuracy did. raising wrist accuracy had a larger effect on the final roll. 
+ start with the player already selected 
+ each row changes one rating from 80 to 90. the other ratings, opposing goalie, team inputs and shot settings stay fixed. entries are expected successes per 100 ordinary selections, including the two checks that can stop the shot early. 
+  
+ 
+ 
+ rating raised 
+ forward position 0 
+ defense position 3 
+ 
+ 
+ 
+ 
+ none 
+ 6.65 
+ 2.71 
+ 
+ 
+ wrist accuracy 
+  7.37  
+  2.98  
+ 
+ 
+ wrist power 
+ 6.76 
+ 2.74 
+ 
+ 
+ slap accuracy 
+ 6.75 
+ 2.83 
+ 
+ 
+ slap power 
+ 6.70 
+ 2.78 
+ 
+ 
+ offensive awareness 
+ 6.80 
+ 2.79 
+ 
+ 
+  
+ for defense position 3, the  earlier checks  let 55.94 of 100 reach conversion after the slap accuracy upgrade, versus 53.98 after the wrist accuracy upgrade. of those that reached it, the success rate was 5.06% and 5.51% respectively. that difference reverses the ordering. 
+ what if the opponent changes? 
+ keep the forward at 80. each change below starts from the same 6.65 baseline. 
+  
+ 
+ 
+ opponent change 
+ successes per 100 selections 
+ 
+ 
+ 
+ 
+ goalie stick high 80 → 90 
+ 6.46 
+ 
+ 
+ goalie glove high 80 → 90 
+ 6.50 
+ 
+ 
+ goalie poise 80 → 90 
+ 6.54 
+ 
+ 
+ goalie rebound control 80 → 90 
+ 6.64 
+ 
+ 
+ team morale input 70 → 55 
+ 6.82 
+ 
+ 
+ team morale input 70 → 95 
+ 6.30 
+ 
+ 
+ six-skater defensive reference from 80 to 89 
+ 6.20 
+ 
+ 
+  
+ the final three rows change team inputs and have different costs from a single goalie upgrade. the defensive reference example holds the player&#x27;s chance of being chosen fixed to isolate the later effect. real lineup changes can also change the  team&#x27;s share of opportunities . 
+ how to use this result 
+ for a shooter who already gets chances, wrist accuracy is worth testing first under these conditions. for a player struggling to get attempts, check  shoot/pass and linemates  separately. this comparison conditions on selection and ends at the ordinary scoring decision. it does not include rebound chains, special events, empty nets, usage over a season or the final statistics ledger. 
+ build 01.003.001.  test setup, exact inputs and checks  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Which shooting upgrade helps most?</h3><p>Wrist accuracy and slap accuracy can lead at different stages. Compare 10-point changes through the scoring roll.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="morale-027.html" class="card" data-topic="Scoring" data-find="scoring isolated tests how team morale enters the goalie matchup the defending team can get a morale adjustment from minus five to plus five before the scoring curve.  how team morale enters the goalie matchup 
+ the scoring check reads an adjustment attached to the  defending team . when the morale system is enabled and the current group uses the curve, a team input of 55 contributes −4, 70 contributes zero, and 95 contributes +4. the adjustment is added to the matchup before the final scoring curve. 
+  
+ 
+ 
+ team input 
+ adjustment 
+ team input 
+ adjustment 
+ 
+ 
+ 
+ 
+ 0–27 
+ −5 
+ 72–79 
+ +1 
+ 
+ 
+ 28–57 
+ −4 
+ 80–87 
+ +2 
+ 
+ 
+ 58–61 
+ −3 
+ 88–92 
+ +3 
+ 
+ 
+ 62–63 
+ −2 
+ 93–97 
+ +4 
+ 
+ 
+ 64–67 
+ −1 
+ 98–100 
+ +5 
+ 
+ 
+ 68–71 
+ 0 
+  
+  
+ 
+ 
+  
+ these numbers are points on the matchup scale. their effect depends on the curve. against a shooter and goalie both at 80, the following is what happened with other adjustments held at zero. 
+  
+ 
+ 
+ defending team input 
+ variant 0 cutoff 
+ variant 1 cutoff 
+ 
+ 
+ 
+ 
+ 55 
+ 11 
+ 22 
+ 
+ 
+ 70 
+ 10 
+ 12 
+ 
+ 
+ 95 
+ 10 
+ 10 
+ 
+ 
+  
+ the first variant barely moved. the second dropped by twelve successful rolls out of 100 from the low input to the high one. a stronger defensive adjustment can therefore matter much more on one type of chance than another. the rows describe a single comparison after a shot reaches conversion. 
+ the sim reads the value through the player morale system using a team id. an absent or disabled manager and a separate bypass group gave zero. the record lookup and the curve are verified in isolation. the exact relationship between the internal number, the on-screen morale or chemistry displays, and when the cached value updates remains open. 
+  addresses, cache lookup and tuning data  ·  goalie scores  ·  shot mix  
+ build 01.003.001. no saves changed or seasons simulated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>How team morale enters the goalie matchup</h3><p>The defending team can get a morale adjustment from minus five to plus five before the scoring curve.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="routes-026.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which shots reach the goalie calculation? which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.  which shots reach the goalie calculation? 
+ at equal strength, the ordinary forward path uses slap ratings on  30.25%  of selections. the two defense positions use them on  85.07% . that gap changes the value of an accuracy upgrade even after the shooter has been chosen. 
+ i combined the tested branches for a skater with 80 wrist accuracy, wrist power, slap accuracy, slap power and offensive awareness. each row changes one input from 80 to 90. the numbers show how often a selected opportunity reaches the final scoring check, assuming independent uniform draws. 
+  
+ 
+ 
+ input raised 
+ forward position 0 
+ defense position 3 
+ 
+ 
+ 
+ 
+ baseline 
+ 61.14% 
+ 53.56% 
+ 
+ 
+ wrist accuracy 
+ 63.16% 
+ 53.98% 
+ 
+ 
+ wrist power 
+ 62.12% 
+ 53.78% 
+ 
+ 
+ slap accuracy 
+ 62.04% 
+ 55.94% 
+ 
+ 
+ slap power 
+ 61.59% 
+ 54.85% 
+ 
+ 
+ offensive awareness 
+ 62.57% 
+ 55.07% 
+ 
+ 
+  
+ for this forward the largest increase came from wrist accuracy, about 2.02 percentage points. for this defense position it came from slap accuracy, about 2.38 points. the  shooter draw  also uses wrist skill when choosing a player, so a defenseman can benefit from wrist ratings even if most of his chosen attempts use slap ratings. 
+ skater counts change the mix 
+  
+ 
+ 
+ shooting side 
+ forward 0 slap share 
+ forward 1 or 2 
+ defense 3 or 4 
+ 
+ 
+ 
+ 
+ fewer skaters 
+ 68.70% 
+ 70.40% 
+ 62.40% 
+ 
+ 
+ equal skaters 
+ 30.25% 
+ 30.25% 
+ 85.07% 
+ 
+ 
+ more skaters 
+ 29.10% 
+ 29.10% 
+ 62.15% 
+ 
+ 
+  
+ for a shorthanded forward in this path, slap ratings come up more than twice as often as they do at equal strength. that says how the sim resolves a chosen shot. the team has to  earn the opportunity  first. 
+ the figures apply to the ordinary event with hand bit 0 and eligible players. the model stops before the goalie matchup. it does not predict goals or official shots on goal. the slap and wrist descriptions identify which ratings the code uses. other kinds of events can follow separate paths. 
+  context weights, conditional flags and arithmetic  ·  defender credit  ·  goalie matchup  
+ build 01.003.001. calculated shares from tested helpers and tuning tables. no season sample. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Which shots reach the goalie calculation?</h3><p>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="blocking-025.html" class="card" data-topic="Scoring" data-find="scoring isolated tests what does shot blocking actually change? one rating helps suppress opportunities and changes which defender gets credit, at different stages of the simulation.  what does shot blocking actually change? 
+  shot blocking helps before a shot is taken and again when the sim picks a defender for credit.  between those two steps is a separate check driven by the shooter. 
+ 
+ when the teams compete for the next opportunity, shot blocking is one of five equally weighted skills in  each skater&#x27;s defensive contribution . 
+ once a shooter is chosen, accuracy, power, offensive awareness and position determine the cutoff for the apparent blocked-shot event. one flag can bypass the check. 
+ after a successful roll, the sim selects an opponent using 75% shot blocking and 25% defensive awareness, followed by position and fatigue adjustments. 
+ 
+ change just one defender 
+ start with five defenders at 80 in every skill. give all five equal position multipliers and full rest. hold the shooter&#x27;s cutoff at 19 and change one defender&#x27;s shot blocking. 
+  
+ 
+ 
+ shot blocking 
+ opponent&#x27;s earlier line weight against five 80s 
+ successful interruption rolls 
+ changed player&#x27;s share of credit 
+ 
+ 
+ 
+ 
+ 36 
+ 121 
+ 19 of 100 
+ 12.8% 
+ 
+ 
+ 80 
+ 115 
+ 19 of 100 
+ 20.0% 
+ 
+ 
+ 99 
+ 113 
+ 19 of 100 
+ 22.7% 
+ 
+ 
+  
+ the first column of results is calculated from the verified line formula at equal strength with side adjustments off. the other two come from exhausting each set of rolls in isolation. the defender&#x27;s earlier contribution can reduce the opponent&#x27;s chances to get a shot. the same player can earn a larger share of individual blocks on the shots that still happen. 
+ what changes the cutoff? 
+ the relevant accuracy gets 50%, power gets 25% and offensive awareness gets 25%. with all three at 80, the forward-position check passes 19 rolls out of 100. the defense-position check passes 29 because the shooter score is reduced before the lookup. increasing all three to 99 lowers those counts to 10 and 19. these results apply only when this check runs. 
+ with five otherwise equal candidates, a skater entering with the lowest starting recovery scale in this calculation had a 7.0% share of credit. a fully rested skater had 20%. the starting recovery and the decay during a shift are  separate calculations . 
+ build 01.003.001. the branch ends the ordinary scoring path and assigns an opposing player using blocking ratings. that strongly supports the block interpretation. the final box-score label has yet to be verified.  formulas and event codes  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>What does shot blocking actually change?</h3><p>One rating helps suppress opportunities and changes which defender gets credit, at different stages of the simulation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="shooter-023.html" class="card" data-topic="Scoring" data-find="scoring isolated tests who takes the shot? the shoot/pass field can change who takes the shot even when every player has the same wrist ratings.  who takes the shot? 
+ once a side gets an opportunity, the normal shooter draw gives each eligible skater a weight.  lower shoot/pass values give a player more of the available shots.  at identical wrist ratings of 80, changing that field from 0 to 15 brought the weight down from 80 to 12. 
+ here is one controlled five-skater draw. all players had equal wrist ratings, neutral position and style multipliers, no time penalty and full eligibility. only the shoot/pass field differed. 
+  
+ 
+ 
+ shoot/pass 
+ rolls out of 224 
+ share of shooter selections 
+ 
+ 
+ 
+ 
+ 0 
+ 80 
+ 35.7% 
+ 
+ 
+ 2 
+ 64 
+ 28.6% 
+ 
+ 
+ 7 
+ 40 
+ 17.9% 
+ 
+ 
+ 12 
+ 28 
+ 12.5% 
+ 
+ 
+ 15 
+ 12 
+ 5.4% 
+ 
+ 
+  
+ when the second skater became ineligible, the first still had 80 rolls, now out of 160. his share rose to 50% without changing any of his own ratings. 
+ what to look for on a line 
+ 
+ wrist accuracy gets 90% and wrist power gets 10% of the initial selection score. raising both slap ratings from 36 to 99 left this score unchanged in the test. slap ratings still contribute to  earning opportunities  and  finishing slap shots . 
+ switching from playmaker to sniper alone gives no extra shooter weight if the inputs stay equal. the exception among forwards is raw style 10, likely enforcer, which halves the weight at the style step. defense raw style 3, likely enforcer d, gets 53%. at a base of 80 those give 40 and 42. 
+ the four forward role rows use 100%, 99%, 98% and 97%. at a base of 80 the results before style and shoot/pass adjustments are 80, 79, 78 and 77. the three defense rows all use 100%. 
+ the sim can reduce a player&#x27;s weight as time passes. a separate check can rule a player out entirely. some sequences already have a player selected and bypass this draw. 
+ 
+ for a roster experiment, change one player&#x27;s shoot/pass field while keeping linemates, ratings and usage fixed. compare that player&#x27;s share of the line&#x27;s attempts separately from the team&#x27;s attempt total and the player&#x27;s conversion rate. the controlled result predicts a change in who gets selected. a season projection would need all the other branches and ice time. 
+  exact lookup, style mapping and eligibility checks  
+ build 01.003.001. results from isolated code with supplied ratings, times and rolls. the shoot/pass numbers are internal values. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Who takes the shot?</h3><p>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="lines-022.html" class="card" data-topic="Scoring" data-find="scoring isolated tests how a line earns a shot opportunity how two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.  how a line earns a shot opportunity 
+ the sim adds up the attacking skills of the skaters on one side and subtracts the defensive contribution of the opponents on the ice. it repeats that calculation in the other direction. those results compete with a third option that skips the ordinary shooter selection. 
+  passing and offensive awareness matter even before the sim chooses a shooter.  each gets 15% of a skater&#x27;s attack score. puck control and the four wrist and slap ratings each get 14%. on defense, the sim averages defensive awareness, body checking, shot blocking, stick checking and strength, drops the fraction, then takes 72% and drops the fraction again. 
+ that makes two kinds of upgrades useful. adding attack raises your side&#x27;s weight. adding defense cuts the other side&#x27;s weight. in this calculation, speed, overall and the goalie do not enter either sum directly. other stages can still use them. 
+ what a five-point difference buys 
+ each row below uses synthetic skaters with the same value in every rating on their side. all examples use the same pace counter of 36, with the extra side adjustment off. the percentages give the shares of the three possible results at this draw. 
+  
+ 
+ 
+ skaters 
+ ratings 
+ first side 
+ second side 
+ skip 
+ 
+ 
+ 
+ 
+ 5 vs 5 
+ 80 vs 80 
+ 37.1% 
+ 37.1% 
+ 25.8% 
+ 
+ 
+ 5 vs 5 
+ 85 vs 80 
+ 44.4% 
+ 30.2% 
+ 25.4% 
+ 
+ 
+ 5 vs 4 
+ 80 vs 80 
+ 69.4% 
+ 10.4% 
+ 20.2% 
+ 
+ 
+ 5 vs 3 
+ 80 vs 80 
+ 82.0% 
+ 0.0% 
+ 18.0% 
+ 
+ 
+  
+ at equal strength, five 80s produce 400 attack and 285 defense. each team gets 115 tickets in a draw with 80 more for a skip. raising all five skaters on one side to 85 raises their attack to 425 and defense to 305. the draw becomes 140, 95 and 80. 
+ the smaller line loses twice in the unequal examples. there are fewer contributions to add, then the sim scales its result down by 10% and the larger side&#x27;s up by 20%. at five against three the smaller side starts at 240 − 285. its negative weight becomes zero. that applies to this draw alone. different players, alternate events and later checks can still produce shorthanded chances. 
+ why the pace changes 
+ keep both five-skater groups at 80. as the internal counter climbs from 35 to 36 to 37, the skip weight climbs from 18 to 80 to 160. the share skipped rises from 7.3% to 25.8% to 41.0%. a separate branch can halve the counter, so 36 should not be interpreted as a fixed shots-per-game limit. 
+ the three shot-frequency settings changed a  timing range  at counter zero. the mean time increments from 100 supplied rolls were 26.28, 22.80 and 18.84 in internal units. the ordinary skip curve was identical across settings at every integer tested from 0 through 65. 
+  reproduce the line draw and pace checks  ·  individual skater formulas  ·  how the shooter faces the goalie  
+ build 01.003.001. controlled offline calculations. these percentages describe the selection step before shooter choice, shot resolution or scoring. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>How a line earns a shot opportunity</h3><p>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="net-020.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which goalie ratings face the shooter? how stick, glove, five-hole and poise ratings enter a shot matchup, and why wrist accuracy matters twice.  which goalie ratings face the shooter? 
  in this scoring check, two goalies with the same overall can give the shooter different odds. the sim prepares six numbers for each goalie and chooses one for the matchup.  five are 90% a specific save skill and 10% poise.  the last combines stick high and glove high at 45% each with 10% rebound control. the sim discards the fractional part. 
   
  

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The additional five-skater defense calculation · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>The additional five-skater defense calculation</h1>
+<p>Build 01.003.001. Guest addresses. This calculation uses a summary of three defensive rows assembled for each team. The <a href="lines-022.html">earlier line draw</a> separately uses the active skaters. A rating can affect both stages with different weights.</p>
+<h2>Which ratings enter?</h2>
+<p>At 0x380a121 the code scans three rows of five possible player indices, skipping −1 entries. The rows begin at +0x60, +0x74 and +0x88 of the side object. The index writer at 0x3809e14–30 reads assignments from the 18 skater records. It does not require every row slot to be filled. Our fixtures put two skaters in each row.</p>
+<p>For each occupied entry, 0x38ea0f0 gets selector argument 5 and resolves simgameskernel table 1, key 4, columns 21–22. Position scaling is bypassed. The positive score is an integer, with one truncation after summing.</p>
+<pre><code class="language-text">heavy = defensive awareness + shot blocking + stick checking
+other = agility + body checking + speed + acceleration + offensive awareness
+player = floor((120 × heavy + 75 × other) / 100)
+</code></pre>
+<p>The three heavy slots are 6, 18 and 22. The others are 3, 5, 21, 2 and 14. Simengine table 31 column 7 weights all three rows at 100%. Each row sum goes to side +0x274 + 4 × row. Let V be the sum of the three rows. Bench and in-shift recovery scales are absent from this sum.</p>
+<h2>Why the summary runs backwards</h2>
+<p>0x38e9bf0 creates two reference totals using table 31 column 8 (89 and 63) and column 9 (two players per row). Each reference uses the same selector and row scales. Six skaters at 63 give 2,778 and six at 89 give 3,924. These are references for the calculation even if a supplied lineup is incomplete.</p>
+<p>At 0x380a531 the call to 0x38ea1b0 uses index 1. With the current data the signed integer calculation becomes</p>
+<pre><code class="language-text">summary = clamp(100 − trunc((V − 2778) × 100 / 1146), 0, 100)
+</code></pre>
+<p>This is stored at S+0x3c + 16 × side. Higher ratings lower the summary. The next curve is descending, so better ratings generally produce a larger defensive adjustment. A summary of zero is the high end of this effect.</p>
+<h2>Where it applies</h2>
+<p>For conversion input 12, 0x38112dc bypasses this adjustment if the first context flag at S+0x6f0c is 1. Otherwise the defender must have exactly five at S+0x6f60 + 4 × d. Both the ordinary and second-flag paths reach that test. At 0x381159f–be the helper 0x38eac80 takes the summary and the defending row index at S+0x3e0 + 0x35f8 × d. This index also appears in the line assignment logic at 0x380d4fd and 0x380dd5e. It chooses simengine table 14 output column 25 + row against input column 24.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Uniform rating across the six skaters</th>
+<th>Summary</th>
+<th>Row 0</th>
+<th>Row 1</th>
+<th>Row 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>63</td>
+<td>100</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>70</td>
+<td>74</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>75</td>
+<td>54</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>80</td>
+<td>35</td>
+<td>6</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>83</td>
+<td>24</td>
+<td>8</td>
+<td>6</td>
+<td>5</td>
+</tr>
+<tr>
+<td>85</td>
+<td>16</td>
+<td>9</td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>88</td>
+<td>5</td>
+<td>15</td>
+<td>13</td>
+<td>12</td>
+</tr>
+<tr>
+<td>89 and higher</td>
+<td>0</td>
+<td>20</td>
+<td>18</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p>The result adds to the <a href="rawnet-020.html">goalie matchup</a> alongside the separate <a href="rawmorale-027.html">morale term</a>. These are integer matchup points. Only a subsequent curve turns the total into a cutoff.</p>
+<h2>Verification</h2>
+<p>Checked 180 generated groups, each of the 25 individual skater attributes above overall, and 216 conversion cases across both sides, all three rows, three flag states, three rating levels and defender counts 3–6. At all 80s, raising one heavy rating by 10 across all six players moved the summary from 35 to 29. A lighter rating gave 31. The row 0 term moved from 6 to 7 in the first case and stayed at 6 in the second.</p>
+<p>The offline test supplied assignments, modeled six unsupported byte broadcasts for the reference arrays and skipped the separate event bookkeeping call at 0x38112d7. It checks the calculation through the conversion threshold. Alternate line arrangements, lineup usage and season effects were not measured.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

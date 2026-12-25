@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which shooting upgrade helps most? · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Which shooting upgrade helps most?</h1>
+<p>In this controlled matchup, <strong>wrist accuracy gave the biggest increase in scoring-roll successes for both tested positions</strong>. That was true even for the defense position, where the sim selected slap ratings 85.07% of the time.</p>
+<p>The reason to track both stages is visible in the defense numbers. Raising slap accuracy to 90 sent more attempts to the goalie calculation than raising wrist accuracy did. Raising wrist accuracy had a larger effect on the final roll.</p>
+<h2>Start with the player already selected</h2>
+<p>Each row changes one rating from 80 to 90. The other ratings, opposing goalie, team inputs and shot settings stay fixed. Entries are expected successes per 100 ordinary selections, including the two checks that can stop the shot early.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rating raised</th>
+<th>Forward position 0</th>
+<th>Defense position 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>6.65</td>
+<td>2.71</td>
+</tr>
+<tr>
+<td>Wrist accuracy</td>
+<td><strong>7.37</strong></td>
+<td><strong>2.98</strong></td>
+</tr>
+<tr>
+<td>Wrist power</td>
+<td>6.76</td>
+<td>2.74</td>
+</tr>
+<tr>
+<td>Slap accuracy</td>
+<td>6.75</td>
+<td>2.83</td>
+</tr>
+<tr>
+<td>Slap power</td>
+<td>6.70</td>
+<td>2.78</td>
+</tr>
+<tr>
+<td>Offensive awareness</td>
+<td>6.80</td>
+<td>2.79</td>
+</tr>
+</tbody>
+</table></div>
+<p>For defense position 3, the <a href="routes-026.html">earlier checks</a> let 55.94 of 100 reach conversion after the slap accuracy upgrade, versus 53.98 after the wrist accuracy upgrade. Of those that reached it, the success rate was 5.06% and 5.51% respectively. That difference reverses the ordering.</p>
+<h2>What if the opponent changes?</h2>
+<p>Keep the forward at 80. Each change below starts from the same 6.65 baseline.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Opponent change</th>
+<th>Successes per 100 selections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goalie stick high 80 → 90</td>
+<td>6.46</td>
+</tr>
+<tr>
+<td>Goalie glove high 80 → 90</td>
+<td>6.50</td>
+</tr>
+<tr>
+<td>Goalie poise 80 → 90</td>
+<td>6.54</td>
+</tr>
+<tr>
+<td>Goalie rebound control 80 → 90</td>
+<td>6.64</td>
+</tr>
+<tr>
+<td>Team morale input 70 → 55</td>
+<td>6.82</td>
+</tr>
+<tr>
+<td>Team morale input 70 → 95</td>
+<td>6.30</td>
+</tr>
+<tr>
+<td>Six-skater defensive reference from 80 to 89</td>
+<td>6.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The final three rows change team inputs and have different costs from a single goalie upgrade. The defensive reference example holds the player's chance of being chosen fixed to isolate the later effect. Real lineup changes can also change the <a href="lines-022.html">team's share of opportunities</a>.</p>
+<h2>How to use this result</h2>
+<p>For a shooter who already gets chances, wrist accuracy is worth testing first under these conditions. For a player struggling to get attempts, check <a href="shooter-023.html">shoot/pass and linemates</a> separately. This comparison conditions on selection and ends at the ordinary scoring decision. It does not include rebound chains, special events, empty nets, usage over a season or the final statistics ledger.</p>
+<p>Build 01.003.001. <a href="rawfinishing-029.html">Test setup, exact inputs and checks</a></p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

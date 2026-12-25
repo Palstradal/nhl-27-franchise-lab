@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Rebound control and the next shooter · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Rebound control and the next shooter</h1>
+<p>Build 01.003.001. Guest addresses, zero-based columns. S is the simulation state, U = S+0x6ff0 and P is a match player record. <a href="rebounds-030.html">Worked examples</a></p>
+<h2>Rebound generation</h2>
+<p>A false return at 0x380160f branches to 0x38016ef. The caller passes context c at S+0x6f00, target k at +0x6f04, the opposing goalie's signed rebound control byte at G+0x19e and a byte at S+0x6fe5 to 0x38eb750. This is a direct read from the goalie record. It is separate from the <a href="rawnet-020.html">six cached goalie scores</a>.</p>
+<p>Use simengine resource 418 table 13 at BRK offset 2118. The header control byte at 2119 is 0x8C. Read the data as unsigned bytes before expanding to 32-bit integers. Columns 58–61 contain <strong>200</strong>. A signed byte reader gives −56 and breaks the enabled path.</p>
+<pre><code class="language-text">g = column[c][0]
+R = integer_curve(column[9], column[16 + 12 × g + k], rebound_control)
+if mode_byte != 0: R = trunc(R × column[58 + g][k] / 100)
+if draw(0..99) &gt;= R: return −1
+return weighted_index(column[10 + 12 × g + k], new_draw(0..99))
+</code></pre>
+<p>The return goes to signed S+0x6f18. Contexts 0–5 use groups 0, 1, 1, 2, 0, 2. Contexts 6–8 use group 3. At rebound control 36, 52, 68, 84 and 99, the first three groups yield 20, 17, 12, 9 and 3 before scaling. Group 3 yields 9, 7, 6, 4 and 2. All six targets share a cutoff curve within each group. They can produce very different category distributions.</p>
+<p>For example, at context 0, target 0 gives class 1 on 20 draws and class 3 on 80. Target 4 gives classes 0, 1 and 3 on 20, 70 and 10 draws. Class 2 has zero weight in every checked stock column. Its downstream behavior was tested with supplied inputs only.</p>
+<h2>Recovery draw</h2>
+<p>0x3801b5d requires a nonnegative result on this path and an open time window. At 0x3801320 the window requires current time + 1 below the bound. At 0x38132f0 the attacking list is appended first, then the defending list. Active counts are at S+0x6e78 + 4 × side. The pointer list starts at S+0x6de8 + 48 × side.</p>
+<p>0x38ec360 receives the class in ECX, then overwrites ECX with −1. <strong>The class does not choose the position column in this build.</strong> The active simgameskernel table 1 keys are 18 and 19, using columns 91–92 and 96–97. Read signed skills relative to P+0x190. Multiply before truncating.</p>
+<pre><code class="language-text">awareness = slot 14 on attack, slot 6 on defense
+skill = floor((40 × slot 17 + 32 × awareness + 28 × slot 13) / 100)
+base = floor(skill × position_percent / 100)
+</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Side</th>
+<th>simengine table 26 column</th>
+<th>Position 0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>Base stored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attacking</td>
+<td>6</td>
+<td>70</td>
+<td>60</td>
+<td>100</td>
+<td>20</td>
+<td>35</td>
+<td>P+0x20c</td>
+</tr>
+<tr>
+<td>Defending</td>
+<td>10</td>
+<td>70</td>
+<td>80</td>
+<td>50</td>
+<td>100</td>
+<td>90</td>
+<td>P+0x214</td>
+</tr>
+</tbody>
+</table></div>
+<p>Position 5 uses index 0. Editing adjacent columns 7–9 or 11–13 will not change this calculation. The slot lists in table 26 columns 2–5 also resemble the calculation, but the tested helper calls 0x38ea230 for the skill weights.</p>
+<p>Use <a href="rawrecovery-024.html">rest selectors</a> 9 and 10 with P+0x208 and P+0x210. Negative elapsed time gives zero weight. Otherwise scale the base by the percentage when below 100, truncate and promote zero to one. 0x38c3980 draws from the combined array at S+0x6cd0, count +0x6d00, total +0x6d04. The defending branch assigns event 0x21 and the attacking branch 0x22.</p>
+<h2>Reserve a shooter</h2>
+<p>On an attacking win, 0x38ec230 compares another 0–99 roll against table 26 column 14 by class. The cutoffs are 80, 20, 40 and 80. On success, 0x38135f4 stores the winner's local index at S+0x6e9c. 0x38ec2b0 samples column 15 + class and adds one to the index for a clock increment. The enclosing function bounds its return at 0x3813776.</p>
+<p>At 0x381632b the shooter selector transfers the reserved index to +0x6ef8 and clears +0x6e9c to −1. A supplied index jumps straight to 0x38164c1, bypassing <a href="rawshooter-023.html">normal selection</a>. Intervening event checks can still affect the sequence.</p>
+<h2>Verification</h2>
+<p>Matched 13,824 rebound boundary tests across ratings 36–99, 10,800 class draws and 800 follow-up and time checks. Tested 500 generated groups, all 540 draw values for each class on equal groups and all ten side/index combinations for the reservation. The fixture modeled two unsupported vector broadcasts and stopped at the event writer. The <a href="rebounds-030.html">combined example</a> weights each failed scoring path by its own context, target and class distribution, assuming independent uniform rolls. It holds the active group fixed and counts reservations only.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

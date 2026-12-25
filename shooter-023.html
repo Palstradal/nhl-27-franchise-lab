@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Who takes the shot? · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Who takes the shot?</h1>
+<p>Once a side gets an opportunity, the normal shooter draw gives each eligible skater a weight. <strong>Lower shoot/pass values give a player more of the available shots.</strong> At identical wrist ratings of 80, changing that field from 0 to 15 brought the weight down from 80 to 12.</p>
+<p>Here is one controlled five-skater draw. All players had equal wrist ratings, neutral position and style multipliers, no time penalty and full eligibility. Only the shoot/pass field differed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shoot/pass</th>
+<th>Rolls out of 224</th>
+<th>Share of shooter selections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>80</td>
+<td>35.7%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>64</td>
+<td>28.6%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>40</td>
+<td>17.9%</td>
+</tr>
+<tr>
+<td>12</td>
+<td>28</td>
+<td>12.5%</td>
+</tr>
+<tr>
+<td>15</td>
+<td>12</td>
+<td>5.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the second skater became ineligible, the first still had 80 rolls, now out of 160. His share rose to 50% without changing any of his own ratings.</p>
+<h2>What to look for on a line</h2>
+<ul>
+<li>Wrist accuracy gets 90% and wrist power gets 10% of the initial selection score. Raising both slap ratings from 36 to 99 left this score unchanged in the test. Slap ratings still contribute to <a href="lines-022.html">earning opportunities</a> and <a href="net-020.html">finishing slap shots</a>.</li>
+<li>Switching from playmaker to sniper alone gives no extra shooter weight if the inputs stay equal. The exception among forwards is raw style 10, likely Enforcer, which halves the weight at the style step. Defense raw style 3, likely Enforcer D, gets 53%. At a base of 80 those give 40 and 42.</li>
+<li>The four forward role rows use 100%, 99%, 98% and 97%. At a base of 80 the results before style and shoot/pass adjustments are 80, 79, 78 and 77. The three defense rows all use 100%.</li>
+<li>The sim can reduce a player's weight as time passes. A separate check can rule a player out entirely. Some sequences already have a player selected and bypass this draw.</li>
+</ul>
+<p>For a roster experiment, change one player's shoot/pass field while keeping linemates, ratings and usage fixed. Compare that player's share of the line's attempts separately from the team's attempt total and the player's conversion rate. The controlled result predicts a change in who gets selected. A season projection would need all the other branches and ice time.</p>
+<p><a href="rawshooter-023.html">Exact lookup, style mapping and eligibility checks</a></p>
+<p>Build 01.003.001. Results from isolated code with supplied ratings, times and rolls. The shoot/pass numbers are internal values.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

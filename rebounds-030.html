@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What rebound control does after a save · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>What rebound control does after a save</h1>
+<p>Raising rebound control from 80 to 90 barely changed <a href="finishing-029.html">the first scoring roll</a> in this matchup. Its bigger effect came <strong>after the goalie stopped the shot</strong>. The chance of generating a rebound fell from 10% to 7% on the ordinary path with the extra multiplier off.</p>
+<h2>Where the second chances go</h2>
+<p>Start with 100 selections of the same position 0 forward. Hold both five-skater groups at 80 in every skill, fully rested, with assignments 0 through 4. The goalie also has 80 in every other skill. Assume enough time remains to contest each rebound.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goalie rebound control</th>
+<th>First shot scores</th>
+<th>Rebounds</th>
+<th>Offense recovers</th>
+<th>Shooter reserved for follow-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>68</td>
+<td>6.66</td>
+<td>6.54</td>
+<td>2.76</td>
+<td>1.46</td>
+</tr>
+<tr>
+<td>80</td>
+<td>6.65</td>
+<td>5.45</td>
+<td>2.30</td>
+<td>1.22</td>
+</tr>
+<tr>
+<td>84</td>
+<td>6.65</td>
+<td>4.90</td>
+<td>2.07</td>
+<td>1.10</td>
+</tr>
+<tr>
+<td>90</td>
+<td>6.64</td>
+<td>3.81</td>
+<td>1.61</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>95</td>
+<td>6.64</td>
+<td>2.18</td>
+<td>0.92</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>99</td>
+<td>6.64</td>
+<td>1.63</td>
+<td>0.69</td>
+<td>0.37</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read each row from left to right. A rebound can occur only on a stopped shot. An offensive recovery is a subset of rebounds, and only some recoveries reserve the next shooter. A reservation skips the ordinary shooter lottery if the next selection uses it. It does <strong>not</strong> guarantee another shot or goal.</p>
+<h2>Who gets the puck?</h2>
+<p>Both sides enter one weighted draw. <strong>Puck control counts for 40%, awareness for 32% and hand-eye for 28%.</strong> Attackers use offensive awareness. Defenders use defensive awareness. The sim then adjusts for the player's current position and fatigue.</p>
+<p>With every skater at 80, the offense gets 228 of the 540 possible draw values, or 42.22%. Position 2 alone gets 80 of them on offense. Position 3 gets just 16 on offense but 80 on defense. These are on-ice assignments, so check where a player actually lines up.</p>
+<p>Once the offense wins, the rebound category matters. Two categories reserve the winner 80% of the time. Another reserves the winner only 20% of the time. The original shot's target changes how often these categories occur.</p>
+<p>These are conditional expectations from isolated calculations. A separate mode byte doubles the initial rebound cutoff when enabled. Its connection to a particular Franchise setting is unresolved. No season totals or live mode frequencies are implied.</p>
+<p><a href="rawrebounds-030.html">Build 01.003.001, table locations, test counts and formulas</a></p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

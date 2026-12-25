@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What does shot blocking actually change? · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>What does shot blocking actually change?</h1>
+<p><strong>Shot blocking helps before a shot is taken and again when the sim picks a defender for credit.</strong> Between those two steps is a separate check driven by the shooter.</p>
+<ol>
+<li>When the teams compete for the next opportunity, shot blocking is one of five equally weighted skills in <a href="lines-022.html">each skater's defensive contribution</a>.</li>
+<li>Once a shooter is chosen, accuracy, power, offensive awareness and position determine the cutoff for the apparent blocked-shot event. One flag can bypass the check.</li>
+<li>After a successful roll, the sim selects an opponent using 75% shot blocking and 25% defensive awareness, followed by position and fatigue adjustments.</li>
+</ol>
+<h2>Change just one defender</h2>
+<p>Start with five defenders at 80 in every skill. Give all five equal position multipliers and full rest. Hold the shooter's cutoff at 19 and change one defender's shot blocking.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shot blocking</th>
+<th>Opponent's earlier line weight against five 80s</th>
+<th>Successful interruption rolls</th>
+<th>Changed player's share of credit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36</td>
+<td>121</td>
+<td>19 of 100</td>
+<td>12.8%</td>
+</tr>
+<tr>
+<td>80</td>
+<td>115</td>
+<td>19 of 100</td>
+<td>20.0%</td>
+</tr>
+<tr>
+<td>99</td>
+<td>113</td>
+<td>19 of 100</td>
+<td>22.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first column of results is calculated from the verified line formula at equal strength with side adjustments off. The other two come from exhausting each set of rolls in isolation. The defender's earlier contribution can reduce the opponent's chances to get a shot. The same player can earn a larger share of individual blocks on the shots that still happen.</p>
+<h2>What changes the cutoff?</h2>
+<p>The relevant accuracy gets 50%, power gets 25% and offensive awareness gets 25%. With all three at 80, the forward-position check passes 19 rolls out of 100. The defense-position check passes 29 because the shooter score is reduced before the lookup. Increasing all three to 99 lowers those counts to 10 and 19. These results apply only when this check runs.</p>
+<p>With five otherwise equal candidates, a skater entering with the lowest starting recovery scale in this calculation had a 7.0% share of credit. A fully rested skater had 20%. The starting recovery and the decay during a shift are <a href="rawrecovery-024.html">separate calculations</a>.</p>
+<p>Build 01.003.001. The branch ends the ordinary scoring path and assigns an opposing player using blocking ratings. That strongly supports the block interpretation. The final box-score label has yet to be verified. <a href="rawblocking-025.html">Formulas and event codes</a></p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

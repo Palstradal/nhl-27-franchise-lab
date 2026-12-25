@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Shooter weight and selection · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Shooter weight and selection</h1>
+<p>Build 01.003.001. Guest virtual addresses, zero-based columns, signed 32-bit weights. P is the skater, S is the simulation base, and U is the tuning object at P+0x240. The symbol names below describe the traced calculation.</p>
+<h2>Construct P+0x1e4</h2>
+<p>The read of style ID 0xd82 at 0x3820e45 feeds 0x397c4c0 via 0x38217a2. The class argument comes from field 0xbf2. Classes 0–2 map raw styles 6–10 to indices 1–5 with default 0. Class 3 maps raw 2–4 to 7–9 with default 6. Class 4 gives goalie indices outside this skater lookup. See <a href="rawratings-004.html">the separate style evidence</a>. The resulting style index goes to P+0x0c. The shootpass getter 0xd78 (name at 0x36f6ae5) goes to P+0x18 at 0x38210f6.</p>
+<p>At 0x3821f95 the inputs to 0x38ea420 are U, the rating block, the role row, P+0x10, P+0x0c and P+0x18. The result is stored at 0x3821fb3. In simgameskernel table 1, selector 6 uses columns 31/32. The subsequent lookups use simengine table 34. For positive values drop the fraction at every step.</p>
+<pre><code class="language-text">w = floor((90 × wrist accuracy + 10 × wrist power) / 100)
+column = 3 if P.position in (3,4) else 2
+w = floor(w × table34[column][role] / 100)
+w = floor(w × table34[4][P.position] / 100)
+w = floor(w × table34[5][P.styleIndex] / 100)
+w = floor(w × curve(table34, 6, 7, P.shootpass) / 100)
+</code></pre>
+<p>Column 2 uses 100, 99, 98 and 97 in row order. Column 3 uses 100 throughout. Column 4 is 100 for positions 0–4. Column 5 is 100 except for indices 5 and 8, with 50 and 53 respectively. The role row is a separate input from the effective position. No goalie position is used in this test.</p>
+<p>Correction after the S026 cross-check of the raw style decoder and all ten skater indices. At wrist 80 and shoot/pass 0, raw forward style 10 maps to index 5 and returns 40, 39, 39 and 38 by role. Raw defense style 2 maps to index 7 and returns 80 for all three roles. Raw defense style 3 maps to index 8 and returns 42. The earlier transcription misplaced the 50% entry and missed the differences between forward rows.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shoot/pass knot</th>
+<th>0</th>
+<th>2</th>
+<th>7</th>
+<th>12</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percent</td>
+<td>100</td>
+<td>80</td>
+<td>50</td>
+<td>35</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Weight at wrist 80, style 0</td>
+<td>80</td>
+<td>64</td>
+<td>40</td>
+<td>28</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the game's integer curve at 0x38c3220 between knots. For example at wrist 80, inputs 3, 4 and 5 returned 59, 54 and 49. Changing both slap ratings from 36 to 99 with shoot/pass 7 left the weight at 40.</p>
+<h2>Draw at 0x3816320</h2>
+<p>If S+0x6e9c holds a valid preset index instead of −1, the helper consumes it, resets the field and skips the weighted draw. Otherwise side S+0x6eb8 selects a list at S+0x6de8 + 48 × side and a count at S+0x6e78 + 4 × side.</p>
+<ol>
+<li>Compute elapsed = int32(S+0x6ea8) − int32(P+0x24). A negative value gives weight zero.</li>
+<li>For other players call 0x38edb30 with selector 4, scale P+0x1e0 and elapsed. Table 8 column 11 selects row 2, giving interval 30 in column 5 and decrement 8 in column 6. With U+0x35 enabled and elapsed strictly above 30, use max(int32(U+0x30), scale − 8 × floor(elapsed / 30)). Otherwise retain the initial scale.</li>
+<li>If the result is below 100, multiply the stored weight by that percent and truncate. Larger values leave it unchanged. An eligible weight of zero becomes 1. The negative-time path bypasses this minimum.</li>
+<li>The array starts at S+0x6cd0. Count and sum live at +0x6d00 and +0x6d04. 0x38c3980 subtracts weights from a bounded roll until negative. Store the selected index at +0x6ef8 and +0x6ef4 on the normal path, then return its player pointer.</li>
+</ol>
+<p>With a supplied floor of 40, starting scale 100 and stored weight 80, elapsed 30, 31, 60, 90 and 270 returned weights 80, 73, 67, 60 and 32. The floor of 40 is a test input. Scale 110 gave no bonus. The time units and naturally occurring scales require separate evidence.</p>
+<h2>Checks</h2>
+<p>Verified 7,200 combinations of position, style, shoot/pass and wrist inputs, plus 18 role checks. The expected model uses the native interpolator. Only the selector and weighting stages are independently recomputed. Replayed every draw in the <a href="shooter-023.html">five-skater example</a> on both sides, with and without the second skater eligible. Tested a preset index, the time boundaries and four initial scales. The emulator reproduced one unsupported vector broadcast in the count update with four 1s. No game process or save data was used.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

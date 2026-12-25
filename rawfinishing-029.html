@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>From shooter selection to the ordinary scoring roll · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>From shooter selection to the ordinary scoring roll</h1>
+<p>Build 01.003.001. Guest addresses. This is the calculation behind the <a href="finishing-029.html">shooting comparison</a>. S denotes the simulation state and U = S+0x6ff0. All indices are zero-based.</p>
+<h2>Why the shot mix alone gives the wrong ranking here</h2>
+<p>0x3810a6b sets the byte S+0x6eb2 when the shot type at S+0x5c equals zero. A set byte selects slap skills. At 0x3811643, 0x38eab60 returns a signed adjustment and writes a second result, the raw weighted rating. The adjustment adds to the defense side of the matchup and the raw result subtracts from it.</p>
+<p>For the base adjustment use simengine table 14, columns 20 → 21 for wrist or 14 → 15 for slap. Columns two and three places after the input column hold additional conditional terms. With both additional terms off, changing accuracy alone gives these results from the helper.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shot</th>
+<th>Accuracy</th>
+<th>Power</th>
+<th>Raw rating</th>
+<th>Adjustment</th>
+<th>Adjustment minus raw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wrist</td>
+<td>80</td>
+<td>80</td>
+<td>80</td>
+<td>0</td>
+<td>−80</td>
+</tr>
+<tr>
+<td>Wrist</td>
+<td>90</td>
+<td>80</td>
+<td>89</td>
+<td>−4</td>
+<td>−93</td>
+</tr>
+<tr>
+<td>Slap</td>
+<td>80</td>
+<td>80</td>
+<td>80</td>
+<td>5</td>
+<td>−75</td>
+</tr>
+<tr>
+<td>Slap</td>
+<td>90</td>
+<td>80</td>
+<td>85</td>
+<td>5</td>
+<td>−80</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 90/10 wrist weighting gives nine raw points and crossing the curve adds another four points in the shooter's favor. The 50/50 slap weighting gives five points and its base adjustment stays flat. These are <strong>matchup points</strong>. A nonlinear lookup and an integer roll still stand between this result and a success.</p>
+<h2>Reproduce the decision</h2>
+<ul>
+<li>Invoke 0x3811270 with input 12. Set the selected record pointer at S+0x6e70, position at +0x6efc, context at +0x6f00, target at +0x6f04, and the <a href="rawroutes-026.html">branch bytes</a> at +0x6f0c and +0x6f0d. Clear the refresh byte at player +0x278.</li>
+<li>The call at 0x38116a5 to 0x38ead20 takes U, the accumulated opposition score including the shooter adjustment, raw shooter rating, position ≥ 3, first flag and <a href="rawmorale-027.html">team term</a>. The <a href="rawnet-020.html">goalie score</a> is in the sum. The <a href="rawdefense-028.html">defense term</a> depends on the first flag and defending count.</li>
+<li>With +0x6fa9 clear, read the signed 32-bit cutoff in R12D at 0x38116ff. Inject a draw in 0–99 and resume at 0x3811719. A tie fails. Check SIL at 0x381186a. Keep both side +0x40c bytes and S+0x13504 clear to avoid overrides. The third context flag is irrelevant to this specific comparison.</li>
+</ul>
+<p>For each path, use its probability w from context, first and second flags, wrist or slap and goalie target. Let B and M be the <a href="rawroutes-026.html">two earlier cutoffs</a>, in percentage points. Use B = 0 on the first-flag path. C is the final cutoff.</p>
+<pre><code class="language-text">reach = sum(w × (100 − B) × (100 − M) / 10000)
+pass  = sum(w × (100 − B) × (100 − M) × clamp(C, 0, 100) / 1000000)
+conditional success = pass / reach
+</code></pre>
+<h2>Test controls</h2>
+<p>Baseline uses attacking side 0, five per side, hand bit 0, all skills 80, U+0x54 = 1, defending row 0, summary 35 and morale key 0 with input 70. Position 0 reached the comparison 61.1403% of the time and passed on 6.6543% of selections. Position 3 gave 53.5614% and 2.7139%.</p>
+<p>The boundary suite varied both sides, both hand bits, positions 0 and 3, three strength states, contexts 0, 1 and 4, every target, both shot families and three flag states. All 10,368 checks matched. The weighted calculation separately enumerated all positive-weight contexts and verified total probability. The test bypasses the clock and table 21 bookkeeping call at 0x38112d7 and assumes independent uniform rolls. It stops before recording the result or resolving a second chance.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

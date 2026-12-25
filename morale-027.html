@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How team morale enters the goalie matchup · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>How team morale enters the goalie matchup</h1>
+<p>The scoring check reads an adjustment attached to the <strong>defending team</strong>. When the morale system is enabled and the current group uses the curve, a team input of 55 contributes −4, 70 contributes zero, and 95 contributes +4. The adjustment is added to the matchup before the final scoring curve.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Team input</th>
+<th>Adjustment</th>
+<th>Team input</th>
+<th>Adjustment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–27</td>
+<td>−5</td>
+<td>72–79</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>28–57</td>
+<td>−4</td>
+<td>80–87</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>58–61</td>
+<td>−3</td>
+<td>88–92</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>62–63</td>
+<td>−2</td>
+<td>93–97</td>
+<td>+4</td>
+</tr>
+<tr>
+<td>64–67</td>
+<td>−1</td>
+<td>98–100</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>68–71</td>
+<td>0</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>These numbers are points on the matchup scale. Their effect depends on the curve. Against a shooter and goalie both at 80, the following is what happened with other adjustments held at zero.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Defending team input</th>
+<th>Variant 0 cutoff</th>
+<th>Variant 1 cutoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>55</td>
+<td>11</td>
+<td>22</td>
+</tr>
+<tr>
+<td>70</td>
+<td>10</td>
+<td>12</td>
+</tr>
+<tr>
+<td>95</td>
+<td>10</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first variant barely moved. The second dropped by twelve successful rolls out of 100 from the low input to the high one. A stronger defensive adjustment can therefore matter much more on one type of chance than another. The rows describe a single comparison after a shot reaches conversion.</p>
+<p>The sim reads the value through the player morale system using a team ID. An absent or disabled manager and a separate bypass group gave zero. The record lookup and the curve are verified in isolation. The exact relationship between the internal number, the on-screen morale or chemistry displays, and when the cached value updates remains open.</p>
+<p><a href="rawmorale-027.html">Addresses, cache lookup and tuning data</a> · <a href="net-020.html">Goalie scores</a> · <a href="routes-026.html">Shot mix</a></p>
+<p>Build 01.003.001. No saves changed or seasons simulated.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
