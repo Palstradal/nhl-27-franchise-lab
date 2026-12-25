@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Skater export names and the saved shot controls · Franchise Lab</title><meta name="description" content="Trace skater field 172 to ShootPass, simulation ID 0xd78 and the shooter weight, and verify nine neighboring export names.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Data checks · 2026-12-25 · Build 01.003.001</div><h1>Skater export names and the saved shot controls</h1>
+<p>Build 01.003.001. Guest addresses. <a href="tendency-156.html">Overview</a>.</p>
+<p>In 0x5386940 the skater route calls record slot +0x10 with a field index, then exports the result under a name. Offsets below use the <a href="rawcheckovr-120.html">padded opening rows</a>. Subtract eight from the padded offset for the raw row. These are skater indices.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Field</th>
+<th>Padded offset</th>
+<th>Name reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GrowthTier</td>
+<td>25</td>
+<td>+0x1dd</td>
+<td>0x538772b</td>
+</tr>
+<tr>
+<td>OdBias</td>
+<td>151</td>
+<td>+0x25b</td>
+<td>0x53877a7</td>
+</tr>
+<tr>
+<td>Overall</td>
+<td>86</td>
+<td>+0x21a</td>
+<td>0x538780d</td>
+</tr>
+<tr>
+<td>PassCarry</td>
+<td>153</td>
+<td>+0x25d</td>
+<td>0x538782f</td>
+</tr>
+<tr>
+<td>Poise</td>
+<td>9</td>
+<td>+0x1cd</td>
+<td>0x5387873</td>
+</tr>
+<tr>
+<td>Potential</td>
+<td>10</td>
+<td>+0x1ce</td>
+<td>0x5387895</td>
+</tr>
+<tr>
+<td>ShootPass</td>
+<td>172</td>
+<td>+0x270</td>
+<td>0x53878f3</td>
+</tr>
+<tr>
+<td>Style</td>
+<td>35</td>
+<td>+0x1e7</td>
+<td>0x5387c34</td>
+</tr>
+<tr>
+<td>WristShotAccuracy</td>
+<td>110</td>
+<td>+0x232</td>
+<td>0x5387c56</td>
+</tr>
+<tr>
+<td>WristShotPower</td>
+<td>111</td>
+<td>+0x233</td>
+<td>0x5387c78</td>
+</tr>
+</tbody>
+</table></div>
+<p>Field 86 matched field 7 for all 4,769 opening players in each file. The names alone do not establish when these two values can diverge. The skater export at 0x5387926 writes zero to ShotPref on this route.</p>
+<h2>Two different player objects</h2>
+<p>0x3b3f4a2 and 0x3b4e33d transfer field 172 between record and career player +0x1e3. The export at 0x53878f3 names it ShootPass. The importer at 0x531932d–51 sets ID 0xd78. At 0x38210e6–f6 the simulation copies that getter result to sim skater +0x18 for the <a href="rawshooter-023.html">shooter weight</a>.</p>
+<p>Hand comes from player byte +0x166 at 0x538774a. The import at 0x5318fea assigns ID 0xd67. The read at 0x38210fc stores equality with 1 at sim skater +0x20 for <a href="rawmodifiers-021.html">goalie targeting</a>.</p>
+<p><a href="methods.html">Checks</a> verify the name references, IDs and separate read and write segments with 16 supplied values. The five snapshots had the same hand codes, 2,773 zero and 1,518 one. No left or right label is assumed. The data exchange between objects is traced, without running a Franchise game.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="tendency-156.html">Where the game stores shoot/pass</a><small>Find the saved shoot/pass tendency, shooting hand and the game&#x27;s own names for Potential and GrowthTier.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Data checks</strong> · Trace skater field 172 to ShootPass, simulation ID 0xd78 and the shooter weight, and verify nine neighboring export names.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

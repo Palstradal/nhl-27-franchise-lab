@@ -17,14 +17,130 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">153 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">155 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawquality-155.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from lineup share to first-attempt conversion margin combine team opportunity shares with five ordinary shooter weights and position-specific conversion rates.  from lineup share to first-attempt conversion margin 
+<div id="reports"><a href="rawsavedshot-157.html" class="card" data-topic="Scoring" data-find="scoring isolated tests reintroducing shooting controls one at a time substitute the saved tendency at field 172 and hand at +0x166 into the first-attempt team comparison.  reintroducing shooting controls one at a time 
+ build 01.003.001. guest addresses.  worked example . 
+ reproduce  the scoring margin  with five distinct assignment codes 0 through 4. the substituted defenseman occupies 3. leave all neutral teammates and opponents at tendency 7 and hand 0. change only the two candidates, one per lineup. 
+ 
+ check each neutral comparison against the preceding calculation. 
+ read padded +0x270 as  shootpass . recompute the shooter weight at 0x3821f95 and divide by the new five-skater total. 
+ read padded +0x166. use equality with 1 for the  hand input  to ordinary conversion. keep summary 35, team input 70, row 0 and setting 1. combine with the same opportunity share. 
+ 
+  
+ 
+ 
+ candidate with larger initial share 
+ pairs 
+ better margin at baseline 
+ after tendency 
+ after hand 
+ 
+ 
+ 
+ 
+ equal overall 
+ 107 
+ 94 
+ 83 
+ 81 
+ 
+ 
+ lower overall 
+ 93 
+ 67 
+ 61 
+ 61 
+ 
+ 
+  
+  checks  count flips in both directions. at equal overall, 13 initial winners lost and two gained after restoring tendency. with lower overall, 13 lost and seven gained. the two hand reversals were both in the equal group. 
+ for the 86-overall pair, shooter weights changed from 45 and 44 to 67 and 36. the first player&#x27;s conversion per 100 selections moved from 3.4252 to 3.3657 after hand restoration. the second stayed at 3.0518. these are pooled path calculations with fixed surrounding skaters and supplied contexts. shooting hand can matter in other cases even when a ranking stays the same. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Reintroducing shooting controls one at a time</h3><p>Substitute the saved tendency at field 172 and hand at +0x166 into the first-attempt team comparison.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtendency-156.html" class="card" data-topic="Scoring" data-find="scoring data checks skater export names and the saved shot controls trace skater field 172 to shootpass, simulation id 0xd78 and the shooter weight, and verify nine neighboring export names.  skater export names and the saved shot controls 
+ build 01.003.001. guest addresses.  overview . 
+ in 0x5386940 the skater route calls record slot +0x10 with a field index, then exports the result under a name. offsets below use the  padded opening rows . subtract eight from the padded offset for the raw row. these are skater indices. 
+  
+ 
+ 
+ name 
+ field 
+ padded offset 
+ name reference 
+ 
+ 
+ 
+ 
+ growthtier 
+ 25 
+ +0x1dd 
+ 0x538772b 
+ 
+ 
+ odbias 
+ 151 
+ +0x25b 
+ 0x53877a7 
+ 
+ 
+ overall 
+ 86 
+ +0x21a 
+ 0x538780d 
+ 
+ 
+ passcarry 
+ 153 
+ +0x25d 
+ 0x538782f 
+ 
+ 
+ poise 
+ 9 
+ +0x1cd 
+ 0x5387873 
+ 
+ 
+ potential 
+ 10 
+ +0x1ce 
+ 0x5387895 
+ 
+ 
+ shootpass 
+ 172 
+ +0x270 
+ 0x53878f3 
+ 
+ 
+ style 
+ 35 
+ +0x1e7 
+ 0x5387c34 
+ 
+ 
+ wristshotaccuracy 
+ 110 
+ +0x232 
+ 0x5387c56 
+ 
+ 
+ wristshotpower 
+ 111 
+ +0x233 
+ 0x5387c78 
+ 
+ 
+  
+ field 86 matched field 7 for all 4,769 opening players in each file. the names alone do not establish when these two values can diverge. the skater export at 0x5387926 writes zero to shotpref on this route. 
+ two different player objects 
+ 0x3b3f4a2 and 0x3b4e33d transfer field 172 between record and career player +0x1e3. the export at 0x53878f3 names it shootpass. the importer at 0x531932d–51 sets id 0xd78. at 0x38210e6–f6 the simulation copies that getter result to sim skater +0x18 for the  shooter weight . 
+ hand comes from player byte +0x166 at 0x538774a. the import at 0x5318fea assigns id 0xd67. the read at 0x38210fc stores equality with 1 at sim skater +0x20 for  goalie targeting . 
+  checks  verify the name references, ids and separate read and write segments with 16 supplied values. the five snapshots had the same hand codes, 2,773 zero and 1,518 one. no left or right label is assumed. the data exchange between objects is traced, without running a franchise game. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Data checks</span><h3>Skater export names and the saved shot controls</h3><p>Trace skater field 172 to ShootPass, simulation ID 0xd78 and the shooter weight, and verify nine neighboring export names.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawquality-155.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from lineup share to first-attempt conversion margin combine team opportunity shares with five ordinary shooter weights and position-specific conversion rates.  from lineup share to first-attempt conversion margin 
  build 01.003.001. guest addresses.  examples . 
  use the later  equal  and  unequal  teammate comparisons. retain the 107 unequal shares among tied ratings and 93 reversals among unequal ratings. 
  
  use the  ordinary opportunity calculation  with skip weight zero. call the tested side&#x27;s share p. 
- build position codes 0, 1, 2, 3, 3 with default styles 0, 0, 0, 6, 6. substitute one player at their own position. neutral skills are 80. take  shooter weights  through 0x3821fb3 with row 0, tendency 7 and full eligibility. no preset. apply a minimum of one. 
+ build position codes 0, 1, 2, 3, 4 with default styles 0, 0, 0, 6, 6. substitute one player at their own position. neutral skills are 80. take  shooter weights  through 0x3821fb3 with row 0, tendency 7 and full eligibility. no preset. apply a minimum of one. 
+ correction after checking the second defense position. the original test used 3 twice. replacing the last 3 with 4 changed neutral conversion from 2.7139 to 2.6795 for that skater. the counts of better margins stayed the same. the example and checks use the distinct positions. 
  at each position take  ordinary conversions  per 100 selections using hand zero, defending row 0, summary 35, goalie ratings 80, team input 70 and setting 1. use side zero as the common attacking control for both teams. keep the separate defensive summary unchanged. 
  let c be the weighted mean using shooter weights and individual conversions rounded to four decimals. let n be the same result with all neutral players. compare p × c against (1 − p) × n. the margin is the first term minus the second. 
  
@@ -899,6 +1015,7 @@ return min(current, current + truncate_toward_zero((goal − current) × pct / 1
  result 
   checks  compare each of 20,400 returns, follow-up thresholds and resulting adjustment bytes to the independent integer model. removing the negative byte raised the request in 5,591 pairs and left it unchanged in 4,609. the total difference was 6,166 requested points over 10,200 pairs. the calculation distributes no attributes in this experiment. we supplied the normal young branch and an opening age, without testing calendar eligibility or the alternative identity branch. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Isolating the contribution of the signed profile adjustment</h3><p>Feed the opening picks into the stage-zero annual request twice per roll, preserving all fields except signed profile adjustment.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawprofile-124.html" class="card" data-topic="Development" data-find="development data checks stored secondary rating, signed offset and age cap feed the saved profile and current overall into the original field 10 writer and compare every player.  stored secondary rating, signed offset and age cap 
  build 01.003.001. guest addresses.  results . 
+ the  skater export  at 0x5387895 names field 10 potential. the name at 0x538772b identifies field 25 as growthtier. 
  writer 
  use the  decoded attribute block . field 25 maps to player +0x2a8, field 22 to +0x2a9, field 24 to +0x2aa and field 23 to +0x2ab. interpret field 23 as  signed . all sampled group and position bytes were valid. 0x3b4cf91 starts with 50 for a missing group or position, a separate case. 
  

@@ -13,7 +13,8 @@
 <p>Use the later <a href="rawpeers-153.html">equal</a> and <a href="rawreversals-154.html">unequal</a> teammate comparisons. Retain the 107 unequal shares among tied ratings and 93 reversals among unequal ratings.</p>
 <ul>
 <li>Use the <a href="rawlines-022.html">ordinary opportunity calculation</a> with skip weight zero. Call the tested side's share p.</li>
-<li>Build position codes 0, 1, 2, 3, 3 with default styles 0, 0, 0, 6, 6. Substitute one player at their own position. Neutral skills are 80. Take <a href="rawshooter-023.html">shooter weights</a> through 0x3821fb3 with row 0, tendency 7 and full eligibility. No preset. Apply a minimum of one.</li>
+<li>Build position codes 0, 1, 2, 3, 4 with default styles 0, 0, 0, 6, 6. Substitute one player at their own position. Neutral skills are 80. Take <a href="rawshooter-023.html">shooter weights</a> through 0x3821fb3 with row 0, tendency 7 and full eligibility. No preset. Apply a minimum of one.</li>
+<li>Correction after checking the second defense position. The original test used 3 twice. Replacing the last 3 with 4 changed neutral conversion from 2.7139 to 2.6795 for that skater. The counts of better margins stayed the same. The example and checks use the distinct positions.</li>
 <li>At each position take <a href="rawfinishing-029.html">ordinary conversions</a> per 100 selections using hand zero, defending row 0, summary 35, goalie ratings 80, team input 70 and setting 1. Use side zero as the common attacking control for both teams. Keep the separate defensive summary unchanged.</li>
 <li>Let C be the weighted mean using shooter weights and individual conversions rounded to four decimals. Let N be the same result with all neutral players. Compare p × C against (1 − p) × N. The margin is the first term minus the second.</li>
 </ul>
