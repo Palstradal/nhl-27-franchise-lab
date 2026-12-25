@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Goalie scoring fields from the event to the season cache · Franchise Lab</title><meta name="description" content="Map goalie event type 0x0d to GoalsScored, then follow goals and assists through insertion, update and season retrieval.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Goalie scoring fields from the event to the season cache</h1>
+<p>Build 01.003.001. Guest virtual addresses, hex offsets. S is the simulation, A = S+0x74c8 in the normal caller. F denotes a local frame in the function being discussed. All indices are zero-based.</p>
+<h2>The credited slot drives the result</h2>
+<p>0x3808004 calls 0x37f6970 with A. The event type is at byte +0x0f, sim side at +0x10 and credited slot at +0x11. At 0x37f6dc0–d0 a signed slot of −1 skips individual credit. Slots through 17 use the skater route. Slots 18 and 19 call 0x37fcb90 at 0x37f6e31 with position 5.</p>
+<p>The event switch at 0xdfc2a78 maps 0x0d to 0x37fceae. Define V = A + 0x1b80 × side + 0x160 × slot + 0x9c. This branch increments V+0x104, then the common block at 0x37fd2eb increments V+4. Both are 32-bit counters. The goalie result list base at A+0x195c equals V for side 0, slot 18.</p>
+<p>0x37f7e1f resolves the common player index via virtual +0x440. The sim side is inverted for the result list. The <a href="rawstarters-043.html">index implementation</a> gives 40 × (1 − side) + slot. The goalie-specific index passes separately through 0x51114e0.</p>
+<p>The 72-row mapping at 0xeefd840 uses 12 bytes per row. For nonzero counters the loop at 0x37f7f11 uses the row's destination family, field ID and accumulation byte. These three entries are relevant.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Counter</th>
+<th>Family</th>
+<th>Field</th>
+<th>Meaning</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0xb8a</td>
+<td>GoalsScored</td>
+<td>Add to player result</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0xb84</td>
+<td>GoalsAssisted</td>
+<td>Add to player result</td>
+</tr>
+<tr>
+<td>65</td>
+<td>2</td>
+<td>0x4e6</td>
+<td>EmptyNetGoals</td>
+<td>Set goalie result</td>
+</tr>
+</tbody>
+</table></div>
+<p>The integer setter is virtual +0x98 at 0x37f7ef4. The common and goalie-specific updates use +0x388 and +0x2e0 at 0x37f809c and 0x37f80b7. A dedicated empty-net field does not replace GoalsScored.</p>
+<h2>Which fields the season routine stores</h2>
+<p>The labels at 0x4fb19d5, 0x4fb19f7 and 0x4fecafa identify the three fields. 0x3b11a95–ca reads goals and assists before the class split. In the positive-time goalie route, 0x3b13ee5–0x3b13f56 transfers assists from F−0x16300 to game buffer +0 and goals from F−0x160d8 to +0x18. Goals against occupy +0x144. The separate empty-net count read at 0x3b139db does not supply the scoring total.</p>
+<p>The <a href="rawteamstats-040.html">team-filtered addition</a> uses 32-bit counters. The packed goalie cache stores these low 16-bit values, at offsets measured from the tree node, not the inner record.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Node offset</th>
+<th>Insert read</th>
+<th>Update read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assists</td>
+<td>+0x34</td>
+<td>0x3b1bd15</td>
+<td>0x3b1b556</td>
+</tr>
+<tr>
+<td>Goals</td>
+<td>+0x38</td>
+<td>0x3b1bd3f</td>
+<td>0x3b1b580</td>
+</tr>
+<tr>
+<td>Goals against</td>
+<td>+0x3a</td>
+<td>0x3b1bd47</td>
+<td>0x3b1b588</td>
+</tr>
+<tr>
+<td>Points</td>
+<td>+0x42</td>
+<td>0x3b1bde6</td>
+<td>0x3b1b627</td>
+</tr>
+</tbody>
+</table></div>
+<p>Points are recalculated as goals plus assists on both writes. The row reader zero-extends assists at 0x3b55f00 and goals at 0x3b55f4e. The season test sums the components across teams. It checks the stored points separately on each node.</p>
+<h2>What ran</h2>
+<ul>
+<li>324 goalie game updates across 81 four-game team sequences. The fixture supplied named field returns, positive ice time and unrelated inputs. It checked inserts, cumulative updates, the per-team points word and cross-team assists and goals.</li>
+<li>48 connected fixtures used the <a href="rawcredit-046.html">actual scoring helper</a> with the credit roll set to zero. We ran the slot dispatch and goalie counter logic, supplied the corresponding row pointer and intercepted the result field operations. The old result goal count ranged from zero to three. Each output increased by one. That field value was passed to the season test for a synthetic goalie with 3,300 seconds.</li>
+<li>The virtual database calls, row transfer between stages and live UI were outside the fixture. The name match, player slot, two counters, mapper output, season inputs and stored totals were checked separately. No live save was altered.</li>
+</ul>
+<p><a href="goaliepoints-050.html">Examples and limits</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="goaliepoints-050.html">Does a goalie goal count in season totals?</a><small>A credited goalie goal reaches a scoring field that the season cache counts as both a goal and a point.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Map goalie event type 0x0d to GoalsScored, then follow goals and assists through insertion, update and season retrieval.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

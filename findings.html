@@ -17,9 +17,117 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">47 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawovertime-049.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shared scoring increment in repeated overtime locate tiebreaker, the repeated-overtime loop and table 4&#x27;s shared conversion bonus in the second overtime.  shared scoring increment in repeated overtime 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">50 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawrank-052.html" class="card" data-topic="Development" data-find="development isolated tests goalie benchmark refresh and exact ties follow a one-unit goalie score difference through rank sampling, tied scores, cached indices and the save-rate curve.  goalie benchmark refresh and exact ties 
+ build 01.003.001. guest addresses and zero-based table indices.  worked example . 
+ 
+ supply 20 bytes to 0x3cbc440. set all slots to 87 and increase only slot 14, rebound control, to 88 for the second profile. enhancedkernel tables 72, 71 and 70 for groups 10, 11 and 12 all yield 850 then 851. the bounds code at 0x3c7246e yields 85 for both. 
+ supply sorted selector 87 scores at the getter boundary in 0x38f1d48. with m = 32, table 81 column 0 gives one-based ranks 10, 32, 74, 107 and 138. the test uses nine scores of 870, the pair 851 and 850, and 149 scores of 820 for the central example. the five signed 32-bit thresholds at worth2 +0x50 through +0x60 become 851, 820, 820, 820, 820. 
+ set evaluation +0x1c0 and +0x1dc equal for each profile. this assumes no difference between the  two attribute blocks . the pool orders by +0x1c0. classification compares +0x1dc. set +0x2cc to 2. with +0x309 set to 1 and the service supplied, 0x397ecfb calls 0x38f1610 to update +0xf0. an equal score meets the cutoff. eight tied scores spanning each sampled rank confirmed the equality rule. 
+ with refresh off, the supplied +0xf0 survives. for either profile, indices 19–24 return requests 0, +3, +3, +4, +4, +4 respectively at 80 ga on 1,000 shots and 45 games. with refresh on, 850 selects 20 and 851 selects 19 for all six initial cached values in the central example. 
+ 
+  3,312 comparisons  include adjacent ranks, ties, single-slot changes and cache controls. each request was checked against a replay using the expected index. we supplied player scores to the ordered pool, assembled the evaluation fields and reused the  rate fixture  including its single-precision subtraction. pool membership, when a save refreshes that index and final attribute persistence are outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Goalie benchmark refresh and exact ties</h3><p>Follow a one-unit goalie score difference through rank sampling, tied scores, cached indices and the save-rate curve.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtargets-051.html" class="card" data-topic="Development" data-find="development isolated tests goalie season inputs and threshold tests trace goalie scoring and goals against through the same season call and reproduce the whole-number growth cutoffs.  goalie season inputs and threshold tests 
+ build 01.003.001, guest addresses.  practical examples  use original tuning. the test supplies the fetched regular-season aggregate, an existing growth object, cached evaluation fields and service pointers. it tests the branch starting at 0x3a1ab3e through 0x397ed5d inclusive. 
+ inputs in different objects 
+ 
+ frame −0x2c8 holds the unsigned appearance byte. zero exits earlier. the position byte at −0xaa1 equals 4. the aggregate at −0x618 contains signed 32-bit assists at +0, goals at +0x18, goals against at +0x144 and shots against at +0x168. 
+ selector 2 at 0x3a1aba2 routes through 0x3b537e0 to stats service slot +0x18. the goalie skips the goals-plus-assists call at 0x3a1abc0. with valid counts the rate is trunc(1000 × (1 − ga / sa)), rounding to binary32 at each step. nonpositive shots or ga at least sa give zero. 
+ the wrapper at 0x397eb60 passes games and rate into 0x397ec90. the evaluation at frame −0x930 has +4 equal to 3, so it skips the skater conversion to production per 100 games. class +0x2cc equals 2. cached index +0xf0 selects enhancedkernel table 82 column 2, rows 19–24. the growth object at evaluation +0x310 supplies group 10, 11 or 12 at +0x10. 
+ at 0x397ed55 the rate is in r9d. progression table 10 uses columns 70–90 for these groups, 91–92 for games and 93–94 for the positive cap. subtraction of the starting rating at +0xa4 leaves a signed request in r12d. see  season curves . 
+ 
+ reproduction and limits 
+ the fixture supplies the subtraction at 0x38285d6 using the two source registers and single-precision rounding. the emulator used the old destination as the first source in this instruction. division, multiplication, truncation and the integer curve run in the original instruction stream. each rate is checked against a separate arithmetic model. nine against on 100 shots gives 909. 
+ the  test output  lists index, rating, shots, maximum ga for a nonnegative result, then maximum ga for at least +1, +2 and so on up to the cap. repeated values mean one save can skip a result. a maximum equal to shots means no loss even at zero saves. 
+ we checked monotonicity at every ga count on 1,000 shots for group 10 across all six indices and four ratings. we searched five workloads and tested the two sides of each attainable boundary at 29, 30, 44 and 45 games across all three groups, for 18,960 checks. the 4,320 scoring swaps included deliberately invalid shot totals as controls. the fixtures do not measure the frequency of any index, rounding on the stats screen or the final result in a save. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Goalie season inputs and threshold tests</h3><p>Trace goalie scoring and goals against through the same season call and reproduce the whole-number growth cutoffs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawgoaliepoints-050.html" class="card" data-topic="Development" data-find="development isolated tests goalie scoring fields from the event to the season cache map goalie event type 0x0d to goalsscored, then follow goals and assists through insertion, update and season retrieval.  goalie scoring fields from the event to the season cache 
+ build 01.003.001. guest virtual addresses, hex offsets. s is the simulation, a = s+0x74c8 in the normal caller. f denotes a local frame in the function being discussed. all indices are zero-based. 
+ the credited slot drives the result 
+ 0x3808004 calls 0x37f6970 with a. the event type is at byte +0x0f, sim side at +0x10 and credited slot at +0x11. at 0x37f6dc0–d0 a signed slot of −1 skips individual credit. slots through 17 use the skater route. slots 18 and 19 call 0x37fcb90 at 0x37f6e31 with position 5. 
+ the event switch at 0xdfc2a78 maps 0x0d to 0x37fceae. define v = a + 0x1b80 × side + 0x160 × slot + 0x9c. this branch increments v+0x104, then the common block at 0x37fd2eb increments v+4. both are 32-bit counters. the goalie result list base at a+0x195c equals v for side 0, slot 18. 
+ 0x37f7e1f resolves the common player index via virtual +0x440. the sim side is inverted for the result list. the  index implementation  gives 40 × (1 − side) + slot. the goalie-specific index passes separately through 0x51114e0. 
+ the 72-row mapping at 0xeefd840 uses 12 bytes per row. for nonzero counters the loop at 0x37f7f11 uses the row&#x27;s destination family, field id and accumulation byte. these three entries are relevant. 
+  
+ 
+ 
+ counter 
+ family 
+ field 
+ meaning 
+ operation 
+ 
+ 
+ 
+ 
+ 1 
+ 0 
+ 0xb8a 
+ goalsscored 
+ add to player result 
+ 
+ 
+ 2 
+ 0 
+ 0xb84 
+ goalsassisted 
+ add to player result 
+ 
+ 
+ 65 
+ 2 
+ 0x4e6 
+ emptynetgoals 
+ set goalie result 
+ 
+ 
+  
+ the integer setter is virtual +0x98 at 0x37f7ef4. the common and goalie-specific updates use +0x388 and +0x2e0 at 0x37f809c and 0x37f80b7. a dedicated empty-net field does not replace goalsscored. 
+ which fields the season routine stores 
+ the labels at 0x4fb19d5, 0x4fb19f7 and 0x4fecafa identify the three fields. 0x3b11a95–ca reads goals and assists before the class split. in the positive-time goalie route, 0x3b13ee5–0x3b13f56 transfers assists from f−0x16300 to game buffer +0 and goals from f−0x160d8 to +0x18. goals against occupy +0x144. the separate empty-net count read at 0x3b139db does not supply the scoring total. 
+ the  team-filtered addition  uses 32-bit counters. the packed goalie cache stores these low 16-bit values, at offsets measured from the tree node, not the inner record. 
+  
+ 
+ 
+ stat 
+ node offset 
+ insert read 
+ update read 
+ 
+ 
+ 
+ 
+ assists 
+ +0x34 
+ 0x3b1bd15 
+ 0x3b1b556 
+ 
+ 
+ goals 
+ +0x38 
+ 0x3b1bd3f 
+ 0x3b1b580 
+ 
+ 
+ goals against 
+ +0x3a 
+ 0x3b1bd47 
+ 0x3b1b588 
+ 
+ 
+ points 
+ +0x42 
+ 0x3b1bde6 
+ 0x3b1b627 
+ 
+ 
+  
+ points are recalculated as goals plus assists on both writes. the row reader zero-extends assists at 0x3b55f00 and goals at 0x3b55f4e. the season test sums the components across teams. it checks the stored points separately on each node. 
+ what ran 
+ 
+ 324 goalie game updates across 81 four-game team sequences. the fixture supplied named field returns, positive ice time and unrelated inputs. it checked inserts, cumulative updates, the per-team points word and cross-team assists and goals. 
+ 48 connected fixtures used the  actual scoring helper  with the credit roll set to zero. we ran the slot dispatch and goalie counter logic, supplied the corresponding row pointer and intercepted the result field operations. the old result goal count ranged from zero to three. each output increased by one. that field value was passed to the season test for a synthetic goalie with 3,300 seconds. 
+ the virtual database calls, row transfer between stages and live ui were outside the fixture. the name match, player slot, two counters, mapper output, season inputs and stored totals were checked separately. no live save was altered. 
+ 
+  examples and limits  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Goalie scoring fields from the event to the season cache</h3><p>Map goalie event type 0x0d to GoalsScored, then follow goals and assists through insertion, update and season retrieval.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawovertime-049.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shared scoring increment in repeated overtime locate tiebreaker, the repeated-overtime loop and table 4&#x27;s shared conversion bonus in the second overtime.  shared scoring increment in repeated overtime 
  build 01.003.001. guest addresses and hex offsets. counters, mode ids, cutoffs and curve values are signed 32-bit. s is the simulation and u = s+0x6ff0. column and period indices start at zero. 
  which format reaches another period? 
  field 0xc81 is labeled tiebreaker at 0x4fe22e1. at 0x38031e1–f0 it enters setting 0 of 0x38e9950. the mapping at 0xdfc4e64 writes u+0x38. at 0x3803274–7b this is copied to s+0x6f98. 
@@ -147,7 +255,7 @@ else:
  at 0x380161c the flag skips 0x38120f0, the  usual assist routine . the goal update at 0x3801639 remains reachable. the empty-net byte s+0x6f6a independently blocks the  performance-based relief check . 
  checks 
  four sweeps, each with the original shooter&#x27;s slot 7, a final roll of 99 against cutoff 10 and all 1,000 credit rolls. each gave 999 events for slot 7 and one for the active goalie, slot 18 or 19 as selected on that side. we checked the branch at the assist call separately. an additional 600 comparisons covered all final rolls for both sides and three pulled states. eight artificial override cases tested precedence. another 200 paired tests checked the earlier branches using cutoffs 22 and 17 with the defending goalie pulled. 
- the conversion fixture bypasses the clock bookkeeping call at 0x38112d7, fixes equal strength counts and supplies the rolls. the earlier comparisons run separately. this tests goal event attribution through the return of the conversion helper. it does not verify season stat persistence or the frequency of such goals in careers. 
+ the conversion fixture bypasses the clock bookkeeping call at 0x38112d7, fixes equal strength counts and supplies the rolls. the earlier comparisons run separately. this tests goal event attribution through the return of the conversion helper. the  follow-up season tests  connected the credited slot to the scoring fields in an isolated fixture. the live database and career frequency remain open. 
   what this means in franchise  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Empty-net success and scoring credit</h3><p>Trace event 0x0d, the goalie slot substitution, table 6 column 12 and the skipped assist call.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsixth-045.html" class="card" data-topic="Scoring" data-find="scoring isolated tests extra-attacker ranking and tie rules three searches use a rest-adjusted overall, then compare the winners on overall alone. includes exclusions and ties.  extra-attacker ranking and tie rules 
  build 01.003.001. guest addresses, hex offsets. s is the simulation. r = s+0xc8 + 0x35f8 × side. p = r+0x3e8 + 640 × slot. fields are signed 32-bit except where indicated. indices start at zero. 
  where the rating and assignment come from 
