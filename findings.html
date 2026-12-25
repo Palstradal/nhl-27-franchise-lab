@@ -17,9 +17,221 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">3 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button></div>
-<div id="reports"><a href="rawmap-004.html" class="card" data-topic="Resources" data-find="resources data checks reading the brk offset map interpret the 12,877-column index, verify a build and distinguish archive offsets from memory addresses.  reading the brk offset map 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">4 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button></div>
+<div id="reports"><a href="rawbenchmarks-005.html" class="card" data-topic="Development" data-find="development isolated tests season benchmarks in enhancedkernel find the season cutoffs, all 25 benchmark indices, byte locations and a one-byte test that changes the performance result.  season benchmarks in enhancedkernel 
+  ppsa34063 · 01.003.001 · resource 9195 · zero-based tables, columns and rows.  the game uses three different sets of numbers here. tables 76, 80 and 81 determine how players are classified. table 82 turns a classification into a benchmark. progression table 10 determines how performance against that benchmark affects growth. 
+ a one-byte experiment 
+ take enhancedkernel table 82, column 0, row 0. the original unsigned byte is 100 at decimal brk offset  61625 , cas 09 byte  56376520  for the checked layout. in a private test copy of the decoded table we changed only that value. both the calculated index and the supplied stats stayed fixed. 
+  
+ 
+ 
+ value 
+ 100 
+ 81 
+ 80 
+ 61 
+ 60 
+ restored to 100 
+ 
+ 
+ 
+ 
+ internal change 
+ −1 
+ −1 
+ 0 
+ 0 
+ +2 
+ −1 
+ 
+ 
+  
+ this is a band selector. reducing 100 to 81 has no effect in this example, while the next step crosses into a different curve. inputs were forward index 0, style 0, current 85, 50 points in 82 qualifying games. this experiment changes the widened copy in memory only. the  offset map guide  describes how to verify a file before using these addresses. 
+ where to look 
+ all offsets below are decimal from the first byte of the brk. the signed words are little-endian. add row × width to the column start. 
+  
+ 
+ 
+ table 
+ column 
+ start 
+ encoding 
+ function 
+ 
+ 
+ 
+ 
+ 76 
+ 0 
+ 60184 
+ 8 × i16 
+ defense rank factors 
+ 
+ 
+ 80 
+ 0 
+ 61535 
+ 5 × i16 
+ forward rank factors 
+ 
+ 
+ 80 
+ 1 
+ 61545 
+ 3 × i16 
+ forward secondary list positions 
+ 
+ 
+ 80 
+ 2 
+ 61551 
+ 3 × i16 
+ forward comparisons, 266 / 250 / 260 
+ 
+ 
+ 81 
+ 0 
+ 61581 
+ 5 × i16 
+ goalie rank factors 
+ 
+ 
+ 82 
+ 0 
+ 61625 
+ 25 × u8 
+ forwards, rows 0–9 
+ 
+ 
+ 82 
+ 1 
+ 61650 
+ 25 × u8 
+ defense, rows 10–18 
+ 
+ 
+ 82 
+ 2 
+ 61675 
+ 25 × u8 
+ goalies, rows 19–24 
+ 
+ 
+  
+ use the  global row  even inside a position column. the first goalie value is 61675 + 19 = 61694. row 0 in that column reads zero. columns 3–5 exist but this caller selects columns 0–2. 
+ how a pool sets the cutoffs 
+ the season initializer at 0x3af68f0 passes a count m to 0x38f1a60. it comes from +0x10 of the first collection reached at 0x3af6976–698c and also bounds the collection loop. the illustrative value 32 below is a supplied input. the precise membership of that collection is still open. 
+ at 0x38f1cf0 the sort request uses selector 87, evaluation +0x1c0. the comparison at 0x3981980 inserts larger keys first when the order flag is 1. the code at 0x38f1e75–1ec5 does the following for each nonnegative factor. 
+  rank = max(1, floor(m × factor / 100))
+cutoff = ordered_scores[rank - 1] if rank &lt;= count else 0
+  
+  
+ 
+ 
+ class 
+ factors 
+ ranks at m = 32 
+ worth2 cutoffs 
+ 
+ 
+ 
+ 
+ forward 
+ 235, 535, 917, 1535, 1935 
+ 75, 171, 293, 491, 619 
+ +0x0c to +0x1c 
+ 
+ 
+ defense 
+ 50, 335, 650, 1000, 1100, 1200, 1300, 1400 
+ 16, 107, 208, 320, 352, 384, 416, 448 
+ +0x28 to +0x44 
+ 
+ 
+ goalie 
+ 34, 100, 232, 335, 434 
+ 10, 32, 74, 107, 138 
+ +0x50 to +0x60 
+ 
+ 
+  
+ with descending scores, increasing a factor can relax that cutoff. preserve ordering. an out-of-range rank writes zero, which can put all remaining nonnegative scores into the same tier. the code writes a second array starting at +0x68, +0x80 or +0xa4. it averages each valid cutoff with the previous one, starting with max(0, first score − 20). the classifier below reads the direct cutoffs. 
+  forward exception.  starting at 0x38f1ef8 a second sort uses selector 61. table 80 column 1 uses floor(m × factor / 100) directly as a zero-based index. at 32 the indices are 64, 176 and 240, corresponding to players 65, 177 and 241. a missing entry supplies 70. the three results go to +0xbc, +0xc0 and +0xc4. 
+ classifying one player 
+ the score compared with the main cutoffs is selector  94  at evaluation +0x1dc. the pool used  87 . these two  rating outputs  can differ. scan the cutoffs in order until the score meets or exceeds one. number the resulting tiers from 1, with a final tier after the last cutoff. 
+ defense uses index 9 + tier and goalies use 18 + tier. for forwards, 0x38f1610 and 0x38f1850 use four extra inputs. 
+ 
+ a is selector 61 at +0x158. 
+ u is the unsigned byte read by 0x397eab0 with argument 6, normally +0x286 for a forward. 
+ c is selector 64 at +0x164. 
+ d is selector 63 at +0x160. 
+ 
+ define a win as a ≥ u and a ≥ c. the override applies when d ≥ 266 or c ≥ 260. the constants come from table 80 column 2. field labels remain provisional. 
+  
+ 
+ 
+ tier 
+ first applicable rule 
+ 
+ 
+ 
+ 
+ 1 
+ index 0 if a ≥ cutoff +0xbc, otherwise 1 
+ 
+ 
+ 2 
+ index 1 if a ≥ +0xc0, otherwise use the tier 3 rule 
+ 
+ 
+ 3 
+ index 2 if a ≥ +0xc4, otherwise 3 
+ 
+ 
+ 4 
+ index 5 on a win, otherwise 4 
+ 
+ 
+ 5 
+ override gives 4. a win gives 6. otherwise use 8 if d ≥ 250, else 7 
+ 
+ 
+ 6 
+ override gives 4. otherwise use 8 if d ≥ 250, else 9 
+ 
+ 
+  
+ from index to performance 
+ at 0x397ec90 the current rating is +0xa4. a refresh flag at +0x309 and an available service enable recomputation. otherwise the index comes from +0xf0. the classifier writes selector 35 at 0x38f17be. the lookup at 0x38f4040 returns 50 for index −1. otherwise it reads table 82 with class +0x2cc as column and index as row. 
+  
+ 
+ 
+ class 
+ index order 
+ benchmarks in that order 
+ 
+ 
+ 
+ 
+ 0 
+ 0–9 
+ 100, 80, 60, 50, 40, 30, 25, 20, 15, 10 
+ 
+ 
+ 1 
+ 10–18 
+ 100, 80, 60, 50, 40, 30, 20, 15, 10 
+ 
+ 
+ 2 
+ 19–24 
+ 100, 80, 50, 40, 20, 10 
+ 
+ 
+  
+ at 0x397ed55 the game calls 0x38c1070 with style group, benchmark, current value, volume and rate. it subtracts current at 0x397ed5d. the  worked season example  stops there, before attribute distribution. 
+  full test output  covers 240 small list order checks, 336 pool inputs and 3,879 classification cases, including equality and one-unit changes. the pool tests supplied ordered selector values. the separate order tests used five synthetic keys with ties. the final forward examples ran both cached and refresh paths with the original field accessors and synthetic service pointers. no roster or save was changed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Season benchmarks in enhancedkernel</h3><p>Find the season cutoffs, all 25 benchmark indices, byte locations and a one-byte test that changes the performance result.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmap-004.html" class="card" data-topic="Resources" data-find="resources data checks reading the brk offset map interpret the 12,877-column index, verify a build and distinguish archive offsets from memory addresses.  reading the brk offset map 
  use the offset lookup on the findings page or download its csv. the map covers  231 tables in four resources  on ppsa34063 build 01.003.001. it records field locations and sizes. the actual contents stay in the local game files. 
  before using the index 
  check the resource name, byte length and hash prefix against your own extracted copy. the two installations tested here have different full executables and cas 09 archives, yet all four selected payloads match byte for byte. other builds and repacked archives can move records. absolute cas positions only apply to this layout. use a separate copy for any experiments, particularly when files share storage. 

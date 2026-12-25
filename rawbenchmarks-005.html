@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Season benchmarks in enhancedkernel · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Season benchmarks in enhancedkernel</h1>
+<p><strong>PPSA34063 · 01.003.001 · resource 9195 · zero-based tables, columns and rows.</strong> The game uses three different sets of numbers here. Tables 76, 80 and 81 determine how players are classified. Table 82 turns a classification into a benchmark. Progression table 10 determines how performance against that benchmark affects growth.</p>
+<h2>A one-byte experiment</h2>
+<p>Take enhancedkernel table 82, column 0, row 0. The original unsigned byte is 100 at decimal BRK offset <strong>61625</strong>, CAS 09 byte <strong>56376520</strong> for the checked layout. In a private test copy of the decoded table we changed only that value. Both the calculated index and the supplied stats stayed fixed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>100</th>
+<th>81</th>
+<th>80</th>
+<th>61</th>
+<th>60</th>
+<th>Restored to 100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal change</td>
+<td>−1</td>
+<td>−1</td>
+<td>0</td>
+<td>0</td>
+<td>+2</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a band selector. Reducing 100 to 81 has no effect in this example, while the next step crosses into a different curve. Inputs were forward index 0, style 0, current 85, 50 points in 82 qualifying games. This experiment changes the widened copy in memory only. The <a href="rawmap-004.html">offset map guide</a> describes how to verify a file before using these addresses.</p>
+<h2>Where to look</h2>
+<p>All offsets below are decimal from the first byte of the BRK. The signed words are little-endian. Add row × width to the column start.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Start</th>
+<th>Encoding</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>76</td>
+<td>0</td>
+<td>60184</td>
+<td>8 × i16</td>
+<td>Defense rank factors</td>
+</tr>
+<tr>
+<td>80</td>
+<td>0</td>
+<td>61535</td>
+<td>5 × i16</td>
+<td>Forward rank factors</td>
+</tr>
+<tr>
+<td>80</td>
+<td>1</td>
+<td>61545</td>
+<td>3 × i16</td>
+<td>Forward secondary list positions</td>
+</tr>
+<tr>
+<td>80</td>
+<td>2</td>
+<td>61551</td>
+<td>3 × i16</td>
+<td>Forward comparisons, 266 / 250 / 260</td>
+</tr>
+<tr>
+<td>81</td>
+<td>0</td>
+<td>61581</td>
+<td>5 × i16</td>
+<td>Goalie rank factors</td>
+</tr>
+<tr>
+<td>82</td>
+<td>0</td>
+<td>61625</td>
+<td>25 × u8</td>
+<td>Forwards, rows 0–9</td>
+</tr>
+<tr>
+<td>82</td>
+<td>1</td>
+<td>61650</td>
+<td>25 × u8</td>
+<td>Defense, rows 10–18</td>
+</tr>
+<tr>
+<td>82</td>
+<td>2</td>
+<td>61675</td>
+<td>25 × u8</td>
+<td>Goalies, rows 19–24</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the <strong>global row</strong> even inside a position column. The first goalie value is 61675 + 19 = 61694. Row 0 in that column reads zero. Columns 3–5 exist but this caller selects columns 0–2.</p>
+<h2>How a pool sets the cutoffs</h2>
+<p>The season initializer at 0x3af68f0 passes a count M to 0x38f1a60. It comes from +0x10 of the first collection reached at 0x3af6976–698c and also bounds the collection loop. The illustrative value 32 below is a supplied input. The precise membership of that collection is still open.</p>
+<p>At 0x38f1cf0 the sort request uses selector 87, evaluation +0x1c0. The comparison at 0x3981980 inserts larger keys first when the order flag is 1. The code at 0x38f1e75–1ec5 does the following for each nonnegative factor.</p>
+<pre><code class="language-text">rank = max(1, floor(M × factor / 100))
+cutoff = ordered_scores[rank - 1] if rank &lt;= count else 0
+</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Factors</th>
+<th>Ranks at M = 32</th>
+<th>Worth2 cutoffs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward</td>
+<td>235, 535, 917, 1535, 1935</td>
+<td>75, 171, 293, 491, 619</td>
+<td>+0x0c to +0x1c</td>
+</tr>
+<tr>
+<td>Defense</td>
+<td>50, 335, 650, 1000, 1100, 1200, 1300, 1400</td>
+<td>16, 107, 208, 320, 352, 384, 416, 448</td>
+<td>+0x28 to +0x44</td>
+</tr>
+<tr>
+<td>Goalie</td>
+<td>34, 100, 232, 335, 434</td>
+<td>10, 32, 74, 107, 138</td>
+<td>+0x50 to +0x60</td>
+</tr>
+</tbody>
+</table></div>
+<p>With descending scores, increasing a factor can relax that cutoff. Preserve ordering. An out-of-range rank writes zero, which can put all remaining nonnegative scores into the same tier. The code writes a second array starting at +0x68, +0x80 or +0xa4. It averages each valid cutoff with the previous one, starting with max(0, first score − 20). The classifier below reads the direct cutoffs.</p>
+<p><strong>Forward exception.</strong> Starting at 0x38f1ef8 a second sort uses selector 61. Table 80 column 1 uses floor(M × factor / 100) directly as a zero-based index. At 32 the indices are 64, 176 and 240, corresponding to players 65, 177 and 241. A missing entry supplies 70. The three results go to +0xbc, +0xc0 and +0xc4.</p>
+<h2>Classifying one player</h2>
+<p>The score compared with the main cutoffs is selector <strong>94</strong> at evaluation +0x1dc. The pool used <strong>87</strong>. These two <a href="rawratings-004.html">rating outputs</a> can differ. Scan the cutoffs in order until the score meets or exceeds one. Number the resulting tiers from 1, with a final tier after the last cutoff.</p>
+<p>Defense uses index 9 + tier and goalies use 18 + tier. For forwards, 0x38f1610 and 0x38f1850 use four extra inputs.</p>
+<ul>
+<li>A is selector 61 at +0x158.</li>
+<li>U is the unsigned byte read by 0x397eab0 with argument 6, normally +0x286 for a forward.</li>
+<li>C is selector 64 at +0x164.</li>
+<li>D is selector 63 at +0x160.</li>
+</ul>
+<p>Define a win as A ≥ U and A ≥ C. The override applies when D ≥ 266 or C ≥ 260. The constants come from table 80 column 2. Field labels remain provisional.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>First applicable rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Index 0 if A ≥ cutoff +0xbc, otherwise 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Index 1 if A ≥ +0xc0, otherwise use the tier 3 rule</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Index 2 if A ≥ +0xc4, otherwise 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Index 5 on a win, otherwise 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Override gives 4. A win gives 6. Otherwise use 8 if D ≥ 250, else 7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Override gives 4. Otherwise use 8 if D ≥ 250, else 9</td>
+</tr>
+</tbody>
+</table></div>
+<h2>From index to performance</h2>
+<p>At 0x397ec90 the current rating is +0xa4. A refresh flag at +0x309 and an available service enable recomputation. Otherwise the index comes from +0xf0. The classifier writes selector 35 at 0x38f17be. The lookup at 0x38f4040 returns 50 for index −1. Otherwise it reads table 82 with class +0x2cc as column and index as row.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Index order</th>
+<th>Benchmarks in that order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0–9</td>
+<td>100, 80, 60, 50, 40, 30, 25, 20, 15, 10</td>
+</tr>
+<tr>
+<td>1</td>
+<td>10–18</td>
+<td>100, 80, 60, 50, 40, 30, 20, 15, 10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>19–24</td>
+<td>100, 80, 50, 40, 20, 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0x397ed55 the game calls 0x38c1070 with style group, benchmark, current value, volume and rate. It subtracts current at 0x397ed5d. The <a href="benchmarks-005.html">worked season example</a> stops there, before attribute distribution.</p>
+<p><a href="005-worth.html">Full test output</a> covers 240 small list order checks, 336 pool inputs and 3,879 classification cases, including equality and one-unit changes. The pool tests supplied ordered selector values. The separate order tests used five synthetic keys with ties. The final forward examples ran both cached and refresh paths with the original field accessors and synthetic service pointers. No roster or save was changed.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

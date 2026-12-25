@@ -15,9 +15,78 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">7 reports</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="shooting-004.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two shooters, same average, different result compare two shooters with the same pair average and see why their scoring inputs can differ.  two shooters, same average, different result 
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">8 reports</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
+<div id="reports"><a href="benchmarks-005.html" class="card" data-topic="Development" data-find="development isolated tests when 50 points earns growth and when it costs a point with 50 points in 82 games, the same forward profile returned −1, 0 or +2. see how the game selects the standard for a season.  when 50 points earns growth and when it costs a point 
+ two forwards can have the same style, current rating and scoring rate and still face different expectations. the game assigns each player an internal index and looks up a performance benchmark. that benchmark chooses which scoring targets apply. 
+ one season line, three results 
+ we supplied the same 50 points, 82 qualifying games, style group 0 and current internal rating of 85 to the season calculation. the rate becomes 60 because the game drops the fractional part of 100 × 50 / 82. we changed the evaluation inputs that determine the index. 
+  
+ 
+ 
+ forward index 
+ benchmark 
+ rate for a neutral result on the curve 
+ change at 60 
+ 
+ 
+ 
+ 
+ 0 
+ 100 
+ 85 
+ −1 
+ 
+ 
+ 1 
+ 80 
+ 70 
+ 0 
+ 
+ 
+ 2 
+ 60 
+ 40 
+ +2 
+ 
+ 
+  
+ a rate of 60 is below the neutral point for index 1, but the small negative adjustment rounds toward zero.  these are changes inside the performance calculation.  the game still has to apply them to individual attributes. other changes during the year can affect the player&#x27;s final rating. 
+ what decides the benchmark? 
+ the game builds separate ordered pools for forwards, defensemen and goalies. it samples scores at a series of ranks to set cutoffs. that means a different distribution of talent can change the standard even when a player&#x27;s own numbers stay the same. the exact league and roster eligibility rules are still under investigation. 
+ defensemen and goalies qualify at the first cutoff they meet. forwards also face secondary comparisons. in one controlled example, raising a secondary field by one moved a forward from index 2 to index 1 and reduced his performance adjustment from +2 to 0. we have not linked that field to a named attribute on the player card. 
+ the game can also reuse a previously stored index. a change to a roster or rating might have no immediate effect until the relevant evaluation is refreshed. 
+ who can lose rating here? 
+ a benchmark of 35 or lower blocks a negative result in this calculation. with the original values the following indices fall below that line. 
+  
+ 
+ 
+ class 
+ indices protected from this loss 
+ highest protected benchmark 
+ 
+ 
+ 
+ 
+ forward 
+ 5–9 
+ 30 
+ 
+ 
+ defense 
+ 15–18 
+ 30 
+ 
+ 
+ goalie 
+ 23–24 
+ 20 
+ 
+ 
+  
+ the next index up in each class has a benchmark of 40. that permits a loss when the performance curve and games check also allow it. a player can still decline through other mechanisms. the index numbers here are internal and have no verified equivalence to a particular line assignment. 
+ for a goalie in group 10, an input of 920 returned 0 at index 19 and +3 at index 20 with a current rating of 85 and volume of 82. a displayed .920 can produce a different integer after the  save calculation . 
+ read the  full performance curves , the  modding reference  or the  test results . these were isolated calculations on build 01.003.001. no live season was simulated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>When 50 points earns growth and when it costs a point</h3><p>With 50 points in 82 games, the same forward profile returned −1, 0 or +2. See how the game selects the standard for a season.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="shooting-004.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two shooters, same average, different result compare two shooters with the same pair average and see why their scoring inputs can differ.  two shooters, same average, different result 
  in one shot calculation, the first rating in a pair carries  nine times  the weight of the second. in another, the two ratings count equally. the selected category decides which pair the game uses. 
  swap two ratings 
  set the other matchup terms to a combined 80. use the middle shooting setting, the first situation group and variant zero, with no extra counter adjustment. here is what the isolated calculation returns. 
