@@ -17,9 +17,145 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">50 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">54 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrank-052.html" class="card" data-topic="Development" data-find="development isolated tests goalie benchmark refresh and exact ties follow a one-unit goalie score difference through rank sampling, tied scores, cached indices and the save-rate curve.  goalie benchmark refresh and exact ties 
+<div id="reports"><a href="rawmembership-056.html" class="card" data-topic="Development" data-find="development isolated tests player cache membership and repeated benchmark ids resolve organization and free-agent query fields against the cache, correct the callback base and test overlap through rank sampling.  player cache membership and repeated benchmark ids 
+ build 01.003.001. guest addresses.  worked goalie example . 
+ field correction 
+ use  player +0x155  for free-agent status. the getter at 0x39c3220 reads its argument +0x14d, but 0x6814c70 passes player +8 when the adjustment argument is zero. the earlier pool report gave the displacement relative to the wrong base. the original list merge tests used supplied results, so their counts are unaffected. 
+  
+ 
+ 
+ player offset 
+ type 
+ use in the tested path 
+ 
+ 
+ 
+ 
+ +0x94 
+ i32 
+ local player id copied from the free-agent result 
+ 
+ 
+ +0x122 
+ i16 
+ current team assignment used in the  category calculation  
+ 
+ 
+ +0x155 
+ i8 
+ free-agent comparison. ufa equals −1 and rfa equals 2 
+ 
+ 
+ +0x1b7 
+ i8 
+ organization ordinal comparison 
+ 
+ 
+  
+ query chain 
+ the storage constructed through 0x37c664b is stored at db manager +0x80. table 0xe895d88 slot +0x10 resolves to 0x6813fd0. key 0 selects the player cache installed at 0x681509b–50a6. table 0xe895d18 gives the following pair. 
+ 
+ slot +0x20, 0x6814bd0. the calls at 0x39c3000 and 0x39c302c pass comparator 2. the jump table at 0xe01cacc selects equality at 0x6814ca0. the ufa and rfa labels identify the two outputs. 
+ slot +0x28, 0x6814d90. the organization call at 0x3b6d5c4 tests signed byte +0x1b7 against the requested ordinal. it does not require a current team match. this applies to the in-memory  organization branch . 
+ 
+ both routines scan 16-byte cache entries. each output list uses 0x3d8b490 for ordered insertion. the lists are separate. the later collection loop adds evaluations through 0x3980930 for each source. an index into that storage is distinct from the player&#x27;s local id. 
+ can the writer preserve both matches? 
+ at 0x375d229 we supplied a valid slot, selector zero, clear bytes +0x154 and +0x15f and a non-affiliate category. the tested route keeps status 2 as 2 and maps statuses 4 and 5 to −1. the active-league wrapper at 0x39c39e0 routes to 0x39c3a30. on a successful lookup the block at 0x39c3b01 clears +0x1b7 only for status argument −1. it writes the team and status, then invokes 0x399c5c0. the 20 reset callbacks clear player +0x13f through +0x152. neither membership field is in that range. 
+  checks  cover 6,912 combinations of organization, all signed status values, team assignment and decoy byte +0x14d. six writer cases used a supplied successful lookup and league field +0x58 equal to 3. eight pool cases transfer the query results to the  pool fixture  with supplied evaluation data and identical local ids. the artificial ufa with an organization can also match twice, but the tested ufa writer clears the organization. the rfa writer preserved it when already present. 
+ the writer, queries and pool were tested in separate blocks. the surrounding transaction, other changes before the benchmark, active cache contents and occurrence in a save remain unverified. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Player cache membership and repeated benchmark IDs</h3><p>Resolve organization and free-agent query fields against the cache, correct the callback base and test overlap through rank sampling.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="raworg-055.html" class="card" data-topic="Development" data-find="development isolated tests organization row categories and season inclusion test the organization roster category mapping, the returned id limit and which count passes into the season benchmark.  organization row categories and season inclusion 
+ build 01.003.001. guest addresses.  practical interpretation . 
+ at 0x37934be the organization reader needs an active league, internal mode 3, 4 or 5, and an organization ordinal in the primary range. the call at 0x37934fa passes organization data +0x24 to 0x3b6d530. other cases call 0x3b6d080. the organization query at 0x3b6d5c4 is a service call through slot +0x28. our test supplies its output. the  cache query tests  separately resolve the service&#x27;s organization match. 
+ id and category writes 
+ the linked team lookup reads a signed dword at league collection +0x1bc + 4 × ordinal with the link flag at +0x27c. each returned row spans 16 bytes, with the local id in its first word and a player pointer at +8. the reader copies the low 16 bits to organization +0x26 + 2 × row. player +0x155 is a byte and player +0x122 is a signed team word. the dword category at organization +0xdc + 4 × row follows these tests. 
+  
+ 
+ 
+ status byte 
+ team check 
+ category 
+ 
+ 
+ 
+ 
+ 0, 4, 5 
+ primary match 
+ 0 
+ 
+ 
+ 0, 4, 5 
+ linked team match 
+ 1 
+ 
+ 
+ 0, 4, 5 
+ neither 
+ 2 
+ 
+ 
+ 2, 3 
+ any 
+ 3 
+ 
+ 
+ 1 or above 5 
+ any 
+ 4 
+ 
+ 
+  
+ the category numbers differ from the status values. status 2 matches the rfa query and −1 matches the ufa query. other status labels remain open. the query reader stores its full count separately from the copied count. for ordinary lengths the signed byte at organization +0x24 is limited to 90. synthetic lengths 89, 90 and 91 copied 89, 90 and 90 ids. this is a copy limit for this reader, unrelated to contract limits. 
+ why the category does not discard that id 
+ the organization loop increments total +0x518 at 0x37936ac before its position check. skaters increment +0x684 and goalies +0x7f0. category sublists have their own counters. at 0x3af6a0a the season reader calls 0x3756c70 with selectors 3 and 2, returning the total. at 0x3af6a65 the loop reads the id from the original list. we captured the value entering 0x3979800.  the later position masks  still apply. 
+  output  includes 32 reader branch checks, 320 one-player cases, five mixed-category lists and eight reader length checks. the tests supply the primary bound, linked map, query results, player pointers and unrelated rating or service results. the large length checks stop before building category sublists. the id tests stop at evaluation construction and use valid list capacity. this is independent of the later save-rate fixture. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Organization row categories and season inclusion</h3><p>Test the organization roster category mapping, the returned ID limit and which count passes into the season benchmark.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsize-054.html" class="card" data-topic="Development" data-find="development isolated tests primary collection count and benchmark rank factors trace the primary count to three sets of rank factors and check 792 cutoff arrays with independent changes to the secondary count.  primary collection count and benchmark rank factors 
+ build 01.003.001, guest addresses.  examples . 
+ which count enters the calculation? 
+ the primary count helper at 0x3996650 reads the league object through 0xfa79880, calls 0x3ad1100 with indices (0,0), then reads signed dword +0x10. its fallback of 32 with no active object is specific to that helper. the secondary helper at 0x3996680 selects (0,1) when enabled via +0x5c. the organization reader uses the primary count to check an organization index at 0x379344e–56. 
+ the season initializer at 0x3af6957 checks +0x38 and the first length via +0x50. it follows +0x48, entry zero, then entry zero again. at 0x3af6989 it reads the same (0,0) count m. this value bounds the  organization loop  and reaches edx at 0x3af6b39. the ranks use neither a sum of both collections nor the final player count. 
+ what to change in a controlled test 
+ for each factor use max(1, floor(m × factor / 100)). positions are one-based. a rank beyond the supplied pool yields a zero threshold. tied scores can extend the group. enhancedkernel resource 9195 uses these original signed 16-bit factors in column 0. 
+  
+ 
+ 
+ class 
+ table 
+ factors 
+ 
+ 
+ 
+ 
+ forward 
+ 80 
+ 235, 535, 917, 1535, 1935 
+ 
+ 
+ defense 
+ 76 
+ 50, 335, 650, 1000, 1100, 1200, 1300, 1400 
+ 
+ 
+ goalie 
+ 81 
+ 34, 100, 232, 335, 434 
+ 
+ 
+  
+  checks  cover primary counts 16 through 48, secondary counts 0, 16, 32 and 48, both secondary enable states and three position classes. these are synthetic inputs, with no assertion about allowed menu sizes. the first pass supplied 1,000 distinct descending scores to distinguish every sampled rank. it checked 792 arrays of primary cutoffs. auxiliary forward inputs were placeholders and excluded from the assertions. 
+ the second pass isolates 18 goalie cases using a supplied ordered pool, cached scores and the  refresh fixture . it tests the collection reads, handoff, rank sampler and request in separate blocks, supplying the intermediate collections and the previously documented rate subtraction. it does not run an expansion draft or measure live progression. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Primary collection count and benchmark rank factors</h3><p>Trace the primary count to three sets of rank factors and check 792 cutoff arrays with independent changes to the secondary count.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpools-053.html" class="card" data-topic="Development" data-find="development isolated tests season comparison pool and free-agent lists identify both free-agent inputs to the season comparison, verify the position filters and reproduce the effect on goalie thresholds.  season comparison pool and free-agent lists 
+ build 01.003.001. guest addresses.  worked example . 
+ two routes into one list 
+ at 0x3af68f0 the season initializer builds player storage. the first collection count at 0x3af6989 is kept at frame −0x3cc. this m sets the loop bound and passes to 0x38f1a60 in edx at 0x3af6b39. appending free agents does not increase m. 
+ 
+ team loop. 0x3797830 receives the ordinal, 24 and 1. the count call 0x3756c70 with selectors 3 and 2 returns signed dword +0x518 from the object at reader +0x48. the loop reads unsigned 16-bit local ids from +0x26 with count guard +0xe4d8. it uses −1 beyond that guard. tests use valid aligned counts only. 
+ free-agent loop. 0x39c2f00 selects the in-memory branch if 0x3b3b5b0 succeeds. the query labels at 0x39c2f8f and 0x39c2f96 identify ufa and rfa. both queries use 0x39c3220, a signed byte read at callback argument +0x14d. the argument begins eight bytes into the player, giving player +0x155. query arguments differ at r8d, −1 then 2. see the  cache query tests . the alternative reader at 0x39c3230 was not tested. 
+ the in-memory reader adds both counts, copies local ids from player +0x94 into a dword array, ufa first, and counts goalies by raw position +0x1b4 equal to 4. both loops append through 0x3980930. the collection then passes through 0x3983c60, the all-players reader. 
+ 
+ filtering and rank 
+ 0x38f1aa2, 0x38f1ace and 0x38f1aff set four mask bytes starting at list +0x18. the filter at 0x3981160 uses evaluation +4 as an index into those bytes. codes 0 and 1 pass together, 2 alone, then 3 alone. the storage refresh before each later pass restores the full list. selector 87 orders the resulting pool by evaluation +0x1c0. the  cutoff calculation  uses m and the position factors. the  individual comparison  can use a different score at +0x1dc. 
+ evidence boundaries 
+  output  covers 25 list merges, 289 paired ufa and rfa scenarios and 16 three-way source comparisons. the small fixture gives 32 collection entries, 15 initial players including 12 goalies, and up to two extra players. the first goalie rank exists. later ranks exceed the available goalies and return zero. only the first cutoff is under test for the growth example. 
+ the test supplies query output, storage, player construction and copy fields, refresh lists and cached sort keys. it executes the collection loops, insertions, position filters and original comparison sort with the scalar shift loop in place of vector transfers. the sorted scores feed the rank fixture and the refreshed season comparison. it reuses the  single-precision subtraction model . this does not establish how each team list handles unsigned prospects, injuries, minor assignments or duplicate ids in a save. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Season comparison pool and free-agent lists</h3><p>Identify both free-agent inputs to the season comparison, verify the position filters and reproduce the effect on goalie thresholds.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrank-052.html" class="card" data-topic="Development" data-find="development isolated tests goalie benchmark refresh and exact ties follow a one-unit goalie score difference through rank sampling, tied scores, cached indices and the save-rate curve.  goalie benchmark refresh and exact ties 
  build 01.003.001. guest addresses and zero-based table indices.  worked example . 
  
  supply 20 bytes to 0x3cbc440. set all slots to 87 and increase only slot 14, rebound control, to 88 for the second profile. enhancedkernel tables 72, 71 and 70 for groups 10, 11 and 12 all yield 850 then 851. the bounds code at 0x3c7246e yields 85 for both. 
