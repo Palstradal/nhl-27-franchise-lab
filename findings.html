@@ -17,9 +17,45 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">165 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">166 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawextra-167.html" class="card" data-topic="Scoring" data-find="scoring isolated tests valuing a reserved shooter without another shooter draw apply the whistle check twice to a five-on-five sequence and use recovery weights for the second shooter.  valuing a reserved shooter without another shooter draw 
+<div id="reports"><a href="rawchange-168.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two draws for side-change records trace the side-change caller at 0x380f8f0 through simengine tables 24 and 25 to event ids 0x0b and 0x2c.  two draws for side-change records 
+ build 01.003.001. guest addresses.  probabilities . 
+ 0x3801273 calls 0x380f8f0. skip if signed s+0x6e8c is −1 or equals the newly selected side at +0x6eb4. subtract s+0x6e90 from the time argument and pass the signed difference to 0x38ec930. 
+ resource 418 table 25 starts at brk offset 5274. control byte 0x88 selects unsigned bytes. the last endpoint in column 0 is  240 . a signed decoder yields −16 and breaks the range selection. clamp to the endpoints and choose the inclusive pair in column 0. column 1 plus the pair index supplies weights a, b, skip. 
+ 
+ a uses player weight selectors 0 and 1. at 0x380fcaf a separate 70% roll from table 24 column 0 picks subtype 0 versus 1 after inversion. both have the same output mix. 
+ b uses selectors 2 and 3 and subtype 2. the skip result returns before either player draw. 
+ 0x380fcdc and 0x380fcf9 select the previous and new players. at 0x380fd1a the call to 0x380cb00 passes event ids 0x0b then 0x2c. at 0x380cbb2 the helper 0x38ec850 reads column 8 plus subtype. 
+ 
+  
+ 
+ 
+ subtype 
+ both 
+ previous only 
+ new only 
+ neither 
+ 
+ 
+ 
+ 
+ 0 or 1 
+ 5 
+ 25 
+ 70 
+ 0 
+ 
+ 
+ 2 
+ 10 
+ 70 
+ 20 
+ 0 
+ 
+ 
+  
+ with a and b in percentage points, previous = 0.30a + 0.80b, new = 0.75a + 0.30b, both = 0.05a + 0.10b. the  checks  replay 25,300 gap draws, 10,000 caller paths, both skips and separate subtype draws. four vector broadcasts of 1 are modeled. the callback at 0x380ce22 is skipped. the test counts event writes before any effect of that callback. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Two draws for side-change records</h3><p>Trace the side-change caller at 0x380f8f0 through simengine tables 24 and 25 to event IDs 0x0b and 0x2c.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawextra-167.html" class="card" data-topic="Scoring" data-find="scoring isolated tests valuing a reserved shooter without another shooter draw apply the whistle check twice to a five-on-five sequence and use recovery weights for the second shooter.  valuing a reserved shooter without another shooter draw 
  build 01.003.001. guest addresses.  results . 
  take first-shot successes a and  reservations  s per 100 ordinary attempts. with uniform 80 skills, attacking weights for slots 0–4 at 0x38132f0 are 56,48,80,16,28. their total 228 is already included in the recovery probability. normalize by 228 to condition on an attacking win. 
  for each goalie, evaluate  ordinary rates  per 100 for all five slots at uniform 80. use the same hand for all five and repeat with the other hand. let f be the weighted mean using the recovery weights. the  reservation  skips the ordinary shooter lottery. the rule check at 0x3801336 remains. 
