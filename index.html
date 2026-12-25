@@ -15,9 +15,53 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">5 reports</span></div>
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">6 reports</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="development-002.html" class="card" data-topic="Development" data-find="development isolated tests what develops a prospect? compare performance targets, games-played minimums and the extra roll for players under 27.  what develops a prospect? 
+<div id="reports"><a href="goalies-003.html" class="card" data-topic="Development" data-find="development code trace why two goalies with similar numbers can develop differently see how goalie appearances and save counts can change the input to the season-end growth calculation.  why two goalies with similar numbers can develop differently 
+ two separate checks matter for a goalie. the game first needs a performance value to compare with a benchmark. then the sign of the resulting adjustment decides which minimum applies. the examples below use the  season performance research  and  stat helper checks . 
+ a backup with 40 games 
+ suppose two goalies both have a benchmark input of 85 and an internal rating of 85. both have played 40 qualifying games. we use games played as the likely interpretation of the counter. which appearances count is still open. 
+  
+ 
+ 
+ goalie 
+ goals against 
+ shots against 
+ input 
+ change before the games check 
+ after the check 
+ 
+ 
+ 
+ 
+ a 
+ 75 
+ 1,000 
+ 925 
+ +1 
+ 0 
+ 
+ 
+ b 
+ 110 
+ 1,000 
+ 890 
+ −3 
+ −3 
+ 
+ 
+  
+ the first goalie is five games short of the positive minimum. the second has already crossed the 30-game negative minimum. at 45 games, holding the performance rate and benchmark constant, the first goalie could receive the +1. five extra games can also change that rate. 
+ this only describes the statistical adjustment. the rating on a player card can move for other reasons, including  daily growth . 
+ why the underlying counts matter 
+ the goalie helper divides goals against by shots against, subtracts that fraction from one, then the caller multiplies by 1,000 and drops the fractional part. single-precision arithmetic can also affect the final digit. 
+ 
+  75 goals on 1,000 shots  gives an input of 925 in the arithmetic model. 
+  151 goals on 2,000 shots  gives 924. the exact save fraction is .9245, which can look like .925 when rounded to three places. 
+ 
+ the second example explains why a rounded display can be misleading. the game’s display rounding is unverified. a one-unit difference in the input can also disappear when the curve returns an integer. 
+ what to record when comparing goalies 
+ keep the actual goals, shots and games alongside the displayed percentage. track starts and relief appearances separately, and keep league and playoff totals separate until their treatment is verified. the most informative comparison holds the benchmark band, current rating and workload constant while varying one performance input. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Code trace</span><h3>Why two goalies with similar numbers can develop differently</h3><p>See how goalie appearances and save counts can change the input to the season-end growth calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="development-002.html" class="card" data-topic="Development" data-find="development isolated tests what develops a prospect? compare performance targets, games-played minimums and the extra roll for players under 27.  what develops a prospect? 
  s002 · 01.003.001 ·  tuning data  ·  arithmetic checks  ·  curve checks  ·  build comparison  
   there are several separate calculations.  one works toward attribute targets during the year. a second compares season performance with a benchmark for the player&#x27;s group. a third can move a tier record after a statistical change. annual preparation also contains an age-sensitive bonus to one field. no single cutoff or percentage describes the player&#x27;s entire development. 
  what decisions does this affect? 

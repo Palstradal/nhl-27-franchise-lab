@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Why two goalies with similar numbers can develop differently · Franchise Lab</title><meta name="description" content="Development / Code trace / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Development / Code trace / 2026-12-25</div><article><h1>Why two goalies with similar numbers can develop differently</h1>
+<p>Two separate checks matter for a goalie. The game first needs a performance value to compare with a benchmark. Then the sign of the resulting adjustment decides which minimum applies. The examples below use the <a href="development-002.html">season performance research</a> and <a href="002-stats.html">stat helper checks</a>.</p>
+<h2>A backup with 40 games</h2>
+<p>Suppose two goalies both have a benchmark input of 85 and an internal rating of 85. Both have played 40 qualifying games. We use games played as the likely interpretation of the counter. Which appearances count is still open.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goalie</th>
+<th>Goals against</th>
+<th>Shots against</th>
+<th>Input</th>
+<th>Change before the games check</th>
+<th>After the check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>75</td>
+<td>1,000</td>
+<td>925</td>
+<td>+1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>110</td>
+<td>1,000</td>
+<td>890</td>
+<td>−3</td>
+<td>−3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first goalie is five games short of the positive minimum. The second has already crossed the 30-game negative minimum. At 45 games, holding the performance rate and benchmark constant, the first goalie could receive the +1. Five extra games can also change that rate.</p>
+<p>This only describes the statistical adjustment. The rating on a player card can move for other reasons, including <a href="natural-002.html">daily growth</a>.</p>
+<h2>Why the underlying counts matter</h2>
+<p>The goalie helper divides goals against by shots against, subtracts that fraction from one, then the caller multiplies by 1,000 and drops the fractional part. Single-precision arithmetic can also affect the final digit.</p>
+<ul>
+<li><strong>75 goals on 1,000 shots</strong> gives an input of 925 in the arithmetic model.</li>
+<li><strong>151 goals on 2,000 shots</strong> gives 924. The exact save fraction is .9245, which can look like .925 when rounded to three places.</li>
+</ul>
+<p>The second example explains why a rounded display can be misleading. The game’s display rounding is unverified. A one-unit difference in the input can also disappear when the curve returns an integer.</p>
+<h2>What to record when comparing goalies</h2>
+<p>Keep the actual goals, shots and games alongside the displayed percentage. Track starts and relief appearances separately, and keep league and playoff totals separate until their treatment is verified. The most informative comparison holds the benchmark band, current rating and workload constant while varying one performance input.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
