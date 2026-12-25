@@ -17,9 +17,56 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">104 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">107 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawdraftpool-106.html" class="card" data-topic="Development" data-find="development isolated tests draftable query and age conversion separate the draftable byte, birthday window and stored year filter from the unrestricted query and age-based free-agent writes.  draftable query and age conversion 
+<div id="reports"><a href="rawspread-109.html" class="card" data-topic="Development" data-find="development isolated tests where the projection stops repeating the same draws carry the original shared and id-based draws through skill distribution and the post-distribution faceoff call.  where the projection stops repeating the same draws 
+ build 01.003.001. guest addresses.  examples . 
+ linked calls 
+ the  one-step callers  reach 0x397f2d5 with the same target, signed profile update and target draw sequence when the ordinary initial state equals the forecast id. starting at that comparison, run 0x397f2f8 on growth +0x3e with both movement caps 99. the  skill loop  checks its key at 0x38c0722. only the forecast path here reinitializes from r9d via 0x38c0736. it restores the prior stream at 0x38c0919. 
+ the  faceoff call  at 0x397f30d happens after that restoration. 0x397f81b checks evaluation +0xf8. for groups 0 and 1, 0x397f86a calls 0x3939360 with bound 100 in the tested configuration. both advance 0xfa47b24 even when the result adds zero. groups 2 and 3 return without drawing. no later faceoff-stat adjustment was included. 
+ paired controls 
+  results  cover 128 groups of six runs. age 19,  style  0, attributes 78, rated 70, profile 1/2/0/0/32 and one advance. for i = 1–128 use annual id 555 with state i, then forecast id i with states i and 1000 + i. replay the first forecast with position groups 1–3 while keeping the style fixed to isolate the branch. 
+ 
+ annual and forecast differed on all 128 first attribute draws. with i = 1 the draws were 5291 and 6838. the four displayed  slots  are 7, 13, 15 and 17. 
+ before faceoffs the two forecasts for each id matched byte for byte. in the baseline forecasts, center gains 0/1/2/3 occurred 38/45/32/13 times. group 1 gained one in 13 cases. 
+ 
+ supplied the starting rating and stock eligibility mask. used original bounded draws and linked moves, a matched inner rating calculation and the original scorer for each endpoint and all intermediate scores for the first four pairs. checked skill bounds before skipping vector clipping. the overall compared is the return value stored at 0x397f307. these are temporary arrays before persistence. the gm also has  two-step callers . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Where the projection stops repeating the same draws</h3><p>Carry the original shared and ID-based draws through skill distribution and the post-distribution faceoff call.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlastleague-108.html" class="card" data-topic="Development" data-find="development isolated tests history scheduling across competitions trace the main competition stages, optional extra gate and season limit to the next-day history write.  history scheduling across competitions 
+ build 01.003.001. guest addresses.  contract examples . 
+ what can schedule the write? 
+ 0x3af4ce0 reads the season year at manager +0x18. for a league entry at stage 5 (+0x1b0), 0x3afab70 uses the jump table at 0xdfcf158. at 0x3afac4d configuration 0x83 equal to 1 advances this entry to 6. we exercised  league types  0 and 1 with either entry first. 
+ the route at 0x3af4d58 accepts manager +0x58 values 4 and 5. we supplied these numeric codes without assuming a menu name. at 0x3af4f61 or 0x3af4f83 the ordinary trigger requires stage 6 and type 0 or 1. the loop at 0x3af4fe0 checks every entry in group zero. any signed stage below 6 exits. thus a companion at 5 blocks a write that would pass with the companion at 6 or above. 
+ an additional condition at 0x3af5228 can require the first entry of another group to be at 10 or 11. we tested a valid second group selected by 0x3996c70 with the service at 0xfa45ec0 present, 0x3745be0 returning true and configuration 0x87 different from 2. with no group selected, no service, or configuration 2, that extra wait disappeared on the ordinary trigger. this does not enumerate every route into the block. 
+ date and season limit 
+ at 0x3af5269 the day comes from manager +0x1c. 0x3af54cd computes the saved year minus 2025. at 0x3af5561 this must be strictly less than the result of virtual slot +0x70. passing reaches the  event 34 date construction  for saved day plus one. the season limit is supplied in the fixture. 
+  results  cover 768 stage and limit cases, 48 extra-group controls and 40 linked contract cases. ran the transition and gate instructions with supplied configuration, skipped notifications and intermediate services, then ran the date and  contract fixtures . the link uses the observed month and day as an example with an ordinary later-year contract and the same-scan ordering rule. actual save dates, mode frequencies, service effects and separate scans on one day remain untested. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>History scheduling across competitions</h3><p>Trace the main competition stages, optional extra gate and season limit to the next-day history write.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawjuly-107.html" class="card" data-topic="Development" data-find="development data checks june contract and july rights events match primary calendar rows 23 and 5 to the contract, gm and prospect passes and verify the argument order.  june contract and july rights events 
+ build 01.003.001. guest addresses.  explanation . 
+ read the  bmuh rows  for competition index zero. each of the five calendars has one single-day row per event below. the event class at 0xdfd1d80 is separate from the competition index. 
+  
+ 
+ 
+ event 
+ class 
+ handler 
+ scheduled for 
+ 
+ 
+ 
+ 
+ 23 
+ 0 
+ 0x3af349b 
+ june 24, 2026 
+ 
+ 
+ 5 
+ 1 
+ 0x3af3a7c 
+ july 1, 2026 
+ 
+ 
+  
+ 0x3af3120 selects the branch using the signed relative entry at 0xdfcf070 indexed by event minus two. event 23 calls 0x3af4ce0 with the supplied coordinates, then 0x3a590e0. event 5 first calls 0x3adeac0 with coordinates zero, zero. inside it the calls at 0x3adeb07, 0x3adeb16, 0x3adeb1e and 0x3adeb26 reach the  gm ,  draftable ,  unsigned  and conditional roster routines in that order. the second receives league +0x18 plus two. the outer handler calls 0x3af4ce0 afterward at 0x3af3a97. 
+  checks  include 93 paired dispatches with supplied years and coordinates. captured calls in place of services. the july test stops after 0x3adeb26. the last outer call is a static trace. the tests establish scheduled order and handler arguments, without proving execution in a particular save or identifying the in-memory league year from the calendar date. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>June contract and July rights events</h3><p>Match primary calendar rows 23 and 5 to the contract, GM and prospect passes and verify the argument order.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdraftpool-106.html" class="card" data-topic="Development" data-find="development isolated tests draftable query and age conversion separate the draftable byte, birthday window and stored year filter from the unrestricted query and age-based free-agent writes.  draftable query and age conversion 
  build 01.003.001. guest addresses.  examples . 
  year-specific list 
  both 0x3a34cf2 and 0x3a80913 supply y = league +0x18 plus one to 0x3afd0a0. the name querydraftableplayers appears at 0x3afd216. the cache slot +0x30 at 0xe895d48 targets 0x6814e50. it passes player +8 to 0x3ae9170. the unsigned byte at argument +0x16e is  player +0x176 . it must equal 1. the alternate adjustment was zero. 
