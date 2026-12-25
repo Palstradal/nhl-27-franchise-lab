@@ -17,9 +17,129 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">100 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">104 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrfa-102.html" class="card" data-topic="Development" data-find="development isolated tests rfa query after contract decrements trace the second query in decrementallcontractlengths, including the exact status, zero-term check and one-byte year increment.  rfa query after contract decrements 
+<div id="reports"><a href="rawdraftpool-106.html" class="card" data-topic="Development" data-find="development isolated tests draftable query and age conversion separate the draftable byte, birthday window and stored year filter from the unrestricted query and age-based free-agent writes.  draftable query and age conversion 
+ build 01.003.001. guest addresses.  examples . 
+ year-specific list 
+ both 0x3a34cf2 and 0x3a80913 supply y = league +0x18 plus one to 0x3afd0a0. the name querydraftableplayers appears at 0x3afd216. the cache slot +0x30 at 0xe895d48 targets 0x6814e50. it passes player +8 to 0x3ae9170. the unsigned byte at argument +0x16e is  player +0x176 . it must equal 1. the alternate adjustment was zero. 
+ at 0x3afd295 a query year of −1 bypasses the remaining date tests only. otherwise the following conditions all apply. 
+ 
+ read b = 1900 + unsigned byte +0x13d. 0x397f8d0 uses zero-based month +0x13b and day +0x13a. through (8,14) use d = b + 18. starting at (8,15) use d = b + 19. 
+ require d ≤ y &lt; d + 3. 
+ require unsigned +0x15c ≤ y − 1900. raw 255 fails for ordinary career years. 
+ 
+ separate cleanup 
+ at 0x3adeb16 the input is league year plus two. 0x3adf079 queries with −1. at 0x3adf0b8 subtract 1900, then at 0x3adf176 subtract unsigned birth-year byte. a result of at least 21 reaches 0x3adf1a7 without a month or day check. 
+ 0x3afd4a0 gets team −1, year 2155, round and pick zero, final flag zero. its successful write clears +0x176, sets +0x159, +0x15b, +0x15c and +0x1b7 to 255 and leaves +0x155 alone. then 0x3adf1cf requests both status and current team −1. the  cache writer  stores them at +0x155 and +0x122 respectively. 
+  results  cover 2,240 query inputs and 192 cleanup cases. used one cached player, preallocated list space, supplied successful lookups and separately executed write blocks. no season replay, failed-write recovery or test of which calendar day initiates this sequence. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Draftable query and age conversion</h3><p>Separate the draftable byte, birthday window and stored year filter from the unrestricted query and age-based free-agent writes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsnapshot-105.html" class="card" data-topic="Development" data-find="development isolated tests which league survives a junior transfer? join the draft snapshot, assignment writes and release comparison with zero and negative draft league controls.  which league survives a junior transfer? 
+ build 01.003.001. guest addresses.  example . 
+ 
+ run the successful  draft update  from 0x3afd57e. team 5, year 2026, round 3, pick 70 and flag 1 give status 1 and draft-year byte 126. 0x3afd5c4 copies juniorleague +0x180 to draftleague +0x159 via 0x3afd5cf. 
+ feed the status, team and junior league into  reassignment . the writes at 0x3adf45b–46f replace +0x180, +0xe8 and +0x122. read back +0x159 independently. 
+ pass the resulting fields to the  release comparison  at 0x375d275 using selector 1 and increment the input league year from 2026 until it requests a release. this checks a new decision after a move. the actual sequence runs rights decisions before reassignment in each pass. 
+ 
+  
+ 
+ 
+ saved signed byte 
+ window before 
+ window after 
+ first due league year after 
+ 
+ 
+ 
+ 
+ 11, 12 or 13 retained 
+ 2 
+ 2 
+ 2027 
+ 
+ 
+ 0 forced 
+ 2 
+ 4 
+ 2029 
+ 
+ 
+ −1 forced 
+ 2 
+ 4 
+ 2029 
+ 
+ 
+  
+  918 checks  cover three source leagues, three field conditions and 102 destinations. supplied player reads, selected draws and separate stage fixtures. no claim about the occurrence of malformed records or retention through intervening transactions. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Which league survives a junior transfer?</h3><p>Join the draft snapshot, assignment writes and release comparison with zero and negative draft league controls.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawoverage-104.html" class="card" data-topic="Development" data-find="development isolated tests unsigned chl assignment and destination tables follow the unsigned cache query, cutoff year and two destination tables to three player-field writes.  unsigned chl assignment and destination tables 
+ build 01.003.001. guest addresses.  worked examples . 
+ 0x3adeb07 calls 0x3adebc0 for the  gm decisions . after 0x3adefe0 the call at 0x3adeb1e reaches 0x3adf390, identified by the assignment name at 0x3adf3fd. 
+ selection 
+ 0x3adf417 queries  status  1 through 0x39c3220, comparator 2, player +0x155. 0x3adf434 reads league +0x18. at 0x3adf48d the signed pro team byte +0x1b7 must be nonnegative and signed junior league +0x180 must fall in 11–13. the age test is league year minus 1899 minus unsigned birth-year byte +0x13d ≥ 20. 
+ draws 
+ at 0x3adf4c9 the bound is 100. values 50–99 select league 32 and team 337 with a final bound of one. otherwise 0x3adf4f4 draws an index into 0xdfd11b0. lookup count at 0xdfd1548 and first team at 0xdfd1564 using league minus two as the 32-bit element index. add the bounded pick at 0x3adf453 to the first team. 
+  
+ 
+ 
+ index 
+ league 
+ team ids inclusive 
+ count 
+ 
+ 
+ 
+ 
+ 0 
+ 4 
+ 206–219 
+ 14 
+ 
+ 
+ 1 
+ 6 
+ 234–247 
+ 14 
+ 
+ 
+ 2 
+ 5 
+ 220–233 
+ 14 
+ 
+ 
+ 3 
+ 7 
+ 248–261 
+ 14 
+ 
+ 
+ 4 
+ 2 
+ 175–188 
+ 14 
+ 
+ 
+ 5 
+ 3 
+ 189–205 
+ 17 
+ 
+ 
+ 6 
+ 8 
+ 161–174 
+ 14 
+ 
+ 
+  
+ writes from 0x3adf45b update juniorleague +0x180 and juniorteam +0xe8, then clear current team +0x122 to −1. field names at 0x4312445 and 0x4304899. team getter 0x430b450 takes player +8. status and pro team survive. 
+  checks  use a synthetic one-row cache, original selection and assignment instructions, controlled draw results and skipped cleanup. they cover 1,296 eligibility cases, 100 split values and all 101 alternate teams. no inference about later lineup or contract decisions. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Unsigned CHL assignment and destination tables</h3><p>Follow the unsigned cache query, cutoff year and two destination tables to three player-field writes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrights-103.html" class="card" data-topic="Development" data-find="development isolated tests rights deadline and status conversion trace the gm&#x27;s two status passes, signed league fallback and draft year calculation into the free-agent writer request.  rights deadline and status conversion 
+ build 01.003.001. guest addresses.  examples . 
+ the sequence at 0x3aded20 and 0x3aded4f calls 0x375d070 with selectors 2 then 1, separated by 0x375e5e0. 0x375d11b reads league +0x18 and 0x375d1b7 increments the comparison year. this test supplies the read value and executes the increment. 
+ status 1 
+ at 0x375d275 status 1 takes a separate branch. selector 2 skips it. selector 1 gets the roster player at 0x375d292. the unsigned byte at player +0x15c is draftyear minus 1900, identified at 0x43009e1. raw 255 triggers immediate release on this path. 
+ 0x39962d0 requests the player by id. the signed byte at +0x159 is draftleague, identified at 0x4300669. a positive value wins. otherwise use the signed byte at +0x180, juniorleague at 0x4312445. at 0x399633f–35b codes 11, 12 and 13 yield two. other codes yield four. 0x375d2c1 keeps the player only while draft year plus the window is strictly greater than the comparison year. expiry requests status −1. in the tested category it forwards the current team at +0x122. 
+ other statuses 
+ with selector 2, a nonzero +0x154 or +0x15f skips the change. at 0x375d32a mask 0x34 selects statuses 2, 4 and 5. only 2 requests status 2. both 4 and 5 request −1.  writer and cache  verify the resulting status and organization changes for the ordinary category. 
+  checks  cover 3,150 draft cases and 126 status, term and extension cases. we captured the actual selector order, supplied a one-slot category 3 organization and the player lookup copies, skipped unrelated construction and stopped at 0x375d3c0. we did not simulate the intervening team decisions or the affiliate-specific branch. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Rights deadline and status conversion</h3><p>Trace the GM&#x27;s two status passes, signed league fallback and draft year calculation into the free-agent writer request.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrfa-102.html" class="card" data-topic="Development" data-find="development isolated tests rfa query after contract decrements trace the second query in decrementallcontractlengths, including the exact status, zero-term check and one-byte year increment.  rfa query after contract decrements 
  build 01.003.001. guest addresses.  example . 
  0x3b3b130 is identified by the string at 0x3b3b187. the first query at 0x3b3b1df uses status 0. after clearing that scratch list, 0x3b3b4e8 reloads 0x39c3220 and 0x3b3b50a calls the same slot +0x20 with comparator 2 and requested value 2.  cache membership tests  identify the signed byte as player +0x155 and this query as rfa equality. 
  on a successful, nonempty result the loop reads each 16-byte entry&#x27;s player pointer at +8. at 0x3b3b53d a nonzero +0x154 skips the player. otherwise 0x3b3b546 sets +0x155 to 4 and 0x3b3b54d increments +0x1c3. no additional test on +0x15f occurs here. the previous step may already have activated an extension. 
