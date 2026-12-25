@@ -14,11 +14,326 @@
 <p>Explore how NHL 27 simulates a game, develops prospects and evaluates your roster.</p>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
-<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>26 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>36 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>17 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>10 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>11 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>11 entries</small></div></a></div></section>
+<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>40 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>36 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>17 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>10 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>11 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>11 entries</small></div></a></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">26 reports</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="relief-041.html" class="card" data-topic="Development" data-find="development isolated tests does a relief appearance count for goalie growth? one recorded second can count as a goalie appearance and open a season adjustment even when the minutes stay at zero.  does a relief appearance count for goalie growth? 
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">33 reports</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Methods</button></div>
+<div id="reports"><a href="overtime-049.html" class="card" data-topic="Scoring" data-find="scoring isolated tests why a second overtime can end quickly in the repeated-overtime format, the second overtime adds a rising bonus to both teams&#x27; scoring chances.  why a second overtime can end quickly 
+  starting in double overtime, the sim raises the scoring cutoff each time either team reaches the final comparison.  both teams use the same count. if the away team reaches the first comparison and fails, the home team can benefit from the second bonus. 
+ the first overtime had no such increase. this rule applies on the path that keeps playing overtime periods until someone wins. it does not explain goals during an ordinary overtime that leads to a shootout. 
+ a shot that normally passes 10 rolls out of 100 
+  
+ 
+ 
+ final comparison this overtime 
+ added points 
+ passing rolls out of 100 
+ 
+ 
+ 
+ 
+ 1 
+ 15 
+ 25 
+ 
+ 
+ 2 
+ 28 
+ 38 
+ 
+ 
+ 3 
+ 40 
+ 50 
+ 
+ 
+ 4 
+ 53 
+ 63 
+ 
+ 
+ 5 
+ 67 
+ 77 
+ 
+ 
+ 6 
+ 80 
+ 90 
+ 
+ 
+ 7 
+ 85 
+ 95 
+ 
+ 
+ 8 
+ 90 
+ 100 
+ 
+ 
+ 9 
+ 95 
+ 100 
+ 
+ 
+ 10 
+ 100 
+ 100 
+ 
+ 
+  
+ in the alternating-team test, every roll was 99. the eighth chance scored. reversing which team took the first chance reversed who scored. the extra points followed the order of chances. 
+ what counts as a chance here? 
+ the counter advances inside the scoring calculation. an ordinary shot that exits at the  interruption or miss checks  never reaches that step. the eighth comparison in this example could therefore come well after the eighth attempt. a higher or lower initial cutoff also changes when all 100 rolls succeed. 
+ if another overtime starts, the count restarts. the first comparison of the third overtime got the same 15-point increase as the first comparison of the second. the tests establish a rule within the sim. they do not tell us how often playoff games reach double overtime or how long they typically last. 
+  overtime format, table and counter evidence  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Why a second overtime can end quickly</h3><p>In the repeated-overtime format, the second overtime adds a rising bonus to both teams&#x27; scoring chances.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="home-048.html" class="card" data-topic="Scoring" data-find="scoring isolated tests does the home team get a better shot? swapping the two teams preserved their ordinary shot opportunity weights and scoring cutoffs.  does the home team get a better shot? 
+  i found no direct home bonus in the two regulation calculations tested.  moving a lineup from away to home preserved its shot opportunity weight. moving a shooter and the opposing defense together preserved the final scoring cutoff. 
+ put the same lineup on the road 
+ the values below are weights in the next  opportunity draw . larger weights win more of that draw. the third outcome skips ordinary shooter selection. both lines had five players, each with every tested skill set to the indicated value. 
+  
+ 
+ 
+ away skills 
+ home skills 
+ away weight 
+ home weight 
+ skip weight 
+ 
+ 
+ 
+ 
+ 80 
+ 80 
+ 115 
+ 115 
+ 80 
+ 
+ 
+ 85 
+ 80 
+ 140 
+ 95 
+ 80 
+ 
+ 
+ 80 
+ 85 
+ 95 
+ 140 
+ 80 
+ 
+ 
+  
+ the stronger lineup kept its 140 weight wherever it played. that pattern held across 540 paired comparisons with varied skills and skater counts. 
+ once a shooter is chosen 
+ in 18,144 paired checks with the same shooter, opposition and game situation, all final scoring cutoffs matched. for the equal-strength position 0 example, both sides passed the final comparison on about 6.65% of ordinary selections after accounting for the two earlier exits. 
+ this doesn&#x27;t settle home win rates. venue could affect who is on the ice, the inputs that reach these calculations, discipline or another event. there is also a  separate rule for very long shootouts . 
+  how the two sides were compared  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Does the home team get a better shot?</h3><p>Swapping the two teams preserved their ordinary shot opportunity weights and scoring cutoffs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="tiebreak-047.html" class="card" data-topic="Scoring" data-find="scoring isolated tests what happens if a shootout keeps going? after two complete tied shootout lists, the home team gets a special rule. the first five slots and the earlier miss check still matter.  what happens if a shootout keeps going? 
+  there is a home-team tiebreaker deep in the shootout.  with two complete 18-skater lists, the first attempt it can affect is in pair  37 . it took 72 tied attempts to get there in the tests. this rule gives no advantage in a normal three-round shootout. 
+ who goes first and who shoots next? 
+ a draw from 0 to 99 puts the home team first on 70 values and the away team first on 30. the same order carries forward. each team supplies five shootout slots. with five valid, distinct choices, the sim keeps their order and fills the other 13 places by drawing unused skaters. the fill step does not sort by shooting ratings. 
+ the opening minimum is three or five pairs on the traced paths. the sim checks the score after both teams have gone and the minimum has been met. it can then finish after any unequal pair. with a three-pair minimum, even a 2–0 lead after two pairs went to a third pair in the tests. 
+ the unusually long shootout 
+  
+ 
+ 
+ pair with 18 shooters per team 
+ rule if the shootout reaches it 
+ 
+ 
+ 
+ 
+ 1–18 
+ use the ordered lists and normal scoring comparison. 
+ 
+ 
+ 19–36 
+ reuse the lists from the top. each completed pair can decide the game. 
+ 
+ 
+ 37 onward 
+ an away attempt reaching the final comparison fails. a home attempt reaching it succeeds. 
+ 
+ 
+  
+ the home shooter  can still miss before that comparison . with a supplied miss cutoff of 15, a roll of 15 stopped the attempt. a roll of 16 went through. making the home shooter miss that earlier check in pair 37 pushed the decision to pair 38. 
+ the boundary depends on the shorter list. with 16 and 18 valid entries, the first affected pair was 33. swapping the two team ids and reversing who shot first left the advantage with the home side. both teams could win normally before the override. 
+ these are controlled tests of the shootout logic. they give no estimate of how often a franchise reaches this situation. they also do not establish a general home scoring bonus in regulation. 
+  code, side mapping and controlled draws  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>What happens if a shootout keeps going?</h3><p>After two complete tied shootout lists, the home team gets a special rule. The first five slots and the earlier miss check still matter.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="credit-046.html" class="card" data-topic="Scoring" data-find="scoring isolated tests can a goalie score in the franchise sim? the empty-net rule changes the last scoring roll. a separate one-in-a-thousand check can credit the attacking goalie.  can a goalie score in the franchise sim? 
+  yes, the sim can put the scoring team&#x27;s goalie on an empty-net goal event.  in each set of 1,000 supplied rolls, one gave the goal to the goalie currently in net. the other 999 kept the original shooter. 
+ that works for either team and either supplied goalie. when the second goalie had replaced the starter, the second goalie got that rare credit. the check used a fixed table value. no goalie shooting or passing rating entered the credit draw. 
+ the denominator matters. this is one of 1,000 possible rolls  after an eligible empty-net goal , assuming a uniform draw. it gives no direct odds per game, shot, or season. we verified the event and its effect on the assist branch. the goalie&#x27;s season stats screen remains unverified. 
+ why players can still miss an empty net 
+ two earlier checks can end the attempt before the final scoring roll. a shot can still be interrupted or miss. once an ordinary attempt reaches the last comparison with the defending goalie pulled, the empty-net flag makes it pass under the tested conditions. 
+ in one fixture the normal scoring cutoff was 10. a roll of 99 failed with the goalie present. against an empty net the same roll produced a goal. pulling only the  attacking  goalie left the usual comparison in place. 
+ for a sense of the earlier checks, in the  equal-strength position 0 example  with ratings at 80, about 61 of 100 ordinary selections reached the scoring comparison. an empty net changes what happens to those surviving attempts. the number reaching it depends on position, ratings and game situation. 
+  event fields, roll boundaries and assist handling  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Can a goalie score in the Franchise sim?</h3><p>The empty-net rule changes the last scoring roll. A separate one-in-a-thousand check can credit the attacking goalie.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="sixth-045.html" class="card" data-topic="Scoring" data-find="scoring isolated tests who gets the extra shift when the net is empty? a rested 85 can beat a tired 95 for the extra shift. where each skater is assigned changes the result.  who gets the extra shift when the net is empty? 
+  rest helps a player win a spot on the shortlist. overall decides between the players who make it.  that distinction explains why the same two players can trade places when you change their assignments. 
+ a 95 and an 85 on the bench 
+ in the first test both players competed for the same assignment. the 95 had been off for 15 seconds. the 85 had rested for two minutes. the other two forward groups supplied a 70 and a 74. 
+  
+ 
+ 
+ skater 
+ rest 
+ percentage used 
+ score for the shortlist 
+ 
+ 
+ 
+ 
+ 95 overall 
+ 15 s 
+ 50% 
+ 47 
+ 
+ 
+ 85 overall 
+ 120 s 
+ 100% 
+ 85 
+ 
+ 
+  
+ the 85 won the assignment and beat the 70 and 74 for the extra shift. the 95 was out of consideration. then we moved the 85 into the next group, leaving the 95 alone in the first group. both made the shortlist.  the 95 got the shift , even with exactly the same short rest. 
+ at 45 seconds of rest the 95 scored 85 after rounding down. that tied the fully rested 85. the earlier record in the scan won. at 60 seconds the 95 scored 90 and won outright. 
+ why a great defenseman might stay on the bench 
+ the sim searches three forward groups before falling back to either defensive group. a fully rested 99 in a defensive group stayed on the bench in both examples. a defenseman can still get considered when the earlier groups run out of eligible candidates. 
+ the sim skips players already on the ice and checks two availability fields. it uses the assignment stored for the match. a player&#x27;s position on the roster screen alone may not tell you which group the sim used. these tests concern  the extra attacker . ordinary line changes and power-play deployment need separate evidence. 
+  assignment priorities, test cases and field offsets  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Who gets the extra shift when the net is empty?</h3><p>A rested 85 can beat a tired 95 for the extra shift. Where each skater is assigned changes the result.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="empty-044.html" class="card" data-topic="Scoring" data-find="scoring isolated tests when will the sim go six-on-five? when a trailing team adds an attacker, how the sim changes its pace and when the goalie comes back.  when will the sim go six-on-five? 
+  down one, the first eligible check is at 50 seconds left. down two, the window opens ten seconds earlier.  in both cases, every roll passes once the sim reaches the window. down three, the sim can try earlier but usually leaves the goalie in. 
+  
+ 
+ 
+ score when checked 
+ seconds left for a new attempt 
+ passing rolls out of 100 
+ 
+ 
+ 
+ 
+ tied or ahead 
+ none 
+ 0 
+ 
+ 
+ down one 
+ 16–50 
+ 100 
+ 
+ 
+ down two 
+ 16–60 
+ 100 
+ 
+ 
+ down three 
+ 16–90 
+ 10 
+ 
+ 
+ down four or more 
+ none 
+ 0 
+ 
+ 
+  
+ these are third-period  decision windows , not scheduled pull times. the sim checks at events. if the first eligible check arrives with only 15 seconds left, the chance has passed. the decision can also be consumed on a failed roll. there is no fresh 10% roll every second. conflicting events can reopen the decision. 
+ what changes when the goalie leaves? 
+ in a five-skater test, the sim added a sixth skater and cut the shared shot-event counter from 19 to 9. that counter affects  how often the ordinary shot opportunity gets skipped . the two teams also get different adjustments to their attack-minus-defense values in the third period. with one empty net, the team that pulled its goalie gets 110% of its value and the opponent gets 90% of theirs. these adjustments alone cannot predict either team&#x27;s odds of scoring. 
+ the event log can show an earlier pull than the decision window suggests. in one test the sim checked at 48 seconds remaining. the previous event was 25 seconds earlier. it placed the pull five seconds after that event, at  68 seconds remaining . 
+ after the next goal 
+ if the team with the extra attacker ties the game, the goalie comes back on this path. if that team still trails by one or two, the return depends on time remaining. it works whether the team just scored or just conceded. 
+  
+ 
+ 
+ time remaining 
+ rolls that bring the goalie back 
+ 
+ 
+ 
+ 
+ 60 seconds 
+ 100 of 100 
+ 
+ 
+ 45 seconds 
+ 75 of 100 
+ 
+ 
+ 30 seconds 
+ 50 of 100 
+ 
+ 
+ 15 seconds 
+ 25 of 100 
+ 
+ 
+ 5 seconds 
+ about 8 of 100, inferred from the curve 
+ 
+ 
+  
+ for example, conceding into an empty net to go from one down to two down with 30 seconds left still leaves a 50-in-100 chance of keeping the extra attacker on this check. going three down brings the goalie back. 
+ these tests isolate the sim&#x27;s decisions using supplied rolls. season rates depend on which events occur and when.  replacing a struggling goalie  uses different rules. 
+  table values, decision flags and event timing  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>When will the sim go six-on-five?</h3><p>When a trailing team adds an attacker, how the sim changes its pace and when the goalie comes back.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="starters-043.html" class="card" data-topic="Scoring" data-find="scoring isolated tests when does the sim put in the backup? why a goalie can be replaced down one goal after a bad period, and what changes in the last five minutes.  when does the sim put in the backup? 
+  a team can be down only one goal and still change goalies.  on the ordinary goal path, the sim checks the whole game first. if that check fails, it gives the current period its own chance to trigger a change. the team must be losing overall for either check to work. 
+ two ways to get pulled 
+ imagine a team leads 3–1 after the first period. its opponent scores three unanswered goals on ten shot events in the second. the team now trails 4–3. 
+ 
+ the one-goal deficit is too small for the whole-game check. 
+ the team is losing the period 3–0. at ten opposing shot events in the period, that three-goal deficit is enough. 
+ had the team started the period up 4–1, those same three goals would only tie the game. the change would be blocked. 
+ 
+ here are the first several cutoffs in the tested build. read the columns independently. each uses the scoring team&#x27;s own counter, including the current shot on this path. 
+  
+ 
+ 
+ opposing shot events 
+ required game deficit 
+ required period deficit 
+ 
+ 
+ 
+ 
+ 2–7 
+ 3 
+ 3 
+ 
+ 
+ 8–12 
+ 4 
+ 3 
+ 
+ 
+ 13–22 
+ 5 
+ 4 
+ 
+ 
+ 23–30 
+ 6 
+ 5 
+ 
+ 
+ 31–35 
+ 7 
+ 5 
+ 
+ 
+ 36–43 
+ 8 
+ 5 
+ 
+ 
+  
+ the margins are  net goals . if the opponent scored four this period and you scored two, the period deficit is two. a higher shot count can keep the starter in the game. with a three-goal period deficit, moving from 12 shots to 13 raises the required margin from three to four. the game check must also fail for the goalie to stay. 
+ why the goalie might finish the period 
+ before 15 minutes have elapsed on the internal period clock, a qualifying goal changes the goalie immediately and refreshes the six  matchup scores . from 15 minutes onward the sim sets a pending flag. at the next period check, if the first goalie is still selected, the second takes over. there may be no next period. the goal event can be timestamped a second later than the clock used for this decision. 
+ neither goalie&#x27;s ratings enter these two comparisons directly. ratings can affect how often a goalie gets into trouble and what happens after the switch. the goalie coming in still needs  positive playing time  to earn an appearance through the tested results path. 
+ these are isolated tests of a particular goal path. empty-net situations, earlier substitutions and a separate player-related restriction can bypass it. the sim receives two ordered goalie slots. which goalie the franchise assigns first on a given date remains open. the internal shot counts have not been matched to every shot shown in a box score. 
+  technical evidence and full thresholds  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>When does the sim put in the backup?</h3><p>Why a goalie can be replaced down one goal after a bad period, and what changes in the last five minutes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="relief-041.html" class="card" data-topic="Development" data-find="development isolated tests does a relief appearance count for goalie growth? one recorded second can count as a goalie appearance and open a season adjustment even when the minutes stay at zero.  does a relief appearance count for goalie growth? 
   yes, if the eligible result records positive ice time.  a goalie with one second played got a game played and zero whole minutes. the same result with zero seconds gave no appearance. this check reads ice time, so a start or a shot faced is unnecessary at this step. 
  why games 30 and 45 matter 
  the negative performance check opens at 30 nhl regular-season appearances. the positive one opens at 45. here is what a short relief appearance did with each goalie&#x27;s save input held fixed, current rating 85 and internal role 19. 
@@ -1035,7 +1350,7 @@
  at equal strength, five 80s produce 400 attack and 285 defense. each team gets 115 tickets in a draw with 80 more for a skip. raising all five skaters on one side to 85 raises their attack to 425 and defense to 305. the draw becomes 140, 95 and 80. 
  the smaller line loses twice in the unequal examples. there are fewer contributions to add, then the sim scales its result down by 10% and the larger side&#x27;s up by 20%. at five against three the smaller side starts at 240 − 285. its negative weight becomes zero. that applies to this draw alone. different players, alternate events and later checks can still produce shorthanded chances. 
  why the pace changes 
- keep both five-skater groups at 80. as the internal counter climbs from 35 to 36 to 37, the skip weight climbs from 18 to 80 to 160. the share skipped rises from 7.3% to 25.8% to 41.0%. a separate branch can halve the counter, so 36 should not be interpreted as a fixed shots-per-game limit. 
+ keep both five-skater groups at 80. as the internal counter climbs from 35 to 36 to 37, the skip weight climbs from 18 to 80 to 160. the share skipped rises from 7.3% to 25.8% to 41.0%.  pulling the goalie for an extra attacker  can halve the counter, so 36 should not be interpreted as a fixed shots-per-game limit. 
  the three shot-frequency settings changed a  timing range  at counter zero. the mean time increments from 100 supplied rolls were 26.28, 22.80 and 18.84 in internal units. the ordinary skip curve was identical across settings at every integer tested from 0 through 65. 
   reproduce the line draw and pace checks  ·  individual skater formulas  ·  how the shooter faces the goalie  
  build 01.003.001. controlled offline calculations. these percentages describe the selection step before shooter choice, shot resolution or scoring. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>How a line earns a shot opportunity</h3><p>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="net-020.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which goalie ratings face the shooter? how stick, glove, five-hole and poise ratings enter a shot matchup, and why wrist accuracy matters twice.  which goalie ratings face the shooter? 

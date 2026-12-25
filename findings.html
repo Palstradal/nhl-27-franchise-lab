@@ -17,9 +17,296 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">40 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawslots-042.html" class="card" data-topic="Development" data-find="development isolated tests who gets credited with an appearance? an eligible skater row can count at zero seconds. the first 20 result positions and a separate goalie check matter.  who gets credited with an appearance? 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">47 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawovertime-049.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shared scoring increment in repeated overtime locate tiebreaker, the repeated-overtime loop and table 4&#x27;s shared conversion bonus in the second overtime.  shared scoring increment in repeated overtime 
+ build 01.003.001. guest addresses and hex offsets. counters, mode ids, cutoffs and curve values are signed 32-bit. s is the simulation and u = s+0x6ff0. column and period indices start at zero. 
+ which format reaches another period? 
+ field 0xc81 is labeled tiebreaker at 0x4fe22e1. at 0x38031e1–f0 it enters setting 0 of 0x38e9950. the mapping at 0xdfc4e64 writes u+0x38. at 0x3803274–7b this is copied to s+0x6f98. 
+  
+ 
+ 
+ raw field 
+ 0 
+ 1 
+ 2 
+ 3 
+ 4 
+ 5 
+ 6 
+ 7 
+ 8 
+ 9 
+ 
+ 
+ 
+ 
+ mapped mode 
+ 6 
+ 5 
+ 1 
+ 0 
+ 3 
+ 2 
+ 7 
+ 1 
+ 1 
+ 4 
+ 
+ 
+  
+ mode 6 is the repeated-overtime branch. the active mode matters because 0x3803b82 can set it to 7 separately. other conditions can bypass overtime. the tests do not assign every league or menu choice to a raw field value. 
+ with a tie after regulation and the bypass byte s+0x6eb3 clear, 0x3807113 sets s+0x6fa4 to 1. mode 6 reaches period index 3. on a tie the comparison at 0x380775f permits another iteration only for mode 6. the loop at 0x3807769–87 increments the overtime number before the period call. for example, index 4 arrives with overtime number 2. 
+ when the scoring rule turns on 
+ 0x37ff56b calls 0x38ee620. the first value of simengine table 4 column 1 is 2. it goes to s+0x6fac. at 0x3804c1e–2c the signed comparison of overtime number to this threshold sets byte s+0x6fa9. this branch can respond to artificial overtime numbers in other modes too. checking the caller is essential to establish reachability. 
+ 0x380495f zeros s+0x6fb0 on entering a new overtime. in the  final comparison , after the normal 0x38ead20 call, the block at 0x38116aa–d2 checks the byte. when active it increments this single counter, passes the new value and base cutoff to 0x38ee640, then uses the returned integer. 
+  if bonus_enabled:
+    shared_count += 1
+    cutoff += integer_curve(table=4, x_column=2, y_column=3, input=shared_count)
+pass_comparison = roll &lt; cutoff
+  
+ the knots are (1, 15), (3, 40), (6, 80), (8, 90), (10, 100). use the game&#x27;s integer interpolation with endpoint handling enabled. the first 12 outputs are 15, 28, 40, 53, 67, 80, 85, 90, 95, 100, 100 and 100. a cutoff above 100 is possible. with a roll in 0–99, 100 and 110 both pass every roll. 
+ test boundary 
+ the repeated-period caller was run with controlled period results. the period-entry branch used supplied clock outputs and an absent optional manager. the scoring test ran the ordinary conversion helper separately, skipping its initial clock bookkeeping. both sides got all 100 final rolls at each of 12 counter states, for 2,400 checks. with an ordinary cutoff of 10 the first overtime stayed at 10. in the second overtime the first comparison reached 25. alternating attacks on roll 99 reached 100 on comparison eight in either order. the third overtime reset to 25. later counter states were supplied directly when an earlier success would have ended a game. 
+  worked example  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shared scoring increment in repeated overtime</h3><p>Locate TieBreaker, the repeated-overtime loop and table 4&#x27;s shared conversion bonus in the second overtime.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawhome-048.html" class="card" data-topic="Scoring" data-find="scoring isolated tests home and away comparison controls compare mirrored opportunity weights, the no-weight fallback and paired regulation conversion cutoffs.  home and away comparison controls 
+ build 01.003.001. guest addresses, hex offsets and zero-based indices. the  side trace  identifies sim side 0 as away and 1 as home. s is the simulation. we compared equivalent states once on each side. all reported weights and cutoffs are signed 32-bit integers. 
+ opportunity weights 
+ 0x38153d0 receives two pointer lists via s+0x6de8 and +0x6e18, with lengths at +0x6e78 and +0x6e7c. the signed differences at +0x6edc and +0x6ee0 are attack minus opposing defense. the three draw weights start at +0x6ee8. the  ordinary draw  changes order when teams are exchanged. comparing the winner of a single fixed roll would give a misleading result. compare the widths of the three draw intervals instead. 
+ for 180 pairs of generated lists with 3–5 skaters per side, exchange the two complete lists and both strength counts. repeat in period indices 0, 1 and 2. with both goalies present, all 540 paired runs yielded the second weight, first weight and unchanged skip weight in the reversed order. the checks used 36–99 as the possible rating range in the original fixture and 40–99 in this follow-up. for the three uniform examples we enumerated the entire draw range with counter 36 and frequency setting 1. 
+ one boundary deserves separate treatment. with two empty lists and a zero skip weight the sum is zero. the selector returns index 0 without a draw. we have no evidence for that combination with an ordinary lineup. 
+ final comparison 
+ the two teams&#x27; goalie vectors and team terms are indexed by the defending side at 0x3811648–a5. compare r12d at 0x38116ff before supplying the final roll. use the  ordinary helper  with entry 0x0c, s+0x6fa9 and s+0x13504 clear and neither goalie pulled. 
+ 84 sets of synthetic skill and situational inputs were each tested across six contexts, six goalie targets, two shot families and three flag combinations. preserve the attacking and defending roles, including their strength counts, when the side changes. the two interruption cutoffs matched within each set. all 18,144 final cutoff pairs matched, including artificial context combinations. this does not measure how often those inputs arise naturally. 
+  
+ 
+ 
+ equal-strength all-80 case 
+ reach per 100 selections 
+ pass per 100 selections 
+ pass per 100 that reach 
+ 
+ 
+ 
+ 
+ position 0 on either side 
+ 61.1403 
+ 6.6543 
+ 10.8837 
+ 
+ 
+ position 3 on either side 
+ 53.5614 
+ 2.7139 
+ 5.0670 
+ 
+ 
+  
+ these examples use the earlier uniform-draw enumeration. they exclude rebounds, penalties, special shots and any home effect before the inputs were fixed. 
+  what the comparison shows  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Home and away comparison controls</h3><p>Compare mirrored opportunity weights, the no-weight fallback and paired regulation conversion cutoffs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtiebreak-047.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shootout passes and the home-side override locate the home and away indices, shootout order, pair minimum, list exhaustion and the late signed result override.  shootout passes and the home-side override 
+ build 01.003.001. guest addresses, hex offsets, zero-based slots. s is the simulation, r = s+0xc8 + 0x35f8 × side. integers are signed 32-bit unless specified. a pair means one attempt per side. a pass means one call to 0x380acf0, which can process many pairs. 
+ side 1 is home in this calculation 
+ the data reader at 0x4fd69f3 and 0x4fd6a4b selects index 0 via virtual +0x1d8. field 0xef5 is emitted as hometeamid at 0x4fd6a86. index 1 at 0x4fd6b2a–35 emits awayteamid at 0x4fd6b70. league and jersey labels independently follow this ordering. 
+ the sim reads that pair in index order at 0x3803453 and 0x3803472. the first id goes through ebx to stack +0x4c, the second through eax to +0x48. 0x3803eb7 passes +0x48 with side 0. 0x3803f56 passes +0x4c with side 1. at 0x3809793–96 the id goes to r+0 and the sim side to r+0x2c8. 0x38098ba–d2 reverses the side for the input list at r+0x2d0. thus input index 0 maps to sim side 1 and input 1 to sim side 0. do not assume the same convention for unrelated tables. 
+ who takes the attempts? 
+ 0x3823490 reads lineup type 8. the length is 5 at 0xdfbe468 + 8 × 4. the reader at 0x364f5f9 uses bytes starting at lineup +0x3d. values 0–17 are appended to r+0x1a0 with stride 4. count is r+0x0c. the fill loop requests 18 as its draw bound, retries used slots and appends 13 skaters here. the initial loop skips invalid bytes and does not explicitly reject repeated valid entries. the 18-unique example assumes five distinct valid choices. 
+ the roll from 0x380719c or 0x38071c3 is preserved across passes. at 0x380ad5a rolls 0–29 put side 0 first, 30–99 put side 1 first. the shooter at 0x380ae6b comes from the list by pair index. the 0x30 shot preparation at 0x380b322 precedes the scoring helper with input 0x2d at 0x380b522. 
+ when the rule changes 
+ the first call at 0x38072f5 receives pass number 1 and an opening minimum from 0x3ada4a0. in its 0x3ada510 branch the selector values 0, 1, 11, 12 and 13 produce 3. other tested values produce 5. earlier branches also return 3 or 5. the human-readable competition mapping is open. 
+ the comparison at 0x380b6ab waits for that many completed pairs. afterward unequal totals at 0x380b6c0 decide the winner. the code at 0x380bc56–6f adds one to the winner&#x27;s match score and returns false. a tie through min(list lengths) returns true at 0x380b748. the caller starts pass 2 at 0x3807300 with zero minimum and increments the pass number on later calls. the list indices and local totals restart. 
+ at 0x380b499, pass 3 and higher store a signed value at s+0x13504. the write at 0x380b4af occurs before the early comparison. each attempt on this path writes it again. 
+  if pass_number &gt;= 3:
+    pending = 1 if attacking_side == 1 else -1
+if early_roll &lt;= miss_cutoff:
+    record_miss()
+else:
+    use_scoring_comparison()
+    if pending != 0:
+        success = (pending == 1)
+        pending = 0
+  
+ the early exit uses equality as a miss at 0x380b4e1 and 0x380b507. the  ordinary shot comparison  has a different boundary. the final override is consumed at 0x3811787–a0. with l valid entries on the shorter list and two full tied passes, the first possible affected pair is 2 × l + 1. 
+ validation and limits 
+ tests preserved the outer repeat loop, paired attempts, conversion helper, local tallies, winner selection and match score. fixtures supplied shot preparation, rolls and the opening minimum. they skipped cosmetic miss metadata. no natural occurrence rate follows from intentionally tied passes. 
+ 
+ 21 minimum-selector cases and two list builds with five specified players and repeat draws during fill. 
+ 200 order and minimum cases, 20 extended cases and five length cases. with 18 slots, two tied passes followed by an eligible home attempt ended after 74 attempts. a forced early miss delayed the decision to 76. three full passes of early misses reached the fourth pass. 
+ 160 additional shootouts with team ids 117 and 421 swapped, lists of unequal length in both directions, both first shooters and both normal winners. getter results were supplied to the two result buffers. the id transfers, constructor stores and inverse index ran as isolated blocks. the home and away labels come from the independent named reader above. 
+ 
+  practical summary  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shootout passes and the home-side override</h3><p>Locate the home and away indices, shootout order, pair minimum, list exhaustion and the late signed result override.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcredit-046.html" class="card" data-topic="Scoring" data-find="scoring isolated tests empty-net success and scoring credit trace event 0x0d, the goalie slot substitution, table 6 column 12 and the skipped assist call.  empty-net success and scoring credit 
+ build 01.003.001. guest virtual addresses and hex offsets. let s be the simulation. s+0x6eb8 and +0x6ebc are signed attacking and defending indices. the pulled byte for side i is s + 0x40c + 0x35f8 × i. the  extra-attacker writer  sets it. 
+ order of operations 
+ 
+ the ordinary 0x2a path still reaches the first interruption at 0x3810f10 and the second comparison at 0x38014ec or 0x38015de. see  the two cutoffs . the defending flag at 0x3810804 also controls whether context 8 is retried. the ordinary columns tested earlier gave that context zero weight. 
+ with input 0x0c at 0x3811270 the roll is still drawn. at 0x3811719–71 the signed comparison is roll below r12d. a set defending byte makes the decision true and selects event type 0x0d. if only the attacking byte is set, type 0x0e retains the ordinary decision. neither pulled gives 0x0c. 
+ 0x381177f writes byte s+0x6f6a for type 0x0d. a nonzero signed s+0x13504 can still replace the decision at 0x3811787–a0 and is cleared when consumed. the writer found at 0x380b4af precedes a separate input 0x2d path. supplying this field on 0x0c was a synthetic control. 
+ on success 0x3811dc7 takes the slot from the original shooter at p+4. the event writer at 0x3811edb creates a 22-byte row. 0x3811f24 clears s+0x6f69. if s+0x6f6a is set, 0x3811f3a calls 0x38ede30. 
+ 
+ a different scorer after the goal is decided 
+ 0x38ede30 reads simengine table 6, column 12, row 0. the value is 1. both random call sites request a bound of 1,000. a signed strict comparison at 0x38ede92 accepts zero only among the supplied integers 0–999. 
+ on success, 0x3811f46–6a sets byte s+0x6f69, selects the goalie pointer at s+0x6e48 + 8 × attacking side, reads the low byte of its slot at +4 and writes that slot to the goal event at +0x11. event byte +0x13 becomes 5 and the 16-bit word at +2 becomes 8. these are event offsets. the separate simulation shooter pointer still names the original skater. 
+ at 0x380161c the flag skips 0x38120f0, the  usual assist routine . the goal update at 0x3801639 remains reachable. the empty-net byte s+0x6f6a independently blocks the  performance-based relief check . 
+ checks 
+ four sweeps, each with the original shooter&#x27;s slot 7, a final roll of 99 against cutoff 10 and all 1,000 credit rolls. each gave 999 events for slot 7 and one for the active goalie, slot 18 or 19 as selected on that side. we checked the branch at the assist call separately. an additional 600 comparisons covered all final rolls for both sides and three pulled states. eight artificial override cases tested precedence. another 200 paired tests checked the earlier branches using cutoffs 22 and 17 with the defending goalie pulled. 
+ the conversion fixture bypasses the clock bookkeeping call at 0x38112d7, fixes equal strength counts and supplies the rolls. the earlier comparisons run separately. this tests goal event attribution through the return of the conversion helper. it does not verify season stat persistence or the frequency of such goals in careers. 
+  what this means in franchise  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Empty-net success and scoring credit</h3><p>Trace event 0x0d, the goalie slot substitution, table 6 column 12 and the skipped assist call.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsixth-045.html" class="card" data-topic="Scoring" data-find="scoring isolated tests extra-attacker ranking and tie rules three searches use a rest-adjusted overall, then compare the winners on overall alone. includes exclusions and ties.  extra-attacker ranking and tie rules 
+ build 01.003.001. guest addresses, hex offsets. s is the simulation. r = s+0xc8 + 0x35f8 × side. p = r+0x3e8 + 640 × slot. fields are signed 32-bit except where indicated. indices start at zero. 
+ where the rating and assignment come from 
+ the skater getter at 0x3820e5f requests 0xd71, named overall at 0x36f69e3, and stores the byte at p+0x190. 0x3821bb8–bc sign-extends it into p+0x1c. the alternate path at 0x3821b92–a3 takes byte 0 from the refreshed vector. tests of this handoff supplied the normal getter result. the value can differ from a rating displayed elsewhere. 
+ p+0x10 holds a match assignment. the constructor scans line entries through 0x364f540. the mapping at 0xeefdbb4 begins 1, 0, 2 and at 0xeefdbc0 begins 3, 4. the first three and last two correspond to the forward and defense groups on the traced lines. the precise wing labels are left open. at 0x382208a the assignment is saved to p+0x14. a departing skater recovers it at 0x3814b80 and gets the exit time at p+0x2c. joining as the extra attacker writes assignment 5 via 0x3822bc0. 
+ three nominations 
+ 0x38157c0 collects up to six occupied slot ids from the skater pointers. 0x3815a00, 0x3815a3a and 0x3815a74 call 0x3823600 with simengine table 0 columns 0, 1 and 2. the first call excludes index −1. later calls each exclude the current winner&#x27;s record index. there is no accumulating list of earlier nominees. 
+  
+ 
+ 
+ pass 
+ assignment search order 
+ 
+ 
+ 
+ 
+ first 
+ 0, 1, 2, 3, 4 
+ 
+ 
+ second 
+ 1, 2, 0, 3, 4 
+ 
+ 
+ third 
+ 2, 1, 0, 3, 4 
+ 
+ 
+  
+ each pass stops at the first assignment that yields a positive score. in that assignment the routine scans indices below r[+4]. skip the excluded index, players with p+0x1b4 nonzero, players with byte p+0x1bd nonzero and those whose p+4 matches an occupied slot. one availability field is incremented at 0x3816642 and decremented at 0x3823f00. the byte is set at 0x3813095 after event 0x16. the tests controlled each field directly. 
+ 0x38236ec subtracts p[+0x2c] from the proposed entry time. 0x38ed970 looks up the resulting gap using table 0 columns 5 and 6. multiply the integer percentage by p[+0x1c] and truncate the division by 100. at 0x3823712 only a strictly higher value replaces the current best. the initial best is zero. 
+  
+ 
+ 
+ gap in seconds 
+ 0 
+ 15 
+ 30 
+ 45 
+ 60 
+ 120 
+ 
+ 
+ 
+ 
+ percentage 
+ 30 
+ 50 
+ 70 
+ 90 
+ 95 
+ 100 
+ 
+ 
+  
+ the subtraction has no special branch for −1 as a previous exit time. that differs from the  shift recovery calculation . within a pass the smaller scanned index wins a tie. between passes, 0x3815a56 and 0x3815a8f compare  unscaled  p+0x1c at r+0x404 + 640 × index. only a strict improvement displaces the earlier winner. the chosen slot goes to r+0x348 through 0x3823740. 
+ reproduction 
+ 10,200 score checks, 50 supplied overall values and five assignment restores. the 11 worked cases and 1,200 seeded lineups used five occupied slots with 99 ratings, 13 possible bench records, and at least two available bench players. the independent selection calculation used the measured integer percentages. each test checked all three nominations, final index, sixth pointer and new assignment with the ordinary shift recovery cache disabled. the algorithm was not tested with no valid bench player. 
+  worked 95 versus 85 example  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Extra-attacker ranking and tie rules</h3><p>Three searches use a rest-adjusted overall, then compare the winners on overall alone. Includes exclusions and ties.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawempty-044.html" class="card" data-topic="Scoring" data-find="scoring isolated tests extra-attacker timing and return checks reproduce table 6, distinguish an attempt from its result and track the shot counter, event time and goalie return.  extra-attacker timing and return checks 
+ build 01.003.001. guest addresses and hex offsets. unless marked, counters, clock seconds and margins are signed 32-bit. s is the simulation, u = s+0x6ff0, r = s+0xc8 + 0x35f8 × side. table and column indices start at zero. 
+ when the clock reaches the window 
+ at 0x3801599 the period index must be 2 and s+0x6ea4 clear. at 0x3813d81 a set byte s+0x6f5c skips the decision. remaining time is s[+0x134e4] − current time. more than 120 seconds exits. in the ordinary case the two calls at 0x3813e25 and 0x3813ec8 use s+0x6e80 and +0x6e84, the margins updated at 0x3815f42–50. context 3 has a conditional alternate sum at 0x3813dea and 0x3813e8d. its competition label is open. 
+ 0x38edba0 uses simengine table 6. in contexts 0–3, columns 2 × context and 2 × context + 1 are identical pairs. row = −margin − 1 for margins −1, −2 and −3. other margins return false. 
+  
+ 
+ 
+ reading 
+ columns 
+ values 
+ 
+ 
+ 
+ 
+ upper limit in seconds, inclusive 
+ 0, 2, 4, 6 
+ 50, 60, 90 
+ 
+ 
+ strict roll threshold 
+ 1, 3, 5, 7 
+ 100, 100, 10 
+ 
+ 
+ return after a goal 
+ 8 and 9 
+ 60, 30, 0 seconds map to 100, 50, 0 
+ 
+ 
+ spacing and minimum left 
+ 10 
+ 5, 15 
+ 
+ 
+ shared counter, other side, pulling side 
+ 11 
+ 50%, 90%, 110% 
+ 
+ 
+  
+ the helper returns true once inside the upper bound. the byte at the sixth argument separately records success. at 15 seconds or less no draw occurs. otherwise the roll must be strictly below the row threshold. either a failed roll or the lower cutoff can leave s+0x6f5c set without a substitution. a set flag blocks another visit until cleared. see 0x3804ab1, 0x3813fb7 and 0x38140a4 for clear sites. 
+ which time reaches the event log? 
+ 0x38edca2–0x38edce4 computes upper limit − 10 + draw from 0 to 20. on the traced success path that output is overwritten at 0x3813f6c or 0x3813ff7. keep the draw when comparing random sequences. it consumes a number even though it did not schedule these events. 
+ 
+ read the previous signed 16-bit event time from the last 22-byte record via s+0xb900 and count s+0x74e0. with no event the starting value is zero. 
+ candidate time = min(current time, previous time + 5). active entries at s+0x310 and +0x3908 can veto the candidate if their deadlines at +0x2b8 or +0x38b0 are at or before both candidate and period end. this clears the decision flag. 
+ at 0x3814068 the call to 0x38157c0 uses that candidate time and s+0x6de8 + 48 × side. 0x3823740 requires the period end to be later. it sets byte r+0x344, the same field as s+0x40c or +0x3a04, and writes the chosen player at r+0x348 and the added pointer into the skater list. 
+ at 0x3814078 the helper 0x38edda0 scales s+0x6eac to 50% with truncation. the continuation time becomes candidate + max(5, trunc((current − candidate) / 2)). the shared counter differs from the  two shot counts used for relief . 
+ 
+ the flag also resolves the  third-period 90 and 110 multipliers . for an ordinary 0x0c goal attempt, a defending empty net selects outcome 0x0d at 0x3811741–74 and sets s+0x6f6a. this explains one bypass of the relief decision. 
+ goalie return 
+ at 0x3815fda and 0x38160ae both sides use their updated margin. if r+0x344 is 1, outside period index 2 the goalie comes back. in period 2 the calls at 0x3816011 and 0x38160de pass r[+0x33c] − goal time and r[+0x284] to 0x38edd10. only −1 and −2 use the curve. other margins return true. the roll must be below the interpolated integer. 0x3823a80 clears the pulled state and can emit event 0x13. 
+ test coverage 
+ 15,616 helper cases, 732 connected calls through the skater insertion path, 7,800 return checks and 128 branch checks. the connected fixtures used ordinary margins, five skaters, synthetic player fields, disabled shift recovery and controlled draws. both sides, the two veto branches and all 21 timing draws were exercised. return tests followed the scoring side through its event write and the defending side to the tail-call arguments. the full season distribution and other mode paths remain open. 
+  examples for franchise players  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Extra-attacker timing and return checks</h3><p>Reproduce table 6, distinguish an attempt from its result and track the shot counter, event time and goalie return.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstarters-043.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goalie selection and relief after a goal trace lineup indices, both table 27 margin tests, the 900-second cutoff and the pending goalie change.  goalie selection and relief after a goal 
+ build 01.003.001, guest virtual addresses. hex offsets. indices start at zero. s is the simulation, r = s + 0xc8 + 0x35f8 × defending side. integers below are signed 32-bit unless noted. 
+ which record is in net? 
+ 
+ the +0x440 implementation at 0x67273c0 maps (side, slot) to 40 × side + slot while preserving −1. the  appearance loop  gates the first 20 positions. the two player loops near 0x37f7800 split 0–17 from 18–19. this establishes indexing, not the fate of any individual healthy scratch. 
+ the two calls at 0x3803ec2 and 0x3803f5a use s+0xc8 and s+0x36c0. at 0x3809911 the skater array starts at r+0x3e8. the constructor 0x3819600 stores the slot at player+4 separately from the id at +0. at 0x3809a3a and 0x3809b42 the two unsigned bytes at input + 94 × r[+0x2d0] + 0xf5 and +0xf6 supply the goalie slots. both byte checks accept 1–19 in isolation. that does not establish safe or valid roster assignments for every accepted byte. 
+ r+0x178 and +0x17c hold the slots. r+0x28c selects between them. the zero store spanning +0x280 through +0x28f at 0x38096e1 starts with selector 0. another path at 0x38060eb can recover selector 1 from an incoming slot match. at 0x380650c the selected player is r + 0x3e8 + 640 × slot. the pointer goes to s+0x6e48 + 8 × side. see  matchup weights . 
+ 
+ inputs to the two checks 
+ the goal update called at 0x38128d5 adds one to the scoring team&#x27;s two margins at 0x3815f83–9e and subtracts one from the conceding team&#x27;s at 0x3816046–58. r+0x284 is the game margin. r+0x288 resets at 0x380dd1d each period. the shot path with event 0x2a increments both attacking-side counters at 0x38107cc and 0x38107da. events 0x29 and 0x30 branch away before those increments. s+0x6cc0 and +0x6cb8 use stride 4 with attacking side s+0x6eb8. the former clears at 0x3807917. the latter clears on a period change at 0x3804aeb. 
+ at 0x380164e, skip when any of the bytes s+0x6f6a, r+0x3ac or r+0x3a8 is nonzero. the first follows outcome 0x0d at 0x381177f. the second has a conditional writer at 0x3809d73 after a player id comparison and additional checks. its mode meaning is unresolved. immediate substitution sets the third. a tied or leading defense exits before either curve. 
+ at 0x3801c36 pass the game counter and negated game margin to 0x38ecc00, mode 0. on failure only, require a negative period margin and repeat with period values at 0x3801c95, mode 1. each passes when deficit is greater than or equal to the integer curve result. no random draw or rating lookup occurs in this decision. 
+  
+ 
+ 
+ simengine table 27 
+ columns 
+ counter ranges in test order 
+ required deficits in matching order 
+ 
+ 
+ 
+ 
+ game 
+ 1, 2 
+ 0–7, 8–12, 13–22, 23–30, 31–35, 36–43, 44–46, 47–54, 55–59, 60–63, 64–68, 69–72, 73–77, 78–81, 82–86, 87–90, 91–95, 96–110 
+ 3 through 20 in steps of 1 
+ 
+ 
+ period 
+ 3, 4 
+ 0–1, 2–12, 13–22, 23–110 
+ 2, 3, 4, 5 
+ 
+ 
+  
+ use the actual integer interpolator 0x38c3220 with seventh argument 1 on the stack as at 0x38ecc1f. the last control points are 100 and 30. higher tested values hold the last output. several extreme combinations are synthetic, including deficits larger than shot counts. 
+ immediate and deferred paths 
+ 0x38ecbd0 reads table 27 column 0 row 0. the cutoff is 1200 − 60 × 5 = 900 seconds. at 0x3801c46 the comparison uses r13d, elapsed in the period on the full-period path. r12d, the event time, can include the extra second from 0x380131c–32. 
+ 
+ below 900 the call at 0x3801c57 uses 0x3824e50 with flag 1. the three 22-byte events carry types 0x12, 0x33 and 0x13 at byte +0x0f. outgoing and incoming slots are at +0x11 on the outer events. 0x38250ac toggles the selector and sets r+0x3a8. 0x3801c65 refreshes the active goalie. 
+ at 900 or higher 0x3801ca4 sets byte r+0x290. at 0x380dde0–0x380de3b a pending 1 with selector 0 clears the flag and selects 1. the period logic emits type 0x33 and calls the goalie refresh at 0x380aa88 or 0x380aade. a synthetic selector 1 left the pending flag alone. this path did not set the immediate-change byte. 
+ 
+ validation 
+ 82 index cases, all 512 input-byte cases, 666 comparisons around the thresholds and 3,672 post-goal fixtures. results were 2,472 holds, 400 immediate changes and 800 pending flags. these counts describe test coverage. they do not estimate how often a goalie gets replaced. both sides and both orders of slots 18 and 19 were exercised with synthetic 60 and 90 rating vectors. we ran the shot counter increments, supplied post-goal margins, followed the decision into the actual event writes and checked the active pointer and all six scores. for pending cases we ran the next-period branch then called the refresh explicitly. no season or upstream starter rotation was simulated. 
+  worked example  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Goalie selection and relief after a goal</h3><p>Trace lineup indices, both table 27 margin tests, the 900-second cutoff and the pending goalie change.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawslots-042.html" class="card" data-topic="Development" data-find="development isolated tests who gets credited with an appearance? an eligible skater row can count at zero seconds. the first 20 result positions and a separate goalie check matter.  who gets credited with an appearance? 
  build 01.003.001. guest addresses.  an eligible skater result can count even at zero recorded seconds.  an eligible goalie needs positive time. that difference matters at the  50-game skater threshold  and the  30 and 45 game goalie thresholds . 
  three different checks 
  
@@ -1363,11 +1650,11 @@ w = floor(w × curve(table34, 6, 7, p.shootpass) / 100)
  
   
  at 0x38154db and 0x381561b the loops sum  each skater&#x27;s two scores  before a separate time check. at 0x38156cf the vector shuffle swaps the defenses. subtracting at 0x38156d4 gives attack 0 − defense 1 and attack 1 − defense 0. there is no division by the number of skaters. 
- if s+0x58 equals 2 and either side flag is set, 0x38edde0 scales each difference using simengine table 6 column 11, rows 1 and 2. side flag 0 applies 90%, flag 1 applies 110%. the bytes are at s+0x40c and s+0x3a04. both zero bypasses this step. the exact player-facing mode name is open. 
+ if s+0x58 equals 2 and either side flag is set, 0x38edde0 scales each difference using simengine table 6 column 11, rows 1 and 2. side flag 0 applies 90%, flag 1 applies 110%. the bytes are at s+0x40c and s+0x3a04. both zero bypasses this step.  the extra-attacker path  sets the flag of the side pulling its goalie. 
  0x38eb9b0 compares the two strength counts. when unequal, table 19 columns 24, 25 and 26 apply −10%, +20% and −25% to the smaller side, larger side and third weight. all four tested rows agree. this depends on which count is larger, with no further multiplier for a two-skater gap. 
  0x38c3a10 writes negative entries back as zero and draws below the sum. subtract in order until negative. the all-zero fixture returned index 0 with no draw. at 0x380125b index 2 jumps over the ordinary shooter path. indices 0 and 1 can pass through an intervening check at 0x3801273. the selected side then goes to +0x6eb8, the other to +0x6ebc, the shooter is selected at 0x38012ef, and 0x3801355 calls the shot routine with event 0x2a. a side result does not guarantee a shot on goal. 
  counter and frequency 
- the ordinary event path increments s+0x6eac at 0x381079f and its side counter at 0x38107da. codes 0x29 and 0x30 branch around the increment. on a separate conditional path, 0x3814078 calls 0x38edda0 to multiply the shared counter by 50% (table 6, column 11, row 0). the fixture tested the arithmetic, without forcing that branch during a game. 
+ the ordinary event path increments s+0x6eac at 0x381079f and its side counter at 0x38107da. codes 0x29 and 0x30 branch around the increment. after the goalie is pulled for an extra attacker, 0x3814078 calls 0x38edda0 to multiply the shared counter by 50% (table 6, column 11, row 0). the fixture tested the arithmetic, without forcing that branch during a game. 
  the registration at 0x3732b2b–43 identifies sim_shot_frequency as 0x1b2. at 0x380321b–34 it feeds setting 8 of 0x38e9950. its three indices at u+0x5c, +0x60 and +0x64 refer to simengine table 19. 
   
  
