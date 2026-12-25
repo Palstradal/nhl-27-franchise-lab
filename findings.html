@@ -17,9 +17,141 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">175 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">182 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawbirthday-177.html" class="card" data-topic="Development" data-find="development data checks replaying birthday ages from the actual league dates pass saved league day serials into the potential writer and compare the birthday changes with the saved veteran targets.  replaying birthday ages from the actual league dates 
+<div id="reports"><a href="rawexempt-184.html" class="card" data-topic="Development" data-find="development isolated tests identifying the preseason exclusion match league +0x1b0 to its stage labels and test both saved team exceptions at the opportunity and appearance branches.  identifying the preseason exclusion 
+ build 01.003.001. guest addresses.  implications . 
+ stage and game type use different fields 
+ key 2 maps to  league +0x1b0 . 0x3af2d63 reads that dword for the name lookup at 0x4d9ef33. table 0xe005228 indexes stage minus one. 
+  
+ 
+ 
+ stage 
+ label or branch 
+ 
+ 
+ 
+ 
+ 1 
+ preseason 
+ 
+ 
+ 2 
+ regular_season 
+ 
+ 
+ 3 
+ regular_season_no_trade 
+ 
+ 
+ 4 
+ pick_hope_round 
+ 
+ 
+ 5 
+ playoffs 
+ 
+ 
+ 6–9, 11 
+ off_season for saved year 2026 or higher, special offseason branch for 2025 
+ 
+ 
+ 10 
+ complete 
+ 
+ 
+  
+ 0x3b0253c reads this same field and 0x3b02568 stores it at frame −0x16380. earlier  ice-time tests  called this a mode. it is the league stage. do not substitute manager +0x58 or the  gametype value . 
+ combined decision 
+ the two reads of  teamid  field 0xef5 feed frame −0x15f9c and −0x15fe0. at 0x3b0271c–0x3b027c2 each nonnegative id can match either value from 0x3973e90. the additional helper 0x39795c0 returns zero here. 0x3b0317d combines the tests. 
+ at 0x3b10069 the exclusion is stage equal to 1 or a team match. frame −0x16063 blocks the opportunity loop at 0x3b10fc5. its inverse at −0x16066 gates the appearance call at 0x3b16fd1 along with the played bit and competition check. 
+  checks  cover 8,256 cases across stages 0–11 including synthetic combinations. supply the two team reads, an earlier successful result check, one roster id, the played bit and game types 0 and 7. stop at dispatch or skip. swapping saved settings 0x69 and 0x6a from 66 and 67 to 11 and 12 in the fixture moved the exclusion with them. the special offseason label test stops before the mode-specific choice. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Identifying the preseason exclusion</h3><p>Match league +0x1b0 to its stage labels and test both saved team exceptions at the opportunity and appearance branches.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcrossnet-183.html" class="card" data-topic="Scoring" data-find="scoring isolated tests poise breakpoints in goalie matchup scores check the integer breakpoints for a one-point poise gain against 478 saved skill sets and a fixed shooter distribution.  poise breakpoints in goalie matchup scores 
+ build 01.003.001. guest addresses.  reader examples . 
+ for each of  five direct channels  at 0x38064f0, let x be the primary skill and p the goalie poise byte at record +0x19b. the nonnegative score is floor((9 × x + p) / 10). adding one to p raises the score exactly when (9 × x + p) modulo 10 equals 9. for p = 80 that means x modulo 10 equals 1. the sixth channel uses both high ratings and rebound control, so poise leaves it alone. 
+ substitute 80 and 81 into slot 11 of each saved goalie vector. rerate with its original style. evaluate the  split defense shooter mix  with total weight 50,084. the test covers the 66 goalies in the 33-team group and the full 478, including those 66. this holds the remaining skills fixed and does not imply any profile actually gained this point. 
+  
+ 
+ 
+ profiles 
+ neither improved 
+ better first-shot result only 
+ overall up only 
+ both improved 
+ 
+ 
+ 
+ 
+ 66 
+ 53 
+ 12 
+ 1 
+ 0 
+ 
+ 
+ 478 
+ 330 
+ 137 
+ 9 
+ 2 
+ 
+ 
+  
+ across all 478, 89 profiles improved one channel, 32 improved two, 13 improved three and five improved four.  checks  require exact agreement between the last-digit rule and each changed channel. the shot calculation uses the prior isolated matchup model. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Poise breakpoints in goalie matchup scores</h3><p>Check the integer breakpoints for a one-point poise gain against 478 saved skill sets and a fixed shooter distribution.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpairgoal-182.html" class="card" data-topic="Development" data-find="development isolated tests when the final skill keeps the poise reversal carry adjacent poise values through table 11 and the season usage loop with 82 opportunities and all 82 positive game counts.  when the final skill keeps the poise reversal 
+ build 01.003.001. guest addresses.  results . 
+ use goalie slot 11 at current +0x1c8, start +0x1e9 and natural target +0x20a relative to player. set each copy of the slot to the starting value, 79 or 80. set age 21, selector 2, no ahl or playoff games and no adjustment layers. use supplied role 19, 60 minutes per appearance and 82 opportunities for the main comparison. 
+ run 0x3a1aab0 through the  target replacement . supply the season call at 0x3a1a5f0 with short clock 70, final flag 1 and 20 slots. compare the skill at 0x3a1b7eb against 0x38be650 using the modifier from frame −0x12278. the separate nhl performance calculation is omitted and the target overall return is supplied. the result is a skill byte before later processing. 
+ at middle draw 50 the lower starter finishes ahead at 48–53 and 71–82 games. at 55 minutes the first range narrows to 51–53. with role 22 and 55 minutes it becomes just 53. the second range holds in all eight tested combinations of roles 19 and 22, minutes 55 and 60, clocks 64 and 70. 
+  checks  also vary opportunities with 50 appearances. at 50, 60, 70 and 82 opportunities the modifiers are 125, 103, 88 and 75. for draw 95, 50 opportunities and start 79 the target of 84 gives 85 at this loop exit. a later bound can remove an overshoot. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>When the final skill keeps the poise reversal</h3><p>Carry adjacent poise values through table 11 and the season usage loop with 82 opportunities and all 82 positive game counts.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawbands-181.html" class="card" data-topic="Development" data-find="development isolated tests nonmonotonic annual poise targets sweep five adjacent poise boundaries over 82 nhl counts, two ages, both position families and two playoff inputs.  nonmonotonic annual poise targets 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a1ab08 calls 0x38bdbd0. for a fixed credit total c and age, let f(v) be the  table 11 factor  for current poise v. on the central draw and away from the cap, the target is v + floor(c × f(v) / 100). the lower starter beats v + 1 when its floored increment exceeds the other increment by at least two. 
+ test adjacent values across 49, 64, 74, 79 and 85. supply ages 21 and 26, skater and goalie, 1–82 nhl games, no ahl games and 0 or 12 nhl playoff games. all 6,560 central results matched. at 21 with no playoffs, skater 64 beats 65 at 76–81 games. goalie 79 beats 80 at 48–53 and 71–82. 
+  checks  also include five pairs across all 100 draw inputs. at zero base the draw is skipped. a positive base always adds at least one, even after a negative offset. for age 26 at 43 skater games, 74 versus 75 gives bases 1 and 0. the lower starter ties on 75 supplied draws and wins on 25. these are targets before any usage calculation. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Nonmonotonic annual poise targets</h3><p>Sweep five adjacent poise boundaries over 82 NHL counts, two ages, both position families and two playoff inputs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpoisegap-180.html" class="card" data-topic="Development" data-find="development isolated tests isolating the last point in the paired test verify the bounded skill copy, isolate field 9 and vary nhl games from 1 through 82 for the two remaining rating gaps.  isolating the last point in the paired test 
+ build 01.003.001. guest addresses.  game 43 examples . 
+ replay both high-workload vectors from the  age comparison . apply the scalar bounds loop at 0x3a1aa50 and the copy at 0x3979c6b with counts 26 or 20. 0x39799d0 passes the player via rdx to 0x3979a70. 0x397e46c sign-extends evaluation +0x2e plus the nonzero slot. all 368 bounded vectors matched the daily outputs. 
+ at 40 nhl appearances and supplied draw 50, compare all skill slots after the final pass. only skater slot 16,  poise , differed in 27 pairs. in two pairs exchanging only that byte and applying the style weights reproduced the other overall. 
+ vary the credit input alone 
+ at age 26 the factor for 65–74 is 6. in  progression table 11  the skater nhl curve between 40 and 60 games moves from 15 to 30. integer interpolation at 42 gives 16 and at 43 gives 17. the first nonzero base triggers a draw with a floor of one added point. 
+  tests  vary this input from 1 to 82 on both sides of both pairs for draws 0, 50 and 95. all six comparisons first tie overall at 43. hold the final loop at clock 70 and modifier 125%, keeping its usage counters fixed. this isolates one input and does not model a complete extra game. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Isolating the last point in the paired test</h3><p>Verify the bounded skill copy, isolate field 9 and vary NHL games from 1 through 82 for the two remaining rating gaps.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsettleage-179.html" class="card" data-topic="Development" data-find="development isolated tests age eligibility and the annual poise replacement compare identical age-26 season inputs after different daily eligibility windows, with and without a replacement target for field 9.  age eligibility and the annual poise replacement 
+ build 01.003.001. guest addresses.  interpretation . 
+ take both outputs of every  daily comparison . restore actual birth years for the final calculation. both players are now 26 on june 18, 2027. bound the skill bytes to their start and target interval as at 0x3a1aa50–0x3a1aa87. 
+ at 0x3a1aaab the evaluation is built from the bounded player. 0x3979c80–0x3979c9e copies player +0x1c8 plus slot into evaluation +0x14 and +0x2e plus slot. 0x3a1aab9 reads the  field 9 slot  from this evaluation. run its replacement with 40 nhl games, all other counts zero, and supplied draws 0, 50 and 95. recompute target overall after replacing the skill. the control leaves the entire original target alone. 
+ supply the same workloads, short clock 70 and final flag 1 at the  final skill loop . the annual call at 0x3a1a61b does not use the birthday check at 0x3a1b3c2. rerate skills at the loop exit. nhl statistical effects, temporary changes, later processing and the actual event date are outside this comparison. 
+  results  cover 184 pairs at three workloads and four target treatments. the three draw settings gave the same aggregate gap counts. with replacement disabled there were no skill differences in any pair at the end. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Age eligibility and the annual poise replacement</h3><p>Compare identical age-26 season inputs after different daily eligibility windows, with and without a replacement target for field 9.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdeadline-178.html" class="card" data-topic="Development" data-find="development isolated tests birthday cutoff on the rotating id list combine the 120-id window with the birthday gate and skill writes on 184 saved profiles.  birthday cutoff on the rotating id list 
+ build 01.003.001. guest addresses.  reader results . 
+ use the  matched records  aged 25 on june 18 with target field 16 above current field 7. all 184 have a gap of one, threshold zero and performance flag zero. 0x3b4d1d4 and 0x3b4dc92 copy +0x22b into field 40 at record +0x28. 
+ generate 260  scheduled checks  with year 2026, maximum local id 4,768 and first source date october 1. use the job date for age and the prior day&#x27;s short clock for skills. for each included id run 0x3b4ae40 with the current overall and saved profile. repeat with birth year byte +0x13d increased by one. the  age check  here reduces to age below 26 and overall unequal to target. the eligible sequence in every ordinary run was a prefix of the younger control. 
+  
+ 
+ 
+ supplied role 
+ low minutes 
+ middle 
+ high 
+ 
+ 
+ 
+ 
+ forward 0 
+ 18 
+ 21 
+ 25 
+ 
+ 
+ defense 10 
+ 24 
+ 26 
+ 29 
+ 
+ 
+ goalie 19 
+ 45 
+ 51 
+ 60 
+ 
+ 
+  
+ supply 40 nhl games in 40 opportunities at every check to keep  usage  constant. these are synthetic inputs even in october. at 0x3a1b7eb capture edx bit 0 before any further calls and check it against the actual skill changes. retain the new skills and recompute overall using the saved style. original anchors and targets stay fixed. all 1,104 runs stop before season processing. no performance or morale effects, role changes or later roster transactions. 
+  checks  include skill differences and counts of eligible turns. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Birthday cutoff on the rotating ID list</h3><p>Combine the 120-ID window with the birthday gate and skill writes on 184 saved profiles.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawbirthday-177.html" class="card" data-topic="Development" data-find="development data checks replaying birthday ages from the actual league dates pass saved league day serials into the potential writer and compare the birthday changes with the saved veteran targets.  replaying birthday ages from the actual league dates 
  build 01.003.001. guest addresses.  results . 
  0x3995da0 reads the manager via 0xfa79880 and checks manager +0x38. for the populated league it copies the date at manager +0x1c and calls 0x37b86e0 if the byte at +0x22 is 1. we supplied the  decoded day serial  with this byte set. the fallback date path was excluded. 
  for each of 23,845 player records, start at 0x3b4cf87 with the current overall in eax and the birth and profile fields populated. 0x3b4cff4 checks age against 27. the  potential calculation  agreed with the birthday formula in every run. the three discrepancies per july file are against stored field 10. the two july files repeat the same cases. 
