@@ -17,9 +17,152 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">144 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">148 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawcallup-146.html" class="card" data-topic="Development" data-find="development isolated tests two leagues and the fifth appearance test participation per league with the daily skill loop, two time points, prior gains and recalculated roles.  two leagues and the fifth appearance 
+<div id="reports"><a href="rawboundary-150.html" class="card" data-topic="Development" data-find="development isolated tests crossing the field 207 comparison by one point recalculate four single-skill edits per forward, compare scoring requests and isolate the category boundary with a restored-field control.  crossing the field 207 comparison by one point 
+ build 01.003.001. guest addresses.  examples . 
+ hold the  opening cutoffs  fixed for the later state. apply +1 separately to each of the four skills in the  field 207 formula . update the weighted overall and six category fields. recalculate selectors 94, 61, 64 and 63 from the new skills and run the season calculation from 0x397ec90 through 0x397ed60. supply 30 points and 82 games, a ready service and zero temporary adjustments. repeat with the old field 207 while keeping the other new inputs. 
+  
+ 
+ 
+ slot changed 
+ trials 
+ role changes 
+ new role differs from restored-field control 
+ lower requests 
+ 
+ 
+ 
+ 
+ 6 
+ 2760 
+ 48 
+ 9 
+ 18 
+ 
+ 
+ 18 
+ 2760 
+ 4 
+ 0 
+ 1 
+ 
+ 
+ 22 
+ 2760 
+ 10 
+ 2 
+ 4 
+ 
+ 
+ 11 
+ 2760 
+ 0 
+ 0 
+ 0 
+ 
+ 
+  
+ across the 23 lower requests, 20 kept the same whole overall. no higher requests occurred at these supplied totals. the third numeric column tests sensitivity to field 207 specifically. other role changes can come from the precise ranking score. 
+ for the style 1 example the score stayed at 811. a, c and d were 80, 78 and 45. the daily comparison used zero. the season comparison u rose from 80 to 81. for style 2 the score rose from 811 to 812. a, c and d stayed at 80, 74 and 43. both examples gave the same 5 to 4 change, with the previous role restored when u was held fixed. 
+  checks  scan the first positive signed request at 50 and 82 games for those examples. rebuilding the whole cutoff pool separately with each changed player preserved the post-change role and 33-point threshold. the altered profiles are in-memory controls only. distribution and actual season production were not simulated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Crossing the field 207 comparison by one point</h3><p>Recalculate four single-skill edits per forward, compare scoring requests and isolate the category boundary with a restored-field control.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdefense-149.html" class="card" data-topic="Development" data-find="development isolated tests the missing forward comparison is skater field 207 map six category fields, reconstruct the defensive score and trace the unsigned byte from field 207 to the season classifier.  the missing forward comparison is skater field 207 
+ build 01.003.001. guest addresses.  example . 
+ record to comparison 
+ at 0x3b3fa68 or 0x3b3fac1 the skater reader takes field 207 into player +0x2bb. the seventh category write including the summary is at 0x3b40407. the serializer at 0x3b4e5c0–ce writes it back. at 0x397a3b9 two overlapping dword copies carry +0x2b5 through +0x2bb to evaluation +0x280 through +0x286. on a forward 0x38f169c requests index 6 from 0x397eab0, an unsigned byte. 
+ in the  opening save layout , use padded +0x1c4 plus field number. the six weighted categories in calculation order map to fields 211, 209, 210, 212, 208 and  207 . for each category compute the weighted sum using enhancedkernel tables 60–69. normalize by the corresponding pair in the penultimate column, truncate to tenths, bound to 0–999 and divide by 10 dropping the remainder. 
+ field 207 weights 
+ columns 13 and 14 supply  skill slots  and weights. the lower bound is 3,600 throughout. 
+  
+ 
+ 
+ style index 
+ defensive awareness 6 
+ shot blocking 18 
+ stick checking 22 
+ faceoffs 11 
+ upper 
+ 
+ 
+ 
+ 
+ 0, 5 
+ 50 
+ 24 
+ 25 
+ 1 
+ 9600 
+ 
+ 
+ 1–3 
+ 69 
+ 5 
+ 25 
+ 1 
+ 9600 
+ 
+ 
+ 4 
+ 80 
+ 5 
+ 14 
+ 1 
+ 9400 
+ 
+ 
+ 6 
+ 79 
+ 1 
+ 19 
+ 1 
+ 9600 
+ 
+ 
+ 7 
+ 74 
+ 1 
+ 24 
+ 1 
+ 9600 
+ 
+ 
+ 8 
+ 69 
+ 10 
+ 20 
+ 1 
+ 9600 
+ 
+ 
+ 9 
+ 78 
+ 1 
+ 20 
+ 1 
+ 9400 
+ 
+ 
+  
+ controlled comparison 
+ all six fields matched all 4,291 skaters in each of five opening snapshots. field 207 spanned 41–99. under  33-team cutoffs , supply unadjusted tenths to selector 94 and fresh comparison fields. run 0x397ec90 through 0x397ed60 with the classification service present, refresh enabled, 30 points and 82 games. 
+ with u forced to zero, every forward matched the daily role. with u restored, both roster states had 26 changes from 5 to 4 and 15 from 6 to 7. these are the two  tiers comparing a against u and c . the first set changed requests from +1 to 0, while the second kept +1.  checks  supply a fixed pool per state. cached values, adjustments and changing ranks can produce different results. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The missing forward comparison is skater field 207</h3><p>Map six category fields, reconstruct the defensive score and trace the unsigned byte from field 207 to the season classifier.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfinalpass-148.html" class="card" data-topic="Development" data-find="development hypothesis season reconciliation after the split-league test join the pre-season-end skill bounds, annual poise replacement and final usage calculation across 19,760 schedule pairs.  season reconciliation after the split-league test 
+ build 01.003.001. guest addresses.  results . 
+ repeat  the 72-game assignment test . at the end of each path, bound current skills between their original anchors, following the comparison at 0x3a1aa50–87. rerate the bounded vector and estimate the role using the same cutoffs. 
+ 
+ supply the bounded slot 16 and nhl, ahl and zero postseason appearances to the  poise caller  at 0x3a1aab0. use age as of june 18, 2027 in every clock control. substitute the rating callback during the isolated call and recalculate target overall from the returned skill separately. 
+ nhl appearances are 4, 5, 36 or 37. these fall below the  skater points threshold . supply zero performance and morale changes. 
+ the  season caller  at 0x3a1a61b passes flag 1 and proceeds to the player writer at 0x3a1a669 without the ordinary daily return test. execute 0x3a1b4e0 through 0x3a1b7eb with flag 1 even at equal overall. rerate the output skills independently. 
+ 
+  checks  group identical inputs and restore their multiplicities. at clock 70, draw 50, the return path gave 93 deficits of three, 640 of two and 689 of one. only 357 pairs had different poise targets. do not attribute all differences to poise. with continued nhl play 173 final skill vectors differed, including 23 overall differences. 
+ at draw 50 compare clocks 64, 70 and 74. at clock 70 compare draws 0, 5, 50, 75 and 95 within pairs. at draw 95 four continued-nhl cases were lower. these are sensitivity tests of separate segments with supplied scheduling, excluding post-loop processing and subsequent annual development. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Hypothesis</span><h3>Season reconciliation after the split-league test</h3><p>Join the pre-season-end skill bounds, annual poise replacement and final usage calculation across 19,760 schedule pairs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrecovery-147.html" class="card" data-topic="Development" data-find="development hypothesis how long the nhl participation difference stays in the blend project 19,760 paired schedules with retained skills, fixed league cutoffs and refreshed roles before each check.  how long the nhl participation difference stays in the blend 
+ build 01.003.001. guest addresses.  comparison . 
+ use the  247 opening skaters and minute assignments . schedule checks every 40 days for 260 days from october 1, 2026 with initial offset 0 through 39. use the  short clock  and  rotation length . this samples possible phases independently of player id. 
+ 
+ set cumulative opportunities on day d to min(72, 1 + floor(72 × d / 200)). the first 30 are ahl, the next ten nhl. supply only the first four or first five appearances in those ten. all other opportunities are played. 
+ return branch ends with 62 of 62 ahl, plus 4 or 5 of 10 nhl. stay branch ends with 30 of 30 ahl, plus 36 or 37 of 42 nhl. 
+ retain prior skills and  refresh roles  from those skills, keeping the 33-team thresholds fixed. skip equal current and target overall. otherwise execute through 0x3a1b7eb and rerate changes. use no additional adjustment layers. 
+ 
+  checks  give fifth minus fourth. on return, 3,366 paths went behind at some check and 2,527 of those finished tied. of the 833 ending lower, 300 were two points behind. staying up gave 247 paths that went behind at any point, 240 of which ended tied. final skill vectors differed in 1,560 return cases and 1,310 stay cases. 
+ the schedules and assignments are controlled. changing leagues here changes the counts and minutes only. no claim about transaction eligibility, playoff dates, later reconciliation or realized frequencies follows. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Hypothesis</span><h3>How long the NHL participation difference stays in the blend</h3><p>Project 19,760 paired schedules with retained skills, fixed league cutoffs and refreshed roles before each check.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcallup-146.html" class="card" data-topic="Development" data-find="development isolated tests two leagues and the fifth appearance test participation per league with the daily skill loop, two time points, prior gains and recalculated roles.  two leagues and the fifth appearance 
  build 01.003.001. guest addresses.  worked example . 
  select 247 non-goalies from the later opening group, age at most 22 on october 2, 2026, current team +0x122 in 33–65 and  target overall above current . this is an inferred affiliate range. status +0x155 was 0 for 234 and 255 for 13. the test supplies schedules regardless of call-up eligibility. 
  
