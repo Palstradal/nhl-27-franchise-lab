@@ -17,9 +17,129 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">116 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrank-118.html" class="card" data-topic="Development" data-find="development isolated tests unsigned release comparator and evaluation field zero selector 259 requests evaluation field zero and compares signed row dwords at +0x6c.  unsigned release comparator and evaluation field zero 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">121 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawentry-123.html" class="card" data-topic="Development" data-find="development isolated tests entry-level bit and a second gm offer path trace doescontractneedentrylevel through packed offer fields, the age test and the amount sent to the offer builder.  entry-level bit and a second gm offer path 
+ build 01.003.001. guest addresses.  roster comparison . 
+ player and packed record 
+ registration 0x4300497 names doescontractneedentrylevel. the getter at 0x430a880 reads argument +0x14f, corresponding to player +0x157 with the eight-byte adjustment. the  unpadded saved row  also uses +0x14f. this flag differs from the  junior counting bit  at player +0x158. 
+ 0x3a4fce1 loads signed status byte +0x155 into the working record. at 0x3a4fece–efa the packed code 0x2db7 gets status plus one for −1 through 5. at 0x3a50527–548 code 0x30d5 gets (status equals 1) or player +0x157. 0x687a230 writes the fields and 0x6879ff0 reads them. these are packed field selectors, not byte offsets. 
+ offer route 
+ at 0x3aa6663–695 a nonzero 0x30d5 or a 0x2db7 value of 2 takes the entry-level branch. it selects term via 0x3afa4d0 and  0x3996be0 , bounds the supplied amount through 0x3995d80 and sets the flag passed in r8d. at 0x3aa6869 the offer builder 0x3a60cf0 receives the amount in edx and term in ecx. 
+ the tests bypassed the intervening price adjustment with frame −0x51c4 zero. with the first argument object&#x27;s +0x5a byte nonzero, 0x3aa6799 requests a draw with bound 100. 0x3829430 maps 0–49 to one and 50–99 to two. the menu meaning of this override is unknown. 
+  checks  cover 420 status, flag, age and amount cases with supplied limits 850,000 and 970,000 plus 100 controlled override draws. used the original packed writer and reader. supplied the age helper result, a candidate and an amount, skipped record construction and stopped before submission. the record population, candidate selection, acceptance and final write were not replayed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Entry-level bit and a second GM offer path</h3><p>Trace doescontractneedentrylevel through packed offer fields, the age test and the amount sent to the offer builder.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawaffiliate-122.html" class="card" data-topic="Development" data-find="development isolated tests the affiliate bit changes before the candidate loop verify the inversion between affiliate detection and the count gate and compare reconstructed roll thresholds with roster outcomes.  the affiliate bit changes before the candidate loop 
+ build 01.003.001. guest addresses.  examples . 
+ 0x375e6b0 calls 0x375f420. on the active primary link path 0x3ae1d50 reads the destination at +0x1bc + 4 × ordinal. with links enabled, 0x3b32a10 checks 48 entries for more than one occurrence. its scalar tail starts at 0x3b32a94. 
+ 
+ 0x375e6bc stores al at frame −0x619. 
+ on entry to the nonempty loop, 0x375e96a xors this byte with 1. 
+ 0x375ef4e sets frame −0x628 to one for a non-goalie. 
+ 0x375f0a3 ors these two bytes. only a goalie with an original helper result of one reaches the raw count test. after a successful roll, organization dword +0x7f0 must be below four there. 
+ 0x375f10b starts the  separate space calculation . 
+ 
+  tests  supply 2,304 lane masks to the scalar tail and transfer its low byte through the original store and inversion. they then pass the resulting bit to the  table 58 fixture . an additional 72 combinations vary count, position, first decision and affiliate state. vector mask generation and actual team links were not replayed. 
+ for  opening candidates  use position,  saved fields  7 and 25, later selection word +0xac, 33 teams and deadline flag zero. reconstructed cutoff zero gave two signings among 138, 1–99 gave 12 among 261 and 100 gave three among five. this is a comparison against the later status, without observing the live call or its random state. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The affiliate bit changes before the candidate loop</h3><p>Verify the inversion between affiliate detection and the count gate and compare reconstructed roll thresholds with roster outcomes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpredict-121.html" class="card" data-topic="Development" data-find="development data checks testing the gm score against the opening unsigned pool compare the table 74 youth score to observed cuts within each organization with explicit tie and coverage controls.  testing the gm score against the opening unsigned pool 
+ build 01.003.001. guest addresses.  example . reconstruct the  387 candidates  after excluding signed players. group by drafting team for new picks and prior organization for existing rights. the later status −1 is the observed outcome. 
+ supplied inputs 
+ use the  decoded attribute block  and position at row +0x1ac. 0x38294a0 maps positions 0–4 to classes 0, 1, 1, 2 and 3. field 7 supplies a rating proxy, field 25 the potential group and field 22 the position within it. age is 2026 minus birth year. of 387 candidates, 386 are 18–20 by this measure. one is 21. 
+ run  0x3d022a0  with neutral auxiliary inputs, stopping at 0x3d0284f. this uses the stored overall for the rating input and does not apply later adjustments or recover the live evaluation object. field 10 is a separate comparison using the copy from player +0x1e5 for skaters or +0x1dc for goalies. 
+ scoring the rankings 
+ for each team with n releases, take the nth smallest value including duplicates. flag everyone at or below this boundary. compare the maximum released score with the minimum retained score. strictly below gives an exact set, equal leaves a tie, above gives a reversal. a player is uniquely identified on a consistent team only if strictly below the minimum retained score. 
+  results  show zero team reversals using the youth valuation. ranking ties by lower overall gives 18 reversals, by later pick number 16 and by higher local id six. none reliably resolves the observed boundary.  the comparator  returns equality for equal keys in the tested configuration. this comparison cannot distinguish differences in later valuation from external sort order. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Testing the GM score against the opening unsigned pool</h3><p>Compare the table 74 youth score to observed cuts within each organization with explicit tie and coverage controls.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcheckovr-120.html" class="card" data-topic="Ratings" data-find="ratings data checks reconstructing the saved attribute block locate current skills, style and profile in the mixed player rows using an independent weighted rating check.  reconstructing the saved attribute block 
+ build 01.003.001. guest addresses.  results . start with the unpadded  decoded row . let a = row +0x1bc. in the test&#x27;s eight-byte padded copy only, a is +0x1c4. field ids below are decimal byte offsets from a. 
+  
+ 
+ 
+ value 
+ field id 
+ unpadded row offset 
+ 
+ 
+ 
+ 
+ current overall 
+ 7 
+ +0x1c3 
+ 
+ 
+ position in potential range 
+ 22 
+ +0x1d2 
+ 
+ 
+ signed profile adjustment 
+ 23 
+ +0x1d3 
+ 
+ 
+ growth curve 
+ 24 
+ +0x1d4 
+ 
+ 
+ potential group 
+ 25 
+ +0x1d5 
+ 
+ 
+ style 
+ 35 
+ +0x1df 
+ 
+ 
+  
+ at 0x3b4d069 and 0x3b4db27 player +0x1c8 goes to field 7. the profile writes at 0x3b4d103 and 0x3b4dbc1 use the  reordered fields . the profile offsets follow the writer and the tested group and position ranges. the overall calculation does not validate those individual profile values. 
+ assemble the rating input 
+ use  slot order  starting at slot one. the field sequences are decimal. 
+ 
+ skater — 94, 2, 3, 95, 96, 97, 98, 99, 4, 5, 100, 101, 102, 103, 8, 9, 104, 105, 106, 107, 11, 108, 109, 110, 111. 
+ goalie — 2, 3, 101, 95, 4, 5, 94, 97, 98, 8, 9, 100, 102, 103, 104, 11, 105, 106, 107. 
+ 
+ use position from row +0x1ac and field 35 with the  style dispatch . the result to compare to field 7 is the bounded integer overall. field 7 contributes no weight. 
+  checks  require identical input vectors, styles, group and within-group position across all five saves. moving a one byte earlier produces zero matches. moving it one byte later produces 15. keeping a correct and forcing style groups 0, 6 and 10 for forwards, defense and goalies produces 1,866. the actual goalie styles in this sample are groups 11 and 12. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Data checks</span><h3>Reconstructing the saved attribute block</h3><p>Locate current skills, style and profile in the mixed player rows using an independent weighted rating check.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawyouth-119.html" class="card" data-topic="Development" data-find="development isolated tests youth adjustment in the gm field-zero score resolve the age, profile, goalie and rating components of table 74 before later gm score adjustments.  youth adjustment in the gm field-zero score 
+ build 01.003.001. guest addresses.  examples . this is an intermediate result of  0x397ceb0 , before later modifiers. 
+ where the inputs come from 
+ 0x397a1cf copies the  profile  at player +0x2a8 to evaluation +8. the shuffle at 0x397d6f5 puts position within range s before group g. at 0x397d80e the caller passes an input record to 0x3d022a0. 
+  
+ 
+ 
+ record dword 
+ source 
+ 
+ 
+ 
+ 
+ +0x14 
+ s, signed byte at evaluation +9 bounded to −1 through 5 
+ 
+ 
+ +0x18 
+ g, signed byte at evaluation +8 bounded to −1 through 9 
+ 
+ 
+ +0x1c 
+ class from evaluation +4, 0–3 
+ 
+ 
+ +0x2c 
+ age from evaluation +0x2ca, minimum 13 
+ 
+ 
+ +0x30 
+ rating r from evaluation +0x1d8, bounded 0–99 
+ 
+ 
+  
+ when rating is uncached, 0x397cfd5 requests a calculation using evaluation +0x48 and style +0x2d0. the rating here was supplied directly. 
+ table 74 of resource 4651 
+ 
+ at 0x3d0265c skip when s or g is −1. at 0x3d02693 skip at age 26 or later, from column 22. 
+ take column 14 + s at row g. class 3 converts this through columns 91 and 92 with 0x38c3220, final flag 0. other classes keep it. 
+ interpolate r on columns 77 and 78, final flag 0. rating knots 0, 50, 60, 66, 70, 75, 80 and 99 give 50, 90, 91, 100, 115, 120, 135 and 150 percent. multiply the previous result by that percentage, divide by 100 truncating toward zero, and limit to 999 from column 23. 
+ at 0x3d0279b skip the blend if the pre-upper-limit score already meets or exceeds the target. otherwise column 20 indexed by max(0, age − 18) supplies weight w. column 21 supplies 18. add trunc(target × w / 100) and trunc(bounded base × (100 − w) / 100) separately. for base 2, target 342 and age 21 this gives 307 + 0. 
+ read r14d at 0x3d0284f. more processing follows. 
+ 
+  checks  ran the original routine up to that point for 12,000 combinations of age, rating, class and profile plus three missing-value controls. term and adjustment inputs were zero, cap input 88 million and +0x40 set to 100. the comparison model consumes the observed pre-blend base for these bounded inputs. it tests the youth calculation independently of the earlier base formula. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Youth adjustment in the GM field-zero score</h3><p>Resolve the age, profile, goalie and rating components of table 74 before later GM score adjustments.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrank-118.html" class="card" data-topic="Development" data-find="development isolated tests unsigned release comparator and evaluation field zero selector 259 requests evaluation field zero and compares signed row dwords at +0x6c.  unsigned release comparator and evaluation field zero 
  build 01.003.001. guest addresses.  examples . 
  from player id to sort key 
  the  release loop  uses 0x37ec980 with selector 0x103 and both final flags zero. the dispatcher at 0x37ece10 branches at 0x37ed117 to 0x37ed646. each 200-byte row supplies player pointer +0x48 and local id at player +0x94. 0x37ed683 calls 0x39798b0 with that id and flag zero. 0x37ed68d requests field zero via 0x397b960 and stores the result in row +0x6c. 
@@ -2200,8 +2320,8 @@ result = 2 if offer &gt;= threshold else 0
  the first draw has bound 100. the signed comparison at 0x3cb709f–0x3cb70ac writes 1 to output +0xc only for draw strictly below the cutoff. column b + 14 enables a second draw for groups 3–9 after a pass. the second draw selects a separate value from column b + 11 via 0x38c3680 and writes output +8. it does not reverse the first decision. 
  
  goalie check 
- 0x375f090 reads output +0xc. the non-goalie byte or the earlier 0x375f420 result bypasses the count comparison. otherwise 0x375f0c3 requires organization +0x7f0 below four. that count comes from the  full returned roster . passing reaches 0x375f720 for another check. 
- the shared affiliate interpretation follows 0x375f420 to 0x3ae1d50, then 0x3b32a10. with links enabled it compares the selected affiliate id against 48 mapping entries. clearing the lowest matching bit and testing the remaining low 48 bits detects a second match. the test supplied the mask to the scalar tail and supplied the resulting flag at the decision. we did not run the vector comparisons or verify a live affiliate map. 
+ 0x375f090 reads output +0xc. the non-goalie byte or the  inverted  0x375f420 result bypasses the count comparison. the caller stores the result at 0x375e6bc and flips it at 0x375e96a. for goalies with a shared affiliate, 0x375f0c3 requires organization +0x7f0 below four. that count comes from the  full returned roster . passing reaches 0x375f720 for another check. 
+ the shared affiliate interpretation follows 0x375f420 to 0x3ae1d50, then 0x3b32a10. with links enabled it compares the selected affiliate id against 48 mapping entries. clearing the lowest matching bit and testing the remaining low 48 bits detects a second match. the test supplied the mask to the scalar tail and supplied the resulting flag at the decision. we did not run the vector comparisons or verify a live affiliate map. the parameter named shared in that original fixture supplied the post-inversion byte. the  extended test  connects this to the actual helper result. 
   output  covers 2,304 mask combinations, 3,895 first-decision checks across all five positions, count boundaries and eight complete roll sweeps. pick tuples list cutoff, selection result, rating result, first pass and arrival at the next roster check. the fixture supplies player data, table access and rolls at the standard draw calls. it models the broadcast of 100 used for the diagnostic vector, reads the two scalar intermediates before vector packing and verifies the original decision word and caller branch. the diagnostic vector itself is unverified. we did not test the fallback random source, later contract checks or displayed potential labels. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Unsigned pick decision and organization goalie limit</h3><p>Reproduce enhancedkernel table 58, the deadline override, extra draw and goalie count block in the automatic signing pass.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrights-057.html" class="card" data-topic="Development" data-find="development isolated tests draft record, rights term and automatic signing windows reproduce the saved code priority, two or four year calculation, unsigned release pass and auto-sign candidate window.  draft record, rights term and automatic signing windows 
  build 01.003.001. guest addresses.  examples . 
  inputs 
@@ -7128,7 +7248,7 @@ rating = min(99, max(36, score // 10))
  
  test vectors 
  with every skater slot set to 80, groups 1 and 2 both return score 741 and bounded rating 74. increase just slot 24 to 90. group 1 reaches 751 and rating 75. group 2 reaches 780 and rating 78. with slot 15 raised instead, group 1 reaches 778 and group 2 reaches 750. both the integer truncations and the selected style matter. 
-  full results by group and slot  cover 60 position/style dispatches and 2,101 weighted score and final limit comparisons. each group was tested with seven uniform inputs, each slot raised in isolation, and 130 repeatable mixed vectors. this verifies the helper and its bounding instructions. it cannot establish the exact rating shown on every roster screen. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Isolated tests</span><h3>How a style selects a rating formula</h3><p>Follow the position and style dispatch into enhancedkernel tables 60–72 and reproduce integer rating normalization.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshots-004.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shot selection and player weights trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.  shot selection and player weights 
+  full results by group and slot  cover 60 position/style dispatches and 2,101 weighted score and final limit comparisons. each group was tested with seven uniform inputs, each slot raised in isolation, and 130 repeatable mixed vectors. this verifies the helper and its bounding instructions. it cannot establish the exact rating shown on every roster screen. the  save comparison  reproduced all 4,769 stored overalls. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Isolated tests</span><h3>How a style selects a rating formula</h3><p>Follow the position and style dispatch into enhancedkernel tables 60–72 and reproduce integer rating normalization.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshots-004.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shot selection and player weights trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.  shot selection and player weights 
   build 01.003.001 · guest addresses in hex · zero-based columns.  the two player weights below are used at a particular conversion decision. they are different from the inputs used to create the earlier threshold. the  comparison for roster builders  shows the practical effect. 
  trace from the draw to the score check 
   
