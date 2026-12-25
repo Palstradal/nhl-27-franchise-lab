@@ -17,9 +17,58 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">150 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawfuture-152.html" class="card" data-topic="Development" data-find="development isolated tests isolating profile position in the next annual request compare stage-zero annual requests under the original and successful post-performance profile with the same age, overall and first draw.  isolating profile position in the next annual request 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">153 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawquality-155.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from lineup share to first-attempt conversion margin combine team opportunity shares with five ordinary shooter weights and position-specific conversion rates.  from lineup share to first-attempt conversion margin 
+ build 01.003.001. guest addresses.  examples . 
+ use the later  equal  and  unequal  teammate comparisons. retain the 107 unequal shares among tied ratings and 93 reversals among unequal ratings. 
+ 
+ use the  ordinary opportunity calculation  with skip weight zero. call the tested side&#x27;s share p. 
+ build position codes 0, 1, 2, 3, 3 with default styles 0, 0, 0, 6, 6. substitute one player at their own position. neutral skills are 80. take  shooter weights  through 0x3821fb3 with row 0, tendency 7 and full eligibility. no preset. apply a minimum of one. 
+ at each position take  ordinary conversions  per 100 selections using hand zero, defending row 0, summary 35, goalie ratings 80, team input 70 and setting 1. use side zero as the common attacking control for both teams. keep the separate defensive summary unchanged. 
+ let c be the weighted mean using shooter weights and individual conversions rounded to four decimals. let n be the same result with all neutral players. compare p × c against (1 − p) × n. the margin is the first term minus the second. 
+ 
+  checks  also replace tendency 7 with the same test value on both candidates at knots 0, 2, 7, 12 and 15. the better-margin comparison changed at least once in nine equal-rated pairs and 17 lower-overall reversals. the shoot/pass settings here are independent controls. values close to a tie can be sensitive to rounding. this combines isolated stages and assumes uniform draws without rebounds or other event branches. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From lineup share to first-attempt conversion margin</h3><p>Combine team opportunity shares with five ordinary shooter weights and position-specific conversion rates.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreversals-154.html" class="card" data-topic="Scoring" data-find="scoring isolated tests measuring reversals in the five-on-five draw compare raw attack, defense and exact fractions for same-position teammates across 21 overall gaps.  measuring reversals in the five-on-five draw 
+ build 01.003.001. guest addresses.  examples . 
+ repeat the  teammate swap  with strictly unequal overalls. at 0x38153d0 hold the skip weight at zero, other skaters at 80 and strength at five apiece. compare exact fractions before rounding. a reversal means the lower overall gives the larger share. strict improvement means both 0x38eb900 results increase. 
+  
+ 
+ 
+ later opening state 
+ pairs 
+ reversals 
+ tied shares 
+ at least as good on both and better on one or both 
+ strict improvement 
+ 
+ 
+ 
+ 
+ forward 
+ 864 
+ 67 
+ 23 
+ 24 
+ 2 
+ 
+ 
+ defense 
+ 665 
+ 26 
+ 14 
+ 12 
+ 1 
+ 
+ 
+  
+ at gap four there was one reversal in 194 pairs. gap five had none in 133. gap six had two in 149. no wider gap reversed in this test. just one reversal exceeded one percentage point. the 89 and 90 example gave weights 124 and 109 versus 123 and 111. 
+  checks  give both opening groups and exhaustive rolls for the largest gaps and advantages. the tests reuse players across pairs. rating differences are observed inputs without random assignment. the controlled lineup omits changes to chemistry, usage, finishing, goaltending and the separate team defensive summary. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Measuring reversals in the five-on-five draw</h3><p>Compare raw attack, defense and exact fractions for same-position teammates across 21 overall gaps.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpeers-153.html" class="card" data-topic="Scoring" data-find="scoring isolated tests same-team swaps through the opportunity draw check all seven ordinary scale entries and run the original line draw on equal-position, equal-overall teammates.  same-team swaps through the opportunity draw 
+ build 01.003.001. guest addresses.  examples . 
+ group opening skaters with current team 0–32 by team, position code and field 7 overall. compare each unordered pair within its group. supply their  current ratings  without situational adjustments. 
+ 0x3821bdf and 0x3821c0a call 0x38eb900 with final arguments 0 and 4. at 0x38eb94d the column is (flag xor 3) plus this final argument. simengine table 19 columns 2 and 3 contain four and three entries of 100. columns 6 and 7 contain four and three entries of 72. test each valid pair of flag and index against the  two derived scores . these scores are different from the  defensive category  used for growth. 
+ use 0x38153d0 with a  five-on-five draw , setting 1 and counter zero. the nine unchanged players each supply 80 attack and 57 defense. if the substituted player has attack a and defense d, side zero gets a + 35, side one gets 172 − d and the third weight is zero. compare the resulting fractions before rounding. 
+  checks  cover 117 earlier and 119 later pairs. the states overlap. in the later group, 98 differed in attack and 78 in defense. eleven pairs favored one player strictly on both measures. verify all roll boundaries and exhaust the top three gaps per state. the histogram rounds to tenths of a percentage point. a displayed zero can include small nonzero differences. 
+ the lineup, skip weight, strength and ratings of the other players were supplied. no natural line deployment, shot selection, block or conversion is implied. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Same-team swaps through the opportunity draw</h3><p>Check all seven ordinary scale entries and run the original line draw on equal-position, equal-overall teammates.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfuture-152.html" class="card" data-topic="Development" data-find="development isolated tests isolating profile position in the next annual request compare stage-zero annual requests under the original and successful post-performance profile with the same age, overall and first draw.  isolating profile position in the next annual request 
  build 01.003.001. guest addresses.  player examples . 
  use the  points and profile experiment , restricted to 169 skaters aged 19–25 on the supplied reference date. try 10, 50 and 100 points in 82 games independently. pair the original profile with the destination of a successful 0x38c17e0 roll. exclude cases with no possible move and those whose current rating reaches either profile score, keeping both sides on the  young positive-gap branch . 
  for 50 points, 27 had no move, 57 failed the paired gap check and 85 remained. at 0x38be870 use age minus 17 for the advanced step, the original selector and signed adjustment, a shared ordinary stream control and first draws 0–99 with later draws fixed at 50. check every target, adjustment and follow-up threshold against the integer model. 
