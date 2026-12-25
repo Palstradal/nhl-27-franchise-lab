@@ -17,9 +17,86 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">79 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawchemistry-081.html" class="card" data-topic="Development" data-find="development isolated tests chemistry conversion and per-skater averaging compare coaching table 82 in the user line chemistry routine and the four skater game-impact loops, including zero handling, signed division and clamps.  chemistry conversion and per-skater averaging 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">82 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawlineimpact-084.html" class="card" data-topic="Scoring" data-find="scoring isolated tests measuring chemistry in the opportunity draw feed adjusted skater ratings through the line calculation and enumerate every permitted draw in 39 controlled matchups.  measuring chemistry in the opportunity draw 
+ build 01.003.001. guest addresses.  matchup results . the  field trace  showed that a +5 line at neutral staff can produce ordinary modifier vector (0, 5, 0, 0) in defense, offense, pk, pp order. this experiment supplies that vector to the  refresh , then transfers all 26 resulting bytes to the  opportunity calculation . 
+ the test holds both strength counts at five. in mode 1 each affected skater moves from 80 attack and 57 defense to 85 and 60. these values come from 0x38eb900 with role bit 1 and index 3. for three affected skaters the sums loaded by 0x38153d0 are as follows. 
+  a0 = 3 × 85 + 2 × 80 = 415
+d0 = 3 × 60 + 2 × 57 = 294
+a1 = 400
+d1 = 285
+w0 = max(0, a0 − d1) = 130
+w1 = max(0, a1 − d0) = 106
+  
+ with counter 0 the third weight is zero. counter 35 supplies 18 and counter 50 supplies 380. the denominator including that third outcome is 236, 254 or 616 respectively. conditional on either team being chosen it is 236 throughout. 
+ controls 
+ changing only the defense field to +5 on all five improved the defense sum from 285 to 290 and left attack at 400. setting only pk or pp to +5 in mode 1 left both sums unchanged. the mode 0 and 2 control rows use forced modes with equal list sizes solely to isolate field selection. 
+  draw enumeration  covers 21 modifier and mode cases and 18 trio and counter cases. the controlled draw substitutes every integer from zero through total minus one. each pick, sum and weight was compared to the integer model. no shift scheduling, shooting, goalies or season results enter this fixture. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Measuring chemistry in the opportunity draw</h3><p>Feed adjusted skater ratings through the line calculation and enumerate every permitted draw in 39 controlled matchups.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawimpact-083.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from chemistry and staff to simplayer trace four original coaching fields into the ordinary simulation record and verify the resulting 26 attributes and two derived scores.  from chemistry and staff to simplayer 
+ build 01.003.001. guest addresses.  worked example . this joins  the staff loop ,  the chemistry reducer  and  the attribute refresh . 
+ the permutation 
+ the output entry has a dword list at +0x10. index order in this list differs from the exported order. the ordering is observable at 0x3843b11–0x3843b87. the map copy starts at 0x38abdbc. the field export starts at 0x5387d17. p is the simulation skater and m is the object at p +0x260. 
+  
+ 
+ 
+ internal offset 
+ map node 
+ exported label 
+ id 
+ m 
+ 
+ 
+ 
+ 
+ +0 
+ +0x48 
+ coachmodifieroffense 
+ 0xd6b 
+ +0x6c 
+ 
+ 
+ +4 
+ +0x38 
+ coachmodifierdefense 
+ 0xd6a 
+ +0x68 
+ 
+ 
+ +8 
+ +0x68 
+ coachmodifierpowerplay 
+ 0xd6d 
+ +0x74 
+ 
+ 
+ +0xc 
+ +0x58 
+ coachmodifierpenaltykill 
+ 0xd6c 
+ +0x70 
+ 
+ 
+  
+ name-to-id assignments at 0x5319aba–0x5319ba1 feed the same selectors used at 0x3821275–0x38212ce. the four values can receive further additions before export. one deliberately supplied addition took the power-play field from +8 to +11, beyond the chemistry reducer&#x27;s ±10 bounds. this checks the order of operations. it does not establish how often that value occurs. 
+ consequence for the line calculation 
+ with the ordinary path enabled, the refresh at 0x3822d90 reads one of m +0x70, +0x6c or +0x74 for modes 0, 1 and 2. mode 1 additionally reads m +0x68 after the first clamp. the two weighted scores go to p +0x1ac and +0x1b0 for the  line draw . with all 26 bytes at 80, a +5 broad adjustment changes the five inputs of the defensive calculation to 85, 85, 85, 85 and 80. their mean is 84 and the 72% scale returns 60. 
+ verification boundary 
+  tests  used isolated calls, supplied ages and staff records, line scores after fit calculation, a preallocated map node, the field names at the export boundary, the id mapping and controlled mode returns. the script transfers values between fixtures in memory. six worked cases and 528 additional combinations tested zero handling, rating caps and state changes. this does not measure live franchise enablement, mode frequencies or the effect on season wins. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From chemistry and staff to SimPlayer</h3><p>Trace four original coaching fields into the ordinary simulation record and verify the resulting 26 attributes and two derived scores.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstaff-082.html" class="card" data-topic="Development" data-find="development isolated tests staff ratings before line chemistry decode the four role-weighted staff calculations in coaching table 72, their age selectors and the signed result lookup through table 0.  staff ratings before line chemistry 
+ build 01.003.001. guest addresses.  examples and thresholds  ·  next calculation . 
+ input 
+ the caller copies six signed words at coach node +0x30 through +0x3a to six dwords in the rating list at 0x38432ea–0x38433ff. the accepted range is −30 to 11000. coach +0x50 supplies a role restricted to 0–3 at 0x3843240. each staff record has stride 0x78, a ratings pointer at +0x10 and role at +0x60. role zero also triggers the separate selection at 0x38432a9. this test does not assume the localized names of the jobs. 
+ stock formula 
+ 0x3c84756–0x3c84c6a runs four passes. for pass j, use base column b = 13 × j in coaching resource 10595 table 72. the packed first key is 7200000. signed division truncates toward zero. 
+ 
+ column b + role supplies six weights. across roles 0–3 only weight j is 100, with the other five zero. the code skips nonpositive weights and truncates each product divided by 100. 
+ column b+4 weights that coach&#x27;s result. the first two passes use 100/0/0/0 and the last two use 0/50/50/0. the multiplication at 0x3c8499b and division precede the sum at 0x3c849b5. there is no rescaling by the total weight present. 
+ player +0x18 here is the type index in a 32-byte input record. column b+6 is 100 for all ten skater types. column b+7 selects 1. the actual age lookup at 0x3c84b54 uses b+8 against b+9  plus the selector , so the y column is b+10. its eight values are 100. the scale from b+12 is also 100 in the seven rows tested. 
+ 0x3c84be4 uses table 0 column 74 to find a band. column b+5 returns the modifier at 0x3c84c24. store signed dword at +4 × j via 0x3c84c46 after clamping to ±10. 
+ 
+ field order 
+ at 0x3843b16–0x3843b87, the four values from offsets +0, +4, +8 and +0xc receive further additions and are exported in order 1, 0, 3, 2. the map node at 0x38abdd6–0x38abe1a stores the four exported fields at +0x38, +0x48, +0x58 and +0x68. the named reads at 0x5387d17–0x5387d66 identify those as defense, offense, penalty kill and power play. thus the original order is offense, defense, power play, penalty kill. in particular both even-strength chemistry groups in  the previous test  modify the offense field at this step. 
+ verification 
+  checks  run the staff loop on supplied records, with matching active and stock tuning. they include 888 uniform staff checks, single-rating substitutions, threshold neighbors, 280 type and row combinations and 462 additional age and threshold combinations. an empty list directly supplied to this routine returned four −5 values. this does not prove the ordinary caller supplies an empty list. the examples stop before chemistry and later additions. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Staff ratings before line chemistry</h3><p>Decode the four role-weighted staff calculations in coaching table 72, their age selectors and the signed result lookup through table 0.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawchemistry-081.html" class="card" data-topic="Development" data-find="development isolated tests chemistry conversion and per-skater averaging compare coaching table 82 in the user line chemistry routine and the four skater game-impact loops, including zero handling, signed division and clamps.  chemistry conversion and per-skater averaging 
  build 01.003.001. guest addresses.  score ranges and examples . 
  shared curve 
  the user line chemistry path at 0x3f340a8 calls 0x3c74710. after collecting a raw line score the branch at 0x3c75223 writes validity at result +8, raw score at +0x10 and converted value at +0xc. a negative input here gives invalid with zeros. 0x3c752a9 passes keys 8200086 and 8200087 to 0x38c3220 after division by 100000. the final result is bounded to −6 through +6. stock values span −5 through +5. 
@@ -3182,7 +3259,7 @@ meand = floor((defensive awareness + body checking + shot blocking
 d = floor(meand × 72 / 100)
   
  a goes to p+0x1ac and d to p+0x1b0 as 32-bit integers. the two loops at 0x38154db and 0x381561b sum them by side. the 72 factor applies to this particular score. it does not establish the relative importance of defense to winning. 
- the fixture supplied getter values, preallocated the record and provided mode returns. all 1,280 state changes matched all 26 bytes and both derived scores. these tests leave the frequency of each mode and source of the roster changes open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Situational skater ratings and handedness</h3><p>Match four named skater modifiers to the exact rating bytes they change and the two scores passed to the line calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawnet-020.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goalie matchup scores and target selection locate the goalie lookup, separate both draws and reproduce the six matchup scores with named player fields.  goalie matchup scores and target selection 
+ the fixture supplied getter values, preallocated the record and provided mode returns. all 1,280 state changes matched all 26 bytes and both derived scores.  later tests  connect the roster changes to staff ratings and line chemistry. the frequency of each mode remains open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Situational skater ratings and handedness</h3><p>Match four named skater modifiers to the exact rating bytes they change and the two scores passed to the line calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawnet-020.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goalie matchup scores and target selection locate the goalie lookup, separate both draws and reproduce the six matchup scores with named player fields.  goalie matchup scores and target selection 
  build 01.003.001. guest virtual addresses, hex offsets, zero-based columns and slots. s is the simulation base. player records here belong to the match. the same offset in a career record has a different meaning. 
  two draws, two consumers 
  at 0x38108cb the call to 0x38eaa20 takes context s+0x6f00 and the byte s+0x6eb1. the latter comes from the selected shooter at +0x20 via 0x3801302, 0x380b2f5 or 0x3815bc5. the returned integer k goes to s+0x6f04 at 0x38108d0. it selects a goalie score. the later  table 32 draw  writes s+0x5c and controls wrist versus slap weights independently of that index. both draws use the context. 
