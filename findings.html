@@ -17,9 +17,98 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">240 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">243 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawopportunity-242.html" class="card" data-topic="Scoring" data-find="scoring isolated tests five-skater penalty differential and attack share combine contact selection, resistance and call cutoffs across 16,896 ordered matchups, then check the independent team opportunity calculation.  five-skater penalty differential and attack share 
+<div id="reports"><a href="rawaggression-245.html" class="card" data-topic="Scoring" data-find="scoring isolated tests slot 2 in the goalie adjustment resolve skater fields 0xd59 and 0xd5a through the match reader and test selectors 4 and 16 with 31 defenses and 62 goalies.  slot 2 in the goalie adjustment 
+ build 01.003.001. guest addresses.  comparison . skater slots are signed bytes at p + 0x190. follow the name paired with each field through the skater reader. 
+  
+ 
+ 
+ skill 
+ field and name references 
+ reader and store 
+ slot 
+ 
+ 
+ 
+ 
+ acceleration 
+ 0xd59 at 0x36f6648 and 0x36f6653 
+ 0x3820e6f to 0x3820e85 
+ 1 
+ 
+ 
+ aggressiveness 
+ 0xd5a at 0x36f6671 and 0x36f6679 
+ 0x3820e8e to 0x3820e9e 
+ 2 
+ 
+ 
+  
+ the  separate player field map  agrees. simgameskernel 5750 table 1 selector 4 gives slot 2 coefficient 75 in the  defensive summary . selector 16 at 0x38eb900 skips it for  active defense . the earlier formula&#x27;s numeric slot list was correct. 
+ take the top six natural defensemen by stored overall, breaking ties by local id, from each opening club with six available. run the  assignment and summary calculation  with controls and edits. use both goalies and each queued row once. with ordinary five-on-five settings, compare the same  660-skater distribution  and hold the other adjustments fixed. only the eligible branches receive the changed defensive term. 
+  checks  found a changed summary on all 31 clubs at aggression −5. after integer lookup, 26 of the 93 club and row combinations lost one point and 67 kept the same term. both goalies responded in all 26 changed cases. at aggression +5, 18 gained one point and three gained two. all 93 acceleration controls stayed unchanged. the 186 direct skater tests and the 186 goalie and row comparisons count different things. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Slot 2 in the goalie adjustment</h3><p>Resolve skater fields 0xd59 and 0xd5a through the match reader and test selectors 4 and 16 with 31 defenses and 62 goalies.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawunitclock-244.html" class="card" data-topic="Scoring" data-find="scoring isolated tests power-play score ratio, duration and first shift link the four lineup sums and simgameskernel selector 29 to simengine table 17 columns 37–52 and follow the next unit into live deadlines.  power-play score ratio, duration and first shift 
+ build 01.003.001. guest addresses.  examples . b is the side record. scores, times and slots are signed dwords. indices are zero-based. 
+ score on setup 
+ at 0x380a353–50c read  rows 7–10  at b + 0x9c, +0xb0, +0xc4 and +0xd8. ignore −1. the calls to 0x38ea1f0 with selector 29 use simgameskernel 5750 table 1 columns 146 and 147. for each signed skater skill vector v, add 
+  floor((19 × (v[14] + v[17] + v[20] + v[24] + v[15]) + 5 × v[13]) / 100)
+  
+ store the four sums at b + 0x2f8 through +0x304. the modifier branch can request fresh ratings if p + 0x278 is set. the tests use plain vectors. at 0x380d698 and 0x38258d7 place the selected sum and its partner at +0x308 and +0x30c, in that order. 
+ duration 
+ at 0x3823c07 with +0x291 set, 0x38eae50 divides 100 times the selected score by the partner score. use positive sums. simengine 418 table 17 column 52 clamps the integer ratio to 0–125. bands 0, 1, 2 cover 105–125, 90–104 and 0–89. column 0 groups margin b + 0x284 into at least +3, +1 to +2, 0, −1 to −2 and at most −3. use column 37 + 5 × ratio band + margin band. use column 1 for the endpoints and the  ordinary duration interpolation  within the selected bucket. the result goes to +0x31c and +0x320 with five separate offsets from +0x354. 
+ current versus queued 
+ the penalty entry at 0x380f87b supplies reason 1 to 0x38003b0. the  unit builder  sets the five deadlines to the event time. it has not drawn a new power-play duration. on the tested change at 0x3814920 all previous skaters leave. at 0x3815111–19c the special flag puts all five positions on the forward clock. they get the existing duration and offsets. the call at 0x3814cf0 reaches 0x38258f3 and 0x3825903 when the waiting slots have emptied. the new duration applies to the next unit. 
+ with prior duration 35, zero initial offsets, time 105, sums 450 and 400, and all later rolls 50, the first deadline is 140. the second unit draws 46 and reaches 186. the returning first unit draws 63 and reaches 249 if no interruption occurs. 
+  checks  cover 400 lineup totals, 10,400 draw and band cases, 216 active versus queued states and 768 fixed 120-second exposures. sum the first unit&#x27;s occupied slots times interval length and divide by five. stop before penalty expiry. eighteen dense comparisons matched deadline stepping. prior active skaters and timer values were supplied. the shift harness models the same vector checks and memory operations as the ordinary change tests. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Power-play score ratio, duration and first shift</h3><p>Link the four lineup sums and simgameskernel selector 29 to simengine table 17 columns 37–52 and follow the next unit into live deadlines.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawunits-243.html" class="card" data-topic="Scoring" data-find="scoring isolated tests penalty queue to special-teams units follow minutes through the strength count, power play and kill row cycles, assignment arrays, next skaters and coaching mode.  penalty queue to special-teams units 
+ build 01.003.001. guest addresses.  lineup examples . s is the simulation, b = s + 0xc8 + 0x35f8 × side, p = b + 0x3e8 + 640 × player. indices and counts are signed dwords except for the signed lineup bytes and byte flags. 
+ two decisions from one count 
+ 0x38003b0 writes s + 0x6f60 and +0x6f64. start at five for b + 0x293 clear. for each  timer  at b + 0x1e8 + 16 × i, subtract one if byte 13 equals one and byte 12 equals zero. stop at three. the routine does not check the timestamp in that loop. this test uses initialization value −1 at +0x2c4, +0x294 clear and +0x3aa clear. 
+ 0x380d110 reads side ids +0x2c8 and +0x2cc and compares the counts. positive difference enters 0x380d3ec. zero and negative go to 0x380d450. only 5 vs 5 takes the ordinary branch there. at 4 vs 4 both sides go through 0x380d571 and set +0x291 and +0x292 to 0 and 1. separately 0x380a5c0 returns  coach mode  1 for both. 
+ rotations and assignments 
+ initial values come from 0xdeef0b0 at 0x380964b and the store at 0x38096d3. jump tables 0xdfc2d80 and 0xdfc2d68 advance the stored row for the next selection. the current row remains in r12d. 
+  
+ 
+ 
+ situation 
+ next row field 
+ cycle 
+ input bytes from list start 
+ assignment codes in input order 
+ 
+ 
+ 
+ 
+ 5 with advantage 
+ +0x250 
+ 7, 8 
+ +0x12, stride 5 
+ 1, 0, 2, 3, 4 
+ 
+ 
+ 4 with advantage 
+ +0x24c 
+ 9, 10 
+ +0x1c, stride 4 
+ 1, 0, 3, 4 
+ 
+ 
+ 4 tied or behind in skaters 
+ +0x258 
+ 11, 12, 13 
+ +0x24, stride 4 
+ 1, 0, 3, 4 
+ 
+ 
+ 3 without advantage 
+ +0x254 
+ 14, 15, 16 
+ +0x30, stride 3 
+ 0, 3, 4 
+ 
+ 
+  
+ at 0x3821c1a–ea the first group starts with selector 2. continue through selector 5 at 0x3821eca. the list at the supplied pointer +0xbc adds 0x5e when side differs from 1. 0x364f540 reads the bytes. matching p + 4 writes the assignment to p + 0x30 + 4 × row. at 0x3809da4 the reverse map goes to b + 0x10 + 20 × row + 4 × assignment. 0x380d817 calls 0x38246d0 with output b + 0x29c. cleared slots remain −1. reason 1 sets all five deadlines from +0x384 to the supplied time. 
+  checks  execute timer insertion and 726 two-side refreshes from 121 queue pairs. the first grid uses reason 3 and simplified slots. a second pass uses mapped list bytes and reason 1, testing all six output slots and five deadlines in 96 selections. a 128-bit broadcast of the timestamp is modeled. no starter was serving a penalty. subsequent on-ice changes and the intervals between calls are separate. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Penalty queue to special-teams units</h3><p>Follow minutes through the strength count, power play and kill row cycles, assignment arrays, next skaters and coaching mode.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawopportunity-242.html" class="card" data-topic="Scoring" data-find="scoring isolated tests five-skater penalty differential and attack share combine contact selection, resistance and call cutoffs across 16,896 ordered matchups, then check the independent team opportunity calculation.  five-skater penalty differential and attack share 
  build 01.003.001. guest addresses.  results . all indices zero-based. for each of the 33 club ids 0–32 in the later opening state, take the 20 skaters, sorting forwards before defense, then descending stored overall and ascending local id. deal cyclically into four groups. these exposure groups use all skaters equally and can differ from legal line assignments. use the  save rating conversion  and style mapping at  shooter initialization . clip altered skills at 36 and 99. the comparisons never change group membership. 
  one contact opportunity 
  start from 0x382200b with positive  signed skill bytes  and read the five signed dwords at p + 0x21c through +0x23c, stride eight. use simengine 418 table 16. let a be the initiating weight after column 15, b the receiving weight, h and r the two matchup scores and d the level 3 cutoff. with all time percentages 100 and positive values, the ordinary call count per 100 opportunities against team a is 
@@ -6413,10 +6502,10 @@ conditional success = pass / reach
  at 0x380a121 the code scans three rows of five possible player indices, skipping −1 entries. the rows begin at +0x60, +0x74 and +0x88 of the side object. the index writer at 0x3809e14–30 reads assignments from the 18 skater records. it does not require every row slot to be filled. our fixtures put two skaters in each row. 
  for each occupied entry, 0x38ea0f0 gets selector argument 5 and resolves simgameskernel table 1, key 4, columns 21–22. position scaling is bypassed. the positive score is an integer, with one truncation after summing. 
   heavy = defensive awareness + shot blocking + stick checking
-other = agility + body checking + speed + acceleration + offensive awareness
+other = agility + body checking + speed + aggressiveness + offensive awareness
 player = floor((120 × heavy + 75 × other) / 100)
   
- the three heavy slots are 6, 18 and 22. the others are 3, 5, 21, 2 and 14. simengine table 31 column 7 weights all three rows at 100%. each row sum goes to side +0x274 + 4 × row. let v be the sum of the three rows. bench and in-shift recovery scales are absent from this sum. 
+ the three heavy slots are 6, 18 and 22. the others are 3, 5, 21, 2 and 14. simengine table 31 column 7 weights all three rows at 100%. each row sum goes to side +0x274 + 4 × row. let v be the sum of the three rows. bench and in-shift recovery scales are absent from this sum. the earlier text called slot 2 acceleration. the  getter and scoring check  confirms aggressiveness. the numeric tests already used index 2. 
  why the summary runs backwards 
  0x38e9bf0 creates two reference totals using table 31 column 8 (89 and 63) and column 9 (two players per row). each reference uses the same selector and row scales. six skaters at 63 give 2,778 and six at 89 give 3,924. these are references for the calculation even if a supplied lineup is incomplete. 
  at 0x380a531 the call to 0x38ea1b0 uses index 1. with the current data the signed integer calculation becomes 
