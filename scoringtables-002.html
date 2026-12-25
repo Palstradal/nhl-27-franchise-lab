@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What the shooting settings change · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Which settings and matchup terms move scoring?</h1>
+<p>S002 · <a href="scoring-002.html">Scoring calculation</a> · <a href="tables-002.html">Tables</a> · <a href="002-curves.html">Controlled tests</a></p>
+<h2>Shooting percentage setting 422</h2>
+<p>In table 28, setting S shifts the input column by six. The following are returned thresholds for the first situation group, with no extra counter adjustment. Each cell gives variant 0 / variant 1. The input x is a composite matchup value. It has no established equivalence to the difference between two roster ratings.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Raw S</th>
+<th>x = −25</th>
+<th>−10</th>
+<th>0</th>
+<th>+10</th>
+<th>+27</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>13 / 34</td>
+<td>10 / 27</td>
+<td>9 / 12</td>
+<td>9 / 7</td>
+<td>8 / 5</td>
+</tr>
+<tr>
+<td>1</td>
+<td>24 / 34</td>
+<td>11 / 24</td>
+<td>10 / 12</td>
+<td>10 / 7</td>
+<td>9 / 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>40 / 34</td>
+<td>12 / 27</td>
+<td>11 / 12</td>
+<td>11 / 7</td>
+<td>10 / 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The setting has different effects in different situations.</strong> From S = 0 to 2, variant 0 moves by 27 at −25 but only 2 at zero. Variant 1 at zero stays at 12. At −10 that same variant dips in the middle. A threshold counts passing draws only on the ordinary branch with draw &lt; threshold and a 0–99 range. Actual league shooting percentage also depends on the mix of chances and other branches. The executable and data agreed at 108 knots across all three settings, both situation groups and both variants.</p>
+<h2>Shot frequency setting 434</h2>
+<p>Table 19 starts at +0x2f8. The first selector in each triple gives [0,33,34,35,36,37,38,39,50]. The third gives [0,8,12,18,80,160,180,220,380]. These columns agree across settings. The <strong>only difference</strong> among the three middle columns is the upper number of the first pair.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Raw setting</th>
+<th>Columns</th>
+<th>First pair</th>
+<th>Remaining pairs in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>30,31,32</td>
+<td>3–50</td>
+<td>4–61, 5–62, 6–63, 7–64, 8–65, 9–66, 10–66, 11–70</td>
+</tr>
+<tr>
+<td>1 or fallback</td>
+<td>8,9,10</td>
+<td>3–43</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>2</td>
+<td>33,34,35</td>
+<td>3–35</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table></div>
+<p>These numbers feed an interval selection. The input units, interpolation and distribution of the resulting shot counts remain open.</p>
+<h2>Impact of the player-derived value</h2>
+<p>The helper 0x38eab60 obtains a raw value R from 0x38ea230 with selector 14 minus the situation byte. It returns an adjustment and passes R back separately for subtraction. Table 14 uses column 20 for situation zero and 14 otherwise. For each input column j, the base adjustment is j+1, the side term j+2 and the count term j+3. The side columns contain <strong>all zeros</strong> in the checked resource. Other parts of the simulation may still favor one side.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Raw knots</th>
+<th>Base adjustment</th>
+<th>Extra when count flag is set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zero</td>
+<td>36, 81, 82, 88, 92, 93, 99</td>
+<td>5, 0, 0, −3, −7, −15, −15</td>
+<td>0, 0, 0, −5, −15, −20, −25</td>
+</tr>
+<tr>
+<td>Nonzero</td>
+<td>36, 67, 70, 88, 92, 94, 99</td>
+<td>5, 5, 5, 5, 0, 0, 0</td>
+<td>0, 0, 0, −5, −15, −20, −25</td>
+</tr>
+</tbody>
+</table></div>
+<p>At R = 92 in situation zero the contribution to x before clamping is −7 − 92 = −99. The count flag adds another −15. This is <strong>one term</strong> in a sum. An individual contribution can be large while the final threshold hardly moves if other terms offset it or the curve is flat. The controlled test supplies R directly and checks all 56 knot and flag combinations. It does not establish the identity of the player or the ratings behind R.</p>
+<p>The separate 0x38eac80 condition uses table 14 column 24 with knots 0,10,40,60,80,100. Selectors 0/1/2 start at 20/18/17 and all reach zero by 100. Category helper 0x38eacc0 maps its first index 0–8 via table 12 to 0,1,2,3,4,5,6,6,6. It reads table 28 column twice that mapped value plus a binary flag, then selects a row 0–5. An additional flag adds column 32, exactly +5 across all six rows. The isolated checks cover 216 combinations. Assigning these codes to named hockey situations still requires tracing their sources.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

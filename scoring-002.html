@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How a chance becomes a goal · Franchise Lab</title><meta name="description" content="Scoring / Code trace / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Code trace / 2026-12-25</div><article><h1>What decides whether an opportunity becomes a goal?</h1>
+<p>S002 · Offline simulation · stock 01.003.001 · <a href="methods.html">fingerprint</a>. All addresses are hexadecimal guest VAs. Static path with special branches. This report describes one decision, not every shot type.</p>
+<h2>What matters for a roster</h2>
+<p><strong><a href="scoringtables-002.html">Read the measured thresholds, side and count effects, and shot interval tables</a>.</strong> Those results update the initial trace below. The remaining gap is the source of the raw player value.</p>
+<p>The normal path uses the selected player's attribute block, two situation indices, the opposing side, a comparison of the two on-ice counts and a tuning curve. A team overall by itself cannot reproduce this calculation. The player block can be replaced when a flag at player +0x278 is set. The exact rating labels, modifier magnitudes and the importance of team OVR elsewhere are open. Do not rank players by an assumed weight yet.</p>
+<h2>Separate shot generation from conversion</h2>
+<p>The executable names settings 422 (SIM_SHOOTING_PERCENTAGE) and 434 (SIM_SHOT_FREQUENCY). Both reach the same settings getter at 0x3803204 and 0x3803220. The results go to parameter slots 7 and 8. In the following, T is the tuning object at simulation +0x6ff0. The slot dispatcher at 0x38e9950 uses the table at 0xdfc4c44.</p>
+<ul>
+<li><strong>422</strong> stores its value at T+0x54. It moves the input and output column selectors of the scoring curve in groups of six. A one-step setting change cannot be interpreted as one percentage point.</li>
+<li><strong>434</strong> stores its value at T+0x58 and selects three column indices at T+0x5c, +0x60 and +0x64. Value 0 selects (30,31,32), value 2 selects (33,34,35), everything else selects (8,9,10). They are indices, not shots per game. At 0x38ebd20 the first two feed a lookup and randomized interval selection. At 0x380124a the returned quantity is added to the running offset. The third selector is read at 0x38ebee4. The association between numeric settings, menu labels and the actual data in each column needs validation.</li>
+</ul>
+<p>At 0x3810b38 the game stores a threshold at simulation +0x6f14. A draw below that threshold branches to 0x38014f8 at 0x38015e4. The other path can reach 0x3811270 with input code 12. This earlier decision is distinct from the score threshold below.</p>
+<h2>Inside the score decision</h2>
+<p>At 0x38112c3 the game compares the two indexed counts at +0x6f60. At 0x38115f8 it reads the selected player via +0x6e70, taking either +0x190 or the result of 0x3822d90. At 0x3811643 a helper gets that block, a situation flag, a side comparison and the count comparison. The function 0x38eab60 returns a table adjustment and writes a separate raw player-derived value through its output pointer. The side flag can add a separate table term, as can the count comparison. Their signs are unknown. Calling that side adjustment a home-ice benefit would require mapping side 1 and reading the table.</p>
+<p>For the path through 0x38116a5, let D be the side index at +0x6ebc, K the category at +0x6f04 and S the setting at T+0x54. Offsets below are relative to the simulation object unless explicitly marked.</p>
+<pre><code class="language-text">total = category_lookup(0x38eacc0)
+      + conditional_adjustment(0x38eac80)
+      + player_table_adjustment(0x38eab60)
+      + int32[0x6f1c + 24*D + 4*K]
+
+x = clamp(total - raw_player_value + int32[0x478 + 0x35f8*D], -100, 100)
+group = 6*S + 3*(int32[0x6efc] &gt;= 3)
+variant = byte[0x6f0c] if input_code == 12 else 1
+threshold = lookup(table_at_T_pointer_80_plus_460, 14+group, 15+group+variant, x)
+</code></pre>
+<p>The conditional helper runs on a path where D's count equals five. It uses a value at +0x3c + 16<em>D and a selector at +0x3e0 + 0x35f8</em>D. The category term can receive an extra lookup when +0x54 of the <strong>simulation</strong> equals 3. This field differs from T+0x54. The clamp applies to the input of the table, not the returned probability. The lookup uses 0x38c3220. Named attribute weights require recovering the data behind the table.</p>
+<p>For +0x6fa9 equal to one, a counter-dependent term is added by 0x38ee640. The two draw paths converge at 0x3811719. The ordinary signed test is <strong>draw &lt; threshold</strong> at 0x3811720. Thus a threshold of 12 would accept 0 through 11 on a 0–99 draw, assuming no override. That example is illustrative. A side flag can force the code-12 branch. A nonzero +0x13504 replaces the decision with whether it equals one, then clears the field at 0x3811795. Its source is unresolved. This is insufficient evidence for any balancing or scripted-winner theory.</p>
+<h2>Score evidence</h2>
+<p>The branch at 0x381186a can skip the score record. On the ordinary path to 0x3811d9e, side zero selects +0x98 and the other side selects +0xc4. The code increments the selected value in a register and keeps the opposing value. The writer at 0x3811edb receives the resulting pair, with the selected side first. A special branch at 0x3811f6a can replace the first payload. This is strong evidence for a scoring event. It does not itself prove a write to both persistent totals. The interval's two direct writer sites are not the whole decision. The nested helper writes records too.</p>
+<h2>Randomness and evidence limits</h2>
+<p>The helper at 0x3939310 selects one of three state words using two flag bytes. <a href="002-draw.html">Its independent check</a> matched 6,144 steps in isolated tests. It appears in record-detail choices at 0x38019de and 0x3801a0a. The bounded scoring draw at 0x3811714 calls 0x3939360 instead. The alternate branch uses 0x37b8c00. The isolated test verifies only the first leaf. No game results have been predicted. The early <a href="methods.html">interval graph</a> covers direct branches and two jump tables in 0x3800fa0, with calls treated as returning. It excludes callee internals.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

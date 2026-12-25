@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>NHL 27 Franchise research · Franchise Lab</title><meta name="description" content="Independent research into NHL 27 player progression and simulated scoring.">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><section class="hero"><div class="wrap"><div class="intro">
+<div class="eyebrow"><i></i> NHL 27 &nbsp; / &nbsp; OFFLINE FRANCHISE</div>
+<h1>Inside the sim<span>.</span></h1>
+<p>How players develop, how chances become goals, and what the numbers mean for your roster.</p>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
+</div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
+<div class="wrap layout"><section id="library">
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">5 reports</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
+<div id="reports"><a href="development-002.html" class="card" data-topic="Development" data-find="development isolated tests what develops a prospect? compare performance targets, games-played minimums and the extra roll for players under 27.  what develops a prospect? 
+ s002 · 01.003.001 ·  tuning data  ·  arithmetic checks  ·  curve checks  ·  build comparison  
+  there are several separate calculations.  one works toward attribute targets during the year. a second compares season performance with a benchmark for the player&#x27;s group. a third can move a tier record after a statistical change. annual preparation also contains an age-sensitive bonus to one field. no single cutoff or percentage describes the player&#x27;s entire development. 
+ what decisions does this affect? 
+ 
+  skaters at 49 games.  one more qualifying game opens both directions of the statistical adjustment. poor production can work against the player. missing the cutoff still leaves other development paths. 
+  goalies at 40 games.  the downside is already open while the upside is still gated. at 45 both directions are open. whether an appearance, start, playoff game or minor-league game contributes to the counter needs a separate check. 
+  equal points do not imply equal results.  with the high benchmark and current internal rating both set to 85, a group 0 forward with 50 points in 50 games has a rate of 100 and gets +1 here. with 50 in 82 the rate truncates to 60 and returns −1. a group 6 defenseman at 60 gets +1. these are isolated internal changes. the distribution back to attributes and other growth can change what appears on a player card. 
+  turning 27.  two particular upside mechanisms change at this boundary. the code still processes the season&#x27;s statistical change before checking age. nothing here establishes a universal peak age or an automatic decline. 
+ 
+ the numbers below are verified with controlled inputs. games played, points and save percentage are strong interpretations of the fields from their sources and scale. visible ovr, potential labels, league selection and playing-time recommendations require more evidence. 
+ season performance 
+ the marker playerlevel::_processendofseasonstatbasedchanges at 0xd899569 / 0xde7cfd1 points to 0x3a1a420 via 0x3a1a468 / 46f. the skater selector 2 at 0x3b1e2d0 reaches the sum of offsets +0x18 and +0 at 0x3b1e301. the goalie selector 2 at 0x3b537e0 reaches 0x3b53824 with +0x144 and +0x168 through virtual slot +0x18. the caller multiplies a fractional result by 1000 and truncates it. the volume byte at player +0x1a0 becomes the denominator for skaters. a zero volume skips the relevant path. at 0x397ed26–47 type 3 bypasses the rate conversion. position code 4 becomes type 3 at 0x38294a0. 
+  
+ 
+ 
+ input 
+ skater 
+ goalie 
+ 
+ 
+ 
+ 
+ performance r 
+ truncate(100 × points / games) 
+ truncate(1000 × save fraction) 
+ 
+ 
+ positive change minimum 
+ 50 
+ 45 
+ 
+ 
+ negative change minimum 
+ 50 
+ 30 
+ 
+ 
+ additional condition for loss 
+ b &gt; 35 
+ b &gt; 35 
+ 
+ 
+  
+  b is a benchmark input.  at 0x397ec90 the existing internal rating comes from +0xa4. b is separately derived through 0x38f4040 with +0xf0 or a recalculation and the group at +0x2cc. one fallback for −1 supplies 50. keep the two inputs separate even when examples give them the same value. 
+ why a goalie shown near .925 might miss the 925 knot 
+ the goalie calculation uses a fraction built from counts. at 0x3829650 the named nhlstatsutilservice gets table 0xe79f498 and is stored at 0xfa47a58. the getter at 0x3829fd0 retrieves it. the jump table at 0xdfd0838 selects 0x3b53824 for selector 2. its virtual slot +0x18 resolves to 0x38285b0. let a be the stat at +0x144 and s the stat at +0x168. if s ≤ 0 or a ≥ s, the result is zero. otherwise the helper computes 1 − a/s in single precision. the integer stat selector 5 independently returns s − a at 0x3b1e340. this supports the interpretation of goals against, shots against and saves. at 0x3a1aba7 the game multiplies by 1000 and at 0x3a1abaf it truncates. 
+ for 151 goals on 2,000 shots, the exact fraction is .9245. the modeled internal input is 924 even if a display rounds that to .925. for 9 on 100 the modeled result is 909 because the intermediate single-precision value falls just below 910. a change of one input unit may leave the output unchanged after interpolation. use counts when comparing goalie development. the display&#x27;s own formatting still needs checking. 
+ the  stat checks  verify static links, constants and eight more matching regions in the modded copy. the  output  separates those checks from modeled floating-point examples. 
+ at 0x3979b38–bc3 the raw position at +0x1b4 and a style code determine a group at +0x2d0. at 0x397ad11 it enters the growth calculation at +0x10. the grouping helper at 0x3998810 reduces these to three classes for eligibility. 
+  
+ 
+ 
+ position 
+ default group 
+ style mapping 
+ 
+ 
+ 
+ 
+ forward 
+ 0 
+ 6–10 → 1–5 
+ 
+ 
+ defense, position 3 
+ 6 
+ 2–4 → 7–9 
+ 
+ 
+ goalie, position 4 
+ 10 
+ 1–2 → 11–12 
+ 
+ 
+  
+ reading the benchmarks 
+ each row shows the performance inputs at which the curve returns the five listed changes  before  eligibility and caps. between entries the game interpolates with integer output. the middle zero entry is a reference point. rounding means a range of inputs can return zero. 
+  
+ 
+ 
+ group 
+ b ranges in descending order 
+ changes at the five knots 
+ r for each successive b range, highest first 
+ 
+ 
+ 
+ 
+ f 0, 5 
+ 81–100 / 61–80 / 41–60 / 31–40 / 0–30 
+ −3, 0, 1, 3, 10 
+ 0 85 100 120 175 · 0 70 90 110 175 · 0 40 50 65 175 · 0 30 50 65 120 · 0 1 30 50 100 
+ 
+ 
+ f 1–4 
+ same as f 0 
+ −3, 0, 1, 3, 10 
+ same as f 0 except the last knot in each of the two lowest bands is 150 
+ 
+ 
+ d 6, 8 
+ 81–100 / 61–80 / 51–60 / 41–50 / 0–40 
+ −1, 0, 1, 3, 10 
+ 0 1 80 100 150 · 0 1 65 80 150 · 0 1 50 65 150 · 0 1 50 65 100 · 0 1 50 65 100 
+ 
+ 
+ d 7, 9 
+ same as d 6 
+ −3, 0, 1, 3, 10 
+ 0 36 80 100 150 · 0 30 65 80 150 · 0 20 50 65 150 · 0 10 50 65 100 · 0 1 50 65 100 
+ 
+ 
+ g 10–12 
+ 81–100 / 51–80 / 41–50 / 21–40 / 0–20 
+ −3, 0, 1, 3, 10 
+ 890 918 925 930 935 · 850 910 915 920 930 · 800 905 915 920 925 · 700 900 910 915 925 · 700 900 910 915 925 
+ 
+ 
+  
+  a defense style difference is particularly pronounced.  for b = 85 and zero production in 82 games, group 6 gets −1 and group 7 gets −3. at r = 100 both get +3. the style names on the roster screen have yet to be mapped. 
+ at 0x38c1070 progression table 10 uses column 7 × group for b ranges, the next for change values, then five r columns. the lookup at 0x38c119b is followed by a positive cap at 0x38c11c1 (columns 93–94), class selection at 0x38c11dd and volume tests around 0x38c1200–1211 (91–92). columns 97–109 supply the lower b boundary. the result is clamped to 0–99. distribution uses 0x38c06e0. 
+  
+ 
+ 
+ current internal value 
+ 36 
+ 70 
+ 75 
+ 80 
+ 82 
+ 85 
+ 87 
+ 90 
+ 95 
+ 99 
+ 
+ 
+ 
+ 
+ maximum positive change before 99 clamp 
+ 10 
+ 9 
+ 9 
+ 8 
+ 7 
+ 4 
+ 3 
+ 2 
+ 1 
+ 1 
+ 
+ 
+  
+ for example a goalie at b = 85 and current 85 with sufficient games gets zero at 918, +1 at 925, +3 at 930 and +4 at 935. the last knot requests +10, but only four survive the cap. the same current value at b = 70 uses a different curve. 
+ the under-27 follow-up 
+ the date helper 0x3ae3500 builds a birth date with year byte + 1900 and month/day, using 0x3995da0. the season routine calls 0x397eb60 at 0x3a1abd1. with a change, individual deltas are processed at 0x3a1ac20–3c before the age comparison at 0x3a1ac56. ages through 26 can reach 0x38c17e0. the signed change selects a signed threshold through table 10 columns 95–96. at 0x38c16b0 the draw has bound 100. the sign controls direction and the absolute value controls the strict comparison. 
+  
+ 
+ 
+ statistical change 
+ −5 
+ −3 
+ −2 
+ −1 
+ 0 
+ +1 
+ +2 
+ +3 
+ +4 
+ +5 
+ +7 
+ +10 
+ 
+ 
+ 
+ 
+ signed threshold 
+ −25 
+ −24 
+ −16 
+ −8 
+ 0 
+ 5 
+ 13 
+ 20 
+ 22 
+ 24 
+ 27 
+ 35 
+ 
+ 
+  
+ a +3 change gives 20 passing values out of 100 on a 0–99 draw. a −3 change gives 24 in the opposite direction. zero change skips the follow-up. the tier record at +0x2a8 resembles potential. a successful roll can still encounter boundaries and further checks. it cannot be translated directly into a chance of a new visible potential label. 
+ progression table 9 columns 71 and 72 supply step movements [−4,−1,−1,−1,−1,−1] or [1,1,1,1,1,3]. the six steps wrap between tiers with endpoints (0,0) and (9,5). the conversion at 0x3b4aac0 uses table 6 and a modifier with bounds. other comparisons occur at 0x3a1ac94. the separate helper 0x3b4ab30 also references 27 when handling an age-like field at +4. its purpose remains open. 
+ continue with  annual preparation and daily growth . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>What develops a prospect?</h3><p>Compare performance targets, games-played minimums and the extra roll for players under 27.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="natural-002.html" class="card" data-topic="Development" data-find="development isolated tests how attributes change over a season explore age bands, an annual bonus and the daily path toward an attribute target.  annual preparation and daily attribute growth 
+ s002 ·  development overview and performance  ·  table provenance  ·  annual tests  ·  daily tests  
+ what changes with age? 
+  a likely center-specific faceoff bonus.  at 0x3a1bedc the position byte at player +0x1b4 is loaded. position 4 clears the flag immediately. the remaining path at 0x3a1bf10 sets the flag only for position 0, consistent with center. the annual eligibility test at 0x3a1c1b0 additionally requires the separate positive value described below. 
+ both successful stat queries at 0x3a1c22c and 0x3a1c273 contribute the field at record +0xe4 (temporary base −0x730, field −0x64c). one query uses selector 0 and the other 1 at 0x3ad78b0. missing records contribute zero. the code adds the values at 0x3a1c291. there is no division by wins on this path. 
+ the same record layout has a percentage helper at 0x3b5380f using +0xe8 divided by +0xe4 via service slot +0x20, and a difference helper at 0x3b1e314 using +0xe4 minus +0xe8. that slot resolves to 0x38285f0. at 0x517b03b the same helper receives explicitly labeled faceoffswon and faceoffstaken in that order to compute faceoffpct. this supports attempts, wins and losses respectively. the percentage helper could be reused for other statistics, so direct evidence of the writer for +0xe4 and the label for +0x215 is still needed. the two records have no confirmed league or season labels.  static checks  ·  results  
+ one conditional calculation in playerlevel::dodailygrowthprepforyear (0xdc652a6 referenced at 0x3a1bcef) can increase  one byte in an attribute block . at 0x3a1c1b0 it needs a positive value from 0x3ada490 and a separate eligibility flag set around 0x3a1bef0. at 0x3a1c1c6 the current value v is read at temporary player +0x215, or +11 from the block at +0x20a. the input age comes from 0x3ae3500. two records selected via 0x3ad78b0 and 0x3afef60 contribute a sum u. the first byte of the tier record at +0x2a8 supplies t. the caller at 0x3a1c29d writes back the changed value at 0x3a1c2b5. the attribute name, eligibility flags, units of u and meaning of both records are still open. do not extrapolate this bonus to every rating. 
+ progression table 5, read by 0x38c1e30, supplies these age-specific weights a. age is clamped to the 15–50 domain. values below are curve knots. 
+  
+ 
+ 
+ age 
+ v=0 
+ 65 
+ 70 
+ 78 
+ 80 
+ 83 
+ 85 
+ 95 
+ 99 
+ 
+ 
+ 
+ 
+ 15–17 
+ 350 
+ 200 
+ 150 
+ 100 
+ 80 
+ 60 
+ 50 
+ 50 
+ 25 
+ 
+ 
+ 18–19 
+ 350 
+ 200 
+ 150 
+ 100 
+ 80 
+ 60 
+ 50 
+ 50 
+ 25 
+ 
+ 
+ 20–24 
+ 300 
+ 200 
+ 150 
+ 100 
+ 80 
+ 60 
+ 50 
+ 50 
+ 25 
+ 
+ 
+ 25–26 
+ 250 
+ 100 
+ 75 
+ 50 
+ 40 
+ 30 
+ 20 
+ 10 
+ 5 
+ 
+ 
+ 27–50 
+ 0 
+ 0 
+ 0 
+ 0 
+ 0 
+ 0 
+ 0 
+ 0 
+ 0 
+ 
+ 
+  
+ the second weight w comes from columns 8 and 9. at u = 0, 200, 400, 600, 800, 1000, 1250, 1500, 1750, 2000 it is 0, 25, 50, 70, 75, 175, 200, 225, 250, 300 respectively. the largest jump between adjacent knots is 800 to 1000. the tier multiplier c uses column 7 at index 9 − t. t = 0–5 gives 100, then 6/7/8/9 give 25/20/15/10. 
+ for nonnegative inputs the rule is equivalent to the following. the ordinary bounded draw is represented by an integer from 0 through 99. the game can skip the draw on early returns. 
+  if v &gt;= 99 or a == 0: return v
+q = floor(floor(a * w / 100) * c / 100)
+whole = floor(q / 100)
+extra = 1 if draw &lt; q % 100 else 0
+return min(99, v + whole + extra)
+  
+  example.  with v = 70, u = 1000, t = 0, age 24 gives q = 262, so +2 is guaranteed within this eligible calculation and 62 draws give +3. at age 25 the same inputs yield q = 131, so +1 plus 31 draws giving a second point. at 27 the bonus is zero. at age 24 with t = 6 the value falls to q = 65. the two original lookups are at 0x38c1f61 and 0x38c1f88. integer carry starts at 0x38c1fee, with comparison and clamp at 0x38c2063–78. 
+  the test  substitutes a controlled draw at the random-source choice, leaving the original comparison and arithmetic intact. it checked 14,012 cases across ages 15–30, all v and u knots, tiers 0/6/9, and the draw boundary including 0 and 99. this covers the helper after eligibility. it does not measure how often the caller qualifies a player. 
+ daily progress toward a target 
+ the playerlevel::_dodailygrowth marker at 0xde10b84 leads via 0x3a1b2a5 to 0x3a1b250. it calls 0x3a1b4e0 at 0x3a1b401 with final flag 0. season-end processing calls it at 0x3a1a61b with flag 1 for reconciliation. the strings attributenaturalgrowth and attributestatisticalgrowth occur separately at 0xdc3deb7 and 0xdc74440. 
+ at 0x3a1b702–7e6, channels 1 and 2 via 0x3b49af0 supply per-attribute anchors a and target z. the game computes a bounded current value after modifiers. at 0x3a1b7a3 it calls 0x38be650. a positive gap uses progression table 15 (+0x258), a negative gap table 14 (+0x230). the curve p depends on the gap bucket, selector and a progress input. the output column is 5 × selector + 2 + bucket. m is a further modifier. 
+  gap = z - a
+effective = p if m == 100 else truncate(p * m / 100)
+candidate = a + truncate(gap * effective / 100)
+if m != 100 and gap &gt; 0: candidate = max(current, candidate)
+if m != 100 and gap &lt; 0: candidate = min(current, candidate)
+  
+ the caller combines the statistical component from channel 3 and applies 0–99 bounds. the gaps are measured from a stored anchor. applying the same fraction repeatedly to yesterday&#x27;s rating would produce a different result. 
+ for the sampled column 2, input 16 gives p = 42 on the rising curve and 30 on the falling curve. input 30 gives 91 versus 45. with a = 70, z = 80, m = 100, p = 42 gives 74 and p = 91 gives 79 before other adjustments. the units of the curve input still need tracing. these values cannot be assigned to calendar days yet. 
+ at 0x38c15a0 one path blends two sources. when b is nonzero the first weight is truncate(100 × a / (a + b)), otherwise 100. the result is truncate(weight × m1 / 100) + truncate((100 − weight) × m2 / 100). separate truncation can lose a point. another branch handles a special case. a comparison with 19 at 0x38c15ee uses a result from 0x3afc790. calling it an age cutoff would be premature. 
+  arithmetic test  checks 630 daily cases with synthetic curve outputs, 625 blend cases, 180 rate conversions and 30 age comparisons from the statistical follow-up. the immediate unknowns are how the annual targets are chosen, which two sources are blended, and whether coach, league, role or time on ice changes them. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How attributes change over a season</h3><p>Explore age bands, an annual bonus and the daily path toward an attribute target.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="scoring-002.html" class="card" data-topic="Scoring" data-find="scoring code trace how a chance becomes a goal follow the player, matchup and situation inputs into a scoring decision.  what decides whether an opportunity becomes a goal? 
+ s002 · offline simulation · stock 01.003.001 ·  fingerprint . all addresses are hexadecimal guest vas. static path with special branches. this report describes one decision, not every shot type. 
+ what matters for a roster 
+   read the measured thresholds, side and count effects, and shot interval tables .  those results update the initial trace below. the remaining gap is the source of the raw player value. 
+ the normal path uses the selected player&#x27;s attribute block, two situation indices, the opposing side, a comparison of the two on-ice counts and a tuning curve. a team overall by itself cannot reproduce this calculation. the player block can be replaced when a flag at player +0x278 is set. the exact rating labels, modifier magnitudes and the importance of team ovr elsewhere are open. do not rank players by an assumed weight yet. 
+ separate shot generation from conversion 
+ the executable names settings 422 (sim_shooting_percentage) and 434 (sim_shot_frequency). both reach the same settings getter at 0x3803204 and 0x3803220. the results go to parameter slots 7 and 8. in the following, t is the tuning object at simulation +0x6ff0. the slot dispatcher at 0x38e9950 uses the table at 0xdfc4c44. 
+ 
+  422  stores its value at t+0x54. it moves the input and output column selectors of the scoring curve in groups of six. a one-step setting change cannot be interpreted as one percentage point. 
+  434  stores its value at t+0x58 and selects three column indices at t+0x5c, +0x60 and +0x64. value 0 selects (30,31,32), value 2 selects (33,34,35), everything else selects (8,9,10). they are indices, not shots per game. at 0x38ebd20 the first two feed a lookup and randomized interval selection. at 0x380124a the returned quantity is added to the running offset. the third selector is read at 0x38ebee4. the association between numeric settings, menu labels and the actual data in each column needs validation. 
+ 
+ at 0x3810b38 the game stores a threshold at simulation +0x6f14. a draw below that threshold branches to 0x38014f8 at 0x38015e4. the other path can reach 0x3811270 with input code 12. this earlier decision is distinct from the score threshold below. 
+ inside the score decision 
+ at 0x38112c3 the game compares the two indexed counts at +0x6f60. at 0x38115f8 it reads the selected player via +0x6e70, taking either +0x190 or the result of 0x3822d90. at 0x3811643 a helper gets that block, a situation flag, a side comparison and the count comparison. the function 0x38eab60 returns a table adjustment and writes a separate raw player-derived value through its output pointer. the side flag can add a separate table term, as can the count comparison. their signs are unknown. calling that side adjustment a home-ice benefit would require mapping side 1 and reading the table. 
+ for the path through 0x38116a5, let d be the side index at +0x6ebc, k the category at +0x6f04 and s the setting at t+0x54. offsets below are relative to the simulation object unless explicitly marked. 
+  total = category_lookup(0x38eacc0)
+      + conditional_adjustment(0x38eac80)
+      + player_table_adjustment(0x38eab60)
+      + int32[0x6f1c + 24*d + 4*k]
+
+x = clamp(total - raw_player_value + int32[0x478 + 0x35f8*d], -100, 100)
+group = 6*s + 3*(int32[0x6efc] &gt;= 3)
+variant = byte[0x6f0c] if input_code == 12 else 1
+threshold = lookup(table_at_t_pointer_80_plus_460, 14+group, 15+group+variant, x)
+  
+ the conditional helper runs on a path where d&#x27;s count equals five. it uses a value at +0x3c + 16 d and a selector at +0x3e0 + 0x35f8 d. the category term can receive an extra lookup when +0x54 of the  simulation  equals 3. this field differs from t+0x54. the clamp applies to the input of the table, not the returned probability. the lookup uses 0x38c3220. named attribute weights require recovering the data behind the table. 
+ for +0x6fa9 equal to one, a counter-dependent term is added by 0x38ee640. the two draw paths converge at 0x3811719. the ordinary signed test is  draw &lt; threshold  at 0x3811720. thus a threshold of 12 would accept 0 through 11 on a 0–99 draw, assuming no override. that example is illustrative. a side flag can force the code-12 branch. a nonzero +0x13504 replaces the decision with whether it equals one, then clears the field at 0x3811795. its source is unresolved. this is insufficient evidence for any balancing or scripted-winner theory. 
+ score evidence 
+ the branch at 0x381186a can skip the score record. on the ordinary path to 0x3811d9e, side zero selects +0x98 and the other side selects +0xc4. the code increments the selected value in a register and keeps the opposing value. the writer at 0x3811edb receives the resulting pair, with the selected side first. a special branch at 0x3811f6a can replace the first payload. this is strong evidence for a scoring event. it does not itself prove a write to both persistent totals. the interval&#x27;s two direct writer sites are not the whole decision. the nested helper writes records too. 
+ randomness and evidence limits 
+ the helper at 0x3939310 selects one of three state words using two flag bytes.  its independent check  matched 6,144 steps in isolated tests. it appears in record-detail choices at 0x38019de and 0x3801a0a. the bounded scoring draw at 0x3811714 calls 0x3939360 instead. the alternate branch uses 0x37b8c00. the isolated test verifies only the first leaf. no game results have been predicted. the early  interval graph  covers direct branches and two jump tables in 0x3800fa0, with calls treated as returning. it excludes callee internals. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Code trace</span><h3>How a chance becomes a goal</h3><p>Follow the player, matchup and situation inputs into a scoring decision.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="scoringtables-002.html" class="card" data-topic="Scoring" data-find="scoring isolated tests what the shooting settings change compare shot frequency and conversion thresholds across different matchups.  which settings and matchup terms move scoring? 
+ s002 ·  scoring calculation  ·  tables  ·  controlled tests  
+ shooting percentage setting 422 
+ in table 28, setting s shifts the input column by six. the following are returned thresholds for the first situation group, with no extra counter adjustment. each cell gives variant 0 / variant 1. the input x is a composite matchup value. it has no established equivalence to the difference between two roster ratings. 
+  
+ 
+ 
+ raw s 
+ x = −25 
+ −10 
+ 0 
+ +10 
+ +27 
+ 
+ 
+ 
+ 
+ 0 
+ 13 / 34 
+ 10 / 27 
+ 9 / 12 
+ 9 / 7 
+ 8 / 5 
+ 
+ 
+ 1 
+ 24 / 34 
+ 11 / 24 
+ 10 / 12 
+ 10 / 7 
+ 9 / 5 
+ 
+ 
+ 2 
+ 40 / 34 
+ 12 / 27 
+ 11 / 12 
+ 11 / 7 
+ 10 / 5 
+ 
+ 
+  
+  the setting has different effects in different situations.  from s = 0 to 2, variant 0 moves by 27 at −25 but only 2 at zero. variant 1 at zero stays at 12. at −10 that same variant dips in the middle. a threshold counts passing draws only on the ordinary branch with draw &lt; threshold and a 0–99 range. actual league shooting percentage also depends on the mix of chances and other branches. the executable and data agreed at 108 knots across all three settings, both situation groups and both variants. 
+ shot frequency setting 434 
+ table 19 starts at +0x2f8. the first selector in each triple gives [0,33,34,35,36,37,38,39,50]. the third gives [0,8,12,18,80,160,180,220,380]. these columns agree across settings. the  only difference  among the three middle columns is the upper number of the first pair. 
+  
+ 
+ 
+ raw setting 
+ columns 
+ first pair 
+ remaining pairs in order 
+ 
+ 
+ 
+ 
+ 0 
+ 30,31,32 
+ 3–50 
+ 4–61, 5–62, 6–63, 7–64, 8–65, 9–66, 10–66, 11–70 
+ 
+ 
+ 1 or fallback 
+ 8,9,10 
+ 3–43 
+ same 
+ 
+ 
+ 2 
+ 33,34,35 
+ 3–35 
+ same 
+ 
+ 
+  
+ these numbers feed an interval selection. the input units, interpolation and distribution of the resulting shot counts remain open. 
+ impact of the player-derived value 
+ the helper 0x38eab60 obtains a raw value r from 0x38ea230 with selector 14 minus the situation byte. it returns an adjustment and passes r back separately for subtraction. table 14 uses column 20 for situation zero and 14 otherwise. for each input column j, the base adjustment is j+1, the side term j+2 and the count term j+3. the side columns contain  all zeros  in the checked resource. other parts of the simulation may still favor one side. 
+  
+ 
+ 
+ situation 
+ raw knots 
+ base adjustment 
+ extra when count flag is set 
+ 
+ 
+ 
+ 
+ zero 
+ 36, 81, 82, 88, 92, 93, 99 
+ 5, 0, 0, −3, −7, −15, −15 
+ 0, 0, 0, −5, −15, −20, −25 
+ 
+ 
+ nonzero 
+ 36, 67, 70, 88, 92, 94, 99 
+ 5, 5, 5, 5, 0, 0, 0 
+ 0, 0, 0, −5, −15, −20, −25 
+ 
+ 
+  
+ at r = 92 in situation zero the contribution to x before clamping is −7 − 92 = −99. the count flag adds another −15. this is  one term  in a sum. an individual contribution can be large while the final threshold hardly moves if other terms offset it or the curve is flat. the controlled test supplies r directly and checks all 56 knot and flag combinations. it does not establish the identity of the player or the ratings behind r. 
+ the separate 0x38eac80 condition uses table 14 column 24 with knots 0,10,40,60,80,100. selectors 0/1/2 start at 20/18/17 and all reach zero by 100. category helper 0x38eacc0 maps its first index 0–8 via table 12 to 0,1,2,3,4,5,6,6,6. it reads table 28 column twice that mapped value plus a binary flag, then selects a row 0–5. an additional flag adds column 32, exactly +5 across all six rows. the isolated checks cover 216 combinations. assigning these codes to named hockey situations still requires tracing their sources. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>What the shooting settings change</h3><p>Compare shot frequency and conversion thresholds across different matchups.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="tables-002.html" class="card" data-topic="Methods" data-find="methods data checks where the numbers come from how 52 simulation and progression tables were identified and checked.  source of the simulation and progression curves 
+ run s002 uses the  s001 build  and the vanilla copy of ppsa34063 01.003.001.  reader  ·  isolated tests  ·  results . decimal offsets here refer to files or logical data. the other reports use hexadecimal guest addresses for code. 
+ what was recovered 
+ archive 08 contains names under gamemodes/league/resource_kernel/ and a directory starting at 194965323 + 96. each entry occupies 28 bytes. the final three little-endian words give offset, length and group. matching names purely by ordinal is unsafe because the lists diverge. the two assignments below are strong inferences from position, structure, dimensions and alignment with independent executable consumers. no live resource binding was observed. 
+  
+ 
+ 
+ resource 
+ basename offset in cas 08 
+ directory index 
+ group 37 offset 
+ bytes 
+ tables 
+ columns 
+ 
+ 
+ 
+ 
+ simengine.brk 
+ 195355789 
+ 418 
+ 51721 
+ 7198 
+ 35 
+ 804 
+ 
+ 
+ progression.brk 
+ 195867749 
+ 8530 
+ 10826205 
+ 7348 
+ 17 
+ 518 
+ 
+ 
+  
+ group 37 is in archive 09. divide the logical offset by 262144. the physical location is 45243803 + quotient × 262152 + remainder. check the eight bytes 00 04 00 00 00 74 00 00 before each block payload. continue by payload size across blocks. 
+ the selected records have version 3, a table count at byte 3, a first record at byte 5 and a brk trailer. record headers vary. layout pins the inferred record starts, column count locations, item counts and widths for this build. read one little-endian 16-bit start per column, then signed bytes or signed 16-bit elements. the item count closes the last column. the reader verifies both archive hashes, directory entries, payload hashes, increasing starts, sequential record ids and exact end alignment. it does not export binaries. other resources may use different encodings. 
+ how to check the interpretation 
+ the code indexes table objects with a 40-byte stride. for example 28 × 40 = 0x460 for the scoring curve and 10 × 40 = 0x190 for the season-end curve. the tests place starts and widened values behind separate pointers at +0x10 and +0x18. they run the pinned instructions on controlled inputs, compare returned values against decoded knots and independently check cutoffs. the first wide-interval test encountered an unmapped read at 0x38c3303. mapping the four original constant bytes from 0xdedc22c resolved it. no instruction was changed. 
+ these checks establish agreement of code and data under the stated assignments. they cannot by themselves identify every column, menu label, mode override, active lineup, stat source or frequency of a branch. keep the 52 decoded tables distinct from the subset with a known meaning. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Methods · Data checks</span><h3>Where the numbers come from</h3><p>How 52 simulation and progression tables were identified and checked.</p></div><span class="arrow" aria-hidden="true">→</span></a></div><p id="empty" hidden>No reports match. <button id="reset">Clear search and filters</button></p>
+</section>
+<aside><section id="calculator">
+<div class="eyebrow"><i></i> INTERACTIVE</div><h2>Growth eligibility</h2>
+<p>Check which season-end statistical changes a player can qualify for.</p>
+<div class="segments" aria-label="Player position"><button aria-pressed="true">Forward</button><button aria-pressed="false">Defense</button><button aria-pressed="false">Goalie</button></div>
+<div class="sectionline"><label for="gp">Games played</label><output for="gp" id="games">40</output></div>
+<input type="range" min="0" max="82" value="40" id="gp">
+<div class="ticks"><span>0</span><span>41</span><span>82</span></div>
+<div class="result"><span>Positive change <small id="upmin">50 games</small></span><b id="up">Ineligible</b></div>
+<div class="result"><span>Negative change <small id="downmin">50 games</small></span><b id="down">Ineligible</b></div>
+<p id="explain" aria-live="polite">10 more games to reach both minimums.</p>
+<small>Games played is the likely counter. Performance, benchmark and caps still apply. Daily growth is separate.</small>
+<a class="textlink" href="development-002.html">See the calculation →</a>
+</section><section class="note"><h3>How sure are we?</h3><p>See which results come from isolated tests and which field names are still inferred.</p><a class="textlink" href="methods.html">Read the evidence guide →</a></section></aside></div>
+</main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

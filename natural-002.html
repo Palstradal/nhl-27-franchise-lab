@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How attributes change over a season · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Annual preparation and daily attribute growth</h1>
+<p>S002 · <a href="development-002.html">Development overview and performance</a> · <a href="tables-002.html">Table provenance</a> · <a href="002-curves.html">Annual tests</a> · <a href="002-growth-tests.html">Daily tests</a></p>
+<h2>What changes with age?</h2>
+<p><strong>A likely center-specific faceoff bonus.</strong> At 0x3a1bedc the position byte at player +0x1b4 is loaded. Position 4 clears the flag immediately. The remaining path at 0x3a1bf10 sets the flag only for position 0, consistent with center. The annual eligibility test at 0x3a1c1b0 additionally requires the separate positive value described below.</p>
+<p>Both successful stat queries at 0x3a1c22c and 0x3a1c273 contribute the field at record +0xe4 (temporary base −0x730, field −0x64c). One query uses selector 0 and the other 1 at 0x3ad78b0. Missing records contribute zero. The code adds the values at 0x3a1c291. There is no division by wins on this path.</p>
+<p>The same record layout has a percentage helper at 0x3b5380f using +0xe8 divided by +0xe4 via service slot +0x20, and a difference helper at 0x3b1e314 using +0xe4 minus +0xe8. That slot resolves to 0x38285f0. At 0x517b03b the same helper receives explicitly labeled FaceoffsWon and FaceoffsTaken in that order to compute FaceoffPct. This supports attempts, wins and losses respectively. The percentage helper could be reused for other statistics, so direct evidence of the writer for +0xe4 and the label for +0x215 is still needed. The two records have no confirmed league or season labels. <a href="methods.html">Static checks</a> · <a href="002-stats.html">Results</a></p>
+<p>One conditional calculation in PlayerLevel::DoDailyGrowthPrepForYear (0xdc652a6 referenced at 0x3a1bcef) can increase <strong>one byte in an attribute block</strong>. At 0x3a1c1b0 it needs a positive value from 0x3ada490 and a separate eligibility flag set around 0x3a1bef0. At 0x3a1c1c6 the current value V is read at temporary player +0x215, or +11 from the block at +0x20a. The input age comes from 0x3ae3500. Two records selected via 0x3ad78b0 and 0x3afef60 contribute a sum U. The first byte of the tier record at +0x2a8 supplies T. The caller at 0x3a1c29d writes back the changed value at 0x3a1c2b5. The attribute name, eligibility flags, units of U and meaning of both records are still open. Do not extrapolate this bonus to every rating.</p>
+<p>Progression table 5, read by 0x38c1e30, supplies these age-specific weights A. Age is clamped to the 15–50 domain. Values below are curve knots.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Age</th>
+<th>V=0</th>
+<th>65</th>
+<th>70</th>
+<th>78</th>
+<th>80</th>
+<th>83</th>
+<th>85</th>
+<th>95</th>
+<th>99</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15–17</td>
+<td>350</td>
+<td>200</td>
+<td>150</td>
+<td>100</td>
+<td>80</td>
+<td>60</td>
+<td>50</td>
+<td>50</td>
+<td>25</td>
+</tr>
+<tr>
+<td>18–19</td>
+<td>350</td>
+<td>200</td>
+<td>150</td>
+<td>100</td>
+<td>80</td>
+<td>60</td>
+<td>50</td>
+<td>50</td>
+<td>25</td>
+</tr>
+<tr>
+<td>20–24</td>
+<td>300</td>
+<td>200</td>
+<td>150</td>
+<td>100</td>
+<td>80</td>
+<td>60</td>
+<td>50</td>
+<td>50</td>
+<td>25</td>
+</tr>
+<tr>
+<td>25–26</td>
+<td>250</td>
+<td>100</td>
+<td>75</td>
+<td>50</td>
+<td>40</td>
+<td>30</td>
+<td>20</td>
+<td>10</td>
+<td>5</td>
+</tr>
+<tr>
+<td>27–50</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second weight W comes from columns 8 and 9. At U = 0, 200, 400, 600, 800, 1000, 1250, 1500, 1750, 2000 it is 0, 25, 50, 70, 75, 175, 200, 225, 250, 300 respectively. The largest jump between adjacent knots is 800 to 1000. The tier multiplier C uses column 7 at index 9 − T. T = 0–5 gives 100, then 6/7/8/9 give 25/20/15/10.</p>
+<p>For nonnegative inputs the rule is equivalent to the following. The ordinary bounded draw is represented by an integer from 0 through 99. The game can skip the draw on early returns.</p>
+<pre><code class="language-text">if V &gt;= 99 or A == 0: return V
+Q = floor(floor(A * W / 100) * C / 100)
+whole = floor(Q / 100)
+extra = 1 if draw &lt; Q % 100 else 0
+return min(99, V + whole + extra)
+</code></pre>
+<p><strong>Example.</strong> With V = 70, U = 1000, T = 0, age 24 gives Q = 262, so +2 is guaranteed within this eligible calculation and 62 draws give +3. At age 25 the same inputs yield Q = 131, so +1 plus 31 draws giving a second point. At 27 the bonus is zero. At age 24 with T = 6 the value falls to Q = 65. The two original lookups are at 0x38c1f61 and 0x38c1f88. Integer carry starts at 0x38c1fee, with comparison and clamp at 0x38c2063–78.</p>
+<p><a href="methods.html">The test</a> substitutes a controlled draw at the random-source choice, leaving the original comparison and arithmetic intact. It checked 14,012 cases across ages 15–30, all V and U knots, tiers 0/6/9, and the draw boundary including 0 and 99. This covers the helper after eligibility. It does not measure how often the caller qualifies a player.</p>
+<h2>Daily progress toward a target</h2>
+<p>The PlayerLevel::_DoDailyGrowth marker at 0xde10b84 leads via 0x3a1b2a5 to 0x3a1b250. It calls 0x3a1b4e0 at 0x3a1b401 with final flag 0. Season-end processing calls it at 0x3a1a61b with flag 1 for reconciliation. The strings AttributeNaturalGrowth and AttributeStatisticalGrowth occur separately at 0xdc3deb7 and 0xdc74440.</p>
+<p>At 0x3a1b702–7e6, channels 1 and 2 via 0x3b49af0 supply per-attribute anchors A and target Z. The game computes a bounded current value after modifiers. At 0x3a1b7a3 it calls 0x38be650. A positive gap uses progression table 15 (+0x258), a negative gap table 14 (+0x230). The curve P depends on the gap bucket, selector and a progress input. The output column is 5 × selector + 2 + bucket. M is a further modifier.</p>
+<pre><code class="language-text">gap = Z - A
+effective = P if M == 100 else truncate(P * M / 100)
+candidate = A + truncate(gap * effective / 100)
+if M != 100 and gap &gt; 0: candidate = max(current, candidate)
+if M != 100 and gap &lt; 0: candidate = min(current, candidate)
+</code></pre>
+<p>The caller combines the statistical component from channel 3 and applies 0–99 bounds. The gaps are measured from a stored anchor. Applying the same fraction repeatedly to yesterday's rating would produce a different result.</p>
+<p>For the sampled column 2, input 16 gives P = 42 on the rising curve and 30 on the falling curve. Input 30 gives 91 versus 45. With A = 70, Z = 80, M = 100, P = 42 gives 74 and P = 91 gives 79 before other adjustments. The units of the curve input still need tracing. These values cannot be assigned to calendar days yet.</p>
+<p>At 0x38c15a0 one path blends two sources. When b is nonzero the first weight is truncate(100 × a / (a + b)), otherwise 100. The result is truncate(weight × M1 / 100) + truncate((100 − weight) × M2 / 100). Separate truncation can lose a point. Another branch handles a special case. A comparison with 19 at 0x38c15ee uses a result from 0x3afc790. Calling it an age cutoff would be premature.</p>
+<p><a href="methods.html">Arithmetic test</a> checks 630 daily cases with synthetic curve outputs, 625 blend cases, 180 rate conversions and 30 age comparisons from the statistical follow-up. The immediate unknowns are how the annual targets are chosen, which two sources are blended, and whether coach, league, role or time on ice changes them.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

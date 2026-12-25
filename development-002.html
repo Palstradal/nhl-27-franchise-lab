@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What develops a prospect? · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>What develops a prospect?</h1>
+<p>S002 · 01.003.001 · <a href="tables-002.html">Tuning data</a> · <a href="002-growth-tests.html">Arithmetic checks</a> · <a href="002-curves.html">Curve checks</a> · <a href="002-compare.html">Build comparison</a></p>
+<p><strong>There are several separate calculations.</strong> One works toward attribute targets during the year. A second compares season performance with a benchmark for the player's group. A third can move a tier record after a statistical change. Annual preparation also contains an age-sensitive bonus to one field. No single cutoff or percentage describes the player's entire development.</p>
+<h2>What decisions does this affect?</h2>
+<ul>
+<li><strong>Skaters at 49 games.</strong> One more qualifying game opens both directions of the statistical adjustment. Poor production can work against the player. Missing the cutoff still leaves other development paths.</li>
+<li><strong>Goalies at 40 games.</strong> The downside is already open while the upside is still gated. At 45 both directions are open. Whether an appearance, start, playoff game or minor-league game contributes to the counter needs a separate check.</li>
+<li><strong>Equal points do not imply equal results.</strong> With the high benchmark and current internal rating both set to 85, a group 0 forward with 50 points in 50 games has a rate of 100 and gets +1 here. With 50 in 82 the rate truncates to 60 and returns −1. A group 6 defenseman at 60 gets +1. These are isolated internal changes. The distribution back to attributes and other growth can change what appears on a player card.</li>
+<li><strong>Turning 27.</strong> Two particular upside mechanisms change at this boundary. The code still processes the season's statistical change before checking age. Nothing here establishes a universal peak age or an automatic decline.</li>
+</ul>
+<p>The numbers below are verified with controlled inputs. Games played, points and save percentage are strong interpretations of the fields from their sources and scale. Visible OVR, potential labels, league selection and playing-time recommendations require more evidence.</p>
+<h2>Season performance</h2>
+<p>The marker PlayerLevel::_ProcessEndOfSeasonStatBasedChanges at 0xd899569 / 0xde7cfd1 points to 0x3a1a420 via 0x3a1a468 / 46f. The skater selector 2 at 0x3b1e2d0 reaches the sum of offsets +0x18 and +0 at 0x3b1e301. The goalie selector 2 at 0x3b537e0 reaches 0x3b53824 with +0x144 and +0x168 through virtual slot +0x18. The caller multiplies a fractional result by 1000 and truncates it. The volume byte at player +0x1a0 becomes the denominator for skaters. A zero volume skips the relevant path. At 0x397ed26–47 type 3 bypasses the rate conversion. Position code 4 becomes type 3 at 0x38294a0.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Skater</th>
+<th>Goalie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance R</td>
+<td>truncate(100 × points / games)</td>
+<td>truncate(1000 × save fraction)</td>
+</tr>
+<tr>
+<td>Positive change minimum</td>
+<td>50</td>
+<td>45</td>
+</tr>
+<tr>
+<td>Negative change minimum</td>
+<td>50</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Additional condition for loss</td>
+<td>B &gt; 35</td>
+<td>B &gt; 35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>B is a benchmark input.</strong> At 0x397ec90 the existing internal rating comes from +0xa4. B is separately derived through 0x38f4040 with +0xf0 or a recalculation and the group at +0x2cc. One fallback for −1 supplies 50. Keep the two inputs separate even when examples give them the same value.</p>
+<h3>Why a goalie shown near .925 might miss the 925 knot</h3>
+<p>The goalie calculation uses a fraction built from counts. At 0x3829650 the named NhlStatsUtilService gets table 0xe79f498 and is stored at 0xfa47a58. The getter at 0x3829fd0 retrieves it. The jump table at 0xdfd0838 selects 0x3b53824 for selector 2. Its virtual slot +0x18 resolves to 0x38285b0. Let A be the stat at +0x144 and S the stat at +0x168. If S ≤ 0 or A ≥ S, the result is zero. Otherwise the helper computes 1 − A/S in single precision. The integer stat selector 5 independently returns S − A at 0x3b1e340. This supports the interpretation of goals against, shots against and saves. At 0x3a1aba7 the game multiplies by 1000 and at 0x3a1abaf it truncates.</p>
+<p>For 151 goals on 2,000 shots, the exact fraction is .9245. The modeled internal input is 924 even if a display rounds that to .925. For 9 on 100 the modeled result is 909 because the intermediate single-precision value falls just below 910. A change of one input unit may leave the output unchanged after interpolation. Use counts when comparing goalie development. The display's own formatting still needs checking.</p>
+<p>The <a href="methods.html">stat checks</a> verify static links, constants and eight more matching regions in the modded copy. The <a href="002-stats.html">output</a> separates those checks from modeled floating-point examples.</p>
+<p>At 0x3979b38–bc3 the raw position at +0x1b4 and a style code determine a group at +0x2d0. At 0x397ad11 it enters the growth calculation at +0x10. The grouping helper at 0x3998810 reduces these to three classes for eligibility.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Default group</th>
+<th>Style mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward</td>
+<td>0</td>
+<td>6–10 → 1–5</td>
+</tr>
+<tr>
+<td>Defense, position 3</td>
+<td>6</td>
+<td>2–4 → 7–9</td>
+</tr>
+<tr>
+<td>Goalie, position 4</td>
+<td>10</td>
+<td>1–2 → 11–12</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Reading the benchmarks</h3>
+<p>Each row shows the performance inputs at which the curve returns the five listed changes <strong>before</strong> eligibility and caps. Between entries the game interpolates with integer output. The middle zero entry is a reference point. Rounding means a range of inputs can return zero.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>B ranges in descending order</th>
+<th>Changes at the five knots</th>
+<th>R for each successive B range, highest first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F 0, 5</td>
+<td>81–100 / 61–80 / 41–60 / 31–40 / 0–30</td>
+<td>−3, 0, 1, 3, 10</td>
+<td>0 85 100 120 175 · 0 70 90 110 175 · 0 40 50 65 175 · 0 30 50 65 120 · 0 1 30 50 100</td>
+</tr>
+<tr>
+<td>F 1–4</td>
+<td>Same as F 0</td>
+<td>−3, 0, 1, 3, 10</td>
+<td>Same as F 0 except the last knot in each of the two lowest bands is 150</td>
+</tr>
+<tr>
+<td>D 6, 8</td>
+<td>81–100 / 61–80 / 51–60 / 41–50 / 0–40</td>
+<td>−1, 0, 1, 3, 10</td>
+<td>0 1 80 100 150 · 0 1 65 80 150 · 0 1 50 65 150 · 0 1 50 65 100 · 0 1 50 65 100</td>
+</tr>
+<tr>
+<td>D 7, 9</td>
+<td>Same as D 6</td>
+<td>−3, 0, 1, 3, 10</td>
+<td>0 36 80 100 150 · 0 30 65 80 150 · 0 20 50 65 150 · 0 10 50 65 100 · 0 1 50 65 100</td>
+</tr>
+<tr>
+<td>G 10–12</td>
+<td>81–100 / 51–80 / 41–50 / 21–40 / 0–20</td>
+<td>−3, 0, 1, 3, 10</td>
+<td>890 918 925 930 935 · 850 910 915 920 930 · 800 905 915 920 925 · 700 900 910 915 925 · 700 900 910 915 925</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A defense style difference is particularly pronounced.</strong> For B = 85 and zero production in 82 games, group 6 gets −1 and group 7 gets −3. At R = 100 both get +3. The style names on the roster screen have yet to be mapped.</p>
+<p>At 0x38c1070 progression table 10 uses column 7 × group for B ranges, the next for change values, then five R columns. The lookup at 0x38c119b is followed by a positive cap at 0x38c11c1 (columns 93–94), class selection at 0x38c11dd and volume tests around 0x38c1200–1211 (91–92). Columns 97–109 supply the lower B boundary. The result is clamped to 0–99. Distribution uses 0x38c06e0.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Current internal value</th>
+<th>36</th>
+<th>70</th>
+<th>75</th>
+<th>80</th>
+<th>82</th>
+<th>85</th>
+<th>87</th>
+<th>90</th>
+<th>95</th>
+<th>99</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum positive change before 99 clamp</td>
+<td>10</td>
+<td>9</td>
+<td>9</td>
+<td>8</td>
+<td>7</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example a goalie at B = 85 and current 85 with sufficient games gets zero at 918, +1 at 925, +3 at 930 and +4 at 935. The last knot requests +10, but only four survive the cap. The same current value at B = 70 uses a different curve.</p>
+<h2>The under-27 follow-up</h2>
+<p>The date helper 0x3ae3500 builds a birth date with year byte + 1900 and month/day, using 0x3995da0. The season routine calls 0x397eb60 at 0x3a1abd1. With a change, individual deltas are processed at 0x3a1ac20–3c before the age comparison at 0x3a1ac56. Ages through 26 can reach 0x38c17e0. The signed change selects a signed threshold through table 10 columns 95–96. At 0x38c16b0 the draw has bound 100. The sign controls direction and the absolute value controls the strict comparison.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Statistical change</th>
+<th>−5</th>
+<th>−3</th>
+<th>−2</th>
+<th>−1</th>
+<th>0</th>
+<th>+1</th>
+<th>+2</th>
+<th>+3</th>
+<th>+4</th>
+<th>+5</th>
+<th>+7</th>
+<th>+10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed threshold</td>
+<td>−25</td>
+<td>−24</td>
+<td>−16</td>
+<td>−8</td>
+<td>0</td>
+<td>5</td>
+<td>13</td>
+<td>20</td>
+<td>22</td>
+<td>24</td>
+<td>27</td>
+<td>35</td>
+</tr>
+</tbody>
+</table></div>
+<p>A +3 change gives 20 passing values out of 100 on a 0–99 draw. A −3 change gives 24 in the opposite direction. Zero change skips the follow-up. The tier record at +0x2a8 resembles potential. A successful roll can still encounter boundaries and further checks. It cannot be translated directly into a chance of a new visible potential label.</p>
+<p>Progression table 9 columns 71 and 72 supply step movements [−4,−1,−1,−1,−1,−1] or [1,1,1,1,1,3]. The six steps wrap between tiers with endpoints (0,0) and (9,5). The conversion at 0x3b4aac0 uses table 6 and a modifier with bounds. Other comparisons occur at 0x3a1ac94. The separate helper 0x3b4ab30 also references 27 when handling an age-like field at +4. Its purpose remains open.</p>
+<p>Continue with <a href="natural-002.html">annual preparation and daily growth</a>.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

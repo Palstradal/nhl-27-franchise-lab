@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Where the numbers come from · Franchise Lab</title><meta name="description" content="Methods / Data checks / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Methods / Data checks / 2026-12-25</div><article><h1>Source of the simulation and progression curves</h1>
+<p>Run S002 uses the <a href="methods.html">S001 build</a> and the vanilla copy of PPSA34063 01.003.001. <a href="methods.html">Reader</a> · <a href="methods.html">isolated tests</a> · <a href="002-curves.html">results</a>. Decimal offsets here refer to files or logical data. The other reports use hexadecimal guest addresses for code.</p>
+<h2>What was recovered</h2>
+<p>Archive 08 contains names under gamemodes/league/resource_kernel/ and a directory starting at 194965323 + 96. Each entry occupies 28 bytes. The final three little-endian words give offset, length and group. Matching names purely by ordinal is unsafe because the lists diverge. The two assignments below are strong inferences from position, structure, dimensions and alignment with independent executable consumers. No live resource binding was observed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Basename offset in CAS 08</th>
+<th>Directory index</th>
+<th>Group 37 offset</th>
+<th>Bytes</th>
+<th>Tables</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>simengine.brk</td>
+<td>195355789</td>
+<td>418</td>
+<td>51721</td>
+<td>7198</td>
+<td>35</td>
+<td>804</td>
+</tr>
+<tr>
+<td>progression.brk</td>
+<td>195867749</td>
+<td>8530</td>
+<td>10826205</td>
+<td>7348</td>
+<td>17</td>
+<td>518</td>
+</tr>
+</tbody>
+</table></div>
+<p>Group 37 is in archive 09. Divide the logical offset by 262144. The physical location is 45243803 + quotient × 262152 + remainder. Check the eight bytes 00 04 00 00 00 74 00 00 before each block payload. Continue by payload size across blocks.</p>
+<p>The selected records have version 3, a table count at byte 3, a first record at byte 5 and a BRK trailer. Record headers vary. LAYOUT pins the inferred record starts, column count locations, item counts and widths for this build. Read one little-endian 16-bit start per column, then signed bytes or signed 16-bit elements. The item count closes the last column. The reader verifies both archive hashes, directory entries, payload hashes, increasing starts, sequential record IDs and exact end alignment. It does not export binaries. Other resources may use different encodings.</p>
+<h2>How to check the interpretation</h2>
+<p>The code indexes table objects with a 40-byte stride. For example 28 × 40 = 0x460 for the scoring curve and 10 × 40 = 0x190 for the season-end curve. The tests place starts and widened values behind separate pointers at +0x10 and +0x18. They run the pinned instructions on controlled inputs, compare returned values against decoded knots and independently check cutoffs. The first wide-interval test encountered an unmapped read at 0x38c3303. Mapping the four original constant bytes from 0xdedc22c resolved it. No instruction was changed.</p>
+<p>These checks establish agreement of code and data under the stated assignments. They cannot by themselves identify every column, menu label, mode override, active lineup, stat source or frequency of a branch. Keep the 52 decoded tables distinct from the subset with a known meaning.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
