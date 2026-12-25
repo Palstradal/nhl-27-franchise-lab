@@ -17,9 +17,279 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">131 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">135 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrounding-133.html" class="card" data-topic="Development" data-find="development isolated tests the last point on a daily curve map the starting skills, test all five selectors in both directions and recalculate overall for the 231 selected players.  the last point on a daily curve 
+<div id="reports"><a href="rawsettle-137.html" class="card" data-topic="Development" data-find="development isolated tests how the ahl-only route applies a new target trace event 34 to the final skill pass, including the route around the nhl performance calculation.  how the ahl-only route applies a new target 
+ build 01.003.001. guest addresses.  results . 
+ the  event 34  dispatch at 0x3af338c reaches 0x3af33fb, 0x3af7cce and 0x3a1a101. the ordinary player route uses the short clock read at 0x3a1a555. the  conditional calendar writer  can schedule this event for the next day. no universal end date is assumed. 
+ run the  field 9 calculation  and retain its replacement target. zero nhl regular-season games at 0x3a1ab3e leads directly to 0x3a1a5f0. this skips the nhl statistical request. it still calls 0x3a1b4e0 with flag 1 at 0x3a1a61b. this call does not repeat the ordinary  daily eligibility test . 
+  
+ 
+ 
+ short clock 
+ first qualifying minute for role 5 
+ role 22 
+ 
+ 
+ 
+ 
+ 64 
+ 22 
+ 53 
+ 
+ 
+ 68 
+ 21 
+ 51 
+ 
+ 
+ 69 
+ 21 
+ 50 
+ 
+ 
+ 70 
+ 20 
+ 49 
+ 
+ 
+ 72 
+ 20 
+ 48 
+ 
+ 
+ 84 
+ 19 
+ 47 
+ 
+ 
+  
+  checks  use a one-point target from 60 ahl games, full participation and selector 2. scan 18–25 for forwards and 45–60 for goalies. at clock 70 test 1,000 combinations of draw and listed minutes, and vary playoff counts separately. an additional four-game control starts at 75 with prior progress to 76 and no new credit. at 18 minutes the  100% route  writes 75, while at 19 and 20 minutes it preserves 76. 
+ supplied cached roles, an empty performance layer, the clock and the target overall callback. executed the game-count branch and season loop through 0x3a1b7eb, checking the skill byte against a separate helper run. the event chain is a code trace. these tests do not measure frequency or later processing. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How the AHL-only route applies a new target</h3><p>Trace event 34 to the final skill pass, including the route around the NHL performance calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcredit-136.html" class="card" data-topic="Development" data-find="development isolated tests the annual game-count calculation for field 9 decode progression table 11, the appearance inputs and the annual replacement of field 9 in the natural target.  the annual game-count calculation for field 9 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a1a6dc selects slot 11 for goalies and 16 for skaters. both correspond to  career field 9  and align with  simulation poise . at 0x3a1aab9 the evaluation getter reads slot +0x2e relative to the chosen index. selector 1 at 0x3a1aac9 reads age at evaluation +0x68. the call at 0x3a1ab08 uses 0x38bdbd0 before the nhl appearance gate at 0x3a1ab3e. 
+ progression table 11 
+ use the original integer interpolation 0x38c3220 with saturation. column 0 groups the current skill. column 1 gives ages 15, 21, 26, 30, 36 and 50. columns 2–7 give the factors in that order. 
+  
+ 
+ 
+ skill 
+ factors 
+ 
+ 
+ 
+ 
+ 36–49 
+ 10, 8, 6, 4, 2, 0 
+ 
+ 
+ 50–64 
+ 9, 9, 9, 2, 1, 0 
+ 
+ 
+ 65–74 
+ 6, 6, 6, 2, 1, 0 
+ 
+ 
+ 75–79 
+ 5, 5, 5, 2, 1, 0 
+ 
+ 
+ 80–85 
+ 3, 3, 3, 0, 0, 0 
+ 
+ 
+ 86–99 
+ 2, 2, 1, 0, 0, 0 
+ 
+ 
+  
+  
+ 
+ 
+ input and columns 
+ games 
+ skater credit 
+ goalie credit 
+ 
+ 
+ 
+ 
+ nhl +0x1a0, 9–11 
+ 0,20,40,60,82 
+ 0,10,15,30,50 
+ 0,25,50,75,85 
+ 
+ 
+ ahl +0x137, 12–14 
+ 0,10,40,60,82 
+ 0,15,20,25,30 
+ 0,12,18,25,30 
+ 
+ 
+ playoffs +0x19f plus +0x136, 15–17 
+ 0,4,12,18,28 
+ 0,10,15,20,30 
+ 0,12,18,25,30 
+ 
+ 
+  
+ the  four counters  are unsigned bytes. sum playoff games before interpolating. skip a source with zero games. 
+  base = floor(age_factor × (nhl_credit + ahl_credit + playoff_credit) / 100)
+if base == 0: return current
+return min(99, current + max(1, base + offset))
+  
+ column 8 gives offset −2, −1, 0, +1, +2 for draws 0–4, 5–24, 25–74, 75–94, 95–99. zero base skips the draw. at 0x3a1ab2c the returned value replaces a different target at player +0x20a plus slot. 0x3a1ab33 requests a new selector 2 rating. 
+  checks  cover 21,600 combinations including synthetic boundaries. supplied evaluation inputs, controlled the draw and substituted the target rating return to check when it was called. the minimum-game scan uses the fitted formula with native interpolation. no later application or live frequency is inferred. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The annual game-count calculation for field 9</h3><p>Decode progression table 11, the appearance inputs and the annual replacement of field 9 in the natural target.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcarry-135.html" class="card" data-topic="Development" data-find="development isolated tests a separate branch at exactly 100% compare the 100% path with the direction check at other modifiers while retaining prior skills and checking the overall gate.  a separate branch at exactly 100% 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a1b74e–781 bounds the current natural skill between start and target. at 0x38be79f modifier 100 takes a direct route to 0x38be80c, bypassing the comparison with this bounded value. other values reach 0x38be7fc–809. for an increasing target they retain the larger of the new curve result and bounded current. for a decreasing target they retain the smaller. an overshoot can still be clipped by the initial bound. 
+ at clock 41, selector 2, start 70, target 73 and current 73, the skill helper returns 71 at 100% and 73 at 99% or 101%. with start 73 and target and current 70, the corresponding results are 72 and 70. 
+ two evaluations 
+ use  opening pick targets , no adjustment layers and the  daily loop . assign nhl roles 0, 10 and 19 with 25, 29 and 60 minutes respectively. start with 40 appearances in 40 opportunities at clock 33. recalculate overall and write slot zero. call 0x3b4ae40 with a march 15, 2027 age reference. only players still eligible get a second check at clock 41 with the original anchors. hold appearances and total minutes fixed while varying opportunities. 
+ at 0x3a1b7eb bit zero of edx reflects a difference versus bounded current. if clear with these inputs, keep the prior vector for reporting. otherwise rerate the written slots. of 13 lower overall results, 12 lost one and one lost three.  tests  also vary the clock pair independently, keeping the age reference fixed. these are controlled inputs. no claim is made about scheduling the same player twice at these clocks, the likelihood of these role assignments or later season adjustments. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>A separate branch at exactly 100%</h3><p>Compare the 100% path with the direction check at other modifiers while retaining prior skills and checking the overall gate.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawminutes-134.html" class="card" data-topic="Development" data-find="development isolated tests full participation and one-point gaps at clock 70 connect 25 usage rows to the daily skill loop and measure the whole-minute ranges that reach 104% at full participation.  full participation and one-point gaps at clock 70 
+ build 01.003.001. guest addresses.  worked examples . 
+ at 0x3a1b5ed the caller uses 0x3afc790 with flag zero. the controlled route supplies cached player +0x2de. 0x3a1b684 calls  the two-source blend . at 0x3a1b79d its result is passed to the  attribute curve . run 0x3a1b4e0 through 0x3a1b7eb with the saved anchors and targets, empty adjustment layers and daily flag zero. recalculate style-weighted overall from the written skills. the test stops before later processing. 
+ whole minutes per appearance 
+ minimum common multiplier to move a one-point gap from the start across all five selectors in both directions is 108% at clock 64, 104% at 70 and 102% at 94. the table shows the ranges for  104% or higher  with 40 of 40 appearances, one source at a time, scanning 0–65. a dash means no qualifying minute. individual game times are  rounded before averaging . 
+  
+ 
+ 
+ role 
+ nhl 
+ ahl 
+ 
+ 
+ 
+ 
+ 0 
+ 19-25 
+ - 
+ 
+ 
+ 1 
+ 18-23 
+ - 
+ 
+ 
+ 2 
+ 15-21 
+ - 
+ 
+ 
+ 3 
+ 15-16 
+ - 
+ 
+ 
+ 4 
+ 11-15 
+ - 
+ 
+ 
+ 5 
+ 12-17 
+ 20-25 
+ 
+ 
+ 6 
+ 12-16 
+ 19-24 
+ 
+ 
+ 7 
+ 12-15 
+ 16-20 
+ 
+ 
+ 8 
+ 7-10 
+ 10-20 
+ 
+ 
+ 9 
+ 7-8 
+ 15-22 
+ 
+ 
+ 10 
+ 26-29 
+ - 
+ 
+ 
+ 11 
+ 22-28 
+ - 
+ 
+ 
+ 12 
+ 19-25 
+ - 
+ 
+ 
+ 13 
+ 13-25 
+ - 
+ 
+ 
+ 14 
+ 13-20 
+ 26-29 
+ 
+ 
+ 15 
+ 9-10 
+ 22-28 
+ 
+ 
+ 16 
+ 10-14 
+ 20-25 
+ 
+ 
+ 17 
+ 7-8 
+ 17-18 
+ 
+ 
+ 18 
+ 7-8 
+ 13-14 
+ 
+ 
+ 19 
+ 48-60 
+ - 
+ 
+ 
+ 20 
+ 48-60 
+ - 
+ 
+ 
+ 21 
+ 48-60 
+ - 
+ 
+ 
+ 22 
+ 49-60 
+ 49-60 
+ 
+ 
+ 23 
+ 49-60 
+ 49-60 
+ 
+ 
+ 24 
+ 51-60 
+ 51-60 
+ 
+ 
+  
+  checks  join the full per-skill loop to the ahl endpoints and adjacent minutes for roles 5, 14 and 22, plus 35–40 appearances at the upper endpoint. the table itself uses 0x38c15a0 directly. no roster assignment, cumulative season result or role prediction is implied. 
+ role field caveat 
+ 0x3b4d3d9 and 0x3b4de97 call the role helper. both write the result to  field 87 . the earlier opening state has 4,767 bytes equal to 255 and two other values. those two are the last two rows and the two age-26 exceptions with no  threshold . the later state has ten non-255 bytes. a missing cached value is not evidence that the daily calculation uses role 255. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Full participation and one-point gaps at clock 70</h3><p>Connect 25 usage rows to the daily skill loop and measure the whole-minute ranges that reach 104% at full participation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrounding-133.html" class="card" data-topic="Development" data-find="development isolated tests the last point on a daily curve map the starting skills, test all five selectors in both directions and recalculate overall for the 231 selected players.  the last point on a daily curve 
  build 01.003.001. guest addresses.  results . the ordinary caller at 0x3a1b3e0 passes player +0x1c8 as argument four. 0x3a1b51a reads signed byte +0xe2 from that base, player +0x2aa or saved field 24. it reaches argument five of 0x38be650 at 0x3a1b793. the last argument is the usage modifier m. 
  starting values 
  use the same  field base and slot order  as for targets. player +0x1e9 maps to field 49 at 0x3b4d237 and 0x3b4dcf5. read the following decimal fields. 
