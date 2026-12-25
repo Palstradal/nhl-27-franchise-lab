@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How a performance change reaches individual attributes · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>How a performance change reaches individual attributes</h1>
+<p>On PPSA34063 build 01.003.001 the season adjustment gives a <strong>target rating</strong>. A second calculation changes individual attributes and recomputes the rating until it reaches or crosses that target, or exits on a rejection limit. A target increase of one can therefore move a number of attributes together.</p>
+<h2>From the target to the working copy</h2>
+<p>At 0x397ed55 the program gets the <a href="benchmarks-005.html">performance result</a>. A zero difference skips distribution. Otherwise it copies 26 bytes from evaluation +0x2e to a reference array at record +0x24 and a working array at +0x3e. The call at 0x397eda8 supplies the style, working array, current and target ratings, −1 and the two constants 15 and 16 to 0x38c06e0. These constants are movement limits. The tuning tables used for linked changes are separately selected.</p>
+<p>At 0x38c0818–82a the style lookup goes through 0x3cbced0. Enhancedkernel 112 has 13 records of nine columns each. Match the key at +0. Column +4 is clamped to 0–4000 and converted into a nonzero flag for each slot. All nonzero slot IDs are enabled for all 13 original styles. The two weight columns at +1 and +2 exactly match the 26 progression table 7 vectors. <strong>The actual first pick at 0x38c0d30 reads progression table 7.</strong> An edit to the duplicate alone does not change that read.</p>
+<h2>Picking an attribute</h2>
+<p>At 0x38c0bca–0c37 the code selects column g for growth or g + 13 for decline, where g is the style group. Each original column sums to 10,000. At 0x38c0d23 the code subtracts consecutive weights from the draw until it goes negative. A draw exactly on an interval boundary belongs to the following nonempty interval.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Direction</th>
+<th>Selected examples out of 10,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Up</td>
+<td>Slot 1 gets 500, 14 gets 1500, 23 gets 1700, 24 gets 950</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Down</td>
+<td>Slot 1 gets 1500, 14 gets 1000, 23 gets 1700, 24 gets 500</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Up</td>
+<td>Slots 14 and 15 each get 1500, 24 and 25 each get 850</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Up</td>
+<td>Slot 14 gets 1500, 15 gets 1100, 24 gets 950, 25 gets 850</td>
+</tr>
+<tr>
+<td>10–12</td>
+<td>Up</td>
+<td>Slots 7, 8, 14 and 17 each get 1300</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are draw intervals <strong>before rejection and linked moves</strong>. A zero direct weight does not prevent a slot from changing as a companion. Slot 11 has zero direct weight across the originals. A separate check at 0x38c0d97 skips it for skaters even if given weight. The ordinary rejection counter is bypassed there. Keep the weight sum at 10,000 when comparing distributions.</p>
+<h2>Limits for the season caller</h2>
+<ul>
+<li>A direct increase requires a value of 98 or less and a change counter below +15.</li>
+<li>A direct decrease requires a value of 51 or more and a counter above −16.</li>
+<li>An accepted pick moves by one. Companion moves have the same limits and their own counters.</li>
+<li>Each slot's counter starts at zero for this call. A value of 50 can still grow. A value below 50 is not raised to 50 by the decline check.</li>
+<li>At 0x38c0e30 the ordinary rejection path exits on rejection 1,001. The counter persists through successes. It is not a cap on all draws.</li>
+</ul>
+<h2>Which attributes move together?</h2>
+<p>The helper at 0x38c01f0 makes the direct move at 0x38c027f. It then looks up peers in progression <strong>15 for growth</strong> or <strong>14 for decline</strong>. Slots in each row below form one set. Either member of a pair can trigger the other. A larger set makes one test per other member. Slot IDs are shared between forwards and defense. Goalie slots have their own meanings.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>F column</th>
+<th>D column</th>
+<th>Skater slots</th>
+<th>G column</th>
+<th>Goalie slots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27</td>
+<td>33</td>
+<td>1, 21, 3, 4 and growth-only 16</td>
+<td>39</td>
+<td>2, 16</td>
+</tr>
+<tr>
+<td>28</td>
+<td>34</td>
+<td>15, 17, 13, 7</td>
+<td>40</td>
+<td>8, 9</td>
+</tr>
+<tr>
+<td>29</td>
+<td>35</td>
+<td>25, 20</td>
+<td>41</td>
+<td>7, 4</td>
+</tr>
+<tr>
+<td>30</td>
+<td>36</td>
+<td>14, 6</td>
+<td>42</td>
+<td>14, 15, 3, 19</td>
+</tr>
+<tr>
+<td>31</td>
+<td>37</td>
+<td>23, 5, 2, 22, 18</td>
+<td>43</td>
+<td>10, 13</td>
+</tr>
+<tr>
+<td>32</td>
+<td>38</td>
+<td>24, 19</td>
+<td>44</td>
+<td>17, 18</td>
+</tr>
+</tbody>
+</table></div>
+<p>A zero terminates a list. The code scans at most five entries in each of six columns. For each peer it computes <strong>gap = peer value − primary value after the primary move</strong>. That last detail changes the result. The code interpolates columns 45 and 46 and accepts a draw strictly below the resulting threshold at 0x38c0668.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>−8 or less</th>
+<th>−6</th>
+<th>−4</th>
+<th>−2</th>
+<th>−1</th>
+<th>0</th>
+<th>+1</th>
+<th>+2</th>
+<th>+4</th>
+<th>+6</th>
+<th>+8 or more</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Growth threshold</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Decline threshold</td>
+<td>10</td>
+<td>30</td>
+<td>50</td>
+<td>70</td>
+<td>75</td>
+<td>80</td>
+<td>83</td>
+<td>85</td>
+<td>90</td>
+<td>95</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>For slots 24 and 19 both starting at 80, a decline pick on 24 takes it to 79. Slot 19 is still 80, so the gap is +1. Draws 0–82 trigger the second loss. A draw of 83 leaves slot 19 alone. A higher peer is more likely to follow the decline. For growth every tested draw 0–99 passed the link test, subject to the individual caps.</p>
+<h2>Stopping on a rating</h2>
+<p>The caller checks the new rating at 0x38c0c9f–0cce. Growth stops at or above target and decline at or below. In 15 controlled trials the two attribute arrays started with all values at 87. We supplied the same sequence of first draws from a fixed seed in each test and forced the linked draws to the extremes below.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Picks from 85 to 86, peers draw 99</th>
+<th>Picks from 85 to 84, peers draw 0</th>
+<th>Picks from 85 to 84, peers draw 99</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>7</td>
+<td>13</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>7</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>4</td>
+<td>9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>8</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are examples, not expected counts. Group 0 gained one in slots 1, 3, 4, 16 and 21 on its first pick. Group 6 needed eight accepted picks. Its rating stayed at 85 for the first seven.</p>
+<h2>Evidence and limits</h2>
+<p>Checked the first and last draw of all 289 populated intervals, 138 class and slot cases, 50 movement boundaries and 4,200 controlled peer rolls. The fixture uses the original selection, counter, peer and loop instructions. It provides ordered inputs, initial state and random draws. Two unused floating-point constant loads were skipped for the original two-unit interpolation spans. The separate fallback at 0x37b8c00 returns zero. The tests supplied draws at the other branch, 0x3939360. The <a href="rawratings-004.html">rating model</a> supplied each recalculation and all 78 intermediate ratings matched independent reruns of the original rating instructions. Final persistence into a save and live season frequencies remain outside these tests.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

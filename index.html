@@ -53,6 +53,7 @@
   
  a rate of 60 is below the neutral point for index 1, but the small negative adjustment rounds toward zero.  these are changes inside the performance calculation.  the game still has to apply them to individual attributes. other changes during the year can affect the player&#x27;s final rating. 
  what decides the benchmark? 
+ we repeated the test with one fixed player and changed only the cutoff scores. a group 0 forward with all attribute slots at 87 produced all three outcomes. see  the in-range comparison and its limits . the original branch tests used some deliberately oversized inputs. 
  the game builds separate ordered pools for forwards, defensemen and goalies. it samples scores at a series of ranks to set cutoffs. that means a different distribution of talent can change the standard even when a player&#x27;s own numbers stay the same. the exact league and roster eligibility rules are still under investigation. 
  defensemen and goalies qualify at the first cutoff they meet. forwards also face secondary comparisons. in one controlled example, raising a secondary field by one moved a forward from index 2 to index 1 and reduced his performance adjustment from +2 to 0. we have not linked that field to a named attribute on the player card. 
  the game can also reuse a previously stored index. a change to a roster or rating might have no immediate effect until the relevant evaluation is refreshed. 

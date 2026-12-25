@@ -17,9 +17,408 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">4 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">6 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button></div>
-<div id="reports"><a href="rawbenchmarks-005.html" class="card" data-topic="Development" data-find="development isolated tests season benchmarks in enhancedkernel find the season cutoffs, all 25 benchmark indices, byte locations and a one-byte test that changes the performance result.  season benchmarks in enhancedkernel 
+<div id="reports"><a href="rawdistribution-007.html" class="card" data-topic="Development" data-find="development isolated tests how a performance change reaches individual attributes trace the 10,000-way attribute pick, linked changes, per-slot limits and the rating check after each accepted step.  how a performance change reaches individual attributes 
+ on ppsa34063 build 01.003.001 the season adjustment gives a  target rating . a second calculation changes individual attributes and recomputes the rating until it reaches or crosses that target, or exits on a rejection limit. a target increase of one can therefore move a number of attributes together. 
+ from the target to the working copy 
+ at 0x397ed55 the program gets the  performance result . a zero difference skips distribution. otherwise it copies 26 bytes from evaluation +0x2e to a reference array at record +0x24 and a working array at +0x3e. the call at 0x397eda8 supplies the style, working array, current and target ratings, −1 and the two constants 15 and 16 to 0x38c06e0. these constants are movement limits. the tuning tables used for linked changes are separately selected. 
+ at 0x38c0818–82a the style lookup goes through 0x3cbced0. enhancedkernel 112 has 13 records of nine columns each. match the key at +0. column +4 is clamped to 0–4000 and converted into a nonzero flag for each slot. all nonzero slot ids are enabled for all 13 original styles. the two weight columns at +1 and +2 exactly match the 26 progression table 7 vectors.  the actual first pick at 0x38c0d30 reads progression table 7.  an edit to the duplicate alone does not change that read. 
+ picking an attribute 
+ at 0x38c0bca–0c37 the code selects column g for growth or g + 13 for decline, where g is the style group. each original column sums to 10,000. at 0x38c0d23 the code subtracts consecutive weights from the draw until it goes negative. a draw exactly on an interval boundary belongs to the following nonempty interval. 
+  
+ 
+ 
+ group 
+ direction 
+ selected examples out of 10,000 
+ 
+ 
+ 
+ 
+ 0 
+ up 
+ slot 1 gets 500, 14 gets 1500, 23 gets 1700, 24 gets 950 
+ 
+ 
+ 0 
+ down 
+ slot 1 gets 1500, 14 gets 1000, 23 gets 1700, 24 gets 500 
+ 
+ 
+ 1 
+ up 
+ slots 14 and 15 each get 1500, 24 and 25 each get 850 
+ 
+ 
+ 2 
+ up 
+ slot 14 gets 1500, 15 gets 1100, 24 gets 950, 25 gets 850 
+ 
+ 
+ 10–12 
+ up 
+ slots 7, 8, 14 and 17 each get 1300 
+ 
+ 
+  
+ these are draw intervals  before rejection and linked moves . a zero direct weight does not prevent a slot from changing as a companion. slot 11 has zero direct weight across the originals. a separate check at 0x38c0d97 skips it for skaters even if given weight. the ordinary rejection counter is bypassed there. keep the weight sum at 10,000 when comparing distributions. 
+ limits for the season caller 
+ 
+ a direct increase requires a value of 98 or less and a change counter below +15. 
+ a direct decrease requires a value of 51 or more and a counter above −16. 
+ an accepted pick moves by one. companion moves have the same limits and their own counters. 
+ each slot&#x27;s counter starts at zero for this call. a value of 50 can still grow. a value below 50 is not raised to 50 by the decline check. 
+ at 0x38c0e30 the ordinary rejection path exits on rejection 1,001. the counter persists through successes. it is not a cap on all draws. 
+ 
+ which attributes move together? 
+ the helper at 0x38c01f0 makes the direct move at 0x38c027f. it then looks up peers in progression  15 for growth  or  14 for decline . slots in each row below form one set. either member of a pair can trigger the other. a larger set makes one test per other member. slot ids are shared between forwards and defense. goalie slots have their own meanings. 
+  
+ 
+ 
+ f column 
+ d column 
+ skater slots 
+ g column 
+ goalie slots 
+ 
+ 
+ 
+ 
+ 27 
+ 33 
+ 1, 21, 3, 4 and growth-only 16 
+ 39 
+ 2, 16 
+ 
+ 
+ 28 
+ 34 
+ 15, 17, 13, 7 
+ 40 
+ 8, 9 
+ 
+ 
+ 29 
+ 35 
+ 25, 20 
+ 41 
+ 7, 4 
+ 
+ 
+ 30 
+ 36 
+ 14, 6 
+ 42 
+ 14, 15, 3, 19 
+ 
+ 
+ 31 
+ 37 
+ 23, 5, 2, 22, 18 
+ 43 
+ 10, 13 
+ 
+ 
+ 32 
+ 38 
+ 24, 19 
+ 44 
+ 17, 18 
+ 
+ 
+  
+ a zero terminates a list. the code scans at most five entries in each of six columns. for each peer it computes  gap = peer value − primary value after the primary move . that last detail changes the result. the code interpolates columns 45 and 46 and accepts a draw strictly below the resulting threshold at 0x38c0668. 
+  
+ 
+ 
+ gap 
+ −8 or less 
+ −6 
+ −4 
+ −2 
+ −1 
+ 0 
+ +1 
+ +2 
+ +4 
+ +6 
+ +8 or more 
+ 
+ 
+ 
+ 
+ growth threshold 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 100 
+ 
+ 
+ decline threshold 
+ 10 
+ 30 
+ 50 
+ 70 
+ 75 
+ 80 
+ 83 
+ 85 
+ 90 
+ 95 
+ 100 
+ 
+ 
+  
+ for slots 24 and 19 both starting at 80, a decline pick on 24 takes it to 79. slot 19 is still 80, so the gap is +1. draws 0–82 trigger the second loss. a draw of 83 leaves slot 19 alone. a higher peer is more likely to follow the decline. for growth every tested draw 0–99 passed the link test, subject to the individual caps. 
+ stopping on a rating 
+ the caller checks the new rating at 0x38c0c9f–0cce. growth stops at or above target and decline at or below. in 15 controlled trials the two attribute arrays started with all values at 87. we supplied the same sequence of first draws from a fixed seed in each test and forced the linked draws to the extremes below. 
+  
+ 
+ 
+ style 
+ picks from 85 to 86, peers draw 99 
+ picks from 85 to 84, peers draw 0 
+ picks from 85 to 84, peers draw 99 
+ 
+ 
+ 
+ 
+ 0 
+ 1 
+ 7 
+ 13 
+ 
+ 
+ 1 
+ 1 
+ 7 
+ 16 
+ 
+ 
+ 2 
+ 1 
+ 4 
+ 9 
+ 
+ 
+ 6 
+ 8 
+ 1 
+ 1 
+ 
+ 
+ 10 
+ 8 
+ 1 
+ 1 
+ 
+ 
+  
+ these are examples, not expected counts. group 0 gained one in slots 1, 3, 4, 16 and 21 on its first pick. group 6 needed eight accepted picks. its rating stayed at 85 for the first seven. 
+ evidence and limits 
+ checked the first and last draw of all 289 populated intervals, 138 class and slot cases, 50 movement boundaries and 4,200 controlled peer rolls. the fixture uses the original selection, counter, peer and loop instructions. it provides ordered inputs, initial state and random draws. two unused floating-point constant loads were skipped for the original two-unit interpolation spans. the separate fallback at 0x37b8c00 returns zero. the tests supplied draws at the other branch, 0x3939360. the  rating model  supplied each recalculation and all 78 intermediate ratings matched independent reruns of the original rating instructions. final persistence into a save and live season frequencies remain outside these tests. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How a performance change reaches individual attributes</h3><p>Trace the 10,000-way attribute pick, linked changes, per-slot limits and the rating check after each accepted step.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsecondary-006.html" class="card" data-topic="Development" data-find="development isolated tests why forward index 8 disappears after a refresh three forward tests compare 0–99 ratings against 250 or more. trace the ratings and see which branches can fire after a refresh.  why forward index 8 disappears after a refresh 
+ on build 01.003.001, two secondary ratings that feed the  season classifier  each top out at  99 . the original comparisons require 250, 260 or 266. after these ratings refresh through the traced calculation, none of those comparisons can pass. 
+ which results are possible? 
+  
+ 
+ 
+ forward tier 
+ indices allowed by the refreshed fields 
+ rule with the original tuning 
+ 
+ 
+ 
+ 
+ 1 
+ 0, 1 
+ compare a with the first secondary cutoff 
+ 
+ 
+ 2 
+ 1, 2, 3 
+ compare a with the second and third cutoffs 
+ 
+ 
+ 3 
+ 2, 3 
+ compare a with the third cutoff 
+ 
+ 
+ 4 
+ 4, 5 
+ use 5 when a ≥ u and a ≥ c 
+ 
+ 
+ 5 
+ 6, 7 
+ use 6 when a ≥ u and a ≥ c 
+ 
+ 
+ 6 
+ 9 
+ always 9 on this path 
+ 
+ 
+  
+ index 8 is still a valid table row. a separate writer, pre-existing cache or modified tuning could supply it. this result is limited to the calculation reached by 0x397dc70. the lower tiers also illustrate why a classification change need not affect statistical growth. indices 6 and 7 give benchmarks of 25 and 20. both use the lowest forward performance band. 
+ following the producer 
+ the getter at 0x397bcb8 checks evaluation +0x30b before returning selectors 61–67. on refresh it computes a pair through 0x397e670, then calls 0x38f1490 five times. the stores at 0x397dd64–8c write seven consecutive 32-bit values from +0x158 to +0x170 and clear the flag. 
+  selectors 61 and 62.  the  style calculation  produces six category scores for a skater. the category output at 0x3cbc6bb–7a9 truncates each normalized score to tenths in the tested mode. at 0x3cbcbe0 the game uses table 60 for forwards and 66 for defense. it computes two weighted sums of the six categories, divides by 100 and bounds each to 0–99. the shuffle at 0x397dd5f places the column 1 result into selector 61 (a) and the column 2 result into 62. 
+  
+ 
+ 
+ class 
+ selector 61 weights 
+ selector 62 weights 
+ 
+ 
+ 
+ 
+ f 
+ 30, 30, 30, 10, 0, 0 
+ 0, 0, 0, 5, 0, 95 
+ 
+ 
+ d 
+ 29, 29, 13, 29, 0, 0 
+ 0, 0, 0, 5, 5, 90 
+ 
+ 
+  
+  selectors 63–67.  at 0x38f1490, class 0 uses enhancedkernel 79, class 1 uses 75 and both use 83 for selector 67. defense selector 66 returns zero. the goalie class returns zero for all five. the sources are signed bytes from the attribute array at evaluation +0x2e. 
+  
+ 
+ 
+ forward field 
+ weight / slot columns 
+ slot × weight in input order 
+ lower / upper 
+ 
+ 
+ 
+ 
+ 63, d 
+ 79.1 / 79.2 
+ 12×75, 23×10, 5×10, 2×5 
+ 50 / 95 
+ 
+ 
+ 64, c 
+ 79.3 / 79.4 
+ 23×15, 5×40, 2×15, 12×5, 21×15, 1×5, 8×5 
+ 50 / 93 
+ 
+ 
+ 65 
+ 79.5 / 79.6 
+ 20×35, 19×25, 14×25, 17×10, 15×5 
+ 50 / 88 
+ 
+ 
+ 66 
+ 79.7 / 79.8 
+ 11×70, 6×25, 16×5 
+ 50 / 93 
+ 
+ 
+ 67 
+ 83.1 / 83.2 
+ 7×30, 13×10, 14×15, 16×5, 17×10, 24×15, 25×15 
+ 50 / 93 
+ 
+ 
+  
+ column 0 holds the bound pairs. a zero slot contributes neither weight nor value. for positive total weight and ordered bounds the arithmetic is 
+  w = sum(active weights)
+x = sum(attribute[slot] × weight)
+y = clamp(trunc(1000 × (x − lower × w) / ((upper − lower) × w)), 0, 999)
+rating = (y × 6554) &gt;&gt; 16
+  
+ the last two operations at 0x38f15ea–1602 establish the upper bound even if the inputs are inflated. all five returned 99 when every forward byte was set to 127. with every byte at 80 and style 0, a = 73, c = 69 and d = 66. raising slot 5 alone to 90 gives a = 73, c = 79 and d = 68. at fixed tier 5 and u = 65 this moves the index from 6 to 7. 
+ a controlled test of the unreachable comparisons 
+ enhancedkernel 80, column 2 starts at brk byte 61551. each value is a signed little-endian word. we supplied a = 60, u = 65 and c = d = 75. we changed one decoded value at a time and restored the original after every test. 
+  
+ 
+ 
+ offset 
+ comparison 
+ original tier 5 / 6 
+ threshold 76 
+ threshold 75 
+ 
+ 
+ 
+ 
+ 61551 
+ d ≥ 266 
+ 7 / 9 
+ 7 / 9 
+ 4 / 4 
+ 
+ 
+ 61553 
+ d ≥ 250 
+ 7 / 9 
+ 7 / 9 
+ 8 / 8 
+ 
+ 
+ 61555 
+ c ≥ 260 
+ 7 / 9 
+ 7 / 9 
+ 4 / 4 
+ 
+ 
+  
+ this distinguishes the presence of a branch from its reachability. the previous classifier exercise deliberately supplied extreme values to hit every branch. 
+ retesting the season result with in-range fields 
+ a group 0 forward with both attribute arrays uniformly 87 returned a precise score of 859, current 85 and fields 85, 85, 82, 86, 97, 86, 86 in selector order. holding those values and 50 points in 82 games constant, only the supplied comparison pool cutoffs changed. 
+  
+ 
+ 
+ first score cutoff 
+ secondary cutoffs 
+ index 
+ performance change 
+ 
+ 
+ 
+ 
+ 859 
+ 85, 84, 80 
+ 0 
+ −1 
+ 
+ 
+ 859 
+ 86, 85, 80 
+ 1 
+ 0 
+ 
+ 
+ 860 
+ 86, 85, 80 
+ 1 
+ 0 
+ 
+ 
+ 860 
+ 87, 86, 80 
+ 2 
+ +2 
+ 
+ 
+  
+ the tests compared 2,190 skater vectors against independent formulas. they ran the category, mixing, secondary and classification instructions separately, supplying the intermediate arrays in place of the game&#x27;s allocation and copying routines. the last four cases used those calculated fields in the original season adjustment through 0x397ed60. these are controlled comparisons with artificial cutoffs. actual pool composition, cached values and the frequency of each result in saves are unknown. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Why forward index 8 disappears after a refresh</h3><p>Three forward tests compare 0–99 ratings against 250 or more. Trace the ratings and see which branches can fire after a refresh.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawbenchmarks-005.html" class="card" data-topic="Development" data-find="development isolated tests season benchmarks in enhancedkernel find the season cutoffs, all 25 benchmark indices, byte locations and a one-byte test that changes the performance result.  season benchmarks in enhancedkernel 
   ppsa34063 · 01.003.001 · resource 9195 · zero-based tables, columns and rows.  the game uses three different sets of numbers here. tables 76, 80 and 81 determine how players are classified. table 82 turns a classification into a benchmark. progression table 10 determines how performance against that benchmark affects growth. 
  a one-byte experiment 
  take enhancedkernel table 82, column 0, row 0. the original unsigned byte is 100 at decimal brk offset  61625 , cas 09 byte  56376520  for the checked layout. in a private test copy of the decoded table we changed only that value. both the calculated index and the supplied stats stayed fixed. 
@@ -159,6 +558,7 @@ cutoff = ordered_scores[rank - 1] if rank &lt;= count else 0
  with descending scores, increasing a factor can relax that cutoff. preserve ordering. an out-of-range rank writes zero, which can put all remaining nonnegative scores into the same tier. the code writes a second array starting at +0x68, +0x80 or +0xa4. it averages each valid cutoff with the previous one, starting with max(0, first score − 20). the classifier below reads the direct cutoffs. 
   forward exception.  starting at 0x38f1ef8 a second sort uses selector 61. table 80 column 1 uses floor(m × factor / 100) directly as a zero-based index. at 32 the indices are 64, 176 and 240, corresponding to players 65, 177 and 241. a missing entry supplies 70. the three results go to +0xbc, +0xc0 and +0xc4. 
  classifying one player 
+  reachability update.  the table below describes the branches with arbitrary inputs. the  secondary rating trace  shows why a normal refresh caps a, c and d at 99. the 250, 260 and 266 comparisons fail with those values and original tuning. index 8 required artificial inputs in these tests. 
  the score compared with the main cutoffs is selector  94  at evaluation +0x1dc. the pool used  87 . these two  rating outputs  can differ. scan the cutoffs in order until the score meets or exceeds one. number the resulting tiers from 1, with a final tier after the last cutoff. 
  defense uses index 9 + tier and goalies use 18 + tier. for forwards, 0x38f1610 and 0x38f1850 use four extra inputs. 
  

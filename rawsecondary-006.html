@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Why forward index 8 disappears after a refresh · Franchise Lab</title><meta name="description" content="Development / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Development / Isolated tests / 2026-12-25</div><article><h1>Why forward index 8 disappears after a refresh</h1>
+<p>On build 01.003.001, two secondary ratings that feed the <a href="rawbenchmarks-005.html">season classifier</a> each top out at <strong>99</strong>. The original comparisons require 250, 260 or 266. After these ratings refresh through the traced calculation, none of those comparisons can pass.</p>
+<h2>Which results are possible?</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Forward tier</th>
+<th>Indices allowed by the refreshed fields</th>
+<th>Rule with the original tuning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0, 1</td>
+<td>Compare A with the first secondary cutoff</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1, 2, 3</td>
+<td>Compare A with the second and third cutoffs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2, 3</td>
+<td>Compare A with the third cutoff</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4, 5</td>
+<td>Use 5 when A ≥ U and A ≥ C</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6, 7</td>
+<td>Use 6 when A ≥ U and A ≥ C</td>
+</tr>
+<tr>
+<td>6</td>
+<td>9</td>
+<td>Always 9 on this path</td>
+</tr>
+</tbody>
+</table></div>
+<p>Index 8 is still a valid table row. A separate writer, pre-existing cache or modified tuning could supply it. This result is limited to the calculation reached by 0x397dc70. The lower tiers also illustrate why a classification change need not affect statistical growth. Indices 6 and 7 give benchmarks of 25 and 20. Both use the lowest forward performance band.</p>
+<h2>Following the producer</h2>
+<p>The getter at 0x397bcb8 checks evaluation +0x30b before returning selectors 61–67. On refresh it computes a pair through 0x397e670, then calls 0x38f1490 five times. The stores at 0x397dd64–8c write seven consecutive 32-bit values from +0x158 to +0x170 and clear the flag.</p>
+<p><strong>Selectors 61 and 62.</strong> The <a href="rawratings-004.html">style calculation</a> produces six category scores for a skater. The category output at 0x3cbc6bb–7a9 truncates each normalized score to tenths in the tested mode. At 0x3cbcbe0 the game uses table 60 for forwards and 66 for defense. It computes two weighted sums of the six categories, divides by 100 and bounds each to 0–99. The shuffle at 0x397dd5f places the column 1 result into selector 61 (A) and the column 2 result into 62.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Selector 61 weights</th>
+<th>Selector 62 weights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F</td>
+<td>30, 30, 30, 10, 0, 0</td>
+<td>0, 0, 0, 5, 0, 95</td>
+</tr>
+<tr>
+<td>D</td>
+<td>29, 29, 13, 29, 0, 0</td>
+<td>0, 0, 0, 5, 5, 90</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Selectors 63–67.</strong> At 0x38f1490, class 0 uses enhancedkernel 79, class 1 uses 75 and both use 83 for selector 67. Defense selector 66 returns zero. The goalie class returns zero for all five. The sources are signed bytes from the attribute array at evaluation +0x2e.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Forward field</th>
+<th>Weight / slot columns</th>
+<th>Slot × weight in input order</th>
+<th>Lower / upper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>63, D</td>
+<td>79.1 / 79.2</td>
+<td>12×75, 23×10, 5×10, 2×5</td>
+<td>50 / 95</td>
+</tr>
+<tr>
+<td>64, C</td>
+<td>79.3 / 79.4</td>
+<td>23×15, 5×40, 2×15, 12×5, 21×15, 1×5, 8×5</td>
+<td>50 / 93</td>
+</tr>
+<tr>
+<td>65</td>
+<td>79.5 / 79.6</td>
+<td>20×35, 19×25, 14×25, 17×10, 15×5</td>
+<td>50 / 88</td>
+</tr>
+<tr>
+<td>66</td>
+<td>79.7 / 79.8</td>
+<td>11×70, 6×25, 16×5</td>
+<td>50 / 93</td>
+</tr>
+<tr>
+<td>67</td>
+<td>83.1 / 83.2</td>
+<td>7×30, 13×10, 14×15, 16×5, 17×10, 24×15, 25×15</td>
+<td>50 / 93</td>
+</tr>
+</tbody>
+</table></div>
+<p>Column 0 holds the bound pairs. A zero slot contributes neither weight nor value. For positive total weight and ordered bounds the arithmetic is</p>
+<pre><code class="language-text">W = sum(active weights)
+X = sum(attribute[slot] × weight)
+Y = clamp(trunc(1000 × (X − lower × W) / ((upper − lower) × W)), 0, 999)
+rating = (Y × 6554) &gt;&gt; 16
+</code></pre>
+<p>The last two operations at 0x38f15ea–1602 establish the upper bound even if the inputs are inflated. All five returned 99 when every forward byte was set to 127. With every byte at 80 and style 0, A = 73, C = 69 and D = 66. Raising slot 5 alone to 90 gives A = 73, C = 79 and D = 68. At fixed tier 5 and U = 65 this moves the index from 6 to 7.</p>
+<h2>A controlled test of the unreachable comparisons</h2>
+<p>Enhancedkernel 80, column 2 starts at BRK byte 61551. Each value is a signed little-endian word. We supplied A = 60, U = 65 and C = D = 75. We changed one decoded value at a time and restored the original after every test.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Comparison</th>
+<th>Original tier 5 / 6</th>
+<th>Threshold 76</th>
+<th>Threshold 75</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>61551</td>
+<td>D ≥ 266</td>
+<td>7 / 9</td>
+<td>7 / 9</td>
+<td>4 / 4</td>
+</tr>
+<tr>
+<td>61553</td>
+<td>D ≥ 250</td>
+<td>7 / 9</td>
+<td>7 / 9</td>
+<td>8 / 8</td>
+</tr>
+<tr>
+<td>61555</td>
+<td>C ≥ 260</td>
+<td>7 / 9</td>
+<td>7 / 9</td>
+<td>4 / 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>This distinguishes the presence of a branch from its reachability. The previous classifier exercise deliberately supplied extreme values to hit every branch.</p>
+<h2>Retesting the season result with in-range fields</h2>
+<p>A group 0 forward with both attribute arrays uniformly 87 returned a precise score of 859, current 85 and fields 85, 85, 82, 86, 97, 86, 86 in selector order. Holding those values and 50 points in 82 games constant, only the supplied comparison pool cutoffs changed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First score cutoff</th>
+<th>Secondary cutoffs</th>
+<th>Index</th>
+<th>Performance change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>859</td>
+<td>85, 84, 80</td>
+<td>0</td>
+<td>−1</td>
+</tr>
+<tr>
+<td>859</td>
+<td>86, 85, 80</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>860</td>
+<td>86, 85, 80</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>860</td>
+<td>87, 86, 80</td>
+<td>2</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tests compared 2,190 skater vectors against independent formulas. They ran the category, mixing, secondary and classification instructions separately, supplying the intermediate arrays in place of the game's allocation and copying routines. The last four cases used those calculated fields in the original season adjustment through 0x397ed60. These are controlled comparisons with artificial cutoffs. Actual pool composition, cached values and the frequency of each result in saves are unknown.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
