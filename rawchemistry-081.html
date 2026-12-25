@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Chemistry conversion and per-skater averaging · Franchise Lab</title><meta name="description" content="Compare coaching table 82 in the user line chemistry routine and the four skater game-impact loops, including zero handling, signed division and clamps.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Chemistry conversion and per-skater averaging</h1>
+<p>Build 01.003.001. Guest addresses. <a href="chemistry-081.html">Score ranges and examples</a>.</p>
+<h2>Shared curve</h2>
+<p>The user line chemistry path at 0x3f340a8 calls 0x3c74710. After collecting a raw line score the branch at 0x3c75223 writes validity at result +8, raw score at +0x10 and converted value at +0xc. A negative input here gives invalid with zeros. 0x3c752a9 passes keys 8200086 and 8200087 to 0x38c3220 after division by 100000. The final result is bounded to −6 through +6. Stock values span −5 through +5.</p>
+<p>The skater game-impact routine at 0x384399e calls 0x3c84620. All four groups use those same keys. Coaching resource 10595, table 82, columns 86 and 87. Between knots 29 and 33 the outputs are −5, −5, −4, −3, −3 including both ends. Use the original signed interpolator for ties.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Input list</th>
+<th>Units</th>
+<th>Score helper</th>
+<th>Convert</th>
+<th>Output byte offset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward</td>
+<td>+0x440</td>
+<td>4</td>
+<td>0x3c73f60</td>
+<td>0x3c84faf</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Defense</td>
+<td>+0x228</td>
+<td>3</td>
+<td>0x3c73430</td>
+<td>0x3c8537b</td>
+<td>+0</td>
+</tr>
+<tr>
+<td>Power play</td>
+<td>+0xf90</td>
+<td>4</td>
+<td>0x3c76c60</td>
+<td>0x3c857af</td>
+<td>+8</td>
+</tr>
+<tr>
+<td>Penalty kill</td>
+<td>+0xb98</td>
+<td>6</td>
+<td>0x3c771e0</td>
+<td>0x3c85bdb</td>
+<td>+0xc</td>
+</tr>
+</tbody>
+</table></div>
+<p>The group mapping follows the line shapes and the roster names referenced at 0x5380daf, 0x5381122, 0x53813cd, 0x5381678, 0x5381923 and 0x5381b02. Special teams combine two sets of two PP units and two sets of three PK units. Unit stride 0xa0, index list pointer +0x10, member count +0x4c. A raw −1 or converted zero skips the unit.</p>
+<h2>Per-player reduction</h2>
+<p>Frame −0xf0 holds a participation flag per index. Sum and count for group g start at frame −0x190 and −0x230, each displaced downward by g × 0x140. At 0x3c85e7f the reducer walks player entries of stride 0x58. Each +0x10 points at four signed dwords.</p>
+<pre><code>for group in forward, defense, PP, PK
+    if count[group] &gt; 0
+        delta = truncate_toward_zero(sum[group] / count[group])
+        value[slot] = clamp(value[slot] + delta, -10, 10)
+</code></pre>
+<p>The divisions are at 0x3c85f0a, 0x3c85f3d, 0x3c85f95 and 0x3c85fd6. Slot +4 is untouched here. At 0x3843b30–38 the caller can add further values before storing its output. The ±10 bound applies to this stage.</p>
+<p><a href="methods.html">Checks</a> cover 404 conversions across all four groups including the −1 sentinel, 576 pairs and 18 starting-value cases. The fixture supplies the score after each line helper, a membership list and initial modifiers. It tests selected instructions in isolation. Cross-position and deliberately repeated assignments probe arithmetic and do not establish normal lineup eligibility. The exact upstream line formula and downstream effect on simulation remain separate questions.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="chemistry-081.html">How line chemistry reaches a skater</a><small>Skater chemistry skips neutral units and averages the remaining modifiers within each group. A raw 31 is the only score that gives minus four.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><h3>From the calculation</h3><pre><code>for group in forward, defense, PP, PK
+    if count[group] &gt; 0
+        delta = truncate_toward_zero(sum[group] / count[group])
+        value[slot] = clamp(value[slot] + delta, -10, 10)
+</code></pre><p><a href="rawchemistry-081.html">Chemistry conversion and per-skater averaging</a></p><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Compare coaching table 82 in the user line chemistry routine and the four skater game-impact loops, including zero handling, signed division and clamps.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
