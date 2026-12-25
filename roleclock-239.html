@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Why equal ratings in April can split at the final growth check · Franchise Lab</title><meta name="description" content="Test two rotations on 40 young skaters. Identical skills going into the last growth check can still produce different Overall ratings.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Hypothesis · 2026-12-25 · Build 01.003.001</div><h1>Why equal ratings in April can split at the final growth check</h1>
+<p>The game can use a player's season minutes again at the last natural growth check. <strong>Two copies of the same prospect can arrive with identical skills and finish with different Overall ratings.</strong></p>
+<p>I tested 40 young skaters from the opening save, each with 40 possible timings for the rotating growth check. I kept their original skills and targets and gave them the <a href="minutes-238.html">credited minutes from two coaching rotations</a>. The schedule and assignments were constructed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Different Overall in paired tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At any point during the regular checks</td>
+<td>199 of 1,600</td>
+</tr>
+<tr>
+<td>At the last regular check</td>
+<td>92 of 1,600</td>
+</tr>
+<tr>
+<td>After the final natural growth check</td>
+<td>514 of 1,600</td>
+</tr>
+</tbody>
+</table></div>
+<p>Of the 514 final differences, <strong>413 started that check with identical player records</strong>. Those 413 cases came from 13 skaters. The different minute totals alone were enough. The final check also erased 45 of the 92 earlier differences.</p>
+<h2>What that means for a young player</h2>
+<p>One fourth-line forward started at 80 with a target of 83. In one timing test he averaged 14 credited minutes under the first rotation and 11 under the second. By the final regular check he was 83 in the first case and 81 in the second. A third-line forward in another test went the other way, reaching 84 instead of 83 under the second rotation.</p>
+<p>There is no universal winning rotation here. Adding two minutes per appearance to both alternatives reversed which profile had more favorable outcomes. This is a sensitivity test. A real power play would also change teammates, points and other inputs.</p>
+<p>The experiment isolates natural growth. It excludes the separate season performance adjustment and later roster processing. The 40 timing choices repeat each player, so the counts are <strong>not odds for a drafted player</strong>.</p>
+<p><a href="rawroleclock-239.html">Schedules, controls and skill calculations</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li><li><a href="aging-014.html">What happens at 26, at 27 and in a player&#x27;s thirties?</a><small>Separate the birthday cutoff for daily development from performance changes and the later start of decline.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawroleclock-239.html">Separating accumulated skills from minutes at settlement</a><small>Cross two sets of regular-season minutes with both incoming skill vectors before the final skill pass. Recompute roles and rerate every update.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Hypothesis</strong> · Test two rotations on 40 young skaters. Identical skills going into the last growth check can still produce different Overall ratings.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
