@@ -14,11 +14,330 @@
 <p>Explore how NHL 27 simulates a game, develops prospects and evaluates your roster.</p>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
-<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>165 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>313 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>20 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>13 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>13 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>11 entries</small></div></a></div></section>
+<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>165 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>323 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>20 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>13 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>13 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>11 entries</small></div></a></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">234 reports</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="coachvalue-250.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which coaching rating helps more at five on five? compare coach offense, defense and line chemistry across 930 head-to-head matchups with saved players and goalies.  which coaching rating helps more at five on five? 
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">239 reports</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Methods</button></div>
+<div id="reports"><a href="stafflist-255.html" class="card" data-topic="Development" data-find="development isolated tests which staff teaches an affiliate prospect? the year-end coach check uses two different team rosters. a player can still reach it outside the usual 20 appearance slots.  which staff teaches an affiliate prospect? 
+  the staff attached to the player&#x27;s current team gets the year-end check.  the main club and linked affiliate have separate passes. in the opening roster reconstruction, none of the 1,633 players across those two leagues appeared on both lists. owning a player&#x27;s rights alone did not put him on either list. 
+ this matters if you are building a staff for young players. the affiliate group had more than twice as many players aged 26 or younger as the main clubs. 
+  
+ 
+ 
+ reconstructed lists 
+ all players 
+ age 26 or younger 
+ 
+ 
+ 
+ 
+ main clubs 
+ 726 
+ 238 
+ 
+ 
+ affiliates 
+ 907 
+ 635 
+ 
+ 
+  
+ we used the later opening roster and ages on a supplied june 18, 2027 date. the affiliate count includes 147 young rows with free-agent status −1 and a current team in the affiliate range. these are age and team matches. the numbers do not tell us who will be under contract at year-end. 
+ does the player have to dress? 
+ i found no appearance or minutes requirement in this teaching check. in the resolved team-list tests, a player in the 40th slot still reached the calculation. this differs from  earning a game appearance . a scratch has to remain on the resolved team list, and the coach still needs the  right specialty and rating . 
+ a controlled swap of two identical forwards moved each to the other team&#x27;s teaching result. the check uses the roster it receives at that time. i haven&#x27;t established the exact day it runs relative to assignment changes or whether a specific injury status can remove a player before that list is built. 
+  team selection and tests  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Which staff teaches an affiliate prospect?</h3><p>The year-end coach check uses two different team rosters. A player can still reach it outside the usual 20 appearance slots.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="youthstaff-254.html" class="card" data-topic="Development" data-find="development isolated tests how often does teaching raise the next growth target? a better profile can open growth for a stalled prospect, leave the next target unchanged or even lower it on the same roll.  how often does teaching raise the next growth target? 
+ in a controlled group of 238 young players, one strong, position-matched teacher in role 1 produced an expected  5.23 profile changes . only  1.79 players  got a higher next annual target on average. most of the changed profiles left that target alone. 
+ the two decisions use different information.  teaching  changes where the player sits in his potential range. the  annual calculation  then uses the gap above overall, age, growth curve and a roll weighted by his new position in the range. 
+ three players, same coach quality 
+ these examples assume the favorable coaching roll has already happened. each row compares the same 100 first draws before and after it. 
+  
+ 
+ 
+ player 
+ potential score 
+ higher target 
+ unchanged 
+ lower target 
+ 
+ 
+ 
+ 
+ 24-year-old defenseman, 76 overall 
+ 79 to 80 
+ 97 
+ 3 
+ 0 
+ 
+ 
+ 25-year-old defenseman, 79 overall 
+ 79 to 80 
+ 51 
+ 49 
+ 0 
+ 
+ 
+ 22-year-old forward, 88 overall 
+ 91 to 92 
+ 35 
+ 27 
+ 38 
+ 
+ 
+  
+ the second defenseman started with no room to grow in this calculation. the new score opened the chance of a gain. the forward moved from near the top of one tier to the bottom of a better one. his new position changed the roll weights enough to offset the larger gap on some draws. 
+ include the chance of getting the coaching roll 
+ expected counts per 238 players. strong teaching is 9,500, weak is 1,000. a matched coach is a specialist in each player&#x27;s own position, supplied separately for each test. 
+  
+ 
+ 
+ staff setup 
+ changed profiles 
+ higher targets 
+ lower targets 
+ 
+ 
+ 
+ 
+ strong matched role 0 
+ 2.45 
+ 0.82 
+ 0.11 
+ 
+ 
+ strong matched role 1 
+ 5.23 
+ 1.79 
+ 0.27 
+ 
+ 
+ strong all-position role 1 
+ 0.59 
+ 0.31 
+ 0.08 
+ 
+ 
+ strong all-position role 0 and three different specialists 
+ 5.30 
+ 1.82 
+ 0.28 
+ 
+ 
+ weak matched role 1 
+ 5.23 
+ 0.00 
+ 1.40 
+ 
+ 
+ strong role 1 and weak role 2, both matched 
+ 10.26 
+ 1.75 
+ 1.62 
+ 
+ 
+  
+ the mixed staff generated activity in both directions. the net increase in requested overall summed to only 0.12 points across the group, compared with 1.90 from the strong matched role 1 alone. 
+ these are model expectations using frozen opening ratings and a supplied reference date. a target still has to pass through skill distribution and daily development.  inputs and verification  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How often does Teaching raise the next growth target?</h3><p>A better profile can open growth for a stalled prospect, leave the next target unchanged or even lower it on the same roll.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="delay-253.html" class="card" data-topic="Development" data-find="development isolated tests does a later decline age always protect overall? moving a veteran&#x27;s decline age usually protected his next target or left it unchanged. the exact birthday boundary produced an exception.  does a later decline age always protect overall? 
+  a later threshold helped far more often than it hurt.  in one matched example an 87 overall player was 35 with a decline age of 34. his next annual target lost two overall points and 16 skill points. raising the threshold to 36 cut those losses to one overall point and four skill points. raising it to 37 avoided both losses. 
+ there was one repeatable exception. an 82 overall player started at age 33 with a decline age of 33. he held steady. moving the threshold to 34 meant he crossed it on his next advance. that crossing triggered a new profile calculation, costing one overall point across four skill points. 
+ when the exception appeared 
+ for each possible later threshold from a single 9,500 teaching veteran specialist, i compared the same player and random starting state. these counts include only changed thresholds. they give equal weight to each reachable result. 
+  
+ 
+ 
+ next annual target 
+ paired tests 
+ 
+ 
+ 
+ 
+ smaller overall loss 
+ 2,599 
+ 
+ 
+ same overall loss 
+ 2,628 
+ 
+ 
+ larger overall loss 
+ 37 
+ 
+ 
+  
+  all 37 worse results  started exactly at the original threshold and moved it one year later. starting exactly at the threshold keeps the existing profile. advancing into it can  replace that profile . 
+ including the chance that nothing changes 
+ across 349 opening players aged to a common reference date, applying the  actual coach odds  gave an average of 5.46 players with less loss and 0.03 with more loss per group of 349. the rest had the same overall loss. for a weak 1,000 teaching specialist, an estimated 2.16 had more loss. 
+ the test applies the changed age before annual preparation. it measures the next target under that ordering. actual calendar order, daily delivery and other changes during a season can affect the result. 
+  paired calculation  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Does a later decline age always protect Overall?</h3><p>Moving a veteran&#x27;s decline age usually protected his next target or left it unchanged. The exact birthday boundary produced an exception.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="veteran-252.html" class="card" data-topic="Development" data-find="development isolated tests can coaching delay a veteran&#x27;s decline? a veteran specialist can move the decline threshold beyond a player&#x27;s current age. teaching changes the direction and size of the adjustment.  can coaching delay a veteran&#x27;s decline? 
+  yes. from age 30, a veteran specialist can move the stored decline age.  that includes some players who have already reached it. the adjustment changes a threshold used in  development . it does not directly restore lost skills or set a retirement date. 
+ take a 32-year-old in the highest growth tier with decline age 35. give him one role-zero veteran specialist. here are the outcomes across both random draws. 
+  
+ 
+ 
+ new decline age 
+ teaching 1,000 
+ teaching 9,500 
+ 
+ 
+ 
+ 
+ 33 
+ 10.80% 
+ 0 
+ 
+ 
+ 34 
+ 2.70% 
+ 0 
+ 
+ 
+ 35 
+ 86.50% 
+ 89.00% 
+ 
+ 
+ 36 
+ 0 
+ 2.20% 
+ 
+ 
+ 37 
+ 0 
+ 3.30% 
+ 
+ 
+ 38 
+ 0 
+ 5.50% 
+ 
+ 
+  
+ a negative adjustment stops at the player&#x27;s age plus one. a positive adjustment has to put the threshold  strictly above  his current age. at age 36 with the same starting threshold of 35, only 37 and 38 work. the strong teacher&#x27;s chance of changing it falls to 8.8%. at age 37 it falls to 5.5%, and at 38 it reaches zero for a single coach. 
+ how common could that be? 
+ i held 349 opening players&#x27; profiles fixed and gave them the ages they would have on june 18, 2027. with a hypothetical 9,500 role-zero specialist on every club, the calculation gives an expected  9.67 later thresholds , including 5.32 that return above the player&#x27;s age. the 32-year-old example has unusually favorable odds. tier, role and the existing decline age all matter. 
+ these are controlled expectations. they assume each player is included once and the coach qualifies. they do not measure an actual year&#x27;s changes.  young-player teaching  uses a separate calculation. 
+  formulas and outcome checks  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Can coaching delay a veteran&#x27;s decline?</h3><p>A veteran specialist can move the decline threshold beyond a player&#x27;s current age. Teaching changes the direction and size of the adjustment.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="teaching-251.html" class="card" data-topic="Development" data-find="development isolated tests does teaching change a prospect&#x27;s potential? teaching can move a young player&#x27;s growth profile up or down at year-end. position, age and staff role determine the odds.  does teaching change a prospect&#x27;s potential? 
+  yes. a coach can move the underlying growth profile at year-end.  a weak teacher can also hurt it. each qualifying coach gets a separate check. the game combines the changes before writing the profile. this is separate from  performance growth ,  minutes  and the coach&#x27;s  game ratings . 
+ for a 20-year-old forward with four matching forward specialists in the highest teaching band, the four chances to improve were 2%, 5%, 5% and 5%. with independent draws that is  15.98% for at least one favorable roll . this deliberately favorable setup assumes all four coaches qualify. a roll can leave the player at a profile limit, and some neighboring positions give the same  potential score . 
+ when specialty matters 
+ each number is a percentage for one coach in role 1, 2 or 3 with teaching above 9,200. these descriptions follow the players the calculation accepts. they are not confirmed menu names. 
+  
+ 
+ 
+ age at check 
+ matching forward or defense specialist 
+ all-position scheme 
+ goalie specialist on goalie 
+ 
+ 
+ 
+ 
+ 18 
+ 2 
+ 0 
+ 2 
+ 
+ 
+ 19 
+ 3 
+ 2 
+ 2 
+ 
+ 
+ 20 
+ 5 
+ 3 
+ 3 
+ 
+ 
+ 21 
+ 3 
+ 2 
+ 4 
+ 
+ 
+ 22 
+ 2 
+ 0 
+ 5 
+ 
+ 
+ 23 
+ 2 
+ 0 
+ 4 
+ 
+ 
+ 24–25 
+ 2 
+ 0 
+ 3 
+ 
+ 
+ 26 
+ 2 
+ 0 
+ 2 
+ 
+ 
+ 27–29 
+ 0 
+ 0 
+ 0 
+ 
+ 
+  
+ an unmatched position gets no roll. the veteran scheme skips this young-player path. role zero, which supplies both even-strength game ratings, gets  half the base chance rounded down  before age scaling. that can turn a small chance into zero. 
+ what to look for in a staff 
+ for a matching 20-year-old forward or defenseman, roles 1–3 each get the following chance. role zero uses the same bands with the reduction above. 
+  
+ 
+ 
+ internal teaching 
+ chance per check 
+ 
+ 
+ 
+ 
+ up to 1,000 
+ 5% worse 
+ 
+ 
+ 1,001–2,000 
+ 4% worse 
+ 
+ 
+ 2,001–3,000 
+ 3% worse 
+ 
+ 
+ 3,001–4,000 
+ 2% worse 
+ 
+ 
+ 4,001–6,000 
+ no movement 
+ 
+ 
+ 6,001–7,000 
+ 2% better 
+ 
+ 
+ 7,001–8,000 
+ 3% better 
+ 
+ 
+ 8,001–9,200 
+ 4% better 
+ 
+ 
+ 9,201 and above 
+ 5% better 
+ 
+ 
+  
+ for youth development, check the supporting coaches and their position match. this test found no direct influence input to these rolls. the rating numbers are internal. the mapping to displayed grades, exact roster eligibility and frequency in played seasons remain open. 
+  formula, scheme ids and field writes  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Does Teaching change a prospect&#x27;s potential?</h3><p>Teaching can move a young player&#x27;s growth profile up or down at year-end. Position, age and staff role determine the odds.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="coachvalue-250.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which coaching rating helps more at five on five? compare coach offense, defense and line chemistry across 930 head-to-head matchups with saved players and goalies.  which coaching rating helps more at five on five? 
   a +1 offense modifier beat +5 defense on first-shot goal differential in all 930 matchups tested.  it even reduced goals against more on average. if two coaches offer similar line fit and you care about this part of five-on-five play, favor the one who crosses an offense threshold. 
  these numbers are  internal modifiers . a single point on a coach rating usually does nothing until it crosses a threshold. 
   
