@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>GmLogic projected salary and term · Franchise Lab</title><meta name="description" content="Reconstruct the GmLogic projected term and salary calculation, goalie class shift, low band multiplier and storage in thousands.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>GmLogic projected salary and term</h1>
+<p>Build 01.003.001. Guest addresses. <a href="forecast-100.html">Examples</a>.</p>
+<h2>Where the estimate is used</h2>
+<p>0x3cec503 identifies GmLogic, stored at 0xfa79c40. 0x3afe608 copies a roster via 0x3985510. At 0x3afe690 the caller supplies original and copied arrays to 0x3ced400. It uses the original list at 0x3ced432, runs 0x3ceed90 on the copies with a two-year horizon at 0x3ced483, then submits the projected group to 0x3ced620 at 0x3ced4a6. A player must first pass a retention check. 0x3cef134 advances the player with the <a href="rawannual-099.html">ID flag set</a>.</p>
+<h2>Calculation after growth</h2>
+<p>0x397b960 reads fields 58 and 5. Field 58 at evaluation +0x14c comes from the <a href="rawratings-004.html">rating calculation</a> on +0x2e, stored at 0x397cbf4. Field 5 at +0x78 comes from player +0x154 at 0x3979dae. If term minus horizon is positive, 0x3cef159 jumps to the term write and preserves salary.</p>
+<p>Otherwise use X = projected rating minus two for class 3, unchanged for all other classes. 0x38294a0 maps raw position 4 to class 3. Salary is selected at 0x3cef15f–1e3.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>X</th>
+<th>Amount before storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 70</td>
+<td>floor(reference × 140 / 100)</td>
+</tr>
+<tr>
+<td>70–74</td>
+<td>30,000 × X − 1,250,000</td>
+</tr>
+<tr>
+<td>75–81</td>
+<td>250,000 × X − 15,750,000</td>
+</tr>
+<tr>
+<td>82–89</td>
+<td>200,000 × X − 10,900,000</td>
+</tr>
+<tr>
+<td>90 and up</td>
+<td>7,500,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The low band uses table 7 column 0. The matching resource 9539 record starts at decimal 4352, with 12 column indices at 4369 and first 16-bit value 140 at 4393. 0x3afe642 gets the reference from 0xfa79678. 0x397b670 stores field 3 in thousands at +0x70 and field 5 in years. When replacing the salary, term becomes one.</p>
+<p><a href="methods.html">Checks</a> ran the actual post-growth instructions and field getters and setters across 17,280 combinations. We supplied a clean rating cache, five positions, ratings 36–99, terms 0–5, horizons 1–3 and three salary references. These inputs bypass the earlier roster filter. No negotiations or career writes were tested.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="forecast-100.html">How the GM estimates future salaries</a><small>In a GM roster forecast, 74 to 75 can mean a jump from $970,000 to $3 million. Goalies reach that step at 77.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Reconstruct the GmLogic projected term and salary calculation, goalie class shift, low band multiplier and storage in thousands.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

@@ -17,9 +17,82 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">95 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">100 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrebuild-097.html" class="card" data-topic="Development" data-find="development isolated tests rebuilding the base when morale changes compare 0x38be650 and 0x38c0e50 through the real morale caller, calendar and usage tables. includes the early return and the rating handed to distribution.  rebuilding the base when morale changes 
+<div id="reports"><a href="rawrfa-102.html" class="card" data-topic="Development" data-find="development isolated tests rfa query after contract decrements trace the second query in decrementallcontractlengths, including the exact status, zero-term check and one-byte year increment.  rfa query after contract decrements 
+ build 01.003.001. guest addresses.  example . 
+ 0x3b3b130 is identified by the string at 0x3b3b187. the first query at 0x3b3b1df uses status 0. after clearing that scratch list, 0x3b3b4e8 reloads 0x39c3220 and 0x3b3b50a calls the same slot +0x20 with comparator 2 and requested value 2.  cache membership tests  identify the signed byte as player +0x155 and this query as rfa equality. 
+ on a successful, nonempty result the loop reads each 16-byte entry&#x27;s player pointer at +8. at 0x3b3b53d a nonzero +0x154 skips the player. otherwise 0x3b3b546 sets +0x155 to 4 and 0x3b3b54d increments +0x1c3. no additional test on +0x15f occurs here. the previous step may already have activated an extension. 
+ verification 
+  output  compares 1,470 cases through the original query, getter and writer. seven statuses, terms 0–4, seven year bytes, three extension lengths and two values at the unadjusted displacement were supplied. starting byte 255 wrapped to zero in the boundary control. this is byte arithmetic, not evidence of a real player becoming unrestricted in 1900. 
+ the test uses one supplied cache record. it passes the result through 0x397a22d and 0x397f610 with horizon two and year argument 2027 to show the changed year comparison. we did not assume either a full forecast call or continued status 4 after subsequent processing. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>RFA query after contract decrements</h3><p>Trace the second query in DecrementAllContractLengths, including the exact status, zero-term check and one-byte year increment.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawretain-101.html" class="card" data-topic="Development" data-find="development isolated tests gm roster projection filter trace contractlength and yearufa through the evaluation copy and strict gm retention checks, including the year offset passed by the caller.  gm roster projection filter 
+ build 01.003.001. guest addresses.  example . 
+ two ways into the retained list 
+ 0x3afe679 reads league +0x18 and 0x3afe684 adds one. the resulting year reaches the fourth stack argument at 0x3afe690. 0x3ced464 loads it from frame +0x28. the loop at 0x3ced483 receives that year and a horizon of 2. 
+ 
+ 0x3979dae copies unsigned player +0x154 to evaluation +0x78. at 0x3ceee47 field 5 returns this term. a value strictly greater than the horizon goes straight to 0x3ceee00. 
+ the yearufa registrations at 0x430a5c5 and 0x43182b9 reference 0x430bac0 and 0x4319960. their data base is player +8. at 0x397a22d the evaluation copy adds 1900 to unsigned player +0x1c3 and stores the result at +0x18c. if the term check failed, 0x397f610 compares that year with the forwarded year plus horizon. only strictly greater passes. 
+ 
+ the combined condition for this caller is  term &gt; 2 or ufa year &gt; league year + 3 . equality on both conditions excludes the player. raw year 255 becomes 2155 in this specific calculation. this numeric result does not establish an actual free agency date. 
+ the retained branch calls  the projection and salary helper  and inserts the player via 0x3980510. the other branch advances the loop. this comparison doesn&#x27;t inspect the extension field directly. 
+  checks  cover 1,125 combinations and boundary examples. we passed the year and horizon between isolated caller segments, supplied one roster lookup, exercised the named field pair and actual comparisons, and stopped the retained branch before projecting that player. other callers can supply different dates and horizons. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>GM roster projection filter</h3><p>Trace contractlength and yearufa through the evaluation copy and strict GM retention checks, including the year offset passed by the caller.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawforecast-100.html" class="card" data-topic="Development" data-find="development isolated tests gmlogic projected salary and term reconstruct the gmlogic projected term and salary calculation, goalie class shift, low band multiplier and storage in thousands.  gmlogic projected salary and term 
+ build 01.003.001. guest addresses.  examples . 
+ where the estimate is used 
+ 0x3cec503 identifies gmlogic, stored at 0xfa79c40. 0x3afe608 copies a roster via 0x3985510. at 0x3afe690 the caller supplies original and copied arrays to 0x3ced400. it uses the original list at 0x3ced432, runs 0x3ceed90 on the copies with a two-year horizon at 0x3ced483, then submits the projected group to 0x3ced620 at 0x3ced4a6. a player must first pass a retention check. 0x3cef134 advances the player with the  id flag set . 
+ calculation after growth 
+ 0x397b960 reads fields 58 and 5. field 58 at evaluation +0x14c comes from the  rating calculation  on +0x2e, stored at 0x397cbf4. field 5 at +0x78 comes from player +0x154 at 0x3979dae. if term minus horizon is positive, 0x3cef159 jumps to the term write and preserves salary. 
+ otherwise use x = projected rating minus two for class 3, unchanged for all other classes. 0x38294a0 maps raw position 4 to class 3. salary is selected at 0x3cef15f–1e3. 
+  
+ 
+ 
+ x 
+ amount before storage 
+ 
+ 
+ 
+ 
+ below 70 
+ floor(reference × 140 / 100) 
+ 
+ 
+ 70–74 
+ 30,000 × x − 1,250,000 
+ 
+ 
+ 75–81 
+ 250,000 × x − 15,750,000 
+ 
+ 
+ 82–89 
+ 200,000 × x − 10,900,000 
+ 
+ 
+ 90 and up 
+ 7,500,000 
+ 
+ 
+  
+ the low band uses table 7 column 0. the matching resource 9539 record starts at decimal 4352, with 12 column indices at 4369 and first 16-bit value 140 at 4393. 0x3afe642 gets the reference from 0xfa79678. 0x397b670 stores field 3 in thousands at +0x70 and field 5 in years. when replacing the salary, term becomes one. 
+  checks  ran the actual post-growth instructions and field getters and setters across 17,280 combinations. we supplied a clean rating cache, five positions, ratings 36–99, terms 0–5, horizons 1–3 and three salary references. these inputs bypass the earlier roster filter. no negotiations or career writes were tested. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>GmLogic projected salary and term</h3><p>Reconstruct the GmLogic projected term and salary calculation, goalie class shift, low band multiplier and storage in thousands.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawannual-099.html" class="card" data-topic="Development" data-find="development isolated tests which prospect calculations use the player id? follow the third argument of 0x397edd0 through both annual and roster evaluation callers into the original prospect target and profile draws.  which prospect calculations use the player id? 
+ build 01.003.001. guest addresses.  examples . 
+ caller and state 
+ 
+ annual preparation at 0x3a1c05d sets one advance and clears edx before 0x397edd0. the two calls at 0x38f2aa0 and 0x38f2ef5 also clear edx. 
+ 0x3cef110 uses the supplied number of advances and sets edx to 1 at 0x3cef12c. it is called by the roster loop at 0x3ceee0d. three callers of that loop, 0x3ced483, 0x3cf13f5 and 0x3cf1550, supply two advances. the comparison fixture deliberately uses one on both paths. 
+ 0x397ee90 retains the flag and passes its low byte at 0x397ef14. in 0x397ef80 the local at frame −0x9c defaults to −1. if enabled it takes growth record +0, copied from the evaluation id at 0x397ad1a. the initial zero-advance call at 0x397af07 clears the flag. 
+ 
+ the normal young-player branch carries this local through 0x397f123 and 0x397f2c5 to the fifth argument of 0x38be870. a value other than −1 triggers  selector 3  at 0x38be8b1, then selector 0 at 0x38bed96. the later distribution call at 0x397f2f8 also receives this key. the performance distribution at 0x397eda8 explicitly passes −1. 
+ controls 
+  results  cover 2,304 four-way comparisons at ages 17–25, current 70, profile bytes 1, 2, 0, 0, 32, team 5 and status 1. test 256 positive values independently as the id or ordinary state. with a fixed ordinary state, annual results matched across ids. with a fixed id, the separate evaluation matched across ordinary states. matching its id to the annual starting state reproduced each draw, request and signed profile update. 
+ the test supplies an initialized growth record, skips the evaluation of the input rating by supplying 70, uses the actual draw routines and stops before distribution. the comparison concerns the  normal branch , with the separate career-player pointer absent. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Which prospect calculations use the player ID?</h3><p>Follow the third argument of 0x397edd0 through both annual and roster evaluation callers into the original prospect target and profile draws.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlayer-098.html" class="card" data-topic="Development" data-find="development isolated tests player-specific distribution of the morale adjustment trace player-specific draws through the distribution loop, original rerating checks and the signed morale difference writer.  player-specific distribution of the morale adjustment 
+ build 01.003.001. guest addresses.  worked example . p follows the  rebuild notation . 
+ which state is used? 
+ at 0x3a22ff5 the caller loads r9d from p+0x94, the local player id. the request at 0x3a23023 passes movement limits 99 and 99. in 0x38c06e0 the special value −1 skips state setup. otherwise 0x38c0736 calls 0x3939180 with selector 3. the dispatch at 0xdfc4ff0 routes it to 0x393922b, setting 0xfa47b35 and loading 0xfa47b28 via 0x199a5a0. 
+ with 0xfa47b34 clear, 0x3939360 uses the selected state for primary and linked draws at 0x38c0d1e and 0x38c064c. selector 0 at 0x38c0919 turns it off. the ordinary state at 0xfa47b24 stayed unchanged. this is distinct from the  shot and assist stream . 
+ which difference is stored? 
+ 0x3a2302c writes the returned overall. 0x3a23040 through 0x3a230b9 subtract the snapshot taken after rebuilding from the distributed array. the result starts at p+0x24c, including the overall difference at slot 0.  slot map . 
+  checks  run each of 100 positive ids four times, using three usage inputs and three initial ordinary states. all 400 ended at 77 with signed difference +2. for each id we checked the last run&#x27;s rerating sequence using the original rating instructions, 743 comparisons including the final callbacks. we also verified each final array and each stored difference. 
+ the fixture resumes from the preceding test&#x27;s rebuilt bytes and request, supplies the style 0 eligibility mask and scratch memory, skips two unused interpolation constant loads, checks that the range pass is a no-op and uses the  rating model  for callbacks. it rejoins the actual difference writer and stops before the persistence call. the example uses one profile and controlled starting arrays. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Player-specific distribution of the morale adjustment</h3><p>Trace player-specific draws through the distribution loop, original rerating checks and the signed morale difference writer.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrebuild-097.html" class="card" data-topic="Development" data-find="development isolated tests rebuilding the base when morale changes compare 0x38be650 and 0x38c0e50 through the real morale caller, calendar and usage tables. includes the early return and the rating handed to distribution.  rebuilding the base when morale changes 
  build 01.003.001. guest addresses.  example . p is the second argument to 0x3a22dc0 plus 8. 
  at 0x3a22f80 the  requested difference  is compared with the signed byte at p+0x24c. equality jumps to 0x3a230cc. otherwise the caller gets the short  season clock  at 0x3a22fa0 and calls 0x38c0e50 at 0x3a22fe6. 
  per attribute 
