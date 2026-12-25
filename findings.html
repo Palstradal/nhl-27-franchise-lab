@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Raw findings · Franchise Lab</title><meta name="description" content="Code traces, resource layouts and modding references.">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><section class="hero tech"><div class="wrap"><div class="intro">
+<div class="eyebrow"><i></i> NHL 27 &nbsp; / &nbsp; 01.003.001</div>
+<h1>Raw findings<span>.</span></h1>
+<p>Trace a calculation from its tuning table to the code that uses it. All table and column numbers start at zero.</p>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search addresses, fields, and formulas" aria-label="Search technical findings"><kbd>/</kbd></label>
+</div><div class="terminal" aria-hidden="true"><b>SIM GAMES &nbsp; / &nbsp; SELECTOR 14</b><pre>0x38eab60   player adjustment
+  └─ 0x38ea230   selector lookup
+      └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
+<div class="wrap layout techlayout"><section id="library">
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">3 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button></div>
+<div id="reports"><a href="rawmap-004.html" class="card" data-topic="Resources" data-find="resources data checks reading the brk offset map interpret the 12,877-column index, verify a build and distinguish archive offsets from memory addresses.  reading the brk offset map 
+ use the offset lookup on the findings page or download its csv. the map covers  231 tables in four resources  on ppsa34063 build 01.003.001. it records field locations and sizes. the actual contents stay in the local game files. 
+ before using the index 
+ check the resource name, byte length and hash prefix against your own extracted copy. the two installations tested here have different full executables and cas 09 archives, yet all four selected payloads match byte for byte. other builds and repacked archives can move records. absolute cas positions only apply to this layout. use a separate copy for any experiments, particularly when files share storage. 
+  
+ 
+ 
+ resource 
+ directory key 
+ header format 
+ tables 
+ columns 
+ bytes 
+ sha-256 prefix 
+ 
+ 
+ 
+ 
+ simengine 
+ 418 
+ 1 
+ 35 
+ 804 
+ 7198 
+ 36c52445503165f3 
+ 
+ 
+ simgameskernel 
+ 5750 
+ 3 
+ 9 
+ 815 
+ 5314 
+ 6f49b1260c6be778 
+ 
+ 
+ progression 
+ 8530 
+ 2 
+ 17 
+ 518 
+ 7348 
+ cf8f57b078f0e8c0 
+ 
+ 
+ enhancedkernel 
+ 9195 
+ 3 
+ 170 
+ 10740 
+ 110477 
+ f42d0c08a7ee7820 
+ 
+ 
+  
+ resource assignments use directory ordering, record shapes and matching consumers. the name list contains unrelated entries. its raw ordinal is unsafe as a directory key. the index does not establish the purpose of every table. 
+ reading a row 
+ all positions count from zero. in the csv, record and index are relative to the beginning of the extracted brk. the index field locates the two-byte little-endian starting element number. the brk and cas09 fields locate the  first data byte  in the resource and archive respectively. count is the number of elements. the width depends on encoding. use one byte for u8 or i8, two for i16 and four for i32. signed values use two’s complement. element widths in memory can differ from those on disk. 
+  element_brk = brk + element_number * width
+element_cas = cas09 + element_number * width
+index_entry = first_index + 2 * column
+brk = first_data + little_endian_u16(index_entry) * width
+  
+ an example is simgameskernel table 1, column 72. read three unsigned bytes at brk 825 or cas 09 byte 49801388. the expected values are 90, 10, 0. column 71 provides the corresponding slot ids. with progression table 10 column 91, read three signed words at brk 5237. the values are 50, 50, 45. if a check fails, the map is unsuitable for that file. 
+ how records are found 
+ the selected entries are in cas 08 at logical directory offset 96 + 28 × key, starting from physical byte 194965323. the last three 32-bit words are logical position, byte length and group. the four resources use group 37 in cas 09. its raw blocks carry 262144 data bytes and an eight-byte header. these four payloads each fit in a single block. 
+  block, within = divmod(logical_position, 262144)
+cas_start = 45243803 + block * 262152 + within
+  
+ the brk starts with version 3, a format byte at +2, a little-endian table count at +3 and the first record at +5. formats 1 and 2 have variable control headers. for format 3 the record id is a 16-bit integer. the parser at 0x38c2550 and 0x38c2995 reads the column count, optional metadata and element descriptor. in the descriptor, bit 0 controls byte sign, bits 1–3 select width, and the upper bits count repetitions. the decoder advances past metadata and repetition descriptors before reading the column index. 
+ in memory each table object occupies 40 bytes. its +0x10 field points to column starts and +0x18 points to widened 32-bit values. a number such as 0x38f0950 is a  guest code address . neither the brk nor cas offset can be substituted for it. 
+ validation 
+ the generator verified sequential ids, column continuity, element counts, every source element&#x27;s byte location, exact trailer boundaries, both local payloads and their physical locations. the public csv is pinned by digest in the site builder.  shot selectors  and  the rating calculation  give independent numeric checks for specific fields. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Resources · Data checks</span><h3>Reading the BRK offset map</h3><p>Interpret the 12,877-column index, verify a build and distinguish archive offsets from memory addresses.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawratings-004.html" class="card" data-topic="Ratings" data-find="ratings isolated tests how a style selects a rating formula follow the position and style dispatch into enhancedkernel tables 60–72 and reproduce integer rating normalization.  how a style selects a rating formula 
+ the rating helper uses a vector of attributes, a style-dependent table, individual group limits and two levels of weights.  the stored overall slot is never used as a weighted input in the tested tables.  slot 0 terminates a list. this is one internal rating calculation. other evaluations can use different fields. 
+ dispatch 
+ at 0x3979b38 the program reads position from player +0x1b4. it reads the skater style from +0x1e8 or the goalie style from +0x1df. the result at evaluation object +0x2d0 selects the group. the broader class at +0x2cc is used separately by the season benchmark. the style enum at 0x5bca9f7 and the independent name registration at 0x5182fdc support the skater labels below. those two lists differ by one because the former begins with none. 
+  
+ 
+ 
+ group 
+ input 
+ likely label 
+ table 
+ outer weights in order 
+ 
+ 
+ 
+ 
+ 0 
+ forward default, including 5 
+ grinder 
+ 60 
+ 9, 8, 12, 20, 33, 18 
+ 
+ 
+ 1 
+ f 6 
+ playmaker 
+ 61 
+ 16, 33, 16, 20, 5, 10 
+ 
+ 
+ 2 
+ f 7 
+ sniper 
+ 62 
+ 33, 16, 16, 20, 5, 10 
+ 
+ 
+ 3 
+ f 8 
+ power forward 
+ 63 
+ 11, 18, 12, 20, 33, 6 
+ 
+ 
+ 4 
+ f 9 
+ two-way forward 
+ 64 
+ 14, 14, 15, 14, 10, 33 
+ 
+ 
+ 5 
+ f 10 
+ enforcer 
+ 65 
+ 9, 8, 12, 20, 33, 18 
+ 
+ 
+ 6 
+ defense default, including 1 
+ defensive d 
+ 66 
+ 8, 6, 4, 11, 30, 41 
+ 
+ 
+ 7 
+ d 2 
+ offensive d 
+ 67 
+ 8, 11, 31, 16, 8, 26 
+ 
+ 
+ 8 
+ d 3 
+ enforcer d 
+ 68 
+ 8, 8, 4, 11, 16, 53 
+ 
+ 
+ 9 
+ d 4 
+ two-way d 
+ 69 
+ 8, 8, 9, 11, 11, 53 
+ 
+ 
+ 10 
+ goalie default 
+ g0 
+ 72 
+ 60, 20, 20 
+ 
+ 
+ 11 
+ goalie 1 
+ g1 
+ 71 
+ 60, 20, 20 
+ 
+ 
+ 12 
+ goalie 2 
+ g2 
+ 70 
+ 60, 20, 20 
+ 
+ 
+  
+ the goalie table order is reversed in the dispatch array at 0xdfd8d20. the three tested goalie styles gave the same results for the one-slot probes. hockey labels remain provisional until the save fields are matched directly. 
+ column layout and formula 
+ the byte-input path in 0x3cbc440 reads a table pointer at service +0x20. key 6000000 is the default. groups 1–12 read the key from the dispatch array. divide by 100000 for the table number. in each row, column 0 holds the outer weights. for skaters, six slot and weight pairs start at column 3. for goalies, three pairs start at column 1. the last two columns contain group bounds and whole-rating bounds. the first two extra skater columns do not participate in this loop. 
+  total = 0
+for i, outer in enumerate(columns[0]):
+    j = (1 if goalie else 3) + 2*i
+    weighted = 0
+    for slot, weight in zip(columns[j], columns[j+1]):
+        if slot == 0: break
+        weighted += attributes[slot] * weight
+    lo, hi = bounds[2*i], bounds[2*i+1]
+    clamped = min(hi, max(lo, weighted))
+    part = min(999, (clamped - lo) * 1000 // (hi - lo))
+    total += outer * part
+score = total // 100
+rating = min(99, max(36, score // 10))
+  
+ this reconstruction assumes the checked positive weights, valid indices, nonnegative inputs and stock final bounds. the original also limits slot ids to 25 and substitutes zero when an index is outside the supplied array. the normal vector lengths are 26 for skaters and 20 for goalies. a separate integer-vector branch divides its weighted value by 100 before applying the bounds. that branch is outside these tests. 
+  tuning consequence.  changing a weight inside a group changes the value entering its limits. the code does not divide by the sum of the edited weights. the upper bound saturates at 999. rebalancing a category while preserving the original sum has a different effect from increasing all its weights together. keep every upper bound greater than its lower bound. 
+ which value goes where? 
+ 
+ at 0x3cbc64e–681 the code clamps and scales one group. at 0x3cbc69f–6a5 it multiplies by the outer weight. at 0x3cbc7ce–7e3 the combined score is divided by 100. 
+ the caller at 0x3c72469 divides that score by 10 and applies the final table bounds before 0x3c724d5. the refresh at 0x397dea9 writes evaluation +0xa4. this value feeds the  season performance cap . 
+ a related path at 0x3cbce25–63 stores the truncated rating and the more precise score in adjacent words. at 0x397cbd9 and 0x397cc00 two evaluations of distinct attribute blocks produce fields +0x1c0 and +0x1dc. those fields must not be treated as interchangeable. 
+ 
+ test vectors 
+ with every skater slot set to 80, groups 1 and 2 both return score 741 and bounded rating 74. increase just slot 24 to 90. group 1 reaches 751 and rating 75. group 2 reaches 780 and rating 78. with slot 15 raised instead, group 1 reaches 778 and group 2 reaches 750. both the integer truncations and the selected style matter. 
+  full results by group and slot  cover 60 position/style dispatches and 2,101 weighted score and final limit comparisons. each group was tested with seven uniform inputs, each slot raised in isolation, and 130 repeatable mixed vectors. this verifies the helper and its bounding instructions. it cannot establish the exact rating shown on every roster screen. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Isolated tests</span><h3>How a style selects a rating formula</h3><p>Follow the position and style dispatch into enhancedkernel tables 60–72 and reproduce integer rating normalization.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshots-004.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shot selection and player weights trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.  shot selection and player weights 
+  build 01.003.001 · guest addresses in hex · zero-based columns.  the two player weights below are used at a particular conversion decision. they are different from the inputs used to create the earlier threshold. the  comparison for roster builders  shows the practical effect. 
+ trace from the draw to the score check 
+  
+ 
+ 
+ guest address 
+ operation 
+ 
+ 
+ 
+ 
+ 0x3810a3c and 0x3810a57 
+ call 0x38ea930 with the context from simulation +0x6f00 
+ 
+ 
+ 0x3810a67–6b 
+ test the result at +0x5c and set the byte at +0x6eb2 when the result is zero 
+ 
+ 
+ 0x3810a8f and 0x3810ad1 
+ read the signed byte at selected player +0x1a8 or +0x1a3 into +0x6f08 
+ 
+ 
+ 0x3810b2f 
+ calculate the earlier threshold via 0x38ea8a0 and store it at +0x6f14 
+ 
+ 
+ 0x3811643 
+ invoke the player adjustment at 0x38eab60, normally with player +0x190 as its rating array 
+ 
+ 
+ 0x38eaba6 → 0x38ea230 → 0x38f0950 
+ resolve a five-column record, weight the attributes, then truncate 
+ 
+ 
+ 0x38ead20 and 0x3811720 
+ apply the final matchup curve and compare the draw against its threshold 
+ 
+ 
+  
+ first draw 
+ the simengine resource uses table 32, columns 0–8. subtract successive weights from a bounded draw in 0–99 and return the first category that makes the remainder negative. column 9 is a second output indexed by category. only category 4 sets this output to one in the tested data. 
+  
+ 
+ 
+ context 
+ category 0 
+ 1 
+ 2 
+ 3 
+ 4 
+ 5 
+ 
+ 
+ 
+ 
+ 0 or 3 
+ 22 
+ 50 
+ 3 
+ 25 
+ 0 
+ 0 
+ 
+ 
+ 1 
+ 0 
+ 10 
+ 38 
+ 20 
+ 30 
+ 2 
+ 
+ 
+ 2 
+ 5 
+ 70 
+ 3 
+ 22 
+ 0 
+ 0 
+ 
+ 
+ 4 or 5 
+ 95 
+ 4 
+ 0 
+ 1 
+ 0 
+ 0 
+ 
+ 
+ 6, 7 or 8 
+ 95 
+ 5 
+ 0 
+ 0 
+ 0 
+ 0 
+ 
+ 
+  
+ these are counts from testing all 100 draw values per context. input code 0x29 repeats the selection while the category exceeds 1. for example, context 1 on that branch can only accept category 1. the table alone cannot give a league-wide shot mix. for tuning, preserve a positive combined weight in categories 0 and 1 wherever this retry path can occur. 
+ first threshold 
+ the earlier calculation reads  one  slot. category zero uses slot 19. other categories use slot 24. table 30 maps the context to a series. table 29 column 0 provides the rating knots. the six-way input below comes from +0x6f04. keep it separate from the result at +0x5c. 
+  series = table30[context][0]
+col = 14 * series + input6 + (9 if byte_6eb1 else 3)
+base = curve(table29, 0, col, single_rating)
+if (first_flag or extra_flag) == 1:
+    factor = table29[57 + extra_flag][0]
+    base = trunc(base * factor / 100)
+  
+ columns 57 and 58 contain  70 and 140 . the latter is byte 0x8c, at brk offset 6206 and cas 09 offset 45301730. the first version of the research reader treated every byte as signed, producing −116 here. the header for this table specifies an unsigned byte. at 0x38c3076 the header decoder tests bit 1, then 0x38c2e60 selects the signed or unsigned read at 0x38c2e92 or 0x38c2ec2. the current tests correct that interpretation. a base of 25 becomes 17 or 35. the unsigned interpretation is essential. 
+ player contribution to conversion 
+ the simgameskernel resource uses table 1. each selector record occupies five columns for id, slot list, weights, scale flag and position factors. the lookup starts at packed key 100000 and advances by 5. a zero slot terminates the inner product. this caller supplies position −1, bypassing position scaling. 
+  
+ 
+ 
+ category from +0x5c 
+ flag at +0x6eb2 
+ selector 
+ slots and weights 
+ column pair 
+ brk value starts 
+ 
+ 
+ 
+ 
+ zero 
+ 1 
+ 13 
+ 20 × 50 and 19 × 50 
+ 66 and 67 
+ 813 and 816 
+ 
+ 
+ other 
+ 0 
+ 14 
+ 24 × 90 and 25 × 10 
+ 71 and 72 
+ 822 and 825 
+ 
+ 
+  
+  flag = int(category == 0)
+selector = 14 - flag
+raw = trunc(sum(slot_value * weight) / 100)
+j = 14 if flag else 20
+base_term = curve(simengine_table14, j, j+1, raw)
+side_term = curve(simengine_table14, j, j+2, raw) if side_flag else 0
+count_term = curve(simengine_table14, j, j+3, raw) if count_flag else 0
+player_contribution = base_term + side_term + count_term - raw
+  
+ the side term is zero in both checked column sets. other parts of the matchup can still depend on side. the flag at player +0x278 can select an alternate rating block for conversion. see  the rest of the score decision  for the additional terms and overrides. 
+ reproduction checks 
+ 
+ feed 36 through 99 into both slots in each pair. leave the other slots at 73. all 8,192 results of the original player helper agreed with the weighted model and its base curve. 
+ with setting 1, situation group 0, variant 0, both extra terms off, and the remaining net input fixed at 80, selector 14 with (90,80) returned raw 89, adjustment −4, x = −13 and threshold 11. reversing the inputs returned 81, 0, −1 and 10. 
+ all 900 category draws and 1,296 earlier threshold checks passed. the draw was supplied directly. the rating test skipped one unrelated service lookup. no game or live season was run. 
+ 
+  recorded test output  ·  how to locate the columns  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shot selection and player weights</h3><p>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</p></div><span class="arrow" aria-hidden="true">→</span></a></div><p id="empty" hidden>No notes match. <button id="reset">Clear search and filters</button></p>
+</section>
+<aside><section id="lookup">
+<div class="eyebrow"><i></i> 12,877 COLUMNS</div><h2>Offset lookup</h2>
+<p>Locate a column in the extracted BRK or the checked CAS 09 archive.</p>
+<label for="resource">Resource</label><select id="resource"><option>simengine</option><option selected>simgameskernel</option><option>progression</option><option>enhancedkernel</option></select>
+<div class="pair"><div><label for="table">Table</label><input id="table" value="1" type="number" min="0"></div><div><label for="column">Column</label><input id="column" value="72" type="number" min="0"></div></div>
+<div id="location" aria-live="polite"></div>
+<small>Decimal and hexadecimal byte offsets. Recheck the build and resource before using these locations. They are not executable addresses.</small>
+<a class="textlink" href="columns-004.csv" download>Download full offset map ↓</a>
+</section>
+<section class="note"><h3>Scope of the tests</h3><p>Isolated tests use controlled inputs. Each note distinguishes tested arithmetic from inferred field names.</p><a class="textlink" href="methods.html">Evidence and test logs →</a></section></aside></div><script src="offsets.js" defer></script>
+</main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

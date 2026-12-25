@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How a style selects a rating formula · Franchise Lab</title><meta name="description" content="Ratings / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Ratings / Isolated tests / 2026-12-25</div><article><h1>How a style selects a rating formula</h1>
+<p>The rating helper uses a vector of attributes, a style-dependent table, individual group limits and two levels of weights. <strong>The stored overall slot is never used as a weighted input in the tested tables.</strong> Slot 0 terminates a list. This is one internal rating calculation. Other evaluations can use different fields.</p>
+<h2>Dispatch</h2>
+<p>At 0x3979b38 the program reads position from player +0x1b4. It reads the skater style from +0x1e8 or the goalie style from +0x1df. The result at evaluation object +0x2d0 selects the group. The broader class at +0x2cc is used separately by the season benchmark. The style enum at 0x5bca9f7 and the independent name registration at 0x5182fdc support the skater labels below. Those two lists differ by one because the former begins with None.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Input</th>
+<th>Likely label</th>
+<th>Table</th>
+<th>Outer weights in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Forward default, including 5</td>
+<td>Grinder</td>
+<td>60</td>
+<td>9, 8, 12, 20, 33, 18</td>
+</tr>
+<tr>
+<td>1</td>
+<td>F 6</td>
+<td>Playmaker</td>
+<td>61</td>
+<td>16, 33, 16, 20, 5, 10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>F 7</td>
+<td>Sniper</td>
+<td>62</td>
+<td>33, 16, 16, 20, 5, 10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>F 8</td>
+<td>Power forward</td>
+<td>63</td>
+<td>11, 18, 12, 20, 33, 6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>F 9</td>
+<td>Two-way forward</td>
+<td>64</td>
+<td>14, 14, 15, 14, 10, 33</td>
+</tr>
+<tr>
+<td>5</td>
+<td>F 10</td>
+<td>Enforcer</td>
+<td>65</td>
+<td>9, 8, 12, 20, 33, 18</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Defense default, including 1</td>
+<td>Defensive D</td>
+<td>66</td>
+<td>8, 6, 4, 11, 30, 41</td>
+</tr>
+<tr>
+<td>7</td>
+<td>D 2</td>
+<td>Offensive D</td>
+<td>67</td>
+<td>8, 11, 31, 16, 8, 26</td>
+</tr>
+<tr>
+<td>8</td>
+<td>D 3</td>
+<td>Enforcer D</td>
+<td>68</td>
+<td>8, 8, 4, 11, 16, 53</td>
+</tr>
+<tr>
+<td>9</td>
+<td>D 4</td>
+<td>Two-way D</td>
+<td>69</td>
+<td>8, 8, 9, 11, 11, 53</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Goalie default</td>
+<td>G0</td>
+<td>72</td>
+<td>60, 20, 20</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Goalie 1</td>
+<td>G1</td>
+<td>71</td>
+<td>60, 20, 20</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Goalie 2</td>
+<td>G2</td>
+<td>70</td>
+<td>60, 20, 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The goalie table order is reversed in the dispatch array at 0xdfd8d20. The three tested goalie styles gave the same results for the one-slot probes. Hockey labels remain provisional until the save fields are matched directly.</p>
+<h2>Column layout and formula</h2>
+<p>The byte-input path in 0x3cbc440 reads a table pointer at service +0x20. Key 6000000 is the default. Groups 1–12 read the key from the dispatch array. Divide by 100000 for the table number. In each row, column 0 holds the outer weights. For skaters, six slot and weight pairs start at column 3. For goalies, three pairs start at column 1. The last two columns contain group bounds and whole-rating bounds. The first two extra skater columns do not participate in this loop.</p>
+<pre><code class="language-text">total = 0
+for i, outer in enumerate(columns[0]):
+    j = (1 if goalie else 3) + 2*i
+    weighted = 0
+    for slot, weight in zip(columns[j], columns[j+1]):
+        if slot == 0: break
+        weighted += attributes[slot] * weight
+    lo, hi = bounds[2*i], bounds[2*i+1]
+    clamped = min(hi, max(lo, weighted))
+    part = min(999, (clamped - lo) * 1000 // (hi - lo))
+    total += outer * part
+score = total // 100
+rating = min(99, max(36, score // 10))
+</code></pre>
+<p>This reconstruction assumes the checked positive weights, valid indices, nonnegative inputs and stock final bounds. The original also limits slot IDs to 25 and substitutes zero when an index is outside the supplied array. The normal vector lengths are 26 for skaters and 20 for goalies. A separate integer-vector branch divides its weighted value by 100 before applying the bounds. That branch is outside these tests.</p>
+<p><strong>Tuning consequence.</strong> Changing a weight inside a group changes the value entering its limits. The code does not divide by the sum of the edited weights. The upper bound saturates at 999. Rebalancing a category while preserving the original sum has a different effect from increasing all its weights together. Keep every upper bound greater than its lower bound.</p>
+<h2>Which value goes where?</h2>
+<ul>
+<li>At 0x3cbc64e–681 the code clamps and scales one group. At 0x3cbc69f–6a5 it multiplies by the outer weight. At 0x3cbc7ce–7e3 the combined score is divided by 100.</li>
+<li>The caller at 0x3c72469 divides that score by 10 and applies the final table bounds before 0x3c724d5. The refresh at 0x397dea9 writes evaluation +0xa4. This value feeds the <a href="development-002.html">season performance cap</a>.</li>
+<li>A related path at 0x3cbce25–63 stores the truncated rating and the more precise score in adjacent words. At 0x397cbd9 and 0x397cc00 two evaluations of distinct attribute blocks produce fields +0x1c0 and +0x1dc. Those fields must not be treated as interchangeable.</li>
+</ul>
+<h2>Test vectors</h2>
+<p>With every skater slot set to 80, groups 1 and 2 both return score 741 and bounded rating 74. Increase just slot 24 to 90. Group 1 reaches 751 and rating 75. Group 2 reaches 780 and rating 78. With slot 15 raised instead, group 1 reaches 778 and group 2 reaches 750. Both the integer truncations and the selected style matter.</p>
+<p><a href="004-ratings.html">Full results by group and slot</a> cover 60 position/style dispatches and 2,101 weighted score and final limit comparisons. Each group was tested with seven uniform inputs, each slot raised in isolation, and 130 repeatable mixed vectors. This verifies the helper and its bounding instructions. It cannot establish the exact rating shown on every roster screen.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

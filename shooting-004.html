@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Two shooters, same average, different result · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Two shooters, same average, different result</h1>
+<p>In one shot calculation, the first rating in a pair carries <strong>nine times</strong> the weight of the second. In another, the two ratings count equally. The selected category decides which pair the game uses.</p>
+<h2>Swap two ratings</h2>
+<p>Set the other matchup terms to a combined 80. Use the middle shooting setting, the first situation group and variant zero, with no extra counter adjustment. Here is what the isolated calculation returns.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pair and values</th>
+<th>Weighted rating</th>
+<th>Curve adjustment</th>
+<th>Final input</th>
+<th>Passing threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90/10 pair, 90 then 80</td>
+<td>89</td>
+<td>−4</td>
+<td>−13</td>
+<td>11</td>
+</tr>
+<tr>
+<td>90/10 pair, 80 then 90</td>
+<td>81</td>
+<td>0</td>
+<td>−1</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Equal pair, 90 then 80</td>
+<td>85</td>
+<td>+5</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Equal pair, 80 then 90</td>
+<td>85</td>
+<td>+5</td>
+<td>0</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both players average 85 across the two ratings. On the 90/10 path, reversing the values changes the raw input by eight, yet adds just one passing draw out of 100 in this example. On the equal path the swap changes neither value. The <a href="scoringtables-002.html">shooting setting curves</a> explain why the result can change elsewhere on the curve.</p>
+<p>The 90/10 pair uses attribute slots 24 and 25. The equal pair uses slots 19 and 20. Their arrangement is consistent with wrist and slap shot accuracy and power, respectively. The exact mapping to named roster fields is still being checked. The calculation also reads one of the two accuracy-like slots earlier in the chance sequence.</p>
+<h2>Style affects a different calculation</h2>
+<p>The player rating calculation can value the same slot differently by style. With every slot initially at 80, raising only slot 24 to 90 moves an internal playmaker rating from 74 to 75 and a sniper rating from 74 to 78. Raising only slot 15 instead gives the playmaker 77 and the sniper 75.</p>
+<p>That difference does not imply a bonus for being a sniper on every shot. The two player-weight records examined here use the selected category and attribute values. A team comparison still needs the volume and mix of opportunities each player receives.</p>
+<p><a href="rawshots-004.html">Shot calculation and test vectors</a> · <a href="rawratings-004.html">Rating weights by player type</a></p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

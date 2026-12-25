@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
-<div class="links"><a href="./#library">Research</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
 <a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main"><section class="hero"><div class="wrap"><div class="intro">
 <div class="eyebrow"><i></i> NHL 27 &nbsp; / &nbsp; OFFLINE FRANCHISE</div>
@@ -15,9 +15,59 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">6 reports</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="goalies-003.html" class="card" data-topic="Development" data-find="development code trace why two goalies with similar numbers can develop differently see how goalie appearances and save counts can change the input to the season-end growth calculation.  why two goalies with similar numbers can develop differently 
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">7 reports</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Methods</button></div>
+<div id="reports"><a href="shooting-004.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two shooters, same average, different result compare two shooters with the same pair average and see why their scoring inputs can differ.  two shooters, same average, different result 
+ in one shot calculation, the first rating in a pair carries  nine times  the weight of the second. in another, the two ratings count equally. the selected category decides which pair the game uses. 
+ swap two ratings 
+ set the other matchup terms to a combined 80. use the middle shooting setting, the first situation group and variant zero, with no extra counter adjustment. here is what the isolated calculation returns. 
+  
+ 
+ 
+ pair and values 
+ weighted rating 
+ curve adjustment 
+ final input 
+ passing threshold 
+ 
+ 
+ 
+ 
+ 90/10 pair, 90 then 80 
+ 89 
+ −4 
+ −13 
+ 11 
+ 
+ 
+ 90/10 pair, 80 then 90 
+ 81 
+ 0 
+ −1 
+ 10 
+ 
+ 
+ equal pair, 90 then 80 
+ 85 
+ +5 
+ 0 
+ 10 
+ 
+ 
+ equal pair, 80 then 90 
+ 85 
+ +5 
+ 0 
+ 10 
+ 
+ 
+  
+ both players average 85 across the two ratings. on the 90/10 path, reversing the values changes the raw input by eight, yet adds just one passing draw out of 100 in this example. on the equal path the swap changes neither value. the  shooting setting curves  explain why the result can change elsewhere on the curve. 
+ the 90/10 pair uses attribute slots 24 and 25. the equal pair uses slots 19 and 20. their arrangement is consistent with wrist and slap shot accuracy and power, respectively. the exact mapping to named roster fields is still being checked. the calculation also reads one of the two accuracy-like slots earlier in the chance sequence. 
+ style affects a different calculation 
+ the player rating calculation can value the same slot differently by style. with every slot initially at 80, raising only slot 24 to 90 moves an internal playmaker rating from 74 to 75 and a sniper rating from 74 to 78. raising only slot 15 instead gives the playmaker 77 and the sniper 75. 
+ that difference does not imply a bonus for being a sniper on every shot. the two player-weight records examined here use the selected category and attribute values. a team comparison still needs the volume and mix of opportunities each player receives. 
+  shot calculation and test vectors  ·  rating weights by player type  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Two shooters, same average, different result</h3><p>Compare two shooters with the same pair average and see why their scoring inputs can differ.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="goalies-003.html" class="card" data-topic="Development" data-find="development code trace why two goalies with similar numbers can develop differently see how goalie appearances and save counts can change the input to the season-end growth calculation.  why two goalies with similar numbers can develop differently 
  two separate checks matter for a goalie. the game first needs a performance value to compare with a benchmark. then the sign of the resulting adjustment decides which minimum applies. the examples below use the  season performance research  and  stat helper checks . 
  a backup with 40 games 
  suppose two goalies both have a benchmark input of 85 and an internal rating of 85. both have played 40 qualifying games. we use games played as the likely interpretation of the counter. which appearances count is still open. 
