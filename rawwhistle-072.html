@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Penalty selection and the separate discipline calculation · Franchise Lab</title><meta name="description" content="Trace the ordinary penalty weights through both active groups, the skip option, the selected skater and the opposing player.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Penalty selection and the separate discipline calculation</h1>
+<p>Build 01.003.001. Guest addresses. S denotes the simulation, U = S + 0x6ff0 and P is a match player. Use signed bytes starting at P + 0x190 for ratings and signed 32-bit weights. Indices start at zero. Drop fractions at each division on positive inputs. <a href="whistle-072.html">Examples</a></p>
+<h2>Cached weights</h2>
+<p>Calls at 0x382201d and 0x3822037 use 0x38ecf50 with flags 1 and 0. The weighted averages come from simgameskernel 5750 table 1, selectors 30 and 31. Curves use simengine 418 table 16 and 0x38c3220 with endpoint clamping.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>P + 0x21c, taking</th>
+<th>P + 0x224, receiving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slot × weight</td>
+<td>2 × 80, 5 × 20</td>
+<td>3 × 60, 17 × 20, 16 × 10, 4 × 10</td>
+</tr>
+<tr>
+<td>Ratings</td>
+<td>Aggressiveness, body checking</td>
+<td>Agility, puck control, poise, balance</td>
+</tr>
+<tr>
+<td>Input knots</td>
+<td>Column 7, 36, 82, 83, 85, 99</td>
+<td>Column 12, 36, 80, 83, 85, 99</td>
+</tr>
+<tr>
+<td>Outputs</td>
+<td>Column 8, 5, 25, 60, 75, 99</td>
+<td>Column 13, 99, 70, 60, 25, 5</td>
+</tr>
+<tr>
+<td>Style percent</td>
+<td>Column 9, 100, 80, 80, 90, 90, 100, 65, 35, 65, 65</td>
+<td>Column 14, 100 throughout</td>
+</tr>
+</tbody>
+</table></div>
+<p>Divide the weighted sum by 100 once. Apply the curve and then the numerator times <a href="rawshooter-023.html">style index</a> percentage divided by 100. Style −1 bypasses that step. A skater at score 83 and style 7 therefore starts with weight 21, compared with 60 at style 0.</p>
+<p>At 0x382207d a different helper, 0x38ed460, writes P + 0x23c via an index register. When U + 0x4c is zero the result is zero. Otherwise sum the independently truncated terms 40 × aggression / 100 and 60 × (135 − discipline) / 100. Columns 29–32 supply the coefficients, curve and percent multiplier indexed by U + 0x4c. At setting 3 and aggression 83 the score falls from 16 to 11 as discipline rises from 36 to 99. The <a href="rawcall-073.html">later conversion check</a> reads that score at index 15.</p>
+<h2>Selection</h2>
+<p>The <a href="rawlines-022.html">active line refresh</a> at 0x38153d0 builds weights when S + 0x6eb0 is 1. For each player, subtract P + 0x24 from S + 0x6ea8. If negative give zero weight. Otherwise 0x38edb30 with index 11 adjusts P + 0x218. When that result is below 100 multiply P + 0x21c by it and divide by 100. Promote zero to one, then 0x38ed290 applies column 15 indexed by S + 0x54 (53, 75, 85, 100 percent). This last truncation can return zero.</p>
+<p>The weight arrays begin at S + 0x6d68 and +0x6da8. Their totals at +0x6d54 and +0x6d58 compete with +0x6d5c in 0x38c3a10 at 0x380ecd9. When a side wins, increment +0x6ea0, then use 0x38c3980 on its array. 0x38ecea0 samples a category from table 16 column P + 0x10, substituting column 0 for assignment 5. The opposing selection uses the same time check with index 12, P + 0x220 and +0x224, skipping column 15. Its array starts at +0x6cd0. These draws select candidates. Later branches can still change the event.</p>
+<h2>Skipping an opportunity</h2>
+<p>0x38ed400 uses 0x38c34a0 on column 26 with counter S + 0x6ea0. The tested breakpoints below are where the chosen row changes. The third weight selects neither team and leaves the counter unchanged. The same row controls interval draws in 0x38ed2d0 using column 27. The third weight uses column 28 for mode byte S + 0x6fe5 zero or column 40 otherwise.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First tested count in row</th>
+<th>Interval range</th>
+<th>Skip weight, zero</th>
+<th>Skip weight, one</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>10–60</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11–61</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>12–62</td>
+<td>22</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>13–63</td>
+<td>40</td>
+<td>3</td>
+</tr>
+<tr>
+<td>11</td>
+<td>14–70</td>
+<td>50</td>
+<td>17</td>
+</tr>
+<tr>
+<td>16</td>
+<td>15–80</td>
+<td>1000</td>
+<td>20</td>
+</tr>
+<tr>
+<td>22</td>
+<td>16–85</td>
+<td>1500</td>
+<td>23</td>
+</tr>
+<tr>
+<td>24</td>
+<td>85–110</td>
+<td>2000</td>
+<td>700</td>
+</tr>
+<tr>
+<td>38</td>
+<td>90–120</td>
+<td>2967</td>
+<td>950</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="methods.html">Checks</a> covered 2,500 rating combinations and 4,480 list cases. With neutral time scales and style 0, 9,350 supplied side and player draws across the two discipline values matched the predicted selections through 0x380eeb4 or the skip branch. The fixture modeled three vector broadcasts. All 100 interval draws were tested per row and all 100 category draws per assignment. The counter is internal. Its value need not equal the number of power plays or the penalty minutes shown on screen.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="whistle-072.html">Who takes the penalty?</a><small>The player penalty draw has a large jump at 83. Changing discipline alone left the tested draw weights and selected players unchanged.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Trace the ordinary penalty weights through both active groups, the skip option, the selected skater and the opposing player.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
