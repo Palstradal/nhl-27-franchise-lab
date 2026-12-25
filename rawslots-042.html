@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Who gets credited with an appearance? · Franchise Lab</title><meta name="description" content="An eligible skater row can count at zero seconds. The first 20 result positions and a separate goalie check matter.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Who gets credited with an appearance?</h1>
+<p>Build 01.003.001. Guest addresses. <strong>An eligible skater result can count even at zero recorded seconds.</strong> An eligible goalie needs positive time. That difference matters at the <a href="points-032.html">50-game skater threshold</a> and the <a href="relief-041.html">30 and 45 game goalie thresholds</a>.</p>
+<h2>Three different checks</h2>
+<ol>
+<li><strong>Result position.</strong> The per-side loop uses 40 positions, starting at zero. It advances at 0x3b11540–4d. PlayerId −1 at 0x3b115b4 skips processing. The ordinal goes to frame −0x15f90 at 0x3b1160d and is restored at 0x3b11946. The branches at 0x3b1196f, 0x3b119ea and 0x3b11a10 permit positions 0–19 to reach 0x3b11a1a. Positions 20–39 advance to the next iteration, sometimes after another call.</li>
+<li><strong>Player class.</strong> At 0x3b129f3, class 4 takes the <a href="rawrelief-041.html">goalie branch</a>. For the other classes the only BL definition reaching the appearance gate is 0x3b15802, which sets it to one. The jump at 0x3b1580e leads straight to 0x3b16fc9.</li>
+<li><strong>Competition.</strong> The existing result enable and setting checks still apply. The separate <a href="rawice-011.html">team opportunity loop</a> uses a different list.</li>
+</ol>
+<h2>A player sitting on 49 NHL games</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Supplied result</th>
+<th>Skater games</th>
+<th>Goalie games</th>
+<th>Added whole minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eligible row, zero seconds</td>
+<td>50</td>
+<td>49</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Eligible row, one second</td>
+<td>50</td>
+<td>50</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Eligible row, 30 seconds</td>
+<td>50</td>
+<td>50</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>A scratch cannot be identified from a zero in a minutes column. We need the actual result position or a missing player ID. This test does not establish where lineup generation places a particular scratch, whether a zero-second skater result is common, or whether every mode supplies one.</p>
+<h2>Verification</h2>
+<p>The ordinal test covered 9,600 combinations of position, player class, two supplied helper results and three flags. It skipped three service calls whose returns were unused by the tested decisions. A direct-branch analysis separated the final skater and goalie flag sources. Thirty isolated examples used the time predicate, class branch, final flag, event eligibility check and counter writer. These examples were supplied with NHL regular-season eligibility. The intermediate game result processing was not run end to end.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li><li><a href="aging-014.html">What happens at 26, at 27 and in a player&#x27;s thirties?</a><small>Separate the birthday cutoff for daily development from performance changes and the later start of decline.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · An eligible skater row can count at zero seconds. The first 20 result positions and a separate goalie check matter.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><div class="check-note"><a href="rawslots-042.html">Who gets credited with an appearance?</a><p>The ordinal test covered 9,600 combinations of position, player class, two supplied helper results and three flags. It skipped three service calls whose returns were unused by the tested decisions. A direct-branch analysis separated the final skater and goalie flag sources. Thirty isolated examples used the time predicate, class branch, final flag, event eligibility check and counter writer. These examples were supplied with NHL regular-season eligibility. The intermediate game result processing was not run end to end.</p></div><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

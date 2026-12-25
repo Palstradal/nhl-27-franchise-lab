@@ -17,9 +17,238 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">35 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">40 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawranks-036.html" class="card" data-topic="Development" data-find="development isolated tests how central scouting changes its draft order central scouting scales a signed adjustment by time before sorting prospects. a fixed set of players can swap places.  how central scouting changes its draft order 
+<div id="reports"><a href="rawslots-042.html" class="card" data-topic="Development" data-find="development isolated tests who gets credited with an appearance? an eligible skater row can count at zero seconds. the first 20 result positions and a separate goalie check matter.  who gets credited with an appearance? 
+ build 01.003.001. guest addresses.  an eligible skater result can count even at zero recorded seconds.  an eligible goalie needs positive time. that difference matters at the  50-game skater threshold  and the  30 and 45 game goalie thresholds . 
+ three different checks 
+ 
+  result position.  the per-side loop uses 40 positions, starting at zero. it advances at 0x3b11540–4d. playerid −1 at 0x3b115b4 skips processing. the ordinal goes to frame −0x15f90 at 0x3b1160d and is restored at 0x3b11946. the branches at 0x3b1196f, 0x3b119ea and 0x3b11a10 permit positions 0–19 to reach 0x3b11a1a. positions 20–39 advance to the next iteration, sometimes after another call. 
+  player class.  at 0x3b129f3, class 4 takes the  goalie branch . for the other classes the only bl definition reaching the appearance gate is 0x3b15802, which sets it to one. the jump at 0x3b1580e leads straight to 0x3b16fc9. 
+  competition.  the existing result enable and setting checks still apply. the separate  team opportunity loop  uses a different list. 
+ 
+ a player sitting on 49 nhl games 
+  
+ 
+ 
+ supplied result 
+ skater games 
+ goalie games 
+ added whole minutes 
+ 
+ 
+ 
+ 
+ eligible row, zero seconds 
+ 50 
+ 49 
+ 0 
+ 
+ 
+ eligible row, one second 
+ 50 
+ 50 
+ 0 
+ 
+ 
+ eligible row, 30 seconds 
+ 50 
+ 50 
+ 1 
+ 
+ 
+  
+ a scratch cannot be identified from a zero in a minutes column. we need the actual result position or a missing player id. this test does not establish where lineup generation places a particular scratch, whether a zero-second skater result is common, or whether every mode supplies one. 
+ verification 
+ the ordinal test covered 9,600 combinations of position, player class, two supplied helper results and three flags. it skipped three service calls whose returns were unused by the tested decisions. a direct-branch analysis separated the final skater and goalie flag sources. thirty isolated examples used the time predicate, class branch, final flag, event eligibility check and counter writer. these examples were supplied with nhl regular-season eligibility. the intermediate game result processing was not run end to end. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Who gets credited with an appearance?</h3><p>An eligible skater row can count at zero seconds. The first 20 result positions and a separate goalie check matter.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrelief-041.html" class="card" data-topic="Development" data-find="development isolated tests goalie appearance flag and season thresholds six goalie paths take the appearance flag from positive seconds. the unconditional assignment belongs to the skater branch.  goalie appearance flag and season thresholds 
+ build 01.003.001. guest addresses.  relief examples  
+ which player gets a game played? 
+ field 0xbf2 is read at 0x3b115c3 and stored at frame −0x16038. class 4 takes the jump at 0x3b12a0e into 0x3b138c8. this branch reads goalie result fields including goals against and shots against. at 0x3b1396b–6d it also sends nonpositive time past the normal goalie stat collection. 
+ 0x3b11a70 reads icetimeinseconds, field 0xbf0. the signed test at 0x3b11a82 becomes a byte at frame −0x16058 through setg at 0x3b11a9a. the independent conversion at 0x3b11d1b–4e gives floor((seconds + 30) / 60) for nonnegative times. 
+ we traced the register bl backward from 0x3b16fc9 and compared the possible writers against forward reachability from each side of the class branch. seven definitions reach that test. the direct assignment at 0x3b15802 is reachable from the skater branch only. the six goalie loads occur at 0x3b14355, 0x3b1457c, 0x3b16ced, 0x3b16d9d, 0x3b16dee and 0x3b16f67. all read the same byte and trace back to the positive-seconds test. later reuses of that stack location in the function do not feed those loads. 
+  if result_enabled and unsigned_setting &lt; 2 and seconds &gt; 0:
+    games_played[event] += 1
+    minutes[event] += floor((seconds + 30) / 60)
+  
+ the result eligibility check at 0x3b16fc9–dc still applies. the event call at 0x3b16ffe uses 0x3d41b20. the opportunity counter follows a separate team list.  event map and rounding  
+ where it changes development 
+ at 0x3a1ab3e the season calculation loads the nhl regular-season appearance count. at 0x3a1aba2 the goalie path obtains a save fraction and converts it to thousandths. at 0x397ed2b type 3 keeps this value unscaled by games. the game count still gates the positive and negative requests at 0x38c1070. 
+ the test executed isolated time, branch, event and counter blocks over 1,152 combinations. it varied six load sites, 12 times from 0 to 3,900 seconds, four settings, two enable states and two competition groups. all four  named counters  were checked. with one second the count rose while minutes stayed fixed. with 30 seconds it also gained one minute. 
+ a second test passed the resulting nhl game count into the performance routine at 0x397ec90 for 648 combinations. it used styles 10–12, roles 19–24, starting counts 29 and 44, six ice times and save inputs 890, 925 and 940. all three styles agreed within each comparison. these are controlled inputs. the analysis follows direct branches and treats calls as returning under the normal calling convention. it does not establish lineup selection, the frequency of short appearances or every way a result can be excluded. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Goalie appearance flag and season thresholds</h3><p>Six goalie paths take the appearance flag from positive seconds. The unconditional assignment belongs to the skater branch.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawteamstats-040.html" class="card" data-topic="Development" data-find="development isolated tests how a return to the same team affects development stats game results add to the current team. the season development query keeps the points from former teams too.  how a return to the same team affects development stats 
+ build 01.003.001. guest addresses. the  team record tests  showed where the game stores each team&#x27;s totals. the following checks start with one game&#x27;s stats at a time. 
+ a four-game example 
+  
+ 
+ 
+ game 
+ team 
+ game points 
+ points stored for that team 
+ points used across the season 
+ 
+ 
+ 
+ 
+ 1 
+ 4 
+ 3 
+ 3 
+ 3 
+ 
+ 
+ 2 
+ 5 
+ 2 
+ 2 
+ 5 
+ 
+ 
+ 3 
+ 4 
+ 1 
+ 4 
+ 6 
+ 
+ 
+ 4 
+ 6 
+ 4 
+ 4 
+ 10 
+ 
+ 
+  
+ on the return to team 4, its three earlier points are still there. the season calculation counts the updated four, plus two for team 5 and four for team 6. in a separate goalie sequence, two team 4 appearances returned 6 goals against on 70 shots. across all three teams the totals were 8 on 125. the annual check still has  minimum game requirements . 
+ two query masks 
+ 0x3b11510 sets 0x23 in the game result key. 0x3b11f3f adds 0x1c, giving 0x3f. the copy at 0x3b1205f–95 transfers the query fields to the earlier totals buffer. the call at 0x3b12697 stores the low byte of the result at frame −0x15f80. 
+ the  development read  uses 0x2f. the difference is bit 0x10, checked at 0x3b87e11 in the skater predicate. when enabled, the comparison at 0x3b87eba includes the teamid word at +2. both queries retain league, year and competition filtering. 
+ which totals get written 
+ the current game starts at frame −0x156f0. the previous totals start at −0x151e0. on the two routes tested, a successful lookup adds 96 lanes of 32-bit counters across 0x180 bytes, then sends the combined buffer to the update mapper. with a miss and the separate write suppression flag clear, the new row gets only the current game. 
+  
+ 
+ 
+ check 
+ add on match 
+ update 
+ insert on miss 
+ 
+ 
+ 
+ 
+ 0x3b1376b 
+ 0x3b13773 
+ 0x3b138b2 
+ 0x3b145ce 
+ 
+ 
+ 0x3b15e11 
+ 0x3b15e24 
+ 0x3b15f6e 
+ 0x3b15fb1 
+ 
+ 
+  
+ verification limits 
+ we tested all 81 sequences of four games with three possible teams for each player family. each family had 195 first appearances and 129 repeat appearances. the team totals and combined season read matched after all 648 games. every run used year 2028, code 0 and league 2. 
+ the test supplied per-game assists and goals or goals against and shots, the lookup masks and exact-match comparison modes. it connected the cache, selected counter fields, isolated match flag, caller branch and write blocks in a fixture, with unrelated storage results set to zero. it interpreted unsupported vector instructions as in the  split-season test . it did not run a trade transaction, the full multi-store lookup, or the live save database. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How a return to the same team affects development stats</h3><p>Game results add to the current team. The season development query keeps the points from former teams too.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawidentity-039.html" class="card" data-topic="Scoring" data-find="scoring isolated tests do stars get an extra scoring bonus for their name? changing roster ids left 720 paired shooter, goal and assist decisions unchanged under fixed conditions.  do stars get an extra scoring bonus for their name? 
+ in the ordinary scoring calculations tested here, swapping roster ids had no effect. the same effective skills, tendencies, teammates, context and draws produced the same results. matching the visible ratings alone does not reproduce an entire season. 
+ distinguish two identifiers 
+ build 01.003.001. guest addresses. p is the simulation player record. 
+ 
+ at 0x38197af–bf the constructor reads field 0xba6 and stores the 32-bit value at p+0. the name playerid appears at 0x4fb1aa1. 
+ at 0x3819657 a separate argument goes to p+4. goal and assist events read that reference at 0x3811dc7 and 0x38124f6. the writer at 0x37b84fb stores its low byte at event +0x11. 
+ 
+ controlled comparisons 
+ six synthetic ids gave identical weights at each shoot/pass setting. with skills 90, style index 1, position 0 and role 0 the  shooter weight  was 90 at tendency 0, 45 at 7 and 13 at 15. the  assist weight  stayed 62. 
+ we reversed the six ids and repeated 720  linked scoring cases  with identical draws. they covered both sides, all five shooter positions, three assist count draws, two shot category draws, two third-flag states and the six previous-shooter settings. the selected players and event bytes matched in every pair. a memory read monitor, checked against a known load at each address, saw no read of p+0. it saw 1,440 goal references and 3,360 assist references at p+4, including fixture preparation. 
+ the five bits at p+0x270 come from nonzero entries in a calculation result at 0x38223b0–f1. at 0x38117b2 the ordinary shot path checks bit 4 by mask value. on that branch the call at 0x3811841 is followed by a reload of the already computed success byte at 0x3811846. the bit alone is insufficient evidence of a scoring bonus. 
+ the tests used prepared players, a successful conversion draw, no special overrides and fixed opportunities. they did not load named rosters, inspect every upstream player adjustment or simulate a whole season. a different role,  ice time , opponent or series of draws can change a player&#x27;s totals. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Do stars get an extra scoring bonus for their name?</h3><p>Changing roster IDs left 720 paired shooter, goal and assist decisions unchanged under fixed conditions.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstints-038.html" class="card" data-topic="Development" data-find="development isolated tests changing teams and returning to a former club the season writer separates teams, updates existing entries and preserves both teams in the player lookup.  changing teams and returning to a former club 
+ build 01.003.001. guest addresses. the second word of the  season key  is  teamid . a skater with 15 assists and 10 goals on team 4, followed by 20 assists and 5 goals on team 5, has two records. updating team 4 to 17 assists and 11 goals gives 37 assists and 16 goals across the teams. the update replaces that team&#x27;s previous totals. 
+ match the game result to the storage key 
+ at 0x3b014d8 and 0x3b014ed, field 0xef5 supplies the two team ids. the label references at 0x4fd6a86, 0x4fd6b70 and 0x548e788 name hometeamid, awayteamid and teamid. the selected value travels through 0x3b115e2 to 0x3b11f46. the field 0xba6 read at 0x3b115a6 is playerid at 0x4fb1aa1. the game result routine calls the update path at 0x3b138b2, 0x3b14347 and 0x3b15f6e, and the insert path at 0x3b145ce, 0x3b1586d and 0x3b15fb1. 
+  
+ 
+ 
+ key offset 
+ aggregate input 
+ stored comparison 
+ 
+ 
+ 
+ 
+ +0 
+ +0x188 playerid 
+ unsigned 16-bit 
+ 
+ 
+ +2 
+ +0x190 teamid 
+ signed 16-bit 
+ 
+ 
+ +4 
+ +0x194 season year 
+ 16-bit 
+ 
+ 
+ +6 
+ +0x180 competition code 
+ byte 
+ 
+ 
+ +7 
+ +0x184 league 
+ byte 
+ 
+ 
+  
+ the shuffle at 0x3b1bab4 or 0x3b1bce6 selects the low words of the team and year inputs. the dispatch mask 0xb01 includes codes 0, 8, 9 and 11. code 0 is the one used for the regular-season example. routing to this cache does not guarantee a row is eligible for development. 
+ storage functions 
+  
+ 
+ 
+ action 
+ skater 
+ goalie 
+ 
+ 
+ 
+ 
+ build new key and copy counters 
+ 0x3b1ba7b 
+ 0x3b1bcac 
+ 
+ 
+ insert through +0x60 
+ 0x6827360 
+ 0x680cc60 
+ 
+ 
+ find exact key through +0x30 
+ 0x6826820 
+ 0x680c140 
+ 
+ 
+ update through +0x98 
+ 0x6827a20 
+ 0x680d320 
+ 
+ 
+ exact lookup helper 
+ 0x682b9e0 
+ 0x6818e90 
+ 
+ 
+ insert helper 
+ 0x682bd80 
+ 0x6819220 
+ 
+ 
+  
+ the update path at 0x3b1b240 requires exactly one match before copying totals. for skaters it also computes the low 16 bits of assists plus goals at 0x3b1b40b–10. the new-row path at 0x3b1bbcd–d2 computes the same sum. 
+ checks and limits 
+ the test ran 81 four-step sequences over three teams for each position family. it supplied cumulative values and explicitly selected insert for the first appearance of a key or update for a repeat. the cache processed 390 inserts and 258 updates, followed by 810 extra rows changing the player, league, year or competition. the real player-range query and the  season reader  returned the expected 10 assists and 6 goals or 10 goals against and 86 shots in every sequence. 
+ the fixture supplied allocation, zeroed the local rows and reconstructed the temporary result set. it used ordinary positive team ids. the game-side decision between insert and update, calendar changes, trade transaction and live database were outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Changing teams and returning to a former club</h3><p>The season writer separates teams, updates existing entries and preserves both teams in the player lookup.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawranks-036.html" class="card" data-topic="Development" data-find="development isolated tests how central scouting changes its draft order central scouting scales a signed adjustment by time before sorting prospects. a fixed set of players can swap places.  how central scouting changes its draft order 
  build 01.003.001. guest addresses. this produces the public rank b used by  amateur scouting . the badge calculation uses the separate rank a to choose the eligibility band. 
  at 0x3a78a79 the named stafflogic::_updatecentralscoutingrank routine builds sortedrookies. the week input at 0x3a78936–65 comes from the difference between two dates divided by seven, truncated and clamped to 0–42. it uses these fields relative to the  rookie record  at tree node +0x24. 
   
@@ -213,7 +442,7 @@ if score != 0:
   
  the range search uses the first u16 of the supplied key. it selects the same player id, then iterates with 0x19a4650. source key and record start at node +0x20 and +0x28. in the returned collection the key is at node +0x28. 
  selection and sums 
- the subsequent predicates at 0x3b543ae and 0x3b5616e test year at key +4 (u16), code at +6 and league at +7 (bytes). the word at +2 can vary in the matching set. its exact label remains open. 
+ the subsequent predicates at 0x3b543ae and 0x3b5616e test year at key +4 (u16), code at +6 and league at +7 (bytes). the word at +2 can vary in the matching set. the  writer trace  identifies it as teamid. 
   
  
  
@@ -522,7 +751,7 @@ base = max(1, floor(y × table1[12][style] / 100))
  the list comes from s+0x6de8 + 48 × attacking side. at 0x381233b, an assignment equal to the scorer&#x27;s p+0x10 gets weight zero. this is a position comparison. a supplied second skater with the same assignment was excluded too. 
  negative elapsed time gives zero. otherwise use p+0x1e8 and  rest selector 5  at 0x3812366. scale the base by the percentage below 100, truncating, and promote zero to one. cap the number awarded at the number of positive skater weights. 
  draw at 0x38124a1. a repeated skater index triggers a redraw. on the first eligible selection, 0x38124ab reads +0x6ef4. if present, it clears that field and substitutes its old value when different from +0x6ef8. even a substituted pick consumes the ordinary random draw. on a marked second assist, the goalie path skips the skater draw. 
- 0x38124ef stores the recipient pointer at s+0x6e68. the event writer at 0x3812616 uses type 0 and player id from p+4. tests read the id at +0x11 in each 22-byte event. 
+ 0x38124ef stores the recipient pointer at s+0x6e68. the event writer at 0x3812616 uses type 0 and the event reference from p+4. the  roster playerid  is a separate field at p+0. tests read the reference at +0x11 in each 22-byte event. 
  
  the  ordinary selection  writes the same index to +0x6ef4 and +0x6ef8. a  reserved follow-up  overwrites only +0x6ef8. that difference explains the prior shooter&#x27;s priority. it depends on the stored list index still referring to the same player. the non-rebound path at 0x38018fb clears +0x6ef4. 
  checks and scope 
@@ -2604,7 +2833,7 @@ short = floor(full / 10)
  0x3b02016 reads field 0x4c2. at 0x3b0289b the low byte of the group flag becomes one for  7, 8, 9, 10, 84, 85, 89  and zero otherwise. the shorter 31-game caps suggest a postseason grouping. the competition names still require independent evidence. 
  0x3b0295e calls 0x3bbd8b0 for 0x86 with two indices. 0x3af2bc0 resolves a record index. when enabled and present, the value is a 32-bit word at settings base + 8 + 0x32c × index + 4 × setting id. a zero-initialized result can also select the first pair. avoid equating a zero value with a verified league name. 
  0x3b0ff41–0x3b100aa builds the event ids. when the mode word copied at 0x3b02568 equals 1 or the combined exclusion flag at frame −0x15f9d is set, both writes are gated off. that flag combines checks at 0x3b0317d, including comparisons with values from 0x3973e90 for settings 0x69 and 0x6a. 
- the opportunity loop at 0x3b10fc5–0x3b110b5 iterates ids in a team list at +0x1e with length at +0x11a0. at 0x3b16fc9–0x3b16ffe the appearance write also requires the low bit of bl. both routes accept only 0 or 1 for the unsigned setting. a positive time test is stored at 0x3b11a9a. several subsequent branches reuse that stack location and one sets bl directly at 0x3b15802. the test controls the final bit separately. zero ice time alone cannot be used to infer the outcome on every path. 
+ the opportunity loop at 0x3b10fc5–0x3b110b5 iterates ids in a team list at +0x1e with length at +0x11a0. at 0x3b16fc9–0x3b16ffe the appearance write also requires the low bit of bl. both routes accept only 0 or 1 for the unsigned setting. a positive time test is stored at 0x3b11a9a. several subsequent branches reuse that stack location and one sets bl directly at 0x3b15802. the original test controlled the final bit separately. the  goalie analysis  places the direct assignment on the skater branch and traces the goalie loads to the positive time test. 
  
  rounding and aggregation 
  field 0xbf0 is fetched at 0x3b11a70. at 0x3b11d1b–0x3b11d4e, nonnegative seconds are converted to whole minutes  per result . the seconds in the report below have already lost this precision. 

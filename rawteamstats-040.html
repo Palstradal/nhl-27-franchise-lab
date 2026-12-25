@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How a return to the same team affects development stats · Franchise Lab</title><meta name="description" content="Game results add to the current team. The season development query keeps the points from former teams too.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>How a return to the same team affects development stats</h1>
+<p>Build 01.003.001. Guest addresses. The <a href="rawstints-038.html">team record tests</a> showed where the game stores each team's totals. The following checks start with one game's stats at a time.</p>
+<h2>A four-game example</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Team</th>
+<th>Game points</th>
+<th>Points stored for that team</th>
+<th>Points used across the season</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>2</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6</td>
+<td>4</td>
+<td>4</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the return to team 4, its three earlier points are still there. The season calculation counts the updated four, plus two for team 5 and four for team 6. In a separate goalie sequence, two team 4 appearances returned 6 goals against on 70 shots. Across all three teams the totals were 8 on 125. The annual check still has <a href="leagues-033.html">minimum game requirements</a>.</p>
+<h2>Two query masks</h2>
+<p>0x3b11510 sets 0x23 in the game result key. 0x3b11f3f adds 0x1c, giving 0x3f. The copy at 0x3b1205f–95 transfers the query fields to the earlier totals buffer. The call at 0x3b12697 stores the low byte of the result at frame −0x15f80.</p>
+<p>The <a href="rawleagues-033.html">development read</a> uses 0x2f. The difference is bit 0x10, checked at 0x3b87e11 in the skater predicate. When enabled, the comparison at 0x3b87eba includes the TeamId word at +2. Both queries retain league, year and competition filtering.</p>
+<h2>Which totals get written</h2>
+<p>The current game starts at frame −0x156f0. The previous totals start at −0x151e0. On the two routes tested, a successful lookup adds 96 lanes of 32-bit counters across 0x180 bytes, then sends the combined buffer to the update mapper. With a miss and the separate write suppression flag clear, the new row gets only the current game.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Add on match</th>
+<th>Update</th>
+<th>Insert on miss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x3b1376b</td>
+<td>0x3b13773</td>
+<td>0x3b138b2</td>
+<td>0x3b145ce</td>
+</tr>
+<tr>
+<td>0x3b15e11</td>
+<td>0x3b15e24</td>
+<td>0x3b15f6e</td>
+<td>0x3b15fb1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Verification limits</h2>
+<p>We tested all 81 sequences of four games with three possible teams for each player family. Each family had 195 first appearances and 129 repeat appearances. The team totals and combined season read matched after all 648 games. Every run used year 2028, code 0 and league 2.</p>
+<p>The test supplied per-game assists and goals or goals against and shots, the lookup masks and exact-match comparison modes. It connected the cache, selected counter fields, isolated match flag, caller branch and write blocks in a fixture, with unrelated storage results set to zero. It interpreted unsupported vector instructions as in the <a href="rawsplit-034.html">split-season test</a>. It did not run a trade transaction, the full multi-store lookup, or the live save database.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li><li><a href="aging-014.html">What happens at 26, at 27 and in a player&#x27;s thirties?</a><small>Separate the birthday cutoff for daily development from performance changes and the later start of decline.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Game results add to the current team. The season development query keeps the points from former teams too.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><div class="check-note"><a href="rawteamstats-040.html">How a return to the same team affects development stats</a><p>We tested all 81 sequences of four games with three possible teams for each player family. Each family had 195 first appearances and 129 repeat appearances. The team totals and combined season read matched after all 648 games. Every run used year 2028, code 0 and league 2.</p></div><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

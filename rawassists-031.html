@@ -70,7 +70,7 @@ base = max(1, floor(y × table1[12][style] / 100))
 <li>The list comes from S+0x6de8 + 48 × attacking side. At 0x381233b, an assignment equal to the scorer's P+0x10 gets weight zero. This is a position comparison. A supplied second skater with the same assignment was excluded too.</li>
 <li>Negative elapsed time gives zero. Otherwise use P+0x1e8 and <a href="rawrecovery-024.html">rest selector 5</a> at 0x3812366. Scale the base by the percentage below 100, truncating, and promote zero to one. Cap the number awarded at the number of positive skater weights.</li>
 <li>Draw at 0x38124a1. A repeated skater index triggers a redraw. On the first eligible selection, 0x38124ab reads +0x6ef4. If present, it clears that field and substitutes its old value when different from +0x6ef8. Even a substituted pick consumes the ordinary random draw. On a marked second assist, the goalie path skips the skater draw.</li>
-<li>0x38124ef stores the recipient pointer at S+0x6e68. The event writer at 0x3812616 uses type 0 and player ID from P+4. Tests read the ID at +0x11 in each 22-byte event.</li>
+<li>0x38124ef stores the recipient pointer at S+0x6e68. The event writer at 0x3812616 uses type 0 and the event reference from P+4. The <a href="rawidentity-039.html">roster PlayerId</a> is a separate field at P+0. Tests read the reference at +0x11 in each 22-byte event.</li>
 </ol>
 <p>The <a href="rawshooter-023.html">ordinary selection</a> writes the same index to +0x6ef4 and +0x6ef8. A <a href="rawrebounds-030.html">reserved follow-up</a> overwrites only +0x6ef8. That difference explains the prior shooter's priority. It depends on the stored list index still referring to the same player. The non-rebound path at 0x38018fb clears +0x6ef4.</p>
 <h2>Checks and scope</h2>
