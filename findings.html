@@ -17,9 +17,237 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">199 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">205 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="raworder-201.html" class="card" data-topic="Development" data-find="development isolated tests rookie sort key and tie behavior follow player field 86 through three row layouts, test the descending sort and replay the mixed record counter.  rookie sort key and tie behavior 
+<div id="reports"><a href="rawfit-207.html" class="card" data-topic="Development" data-find="development data checks testing the generated-player marker with skill ranges intersect all feasible skill inputs per player, then replay one solution for each of 248 records and compare all 6,050 skill bytes.  testing the generated-player marker with skill ranges 
+ build 01.003.001. use the padded  opening player layout ,  skill slots  and  template ids . 
+ for each player, read the position, style and all non-summary skills. for each skill, keep a common point p from 0 through 100 if at least one adjustment from −2 to +2 can produce the saved value from the  type range . intersect these sets across 25 or 19 skills. the marker, overall and potential are absent from this test. 
+ in each file, 248 nonempty intersections coincided exactly with player +0x1b9 equal to 2. the remaining 4,521 intersections were empty. only 46 players had one possible common point. for each matching record, take the smallest feasible point and one compatible roll per skill. the isolated generator reproduced 6,050 non-summary skills, including 25 goalie records. this establishes compatibility. it does not identify the original random sequence or prove that each point is available in every  generation group . 
+ all 248 were in their first eligible year. the  selection test  yielded 22, 8, 8, 10, 10, 24 and 5 generated players in rounds 1–7. potential uses  stored field 10 , including its signed adjustment. the same attributes occur in all five files. a player after development or an edited roster may no longer fit the initial formula. 
+  checks  include counts by type and league. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Testing the generated-player marker with skill ranges</h3><p>Intersect all feasible skill inputs per player, then replay one solution for each of 248 records and compare all 6,050 skill bytes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmix-206.html" class="card" data-topic="Development" data-find="development isolated tests annual rookie counts and playing-style allocation decode enhancedkernel table 95 and replay the annual group top-up, repeat draws and all 700 style choices.  annual rookie counts and playing-style allocation 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a35473 reads the primary team count. at 0x3a354b9 the call to 0x3cbf850 takes existing group counts via input +0x10, existing total at +0x64 and team count at +0x68. use enhancedkernel 9195 table 95 as unsigned bytes. columns 9 and 10 interpolate the team-count percentage at 0x3cbf907. the pairs are 6/18, 16/50, 24/75, 32/98, 40/99 and 48/100. 
+ column 0 contains seven targets and an extra count. multiply each by the percentage, divide by 100 and discard the remainder separately. for groups 2–8 subtract the existing number, minimum zero. column 1 assigns extras by weight. at 0x3cbfac3, if the existing total exceeds the scaled extra count, reject draws for groups 2–4 and draw again without spending an extra. in the 32-team ordered test, moving from 29 to 30 existing records changed 29 draws to 74 for 29 accepted extras. 
+  
+ 
+ 
+ group 
+ target 
+ extra weight 
+ style weights in type order 0–12 
+ 
+ 
+ 
+ 
+ 2 
+ 150 
+ 15 
+ 8,14,14,12,12,1,14,8,1,8,0,7,1 
+ 
+ 
+ 3 
+ 150 
+ 15 
+ 6,15,15,7,15,1,12,8,1,13,0,6,1 
+ 
+ 
+ 4 
+ 140 
+ 15 
+ 5,17,17,5,16,1,10,8,1,12,0,7,1 
+ 
+ 
+ 5 
+ 120 
+ 5 
+ 6,14,15,6,15,1,13,7,1,14,0,7,1 
+ 
+ 
+ 6 
+ 75 
+ 15 
+ 5,14,14,6,15,0,15,7,0,16,0,7,1 
+ 
+ 
+ 7 
+ 166 
+ 22 
+ 5,14,15,6,15,0,15,7,0,15,0,7,1 
+ 
+ 
+ 8 
+ 75 
+ 13 
+ 5,15,14,6,15,0,15,7,0,15,0,7,1 
+ 
+ 
+  
+ unscaled extras are 30. output +0x10 addresses the nine counts with slots 0 and 1 cleared. output +0x64 holds total new players. 0x3a35970 loops from group 2 to 8. 0x3a35a58 calls 0x3cbf1d0 with the group as column and one roll per requested player. it returns 13 counts.  type mapping . the first goalie style gets zero weight here. 
+  tests  used synthetic existing counts, ordered draws and all 100 inputs per group. two wide clearing instructions were replaced with equivalent zero initialization. at 0x3a34e20 the existing player path uses player +0x180 for grouping. the full eligibility query was not run. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual rookie counts and playing-style allocation</h3><p>Decode enhancedkernel table 95 and replay the annual group top-up, repeat draws and all 700 style choices.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawodds-205.html" class="card" data-topic="Development" data-find="development isolated tests counting possible starting overall scores count the weighted overall outcomes for each rookie type and reachable skill distribution using integer arithmetic.  counting possible starting overall scores 
+ build 01.003.001. guest addresses.  results . the model combines the  two common draws ,  skill ranges  and  style evaluation . it assumes independent, uniform draws. 
+ for a fixed type and common point, each attribute has five equally weighted inputs. count repeated outputs separately. each attribute slot occurs exactly once across the category lists in its rating table. this lets us combine counts within categories first, then combine category results. applying the shared draw separately to each attribute would destroy the correlation. 
+ 
+ read the slot and weight pairs in tables 60–72. for each slot multiply each possible skill by its weight. combine counts by summing the weighted values and multiplying their frequencies. 
+ normalize each completed category using its own endpoints in the penultimate column. use the floor of 1000 times the fraction above the lower endpoint and limit it to 0–999. multiply by the category weight. 
+ combine category counts the same way. divide the total by 1000, drop the remainder and clamp to the final rating bounds. this is equivalent to the two positive integer divisions in the  rating evaluator . 
+ weight the resulting histogram by the number of initial draw pairs yielding this common point. sum over points. the denominator is 10000 times 5 to the power of 25 for skaters or 19 for goalies. 
+ 
+  checks  verified each frequency total and replayed 1,313 fixed individual roll vectors against the skill generator and independent rating implementation. the prior report checks that rating implementation against the isolated evaluator. output columns after weight id give minimum, maximum, mean and percentages reaching 70, 75 and 80. printed percentages round to four decimals, so a displayed zero alone cannot establish impossibility. use the maximum for that check. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Counting possible starting Overall scores</h3><p>Count the weighted Overall outcomes for each rookie type and reachable skill distribution using integer arithmetic.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstyles-204.html" class="card" data-topic="Development" data-find="development isolated tests generated player types, style codes and initial overall match generated types to stored style codes and rating tables, then connect generated skill arrays to the ovr evaluator.  generated player types, style codes and initial overall 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a38789 separates skater and goalie arrays. 0x39987e0 checks for defense at 0x3a387f1. types 0–5 add 5, types 6–9 subtract 5 and types 10–12 subtract 10. the skater style goes to outer +0x250 at 0x3a38817, the goalie style to +0x247 at 0x3a38ab2. relative to the player, those are +0x1e8 and +0x1df. the  rating dispatcher  maps each one back to the original type for a matching position. 
+  
+ 
+ 
+ type 
+ style 
+ stored code 
+ rating table 
+ initial overall at common point 0 / 50 / 100 
+ 
+ 
+ 
+ 
+ 0 
+ grinder 
+ 5 
+ 60 
+ 50 / 65 / 80 
+ 
+ 
+ 1 
+ playmaker 
+ 6 
+ 61 
+ 51 / 67 / 83 
+ 
+ 
+ 2 
+ sniper 
+ 7 
+ 62 
+ 51 / 67 / 83 
+ 
+ 
+ 3 
+ power forward 
+ 8 
+ 63 
+ 51 / 67 / 83 
+ 
+ 
+ 4 
+ two-way forward 
+ 9 
+ 64 
+ 49 / 66 / 82 
+ 
+ 
+ 5 
+ enforcer forward 
+ 10 
+ 65 
+ 53 / 65 / 76 
+ 
+ 
+ 6 
+ defensive defenseman 
+ 1 
+ 66 
+ 50 / 66 / 81 
+ 
+ 
+ 7 
+ offensive defenseman 
+ 2 
+ 67 
+ 48 / 65 / 81 
+ 
+ 
+ 8 
+ enforcer defenseman 
+ 3 
+ 68 
+ 51 / 64 / 75 
+ 
+ 
+ 9 
+ two-way defenseman 
+ 4 
+ 69 
+ 49 / 65 / 81 
+ 
+ 
+ 10–12 
+ goalie 
+ 0–2 
+ 72, 71, 70 
+ 47 / 61 / 74 
+ 
+ 
+  
+ these are selected inputs with neutral offsets, including points that may be unreachable for a type on stock draws. the example uses slot 0, team count 32 and common draws 79 and 50. the averages weight both draws uniformly while holding skill variation at zero. 
+  checks  passed the  initial arrays  through the copy instructions and 0x3979b38 with matching positions. 0x3cbc440 and 0x3c7246e produced the weighted rating and bounds. the independent rating model matched for all 101 points with offsets −2, zero and +2 applied uniformly. intervening player updates were omitted. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Generated player types, style codes and initial Overall</h3><p>Match generated types to stored style codes and rating tables, then connect generated skill arrays to the OVR evaluator.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawskills-203.html" class="card" data-topic="Development" data-find="development isolated tests from the shared draw to 25 skater or 19 goalie skills recover the individual rookie skill formula and compare 155,035 attribute writes across 13 player types.  from the shared draw to 25 skater or 19 goalie skills 
+ build 01.003.001. guest addresses.  example . 
+ use enhancedkernel 9195 table 112. a type has nine columns. the first holds its id. lookup 0x38c3d50 followed by 0x38c3df0 resolves the block. column 9 times type + 3 contains endpoint pairs in  attribute slot order . slots begin at 1. the loop clears slot 0. types 0–9 use 25 skills through 0x3cbd330. types 10–12 use 19 through 0x3cbd520. 
+ at 0x3cbe666 or 0x3cbe8b0 subtract two from the  common point . for each skill, add a fresh integer from 0–4. clamp the result to 0–100. at 0x3cbe71f or 0x3cbe95f pass both endpoints, the adjusted percentage and flag 1 to 0x38bedd0. 
+ for endpoints l and h in ascending order, the rating is the smaller of h and l + floor((h − l + 1) times percentage / 100). for reversed endpoints swap them and use 100 minus percentage. the result is limited to 0–99. the inclusive width matters. at 50 percent, 70–85 gives 78. 
+ 
+ the skater array is at output +0xb0. writes at 0x3cbe740 use a four-byte stride. the caller starts copying bytes at 0x3a38828. 
+ the goalie array is at output +0x20. writes at 0x3cbe97d also use a four-byte stride. the caller starts copying at 0x3a389e0. 
+ outer +0x230 corresponds to player +0x1c8, the summary slot. skill 1 starts one byte later. 
+ 
+  checks  replayed all 101 common points and five individual rolls for every type. all 155,035 non-summary slot values matched. array storage was supplied. class controls used slot zero, 32 teams, rolls 79 and 50 and a neutral adjustment. tests end at the generated arrays, before player copies and later calls. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From the shared draw to 25 skater or 19 goalie skills</h3><p>Recover the individual rookie skill formula and compare 155,035 attribute writes across 13 player types.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawseed-202.html" class="card" data-topic="Development" data-find="development isolated tests rookie skill generation before the overall sort trace the shuffled index, team-count divisor and two draws that set the common starting point for rookie attributes.  rookie skill generation before the overall sort 
+ build 01.003.001. guest addresses.  interpretation . 
+ the caller at 0x3a34906 passes the existing rookie count returned by 0x3a34ca0. at 0x3a35511 the slot sequence starts from that count, or zero when the  manager year minus 2026  is positive. at 0x3a35740 each index i starting at one swaps with a draw in 0 through i. the next value goes to r8d at 0x3a35af9. the primary team count from 0x3adfae0 goes to r9d. ecx carries the  yearly class  via 0x3a35142. esi carries type 0–12. 
+ at 0x3a38742 the call to 0x3cbe330 receives class c, team count n limited to 1–48, type t and slot s limited to 0–10000 at input +8 through +20 decimal. compute b = min(4, floor(s / n)). read enhancedkernel 9195 table 102 column 3b + c at row t. this selects a weight column in table 100. class order below is strong, average, weak. 
+  
+ 
+ 
+ block 
+ types 
+ weight columns 
+ 
+ 
+ 
+ 
+ 0 
+ 0 
+ 3, 2, 1 
+ 
+ 
+ 0 
+ 1, 2, 3, 4, 7, 9 
+ 5, 5, 4 
+ 
+ 
+ 0 
+ 6 
+ 5, 4, 4 
+ 
+ 
+ 0 
+ 10, 11, 12 
+ 4, 4, 4 
+ 
+ 
+ 1–3 
+ all except 5 and 8 
+ 3, 3, 3 
+ 
+ 
+ 4 
+ all except 5 and 8 
+ 2, 1, 1 
+ 
+ 
+ all 
+ 5 and 8 
+ 0, 0, 0 
+ 
+ 
+  
+ draw 0–99 against the six weights. the resulting index selects one inclusive range in column 4 of the type table at 0xdfd8d50. all 13 contain 0–5, 6–10, 11–50, 51–84, 85–95 and 97–100. given endpoints l and h, 0x38c3680 returns l + floor((h − l + 1) times draw / 100) for the second draw 0–99. mean results by weight column 0–5 are 4.136, 14.0353, 16.9499, 20.336, 40.22 and 42.1498 under independent uniform draws. 
+ 0x3cbe666 and 0x3cbe8b0 subtract two. each attribute adds a draw 0–4, bounds the result to 0–100 and passes it to 0x38bedd0.  checks  covered all 120 permutations of five slots and 39,000 paired inputs before the per-attribute step. counts and slots were supplied. type names and the live distribution across a class remain open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Rookie skill generation before the Overall sort</h3><p>Trace the shuffled index, team-count divisor and two draws that set the common starting point for rookie attributes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="raworder-201.html" class="card" data-topic="Development" data-find="development isolated tests rookie sort key and tie behavior follow player field 86 through three row layouts, test the descending sort and replay the mixed record counter.  rookie sort key and tie behavior 
  build 01.003.001. guest addresses.  examples . 
  data path 
  

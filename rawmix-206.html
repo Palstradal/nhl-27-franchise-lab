@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Annual rookie counts and playing-style allocation · Franchise Lab</title><meta name="description" content="Decode enhancedkernel table 95 and replay the annual group top-up, repeat draws and all 700 style choices.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Annual rookie counts and playing-style allocation</h1>
+<p>Build 01.003.001. Guest addresses. <a href="mix-206.html">Examples</a>.</p>
+<p>0x3a35473 reads the primary team count. At 0x3a354b9 the call to 0x3cbf850 takes existing group counts via input +0x10, existing total at +0x64 and team count at +0x68. Use enhancedkernel 9195 table 95 as unsigned bytes. Columns 9 and 10 interpolate the team-count percentage at 0x3cbf907. The pairs are 6/18, 16/50, 24/75, 32/98, 40/99 and 48/100.</p>
+<p>Column 0 contains seven targets and an extra count. Multiply each by the percentage, divide by 100 and discard the remainder separately. For groups 2–8 subtract the existing number, minimum zero. Column 1 assigns extras by weight. At 0x3cbfac3, if the existing total exceeds the scaled extra count, reject draws for groups 2–4 and draw again without spending an extra. In the 32-team ordered test, moving from 29 to 30 existing records changed 29 draws to 74 for 29 accepted extras.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Target</th>
+<th>Extra weight</th>
+<th>Style weights in type order 0–12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>150</td>
+<td>15</td>
+<td>8,14,14,12,12,1,14,8,1,8,0,7,1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>150</td>
+<td>15</td>
+<td>6,15,15,7,15,1,12,8,1,13,0,6,1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>140</td>
+<td>15</td>
+<td>5,17,17,5,16,1,10,8,1,12,0,7,1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>120</td>
+<td>5</td>
+<td>6,14,15,6,15,1,13,7,1,14,0,7,1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>75</td>
+<td>15</td>
+<td>5,14,14,6,15,0,15,7,0,16,0,7,1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>166</td>
+<td>22</td>
+<td>5,14,15,6,15,0,15,7,0,15,0,7,1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>75</td>
+<td>13</td>
+<td>5,15,14,6,15,0,15,7,0,15,0,7,1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unscaled extras are 30. Output +0x10 addresses the nine counts with slots 0 and 1 cleared. Output +0x64 holds total new players. 0x3a35970 loops from group 2 to 8. 0x3a35a58 calls 0x3cbf1d0 with the group as column and one roll per requested player. It returns 13 counts. <a href="rawstyles-204.html">Type mapping</a>. The first goalie style gets zero weight here.</p>
+<p><a href="methods.html">Tests</a> used synthetic existing counts, ordered draws and all 100 inputs per group. Two wide clearing instructions were replaced with equivalent zero initialization. At 0x3a34e20 the existing player path uses player +0x180 for grouping. The full eligibility query was not run.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="mix-206.html">How many prospects does the game create?</a><small>League size sets seven target counts. Existing rookies offset those targets before extra players and playing styles are drawn.</small></li><li><a href="mix-096.html">What goes into player morale?</a><small>Five morale components use weights of 30, 45, 5, 20 and zero. The game rounds each part down before adding them.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawmix-096.html">Five morale inputs and a cached score</a><small>Decode PlayerMorale column 6 across seven profiles and trace the cached score into the separate overall adjustment. Includes resource offsets.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Decode enhancedkernel table 95 and replay the annual group top-up, repeat draws and all 700 style choices.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
