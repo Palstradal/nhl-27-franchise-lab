@@ -17,9 +17,130 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">192 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">199 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawestimate-194.html" class="card" data-topic="Development" data-find="development isolated tests pick estimates before the order lookup rebuild the two pick estimates, calendar thresholds, rank bands and future-year selection in the gm calculation.  pick estimates before the order lookup 
+<div id="reports"><a href="raworder-201.html" class="card" data-topic="Development" data-find="development isolated tests rookie sort key and tie behavior follow player field 86 through three row layouts, test the descending sort and replay the mixed record counter.  rookie sort key and tie behavior 
+ build 01.003.001. guest addresses.  examples . 
+ data path 
+ 
+ 0x3a35904 addresses the player at outer +0x68. the record insertion at 0x3a35d83 reaches 0x3b4eb70 through 0x3b501fb. its 0x3b4ede7 call refreshes the rating summary. 0x3b4032a for goalies and 0x3b40399 for skaters store its first element at player +0x2b5. serialization at 0x3b4d3ce and 0x3b4de8c maps that byte to  overall field 86 . 
+ 0x3a35f52 reads outer +0x31d, the same byte. 0x3a35fac or 0x3a360a4 stores it as a dword at +0x10 in a 32-byte input. from 0x3a36c88 it goes through r13d to node +0x3c at 0x3a36c4a. the separate score from 0x3d022a0 goes to node +0x24 and +0x2e. 
+ 0x3a79af7 copies node +0x3c to byte +0x18 of a 30-byte sort row. 0x3a36905 supplies selector 3, with direction zero, to 0x3a796c0. at 0x3a79b3b the sort dispatcher 0x3a78740 uses 0xdfcce28. selector 3 enters 0x3a787b0 and zero-extends +0x18 to the word at +0x10. direction zero uses 0x3ac2750, descending. 
+ at 0x3a36fa4 or 0x3a36fe1 increment the shared counter before testing player +0x1b9 against 2. the profile input at 0x3a36e30 uses the smaller of the counter and 2000. player position 4 maps to sort code 3 through 0x38294a0.  two-draw calculation . 
+ 
+ equal ratings 
+ at 0x3ac2767 a byte span of at least 990 enters a different sort path. lists of up to 32 rows use insertion sort. in 40 mixed tests each at lengths 6 and 32, equal scores retained their input order. every mixed test at 33, 34, 60, 90 and 250 had at least one tie change order. that does not mean every tied pair reverses. changing the alternate score and position while preserving order and overall gave identical permutations. 
+  checks  used 500 input transfers, 280 lists with a repeat control, five mixed counter cases and fixed draws 4 and 50. we supplied age, intermediate register values, list storage and record types. the tests exercised separate slices. they do not reconstruct the draft board. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Rookie sort key and tie behavior</h3><p>Follow player field 86 through three row layouts, test the descending sort and replay the mixed record counter.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdraftprofile-200.html" class="card" data-topic="Development" data-find="development isolated tests draft profile draws and the two quality inputs separate the class selector from rookie quality, then trace two draws through the profile writer and potential field.  draft profile draws and the two quality inputs 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3a34919 calls 0x3a36380. the sortedrookies list returned through 0x3a796c0 advances by 30 bytes. the counter starts at zero at 0x3a36bd3 and increments for each row before 0x3a36fa7 or 0x3a36fe4 tests type 2. the row gets a one-based position capped at 2000. only qualifying rows consume profile outputs, up to 1000. the goalie route is sorted byte +0x1b equal to 3, consistent with the separate potential destination at 0x3a3716d. 
+ the argument at frame −0x7f68 goes to 0x3cbdfa0 at 0x3a370dc. its +0x10 pointer addresses rows of 16 bytes with skater flag at +8 and sorted position at +12. the four trailing dwords are crucial. 
+  
+ 
+ 
+ offset 
+ source 
+ 
+ 
+ 
+ 
+ +0x3ec0 
+ count 
+ 
+ 
+ +0x3ec4 
+ yearly class c, 0 strong, 1 average, 2 weak, via 0x3a3692d and 0x3a3707e 
+ 
+ 
+ +0x3ec8 
+ rookie quality q from service 0x1b1, limited to 0–2 
+ 
+ 
+ +0x3ecc 
+ additional selector initialized to zero at 0x3a36b3e 
+ 
+ 
+  
+ two draws 
+ use unsigned byte values in enhancedkernel 9195 tables 85–88. header 18 gives one-byte elements with sign flag clear. in particular 248–250 are late positions. range lookup 0x38c3130 clamps to endpoints and matches inclusive pairs. each weighted selection subtracts consecutive weights from a draw in 0–99 until negative. 
+ 
+ in table 85 start at column b = 12 + 70q + 35 for goalies, or 12 + 70q for skaters. find the position band in column b + c. draw group g using column b + 3 + band for selector zero. 
+ in table 86 + q set h to 51 for goalies or zero for skaters. find the position band in column h. draw within-group index j from h + 1 + 10 times band + g. all three second tables match. 
+ output +8 receives j and +12 receives g. at 0x3a373ca the  profile writer  stores group, within-group index and a separately generated curve. 0x38be590 maps g and j to points via progression table 6 columns 0 and 15. the caller stores the result at player +0x1dc for goalies or +0x1e5 for skaters. 
+ 
+  checks  exercised the caller and two draws for 57,600 supplied pairs and tested all 60 score conversions separately. the model combined the two weighted distributions over positions 1–2000. it assumes independent uniform draws. the goalie means at entries 7 and 13 were 77.7037 and 76.8501 for strong versus 77.8024 and 77.7037 otherwise. this tests assignment conditional on order. the initial generator at 0x3a35b06 receives the class independently. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Draft profile draws and the two quality inputs</h3><p>Separate the class selector from rookie quality, then trace two draws through the profile writer and Potential field.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawboundary-199.html" class="card" data-topic="Development" data-find="development isolated tests schedule rows and the annual date minimum decode 2,496 games in each opening file and compare league events 22 and 23 to the annual date limit.  schedule rows and the annual date minimum 
+ build 01.003.001. guest addresses.  results . 
+ schedule evidence 
+ the eight-field bufc table has 2,496 rows of eight bytes. read unsigned little-endian values. bits 0–7 and 8–15 are the two team ids. bits 16–19 and 20–21 are zero here. bits 22–26 give day, 27–28 league index, 29–32 month and 33–44 row number. both month and day start at zero. all indices run consecutively from zero. the similar qnvy table is empty. 
+ 0x3d3b79b and 0x3d3b853 identify nhl and ahl schedule inputs. 0x38ffd40 handles the combined list. writer 0x3d3b970 and reader 0x3d3bbd0 use table identifier 0x1b620550. the reader orders by 0xb10552ac. the row match to bufc is inferred from the copy path, schema and schedule contents. the test supplies the month and day at result +4 and +8 for row zero. it does not run the database query. 
+ mode 4 date selection 
+ 0x3ae0620 starts with october 2 and keeps the earliest event 22 accepted through 0x3ae07f0. 0x3ae0a40 dispatches through 0xdfcef48. 0x3b34620 tests per-league key 82 against 1. it passes for the first of five saved leagues. primary key 135 is zero. 
+ 
+ event 22 at 0x3ae1658 takes event 23 minus two serial days for the passing league. event 23 uses september 15 in later seasons. for incoming 2026 the lookup at 0x3ae187e supplies a date and 0x3ae1a87 subtracts 12 days. a failed lookup uses october 2 of  2027  before subtraction. that loses to the october 2026 limit. 
+ primary key 135 equal to 9 changes event 23 to september 11. its menu meaning is unverified. 
+ with key 82 unequal to 1, event 22 starts at october 2. for outgoing season counters of 2026 or later a successful lookup at 0x3ae1914 substitutes its date minus four days. 
+ 
+  checks  used the  five configured leagues , synthetic manager pointers and supplied database results. calendar arithmetic, eligibility and minimum selection ran in isolation. no later-year save or live task execution was used. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Schedule rows and the annual date minimum</h3><p>Decode 2,496 games in each opening file and compare league events 22 and 23 to the annual date limit.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrefresh-198.html" class="card" data-topic="Development" data-find="development isolated tests annual gm cutoff recalculation trace the counter increment, task dispatch and 8,640 combinations at the annual gm recalculation check.  annual gm cutoff recalculation 
+ build 01.003.001. guest addresses.  reader summary . 
+ at 0x3acdfa6 manager +8 receives calendar vtable 0xe7b6968. at 0x3a0ac90 today&#x27;s unsigned day serial must be below calendar +0x1c. at 0x3a0ad3a the next date must reach it. slot +0x50 runs with the old year. at 0x3a0ad69 calendar +0x10 (manager +0x18) increments, then 0x3a0ad8e supplies  key 25 . at 0x3a0af16 slot +0x58 receives the incremented year and zero as the fourth argument. its thunk 0x3aeb8c0 adjusts the manager pointer by eight. 
+ 0x3aea770 queues leagueupdateyearlydatatask by group at 0x3aeaa55. constructor 0x3b9b840, dispatch 0x3b9b878, worker 0x3aebc90. the worker takes its own year snapshot at 0x3aebd0f. the following describes 0x3aebef3 through 0x3aec081 for populated settings. 
+ 
+ read primary key 81. if zero, substitute 1 for a successful nonzero key 174 read, otherwise 0. 
+ for signed year 2026 require a resulting value of 1 or 3. later years pass directly. earlier years fail. 
+ require group index zero and manager +0x58 equal to 4 or 5. the earlier virtual result affects other work. neither supplied boolean changed this decision. 
+ the passing call at 0x3aec081 leads through 0x3aeeb40 and 0x3aef274 to 0x3afdc00, then  ranking and storage . setup can also reach 0x3afdc00 via 0x3ae73fe. 
+ 
+  checks  used separate calendar and worker slices. we supplied the day boundary, intercepted the settings write, skipped intervening tasks and notifications, and stopped at the decision. all 8,640 cases agreed including 296 passes. these are grid counts, not season probabilities. the date resolver at 0x3ae0620 takes the minimum of october 2 (zero-based month 9, day 1) and qualifying event 22 dates. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual GM cutoff recalculation</h3><p>Trace the counter increment, task dispatch and 8,640 combinations at the annual GM recalculation check.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtiers-197.html" class="card" data-topic="Development" data-find="development isolated tests ranking windows for gm team status trace the two gm cutoff blocks, relative rank windows and the fallback when a tied group is too large.  ranking windows for gm team status 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3afe690 passes current and copied lists to 0x3ced400. it calls 0x3ced620 first with selector 0, then after  projection  with selector 1. destination is gm +0xc plus 16 times selector. the first dword is zero. the next three are minimum ratings in tenths for codes 1 through 3. 0x3afe6b6 invokes the 247-value writer 0x39d1370.  saved layout . 
+ 0x39955a0 requests overall and selector 6 evaluations and sorts descending through 0x3995690. the threshold pass reads team +0x2ac via 0x3987670, truncating to signed integers. gm resource 9539 table 13 column 5 supplies three pairs in thousandths of team count. multiply first and truncate. each lower bound is at least one. each upper bound is at least its lower bound. 
+  
+ 
+ 
+ tier 
+ lower and upper factors 
+ window at 33 
+ 
+ 
+ 
+ 
+ champion 
+ 168 and 275 
+ 5–9 
+ 
+ 
+ contender 
+ 400 and 600 
+ 13–19 
+ 
+ 
+ hopeful 
+ 800 and 935 
+ 26–30 
+ 
+ 
+  
+ initialize all three thresholds to the highest score and the last processed count to zero. at a change in score, use the count of teams above the new row. skip rows equal to the highest. a repeated non-leading score in the last row is also processed. walk tiers from highest to lowest. if the previous count is below a tier&#x27;s lower bound and the new count is within its upper bound, set that tier and all lower thresholds to the previous score. stop at the first match. advance the previous count and score, including when no tier matched. see 0x3ced7e9–0x3ced89b. 
+  checks  compare both output blocks to an independent model for 900 ordered lists. sorting was supplied, with the same stored and sort scores. the five-file replay used two  candidate selections , a zero score for the vacant 33rd place in the earlier state, and a uniform ten-unit shift control. the earlier match cannot distinguish the two selection methods. the projected ratings were not reconstructed from individual future rosters. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Ranking windows for GM team status</h3><p>Trace the two GM cutoff blocks, relative rank windows and the fallback when a tied group is too large.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpools-196.html" class="card" data-topic="Development" data-find="development isolated tests candidate lists and incomplete rating groups compare current assignment and broader organization lists through the same group sort and fixed denominators.  candidate lists and incomplete rating groups 
+ build 01.003.001. guest addresses.  results . 
+ the  position sort  starts with a player list. at 0x3983d1a the storage query invokes 0x397ff40. the experiment supplies candidate records at that boundary. the  organization reader  distinguishes player +0x122, a signed team word, from pro affiliation +0x1b7. both samples require pro affiliation matching the team and status +0x155 in 0, 4 or 5. the first also requires matching +0x122. the second keeps the highest 12 forwards, six defensemen and two goalies from the broader group before replay. 
+ use  attribute-based ratings  for the whole and precise scores. each tested whole score matches saved ovr. 0x3986814 sends the actual count in r8d, but 0x3cef010 chooses a divisor from the position class. the constants at 0xdedb7fc, 0xded9f38 and 0xded8b24 are 3, 2 and 1. at 0x3986d0b the single-goalie case skips the second contribution. the remaining weights stay unchanged. 
+ in a uniform pool with rating 85, loss of slot 12 at forward costs 85 × 0.02 / 3. loss of defense slot 6 costs 85 × 0.05 / 2. loss of goalie 2 costs 85 × 0.04. floating point order follows the earlier status test. 
+  checks  compare 324 roster replays across five files against independent totals and group membership. there are two distinct  roster states . index 32 had no affiliated players in the earlier state and was excluded there. the three incomplete lists in the later primary-only selection all contained 22 players. no persistent status was assumed for any individual team. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Candidate lists and incomplete rating groups</h3><p>Compare current assignment and broader organization lists through the same group sort and fixed denominators.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstatus-195.html" class="card" data-topic="Development" data-find="development isolated tests team status from ranked roster ratings connect the roster sort to gm table 13, saved team thresholds, the status setter and a future pick score.  team status from ranked roster ratings 
+ build 01.003.001. guest addresses.  examples . 
+ selection and arithmetic 
+ 0x3986095 passes team +0x2a0 to 0x39864e0 with selector zero. 0x3981160 filters evaluation position +4 with masks for classes 0 and 1 together, 2 alone, then 3 alone. 0x39812c0 sorts descending using  selector 87 , the precise score at evaluation +0x1c0. the arithmetic uses unsigned +0x280, the whole rating copied by 0x397a3b9. a fresh sort can differ from deployed lines. 
+ 0x3cef010 uses gm resource 9539 table 13. the opening byte of the table is at resource offset 5140. column 0 holds nine overall weights. columns 1–3 hold the separate position ratings. column 4 activates the factor of ten. 
+  for each ranked group in order f1..4, d1..3, g1..2:
+    average = sum(whole ratings) / group size
+    points = average * 10
+    team += points * overallweight / 100
+    position += points * positionweight / 100
+  
+ group sizes are 3, 2 and 1. position-only weights are 45/32/18/5, 50/35/15 and 80/20. use single precision after each operation. the three position totals are separate outputs. do not average them to recover the overall. 0x3987670 truncates overall at +0x2ac to an integer in tenths. 
+ from save to category 
+ 0x39d14e0 reads 247 indexed values through 0x3ad729d. the matching cwqx rows store the index in bits 10–19 and value in bits 0–9. 0x3ceef30 loads the first nine dwords at gm +8. offsets +0xc, +0x10, +0x14 and +0x18 were 0, 846, 860 and 868 in every file. 0x3ceeed0 compares high to low and returns 3, 2, 1 or 0 at or above those boundaries. the null team or unavailable flag fallback is 2. 
+ 0x39860f0 stores at team +0x320. with +0x500c set and the managing service available, 0x3aa1660 writes the category to +0x678 indexed by team. the  pick reader  uses this same field. the team status text switch at 0x3d0def9 uses signed offsets at 0xdfd7de4 in rebuilder, hopeful, contender, champion order. labels follow that enum. the ui itself was not run. 
+  checks  supplied active evaluation records, the initial candidate list and saved limits. the harness runs filtering, sorting, nine group calculations, status assignment and a separate future pick lookup. it substitutes allocation, memory copies, two scalar instructions with overlapping operands and skips notifications. all four totals and group membership matched an independent model across 250 shuffled 25-player pools. boundary checks include values just below each threshold. this tests the rating once candidates have been supplied. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Team status from ranked roster ratings</h3><p>Connect the roster sort to GM table 13, saved team thresholds, the status setter and a future pick score.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawestimate-194.html" class="card" data-topic="Development" data-find="development isolated tests pick estimates before the order lookup rebuild the two pick estimates, calendar thresholds, rank bands and future-year selection in the gm calculation.  pick estimates before the order lookup 
  build 01.003.001. guest addresses.  examples . 
  at 0x39887bd, the  pick dispatcher  falls back to 0x3cf9120. offset is pick year minus (manager year + 1). if no rank was supplied, 0x3af1b80 with selector 2 searches league +0x61c, count +0x618. the fixture gives this cache the same date as the manager. group comes from 0x3a21c90, service 0xfa796c8, dword at +0x678 plus four times team index. its invalid-team fallback is 1. 
  team estimate 
