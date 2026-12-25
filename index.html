@@ -15,9 +15,46 @@
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">11 reports</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="prospects-017.html" class="card" data-topic="Development" data-find="development isolated tests why two prospects with the same rating can develop differently compare young players across positions, then follow the transition to the age-based growth rolls.  why two prospects with the same rating can develop differently 
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">12 reports</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Methods</button></div>
+<div id="reports"><a href="net-020.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which goalie ratings face the shooter? how stick, glove, five-hole and poise ratings enter a shot matchup, and why wrist accuracy matters twice.  which goalie ratings face the shooter? 
+ in this scoring check, two goalies with the same overall can give the shooter different odds. the sim prepares six numbers for each goalie and chooses one for the matchup.  five are 90% a specific save skill and 10% poise.  the last combines stick high and glove high at 45% each with 10% rebound control. the sim discards the fractional part. 
+  
+ 
+ 
+ change from a goalie with 80 in every rating 
+ result 
+ 
+ 
+ 
+ 
+ stick high to 90 
+ stick high score reaches 89. the combined score reaches 84. 
+ 
+ 
+ poise to 90 
+ each of the five specific scores reaches 81. the combined score stays at 80. 
+ 
+ 
+ five-hole to 90 
+ only the five-hole score changes, to 89. 
+ 
+ 
+ rebound control to 90 
+ only the combined score changes, to 81. 
+ 
+ 
+ overall alone to 90 
+ all six stay at 80. 
+ 
+ 
+  
+ this gives a practical way to compare goalies. poise spreads a small gain across several matchups. a high glove or high stick upgrade concentrates most of the improvement in one matchup and also helps a second. the value over a season depends on how often each matchup occurs and which scoring curve is active. 
+ what the shooter brings 
+ the first check uses  accuracy alone . a later check combines accuracy and power. for a wrist shot, 90 accuracy and 80 power produces 89. swapping those ratings produces 81. for a slap shot both combinations produce 85, though the earlier accuracy check still sees different numbers. 
+ the final curve can flatten a big rating change. holding the shooter at 80 and isolating the goalie term, one branch returned thresholds of 24, 12 and 7 against goalie scores of 70, 80 and 90. another returned 11, 10 and 10. those are cutoffs for one draw with other inputs held fixed. they cannot predict season save percentage on their own. 
+  field ids and formulas  ·  shot selection  ·  scoring branches  
+ build 01.003.001. tested isolated calculations with synthetic player records. no season was simulated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Which goalie ratings face the shooter?</h3><p>How stick, glove, five-hole and poise ratings enter a shot matchup, and why wrist accuracy matters twice.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="prospects-017.html" class="card" data-topic="Development" data-find="development isolated tests why two prospects with the same rating can develop differently compare young players across positions, then follow the transition to the age-based growth rolls.  why two prospects with the same rating can develop differently 
  for the youngest players, the game checks position and how far the current rating is below an internal development score. a 16-year-old forward can receive a much larger growth request than a defenseman with the same gap. 
  three 16-year-olds starting at 60 
  hold the starting rating at 60 and the internal score at 90. give each player a one-year advance through the same early development calculation. 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which goalie ratings face the shooter? · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="./#library">← Research library</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Which goalie ratings face the shooter?</h1>
+<p>In this scoring check, two goalies with the same overall can give the shooter different odds. The sim prepares six numbers for each goalie and chooses one for the matchup. <strong>Five are 90% a specific save skill and 10% poise.</strong> The last combines stick high and glove high at 45% each with 10% rebound control. The sim discards the fractional part.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change from a goalie with 80 in every rating</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stick high to 90</td>
+<td>Stick high score reaches 89. The combined score reaches 84.</td>
+</tr>
+<tr>
+<td>Poise to 90</td>
+<td>Each of the five specific scores reaches 81. The combined score stays at 80.</td>
+</tr>
+<tr>
+<td>Five-hole to 90</td>
+<td>Only the five-hole score changes, to 89.</td>
+</tr>
+<tr>
+<td>Rebound control to 90</td>
+<td>Only the combined score changes, to 81.</td>
+</tr>
+<tr>
+<td>Overall alone to 90</td>
+<td>All six stay at 80.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This gives a practical way to compare goalies. Poise spreads a small gain across several matchups. A high glove or high stick upgrade concentrates most of the improvement in one matchup and also helps a second. The value over a season depends on how often each matchup occurs and which scoring curve is active.</p>
+<h2>What the shooter brings</h2>
+<p>The first check uses <strong>accuracy alone</strong>. A later check combines accuracy and power. For a wrist shot, 90 accuracy and 80 power produces 89. Swapping those ratings produces 81. For a slap shot both combinations produce 85, though the earlier accuracy check still sees different numbers.</p>
+<p>The final curve can flatten a big rating change. Holding the shooter at 80 and isolating the goalie term, one branch returned thresholds of 24, 12 and 7 against goalie scores of 70, 80 and 90. Another returned 11, 10 and 10. Those are cutoffs for one draw with other inputs held fixed. They cannot predict season save percentage on their own.</p>
+<p><a href="rawnet-020.html">Field IDs and formulas</a> · <a href="rawshots-004.html">Shot selection</a> · <a href="scoring-002.html">Scoring branches</a></p>
+<p>Build 01.003.001. Tested isolated calculations with synthetic player records. No season was simulated.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

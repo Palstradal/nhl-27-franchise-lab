@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Goalie matchup scores and target selection · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Goalie matchup scores and target selection</h1>
+<p>Build 01.003.001. Guest virtual addresses, hex offsets, zero-based columns and slots. S is the simulation base. Player records here belong to the match. The same offset in a career record has a different meaning.</p>
+<h2>Two draws, two consumers</h2>
+<p>At 0x38108cb the call to 0x38eaa20 takes context S+0x6f00 and the byte S+0x6eb1. The latter comes from the selected shooter at +0x20 via 0x3801302, 0x380b2f5 or 0x3815bc5. The returned integer k goes to S+0x6f04 at 0x38108d0. It selects a goalie score. The later <a href="rawshots-004.html">table 32 draw</a> writes S+0x5c and controls wrist versus slap weights independently of that index. Both draws use the context.</p>
+<p>Use simengine table 30 column context, row 0 to get series. In table 29 take column 14 × series + 1 + int(flag != 0). Subtract the weights in order from a roll of 0–99, stopping when the remainder becomes negative. The fallback index is 0. All eight tested columns sum to 100.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Shooter flag</th>
+<th>Column</th>
+<th>Stick high</th>
+<th>Stick low</th>
+<th>Five-hole</th>
+<th>Glove low</th>
+<th>Glove high</th>
+<th>Combined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, 4</td>
+<td>0</td>
+<td>1</td>
+<td>35</td>
+<td>30</td>
+<td>10</td>
+<td>5</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>0, 4</td>
+<td>1</td>
+<td>2</td>
+<td>25</td>
+<td>20</td>
+<td>15</td>
+<td>10</td>
+<td>20</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1, 2</td>
+<td>0 or 1</td>
+<td>15, 16</td>
+<td>25</td>
+<td>25</td>
+<td>5</td>
+<td>20</td>
+<td>20</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3, 5</td>
+<td>0</td>
+<td>29</td>
+<td>20</td>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+<td>25</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3, 5</td>
+<td>1</td>
+<td>30</td>
+<td>10</td>
+<td>5</td>
+<td>10</td>
+<td>30</td>
+<td>35</td>
+<td>10</td>
+</tr>
+<tr>
+<td>6–8</td>
+<td>0</td>
+<td>43</td>
+<td>25</td>
+<td>25</td>
+<td>5</td>
+<td>20</td>
+<td>20</td>
+<td>5</td>
+</tr>
+<tr>
+<td>6–8</td>
+<td>1</td>
+<td>44</td>
+<td>20</td>
+<td>20</td>
+<td>5</td>
+<td>25</td>
+<td>25</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>These counts apply before further outcome checks. A separate event field at +0x0a can use a different numbering convention. The jump table at 0xdfc2dd8 maps 0–4 to 3, 1, 4, 0, 2 and index 5 to another draw modulo five on the path through 0x38108fc.</p>
+<h2>Resolve the defender</h2>
+<p>0x38064f0 takes side d. Set B = S + 0x35f8 × d. Read the 32-bit slot at B+0x354 and the index at B+0x240 + 4 × slot. The selected record G = B + 0x4b0 + 0x280 × index goes into the pointer array at S+0x6e48 + 8 × d. The normal signed rating bytes begin at G+0x190. A flag at G+0x278 can request a refresh.</p>
+<p>0x38eab10 converts k to selector k+7. The path through 0x38ea230 and 0x38f0950 uses simgameskernel table 1. Each key starts at column 5 × key, followed by slot IDs and weights. Position −1 bypasses scaling. Divide the weighted sum by 100 and truncate once. Store a 32-bit score at S+0x6f1c + 24 × d + 4 × k.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>Slot and weight columns</th>
+<th>Primary slot</th>
+<th>Record byte</th>
+<th>Field ID</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>36, 37</td>
+<td>17</td>
+<td>+0x1a1</td>
+<td>0x51e</td>
+<td>Stick high</td>
+</tr>
+<tr>
+<td>1</td>
+<td>41, 42</td>
+<td>18</td>
+<td>+0x1a2</td>
+<td>0x51f</td>
+<td>Stick low</td>
+</tr>
+<tr>
+<td>2</td>
+<td>46, 47</td>
+<td>7</td>
+<td>+0x197</td>
+<td>0x50c</td>
+<td>Five-hole</td>
+</tr>
+<tr>
+<td>3</td>
+<td>51, 52</td>
+<td>9</td>
+<td>+0x199</td>
+<td>0x50f</td>
+<td>Glove low</td>
+</tr>
+<tr>
+<td>4</td>
+<td>56, 57</td>
+<td>8</td>
+<td>+0x198</td>
+<td>0x50e</td>
+<td>Glove high</td>
+</tr>
+<tr>
+<td>5</td>
+<td>61, 62</td>
+<td>17, 8, 14</td>
+<td>+0x19e for 14</td>
+<td>0x51b for 14</td>
+<td>Both high skills and rebound control</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rows 0–4 give 90 to the primary slot and 10 to poise (11, +0x19b, 0x515). Row 5 uses 45, 45, 10 in the listed order.</p>
+<h2>Shooter and conversion</h2>
+<p>The named getter reads at 0x36f7a50 and 0x36f5f50 match the record writes near 0x381f2dd and 0x3820e5f. Skater poise is slot 16 (+0x1a0, 0xd74). The earlier unknown poise slots in <a href="rawattributes-008.html">the career map</a> align by order. The direct name evidence applies to simulation records.</p>
+<ul>
+<li>S+0x5c zero selects slap accuracy and power (0xd7b, 0xd7c at +0x1a3 and +0x1a4), weighted 50 and 50.</li>
+<li>Otherwise use wrist accuracy and power (0xd84, 0xd85 at +0x1a8 and +0x1a9), weighted 90 and 10.</li>
+<li>0x3810a8f or 0x3810ad1 reads accuracy alone for the earlier check. At 0x3811643 the shooter helper returns the adjustment and writes the weighted raw rating separately.</li>
+<li>0x3811666 adds the cached value for d = S+0x6ebc and k = S+0x6f04. At 0x3811690 the caller also reads a separate signed 32-bit term at B+0x478. The input to the <a href="scoring-002.html">final curve</a> is the category term + conditional term + shooter adjustment + goalie score − raw shooter rating + side term, clipped to −100 through 100.</li>
+</ul>
+<h2>Verification</h2>
+<p>Changed each of 46 getter values individually across the two record types. Replayed 1,800 target draws through the writer. Compared 512 generated vectors against all six scores (3,072 comparisons), then varied each goalie rating individually and checked the opposite cache stayed unchanged. Tested 1,296 downstream cases with synthetic inputs, fixed category and conditional terms, both sides and direct calls to the existing curve. For setting 1, group 0, shooter 80, side term zero, goalie 70/80/90 returned 24/12/7 on variant 1 and 11/10/10 on variant 0. No live match frequencies are assumed.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

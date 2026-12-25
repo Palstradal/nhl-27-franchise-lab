@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Situational skater ratings and handedness · Franchise Lab</title><meta name="description" content="Scoring / Isolated tests / 2026-12-25">
+<link rel="stylesheet" href="lab.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#library">Research</a><a href="findings.html">Findings</a><a href="./#calculator">Calculator</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap page"><a class="back" href="findings.html#library">← Raw findings</a><div class="meta">Scoring / Isolated tests / 2026-12-25</div><article><h1>Situational skater ratings and handedness</h1>
+<p>Build 01.003.001 · guest virtual addresses · zero-based indices. P is a simulation skater. This trace starts with modifier use enabled and the ordinary field path selected. It does not establish that every Franchise skater receives a modifier. The other list at P+0x268 belongs to a separate Be A Pro path.</p>
+<h2>Hand changes the target distribution</h2>
+<p>The name at 0x36f685f links ID 0xd67 to hand. The reader at 0x38210fc compares that value to 1 and writes the equality result into P+0x20 at 0x3821117. The selected player's bit is copied at 0x3801302 to S+0x6eb1. All eight supplied codes from −2 through 5 produced the expected bit. This identifies the field. The left/right label for code 1 still needs a separate reference.</p>
+<p>The <a href="rawnet-020.html">goalie target table</a> shows its first effect. In context 0, the two stick checks together drop from 65 to 45 draws per 100 when the bit turns on. There is another effect after the target draw. At 0x38115f3, helper 0x38eacc0 uses simengine table 28, column 2 × table12[context][0] + bit, row k. If S+0x54 is 3, add column 32 at k, currently +5 throughout. In context 0, the stick high and low adjustments change from −5 to 0. Other contexts have identical paired columns in this build. Checked all 216 combinations of context, hand bit, index and extra flag.</p>
+<h2>Where modifiers enter</h2>
+<p>With P+0x278 enabled at 0x382112c and the list branch clear at 0x3821139, 0x3821275 reads four fields. The name references are 0x36f68d1 through 0x36f6943. If the four values are all zero, 0x38212fb clears the flag. Otherwise M = pointer at P+0x260. Initialization copies the 26 signed rating bytes from P+0x190 into 32-bit values M+4 × slot and saves the four signed 32-bit changes.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Internal label</th>
+<th>M offset</th>
+<th>Use in refresh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xd6a</td>
+<td>modifier_defense</td>
+<td>+0x68</td>
+<td>Mode 1 only, extra defensive awareness</td>
+</tr>
+<tr>
+<td>0xd6b</td>
+<td>modifier_off</td>
+<td>+0x6c</td>
+<td>Mode 1, broad change</td>
+</tr>
+<tr>
+<td>0xd6c</td>
+<td>modifier_penaltykill</td>
+<td>+0x70</td>
+<td>Mode 0, broad change</td>
+</tr>
+<tr>
+<td>0xd6d</td>
+<td>modifier_powerplay</td>
+<td>+0x74</td>
+<td>Mode 2, broad change</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0x3822d90 a callback on M+0xb8 takes the key from M+0xc4. The last returned mode lives at M+0xc0, initialized to 4. An equal mode reuses the existing ratings. A changed mode selects a byte offset from the three 64-bit entries at 0xdfc39b8. A zero broad change or out-of-range mode copies the base bytes back. In mode 1 the separate defense term still applies even when the broad change is zero.</p>
+<p><strong>Each broad change applies to exactly 15 slots.</strong> Add to the saved base value, then clamp to 36–99.</p>
+<ul>
+<li>5–8 cover body checking, defensive awareness, deking and discipline.</li>
+<li>13–20 cover hand-eye, offensive awareness, passing, poise, puck control, shot blocking, slap accuracy and slap power.</li>
+<li>22, 24 and 25 cover stick checking, wrist accuracy and wrist power.</li>
+</ul>
+<p>The extra defense pass at 0x3823106 adds to the already clamped slot 6, then clamps again. Starting at 98 with +5 and −6 produces 93. Adding both together before clipping would give 97. A change to the saved modifier during mode 1 left wrist accuracy at 85 until the mode changed and returned, then it became 89.</p>
+<h2>Two derived skater scores</h2>
+<p>0x382315b and 0x382317c call 0x38eb900. The path without modifiers also calls it at 0x3821bdf and 0x3821c0a. The actual weighted lookup uses simgameskernel table 1 selectors 15 and 16, slot and weight columns 76/77 and 81/82. Simengine table 19 supplies scale factors through columns (role bit XOR 3) + 0 or 4. Both tested role paths use 100 and 72 respectively. For positive ratings, round down at each division.</p>
+<pre><code class="language-text">A = floor((15 × (offensive awareness + passing)
+         + 14 × (puck control + slap accuracy + slap power
+                 + wrist accuracy + wrist power)) / 100)
+meanD = floor((defensive awareness + body checking + shot blocking
+             + stick checking + strength) / 5)
+D = floor(meanD × 72 / 100)
+</code></pre>
+<p>A goes to P+0x1ac and D to P+0x1b0 as 32-bit integers. The two loops at 0x38154db and 0x381561b sum them by side. The 72 factor applies to this particular score. It does not establish the relative importance of defense to winning.</p>
+<p>The fixture supplied getter values, preallocated the record and provided mode returns. All 1,280 state changes matched all 26 bytes and both derived scores. These tests leave the frequency of each mode and source of the roster changes open.</p><div class="footnote">NHL 27 · Build 01.003.001 · <a href="methods.html">Evidence standards</a></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

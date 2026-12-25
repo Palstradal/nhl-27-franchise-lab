@@ -17,9 +17,245 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">18 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button><button aria-pressed="false">Scoring</button></div>
-<div id="reports"><a href="rawrealized-019.html" class="card" data-topic="Development" data-find="development isolated tests does the requested overall survive attribute distribution? compare 120 target requests with recalculated ratings, then force a failed distribution to test the retry limit.  does the requested overall survive attribute distribution? 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">20 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawmodifiers-021.html" class="card" data-topic="Scoring" data-find="scoring isolated tests situational skater ratings and handedness match four named skater modifiers to the exact rating bytes they change and the two scores passed to the line calculation.  situational skater ratings and handedness 
+ build 01.003.001 · guest virtual addresses · zero-based indices. p is a simulation skater. this trace starts with modifier use enabled and the ordinary field path selected. it does not establish that every franchise skater receives a modifier. the other list at p+0x268 belongs to a separate be a pro path. 
+ hand changes the target distribution 
+ the name at 0x36f685f links id 0xd67 to hand. the reader at 0x38210fc compares that value to 1 and writes the equality result into p+0x20 at 0x3821117. the selected player&#x27;s bit is copied at 0x3801302 to s+0x6eb1. all eight supplied codes from −2 through 5 produced the expected bit. this identifies the field. the left/right label for code 1 still needs a separate reference. 
+ the  goalie target table  shows its first effect. in context 0, the two stick checks together drop from 65 to 45 draws per 100 when the bit turns on. there is another effect after the target draw. at 0x38115f3, helper 0x38eacc0 uses simengine table 28, column 2 × table12[context][0] + bit, row k. if s+0x54 is 3, add column 32 at k, currently +5 throughout. in context 0, the stick high and low adjustments change from −5 to 0. other contexts have identical paired columns in this build. checked all 216 combinations of context, hand bit, index and extra flag. 
+ where modifiers enter 
+ with p+0x278 enabled at 0x382112c and the list branch clear at 0x3821139, 0x3821275 reads four fields. the name references are 0x36f68d1 through 0x36f6943. if the four values are all zero, 0x38212fb clears the flag. otherwise m = pointer at p+0x260. initialization copies the 26 signed rating bytes from p+0x190 into 32-bit values m+4 × slot and saves the four signed 32-bit changes. 
+  
+ 
+ 
+ id 
+ internal label 
+ m offset 
+ use in refresh 
+ 
+ 
+ 
+ 
+ 0xd6a 
+ modifier_defense 
+ +0x68 
+ mode 1 only, extra defensive awareness 
+ 
+ 
+ 0xd6b 
+ modifier_off 
+ +0x6c 
+ mode 1, broad change 
+ 
+ 
+ 0xd6c 
+ modifier_penaltykill 
+ +0x70 
+ mode 0, broad change 
+ 
+ 
+ 0xd6d 
+ modifier_powerplay 
+ +0x74 
+ mode 2, broad change 
+ 
+ 
+  
+ at 0x3822d90 a callback on m+0xb8 takes the key from m+0xc4. the last returned mode lives at m+0xc0, initialized to 4. an equal mode reuses the existing ratings. a changed mode selects a byte offset from the three 64-bit entries at 0xdfc39b8. a zero broad change or out-of-range mode copies the base bytes back. in mode 1 the separate defense term still applies even when the broad change is zero. 
+  each broad change applies to exactly 15 slots.  add to the saved base value, then clamp to 36–99. 
+ 
+ 5–8 cover body checking, defensive awareness, deking and discipline. 
+ 13–20 cover hand-eye, offensive awareness, passing, poise, puck control, shot blocking, slap accuracy and slap power. 
+ 22, 24 and 25 cover stick checking, wrist accuracy and wrist power. 
+ 
+ the extra defense pass at 0x3823106 adds to the already clamped slot 6, then clamps again. starting at 98 with +5 and −6 produces 93. adding both together before clipping would give 97. a change to the saved modifier during mode 1 left wrist accuracy at 85 until the mode changed and returned, then it became 89. 
+ two derived skater scores 
+ 0x382315b and 0x382317c call 0x38eb900. the path without modifiers also calls it at 0x3821bdf and 0x3821c0a. the actual weighted lookup uses simgameskernel table 1 selectors 15 and 16, slot and weight columns 76/77 and 81/82. simengine table 19 supplies scale factors through columns (role bit xor 3) + 0 or 4. both tested role paths use 100 and 72 respectively. for positive ratings, round down at each division. 
+  a = floor((15 × (offensive awareness + passing)
+         + 14 × (puck control + slap accuracy + slap power
+                 + wrist accuracy + wrist power)) / 100)
+meand = floor((defensive awareness + body checking + shot blocking
+             + stick checking + strength) / 5)
+d = floor(meand × 72 / 100)
+  
+ a goes to p+0x1ac and d to p+0x1b0 as 32-bit integers. the two loops at 0x38154db and 0x381561b sum them by side. the 72 factor applies to this particular score. it does not establish the relative importance of defense to winning. 
+ the fixture supplied getter values, preallocated the record and provided mode returns. all 1,280 state changes matched all 26 bytes and both derived scores. these tests leave the frequency of each mode and source of the roster changes open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Situational skater ratings and handedness</h3><p>Match four named skater modifiers to the exact rating bytes they change and the two scores passed to the line calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawnet-020.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goalie matchup scores and target selection locate the goalie lookup, separate both draws and reproduce the six matchup scores with named player fields.  goalie matchup scores and target selection 
+ build 01.003.001. guest virtual addresses, hex offsets, zero-based columns and slots. s is the simulation base. player records here belong to the match. the same offset in a career record has a different meaning. 
+ two draws, two consumers 
+ at 0x38108cb the call to 0x38eaa20 takes context s+0x6f00 and the byte s+0x6eb1. the latter comes from the selected shooter at +0x20 via 0x3801302, 0x380b2f5 or 0x3815bc5. the returned integer k goes to s+0x6f04 at 0x38108d0. it selects a goalie score. the later  table 32 draw  writes s+0x5c and controls wrist versus slap weights independently of that index. both draws use the context. 
+ use simengine table 30 column context, row 0 to get series. in table 29 take column 14 × series + 1 + int(flag != 0). subtract the weights in order from a roll of 0–99, stopping when the remainder becomes negative. the fallback index is 0. all eight tested columns sum to 100. 
+  
+ 
+ 
+ context 
+ shooter flag 
+ column 
+ stick high 
+ stick low 
+ five-hole 
+ glove low 
+ glove high 
+ combined 
+ 
+ 
+ 
+ 
+ 0, 4 
+ 0 
+ 1 
+ 35 
+ 30 
+ 10 
+ 5 
+ 10 
+ 10 
+ 
+ 
+ 0, 4 
+ 1 
+ 2 
+ 25 
+ 20 
+ 15 
+ 10 
+ 20 
+ 10 
+ 
+ 
+ 1, 2 
+ 0 or 1 
+ 15, 16 
+ 25 
+ 25 
+ 5 
+ 20 
+ 20 
+ 5 
+ 
+ 
+ 3, 5 
+ 0 
+ 29 
+ 20 
+ 10 
+ 15 
+ 20 
+ 25 
+ 10 
+ 
+ 
+ 3, 5 
+ 1 
+ 30 
+ 10 
+ 5 
+ 10 
+ 30 
+ 35 
+ 10 
+ 
+ 
+ 6–8 
+ 0 
+ 43 
+ 25 
+ 25 
+ 5 
+ 20 
+ 20 
+ 5 
+ 
+ 
+ 6–8 
+ 1 
+ 44 
+ 20 
+ 20 
+ 5 
+ 25 
+ 25 
+ 5 
+ 
+ 
+  
+ these counts apply before further outcome checks. a separate event field at +0x0a can use a different numbering convention. the jump table at 0xdfc2dd8 maps 0–4 to 3, 1, 4, 0, 2 and index 5 to another draw modulo five on the path through 0x38108fc. 
+ resolve the defender 
+ 0x38064f0 takes side d. set b = s + 0x35f8 × d. read the 32-bit slot at b+0x354 and the index at b+0x240 + 4 × slot. the selected record g = b + 0x4b0 + 0x280 × index goes into the pointer array at s+0x6e48 + 8 × d. the normal signed rating bytes begin at g+0x190. a flag at g+0x278 can request a refresh. 
+ 0x38eab10 converts k to selector k+7. the path through 0x38ea230 and 0x38f0950 uses simgameskernel table 1. each key starts at column 5 × key, followed by slot ids and weights. position −1 bypasses scaling. divide the weighted sum by 100 and truncate once. store a 32-bit score at s+0x6f1c + 24 × d + 4 × k. 
+  
+ 
+ 
+ k 
+ slot and weight columns 
+ primary slot 
+ record byte 
+ field id 
+ skill 
+ 
+ 
+ 
+ 
+ 0 
+ 36, 37 
+ 17 
+ +0x1a1 
+ 0x51e 
+ stick high 
+ 
+ 
+ 1 
+ 41, 42 
+ 18 
+ +0x1a2 
+ 0x51f 
+ stick low 
+ 
+ 
+ 2 
+ 46, 47 
+ 7 
+ +0x197 
+ 0x50c 
+ five-hole 
+ 
+ 
+ 3 
+ 51, 52 
+ 9 
+ +0x199 
+ 0x50f 
+ glove low 
+ 
+ 
+ 4 
+ 56, 57 
+ 8 
+ +0x198 
+ 0x50e 
+ glove high 
+ 
+ 
+ 5 
+ 61, 62 
+ 17, 8, 14 
+ +0x19e for 14 
+ 0x51b for 14 
+ both high skills and rebound control 
+ 
+ 
+  
+ rows 0–4 give 90 to the primary slot and 10 to poise (11, +0x19b, 0x515). row 5 uses 45, 45, 10 in the listed order. 
+ shooter and conversion 
+ the named getter reads at 0x36f7a50 and 0x36f5f50 match the record writes near 0x381f2dd and 0x3820e5f. skater poise is slot 16 (+0x1a0, 0xd74). the earlier unknown poise slots in  the career map  align by order. the direct name evidence applies to simulation records. 
+ 
+ s+0x5c zero selects slap accuracy and power (0xd7b, 0xd7c at +0x1a3 and +0x1a4), weighted 50 and 50. 
+ otherwise use wrist accuracy and power (0xd84, 0xd85 at +0x1a8 and +0x1a9), weighted 90 and 10. 
+ 0x3810a8f or 0x3810ad1 reads accuracy alone for the earlier check. at 0x3811643 the shooter helper returns the adjustment and writes the weighted raw rating separately. 
+ 0x3811666 adds the cached value for d = s+0x6ebc and k = s+0x6f04. at 0x3811690 the caller also reads a separate signed 32-bit term at b+0x478. the input to the  final curve  is the category term + conditional term + shooter adjustment + goalie score − raw shooter rating + side term, clipped to −100 through 100. 
+ 
+ verification 
+ changed each of 46 getter values individually across the two record types. replayed 1,800 target draws through the writer. compared 512 generated vectors against all six scores (3,072 comparisons), then varied each goalie rating individually and checked the opposite cache stayed unchanged. tested 1,296 downstream cases with synthetic inputs, fixed category and conditional terms, both sides and direct calls to the existing curve. for setting 1, group 0, shooter 80, side term zero, goalie 70/80/90 returned 24/12/7 on variant 1 and 11/10/10 on variant 0. no live match frequencies are assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Goalie matchup scores and target selection</h3><p>Locate the goalie lookup, separate both draws and reproduce the six matchup scores with named player fields.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrealized-019.html" class="card" data-topic="Development" data-find="development isolated tests does the requested overall survive attribute distribution? compare 120 target requests with recalculated ratings, then force a failed distribution to test the retry limit.  does the requested overall survive attribute distribution? 
  all 120 ordinary controlled trials reached the requested score. the number of points added across individual attributes varied substantially. a forced failure showed that the game can stop short when it cannot find eligible attributes. 
  results 
  build 01.003.001. ten supplied draw sequences per style and target. the first three requests come from the  age-16 comparison . the 70 to 87 request is an  annual example . these tests feed the requests into the distribution loop separately. 
