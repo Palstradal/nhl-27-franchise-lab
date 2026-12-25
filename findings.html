@@ -17,9 +17,101 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">148 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">150 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawboundary-150.html" class="card" data-topic="Development" data-find="development isolated tests crossing the field 207 comparison by one point recalculate four single-skill edits per forward, compare scoring requests and isolate the category boundary with a restored-field control.  crossing the field 207 comparison by one point 
+<div id="reports"><a href="rawfuture-152.html" class="card" data-topic="Development" data-find="development isolated tests isolating profile position in the next annual request compare stage-zero annual requests under the original and successful post-performance profile with the same age, overall and first draw.  isolating profile position in the next annual request 
+ build 01.003.001. guest addresses.  player examples . 
+ use the  points and profile experiment , restricted to 169 skaters aged 19–25 on the supplied reference date. try 10, 50 and 100 points in 82 games independently. pair the original profile with the destination of a successful 0x38c17e0 roll. exclude cases with no possible move and those whose current rating reaches either profile score, keeping both sides on the  young positive-gap branch . 
+ for 50 points, 27 had no move, 57 failed the paired gap check and 85 remained. at 0x38be870 use age minus 17 for the advanced step, the original selector and signed adjustment, a shared ordinary stream control and first draws 0–99 with later draws fixed at 50. check every target, adjustment and follow-up threshold against the integer model. 
+  
+ 
+ 
+ profile movement 
+ score effect 
+ lower request 
+ equal 
+ higher 
+ 
+ 
+ 
+ 
+ positive 
+ higher 
+ 13 
+ 1628 
+ 4959 
+ 
+ 
+ positive 
+ same 
+ 0 
+ 1133 
+ 167 
+ 
+ 
+ negative 
+ lower 
+ 379 
+ 21 
+ 0 
+ 
+ 
+ negative 
+ same 
+ 57 
+ 143 
+ 0 
+ 
+ 
+  
+ the 79-overall example moves from group 1 position 1 to group 1 position 0. both score 91. the 76-overall example moves from group 3 position 0 to group 2 position 2. the change in position changes the roll weighting.  tests  report new minus old and encode group and position as two consecutive bytes. 
+ each eligible player contributes 100 pairs regardless of how likely the preceding profile change was. these are controlled branches. actual performance skill changes, event order, alternate annual routes and later distribution are outside the comparison. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Isolating profile position in the next annual request</h3><p>Compare stage-zero annual requests under the original and successful post-performance profile with the same age, overall and first draw.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawresponse-151.html" class="card" data-topic="Development" data-find="development isolated tests from points to a profile change connect the season points request to the profile movement roll for 154 forwards and 70 defensemen with opening skills.  from points to a profile change 
+ build 01.003.001. guest addresses.  interpretation . 
+ use the later opening group with team ids 0–32, skater position and birthday age below 27 on a supplied june 18, 2027 reference date. ages span 19–26. reconstruct the  33-team cutoffs . for forwards use the  season comparison  and for defense use the common non-forward classifier with the same unadjusted score. 
+ at 0x397ed5d take the signed request. zero skips the follow-up at 0x3a1abd8. age 27 or higher skips it at 0x3a1ac59. run 0x38c17e0 for the 100 draw values on each distinct nonzero request and profile. compare the old and new score through 0x3b4aac0. retain the  signed profile adjustment  and count changed groups separately. 
+  
+ 
+ 
+ 50 in 82 
+ forward combinations 
+ defense combinations 
+ 
+ 
+ 
+ 
+ all 
+ 15400 
+ 7000 
+ 
+ 
+ profile improves 
+ 1494 
+ 742 
+ 
+ 
+ score improves 
+ 1075 
+ 667 
+ 
+ 
+ profile worsens 
+ 144 
+ 0 
+ 
+ 
+ score worsens 
+ 104 
+ 0 
+ 
+ 
+ group changes 
+ 85 
+ 18 
+ 
+ 
+  
+ forwards had 78 requests of +2 and 24 requests of +3. their  passing draw counts  are 13 and 20. defensemen had 21 requests of +1 and 49 of +2. all 18 negative requests were −1, with eight passing draws each. 
+  checks  also vary the games and points independently. a separate 28 skaters aged 26 on october 2, 2026 and 27 on the test date all had nonzero requests at 50 in 82. age eligibility follows the traced comparison, with the age supplied. no actual event date, distribution, profile persistence or on-screen potential change is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From points to a profile change</h3><p>Connect the season points request to the profile movement roll for 154 forwards and 70 defensemen with opening skills.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawboundary-150.html" class="card" data-topic="Development" data-find="development isolated tests crossing the field 207 comparison by one point recalculate four single-skill edits per forward, compare scoring requests and isolate the category boundary with a restored-field control.  crossing the field 207 comparison by one point 
  build 01.003.001. guest addresses.  examples . 
  hold the  opening cutoffs  fixed for the later state. apply +1 separately to each of the four skills in the  field 207 formula . update the weighted overall and six category fields. recalculate selectors 94, 61, 64 and 63 from the new skills and run the season calculation from 0x397ec90 through 0x397ed60. supply 30 points and 82 games, a ready service and zero temporary adjustments. repeat with the old field 207 while keeping the other new inputs. 
   
