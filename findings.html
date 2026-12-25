@@ -17,9 +17,66 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">138 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">141 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawsizecheck-140.html" class="card" data-topic="Development" data-find="development isolated tests matching the physical growth draws compare 40,960 original size calls against the band model with ordinary shared draws and paired initial states.  matching the physical growth draws 
+<div id="reports"><a href="rawroleshift-143.html" class="card" data-topic="Development" data-find="development hypothesis feedback from natural skills into junior role compare cached and refreshed role scenarios across 40 rotation phases with fixed comparison cutoffs.  feedback from natural skills into junior role 
+ build 01.003.001. guest addresses.  results . 
+ use the later  33-team pool reconstruction  and the same current-team assumptions. in the full-target diagnostic, substitute the saved target vector into the current skill fields and reclassify. two of 112 picks change role at the hypothetical endpoint. reaching that endpoint is a separate issue. 
+ paired schedules 
+ for each later junior row, start with the opening skills and retain original anchors. use a 260-day comparison period from october 1, 2026 with  clock  inputs 40 days apart. vary the initial offset from 0 through 39. this models the  rotation  at maximum id 4,768 without assigning a particular player to a queue slot. 
+ apply the daily calculation 0x3a1b4e0 through 0x3a1b7eb. hold performance and temporary changes at zero. assume age eligibility, no pro opportunities and a qualifying league type. skip equal overall targets. recompute overall from written skills when the change bit is set. compare a fixed initial role with repeated classification from the updated vector, using each role to drive the  fallback . 
+  checks  include examples in clock, refreshed role, refreshed overall and fixed overall order. of 46,800 pairs, 160 ended with different skills. the lower overall counts were 25 by one point, 48 by two and 40 by three. results stop before season reconciliation. no claims about actual cache lifetime, roster transfers or realized seasons follow from this comparison. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Hypothesis</span><h3>Feedback from natural skills into junior role</h3><p>Compare cached and refreshed role scenarios across 40 rotation phases with fixed comparison cutoffs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawjuniorroles-142.html" class="card" data-topic="Development" data-find="development data checks reconstructing the no-opportunity roles test the daily classifier and role-dependent league fallback using opening scores and four possible player pools.  reconstructing the no-opportunity roles 
+ build 01.003.001. guest addresses.  results . 
+ 0x3afc790 can use the cached role. on recalculation it subtracts the adjustment vector, bounds individual skills and rates the result. forwards use 0x397e670 and two 0x38f1490 calls with 64 then 63.  the daily route at 0x3afcb35 supplies zero for the extra comparison input  before 0x38f1850. do not import the  season comparison byte  into this route. 
+ reconstruction assumptions 
+ use unadjusted  opening skill vectors , current weighted scores in tenths,  secondary scores  for forwards and primary count 33. rebuild the  rank cutoffs  with each of four pools in each opening state. 
+ 
+ organization ordinals 0–32 plus status 2 and 255, keeping overlaps as in the  cache query . 
+ the same pool with duplicates removed. 
+ current team 0–65 or status 2 or 255, counted once. 
+ all players. 
+ 
+ with the later first pool the last forward, defense and goalie cutoffs were 743, 701 and 700. the largest organization query held 63 rows. supply these calculated inputs at 0x3afcb1f and execute through 0x3afcb41. for current team 66–128, use the corresponding inferred type with zero opportunities in the  daily test . 
+  checks  match two populated field 87 values earlier and ten later. all eight comparisons gave the same predicted roles for the 112 later junior picks. the 0% and 90% exceptions in the later first pool had roles 6 and 17. the observed values do not resolve cache timing, active temporary adjustments, the precise pool or future league assignments. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Reconstructing the no-opportunity roles</h3><p>Test the daily classifier and role-dependent league fallback using opening scores and four possible player pools.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawidle-141.html" class="card" data-topic="Development" data-find="development isolated tests no-opportunity branch through the team lookup test the current-team lookup, 0x86 league setting, role fallback, regular opportunity override and saved assignment cross-check.  no-opportunity branch through the team lookup 
+ build 01.003.001. guest addresses.  implications . 
+ 0x3a1b60e checks unsigned bytes +0x1a4 and +0x139. both zero leads to 0x3ada550 at 0x3a1b629 with signed current team +0x122 and flag one. 0x3af1540 scans the league entries, skipping configuration 0x87 equal to 2 in this route. 0x3bdb9e0 searches a team list at league +0x10. the resolved coordinates feed  setting 0x86  at 0x3ada5bf. a negative unassigned id fails the lookup. the caller starts at 100 and substitutes  progression table 9 column 0  via 0x38c1830 only for types 11–13. otherwise a nonzero opportunity count routes to 0x38c15a0. 
+  checks  run the original team search, settings reader and per-skill loop with two constructed league entries, enabled configuration, team ids 65 and 66, zero adjustments and selector 2. vary both daily and reconciliation flags, all 25 cached roles, team −1 or either id, junior field +0x180 at 0 or 11 and eight league types. all 2,400 results matched. a separate check supplies one ahl opportunity and zero appearances for each role. 
+ assignment evidence 
+  
+ 
+ 
+ current team range 
+ junior field 
+ earlier count 
+ later count 
+ later picks 
+ 
+ 
+ 
+ 
+ 66–87 
+ 11 
+ 513 
+ 443 
+ 43 
+ 
+ 
+ 88–105 
+ 12 
+ 365 
+ 282 
+ 22 
+ 
+ 
+ 106–128 
+ 13 
+ 530 
+ 445 
+ 47 
+ 
+ 
+  
+ every in-range row had the indicated junior field. the converse fails. there were 697 later records with one of those junior fields and a team outside the corresponding band, including unassigned players. all 4,769 records had both opportunity bytes zero in each opening state. this cross-check supports the junior interpretation. it does not read the league configuration directly from a live season or establish any player&#x27;s future role. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>No-opportunity branch through the team lookup</h3><p>Test the current-team lookup, 0x86 league setting, role fallback, regular opportunity override and saved assignment cross-check.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsizecheck-140.html" class="card" data-topic="Development" data-find="development isolated tests matching the physical growth draws compare 40,960 original size calls against the band model with ordinary shared draws and paired initial states.  matching the physical growth draws 
  build 01.003.001. guest addresses.  results . 
  initialize the ordinary state at 0xfa47b24 once per path. for ages 18 through 22 run 0x38bd720 with the previous height and weight, capturing the two outputs of 0x3939360 at 0x38bda63 and 0x38bdb33 before the size adjustments. apply both increments after the call. compare each result with the  table 8 calculation . 
  for each of 2,048 distinct positive input states, restart all four paths from the same state. all ten draws and the ending state matched across the four starting sizes.  checks  report the sign of the first player&#x27;s final weight minus the second&#x27;s. ten draws per path intentionally exclude intervening work elsewhere in the season. this tests the size routine and its input sensitivity, not the frequency of a live calendar outcome. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Matching the physical growth draws</h3><p>Compare 40,960 original size calls against the band model with ordinary shared draws and paired initial states.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsizepath-139.html" class="card" data-topic="Development" data-find="development isolated tests birth-year filter and multi-season size projection test the player cache cutoff through the original size writes and propagate the two size distributions through age 22.  birth-year filter and multi-season size projection 
