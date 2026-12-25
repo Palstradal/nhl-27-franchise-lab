@@ -17,9 +17,69 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">54 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">56 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawmembership-056.html" class="card" data-topic="Development" data-find="development isolated tests player cache membership and repeated benchmark ids resolve organization and free-agent query fields against the cache, correct the callback base and test overlap through rank sampling.  player cache membership and repeated benchmark ids 
+<div id="reports"><a href="rawsign-058.html" class="card" data-topic="Development" data-find="development isolated tests unsigned pick decision and organization goalie limit reproduce enhancedkernel table 58, the deadline override, extra draw and goalie count block in the automatic signing pass.  unsigned pick decision and organization goalie limit 
+ build 01.003.001. guest addresses. resource 9195, enhancedkernel table 58.  worked examples . 
+ input record at frame −0x5a8 
+ at 0x375ef25–0x375f08b, the candidate player copy starts at frame −0x468. offsets in this table are relative to the smaller decision record. 
+  
+ 
+ 
+ offset 
+ input 
+ 
+ 
+ 
+ 
+ +8 
+ player +0xac as an unsigned word, limited to 336. draft selection input written by the draft updater 
+ 
+ 
+ +0xc 
+ signed low byte at +0x2a8, the potential group, limited to 0–9 
+ 
+ 
+ +0x10 
+ position class from +0x1b4 via 0x3b4af50. forward 0, defense 1, goalie 2 
+ 
+ 
+ +0x14 
+  rights due flag  
+ 
+ 
+ +0x18 
+ primary team count from 0x3adfae0, limited to 1–48 
+ 
+ 
+ +0x1c 
+ signed low byte at +0x1c8, current rating input, limited to 0–99 
+ 
+ 
+  
+ how the decision is made 
+ at 0x3cb6e10 set b to 15 × class and g to the potential group. all column numbers are zero-based. the three class blocks have identical decision values in this build. 
+ 
+ the first interpolation at 0x3cb6ee8 uses column b for rating and b + 1 + g for its result. its last stack argument is zero. 
+ the second at 0x3cb6f49 uses integer truncation of 100 × selection / (7 × team count). column 45 contains 1, 5, 7, 10, 15, 20, 30, 100. column b + 13 supplies 100, 75, 25, 15, 10, 5, 1, 0. the last stack argument is one. 
+ use the larger result. at 0x3cb6f94, if the flag equals one, replace that maximum with column b + 12 row g. this row series is 100, 100, 100, 25, 10, 1, 0, 0, 0, 0. 
+ the first draw has bound 100. the signed comparison at 0x3cb709f–0x3cb70ac writes 1 to output +0xc only for draw strictly below the cutoff. column b + 14 enables a second draw for groups 3–9 after a pass. the second draw selects a separate value from column b + 11 via 0x38c3680 and writes output +8. it does not reverse the first decision. 
+ 
+ goalie check 
+ 0x375f090 reads output +0xc. the non-goalie byte or the earlier 0x375f420 result bypasses the count comparison. otherwise 0x375f0c3 requires organization +0x7f0 below four. that count comes from the  full returned roster . passing reaches 0x375f720 for another check. 
+ the shared affiliate interpretation follows 0x375f420 to 0x3ae1d50, then 0x3b32a10. with links enabled it compares the selected affiliate id against 48 mapping entries. clearing the lowest matching bit and testing the remaining low 48 bits detects a second match. the test supplied the mask to the scalar tail and supplied the resulting flag at the decision. we did not run the vector comparisons or verify a live affiliate map. 
+  output  covers 2,304 mask combinations, 3,895 first-decision checks across all five positions, count boundaries and eight complete roll sweeps. pick tuples list cutoff, selection result, rating result, first pass and arrival at the next roster check. the fixture supplies player data, table access and rolls at the standard draw calls. it models the broadcast of 100 used for the diagnostic vector, reads the two scalar intermediates before vector packing and verifies the original decision word and caller branch. the diagnostic vector itself is unverified. we did not test the fallback random source, later contract checks or displayed potential labels. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Unsigned pick decision and organization goalie limit</h3><p>Reproduce enhancedkernel table 58, the deadline override, extra draw and goalie count block in the automatic signing pass.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrights-057.html" class="card" data-topic="Development" data-find="development isolated tests draft record, rights term and automatic signing windows reproduce the saved code priority, two or four year calculation, unsigned release pass and auto-sign candidate window.  draft record, rights term and automatic signing windows 
+ build 01.003.001. guest addresses.  examples . 
+ inputs 
+ at 0x3afd57e–5fd a successful draft update writes the team argument to player +0x15b and +0x1b7. it stores draft year minus 1900 modulo 256 at +0x15c. when the team argument differs from −1, +0x159 receives a copy of +0x180. otherwise +0x159 receives 255. the extra flag at frame +0x10 sets status +0x155 to 1 when true. that status selects roster category 4 in the  organization reader . 
+ the alternate birth-date assignment at 0x3b2d7ee calls 0x397f8d0. with zero-based month and day, september 15 is (8,14) and september 16 is (8,15). the first uses birth year plus 18 and the second adds 19. this writer also sets status 1. 
+ year rules 
+ let d equal 1900 plus unsigned byte +0x15c, and y equal league +0x18. the helper at 0x39962d0 takes a player id. its temporary player begins at frame −0x460. it uses signed byte +0x159 when positive and otherwise takes the low byte at +0x180. at 0x399633f–45 an unsigned range test after subtracting 11 selects a two-year term for 11–13, four otherwise. league names remain unverified. 
+ 
+ release. at 0x375d275–2cd status 1 needs a selector below 2. d equal to 2155, the 255 sentinel, skips the ordinary date comparison. otherwise d + term must be at most y + 1. the qualifying branch sets the free-agent status argument to −1 at 0x375d2d6. tests stop before the write at 0x375d3c0. 
+ consideration. the calls at 0x3aded20, 0x3aded42 and 0x3aded4f bracket an automatic signing pass with selectors 2 then 1 for the release routine. the signing pass checks category 4 at 0x375e9b4, then requires y − 1 ≤ d ≤ y + 1 at 0x375e9e6–9fc. its later input at frame −0x594 is 1 if d + term ≤ y + 1 or d is the sentinel. this later input alone does not establish eligibility. 
+ 
+  results  cover all 256 stored code bytes against seven fallback codes, 336 boundary cases and five birthday checks. we supplied successful player reads, one roster entry and the year. each calculation ran separately. we deliberately replayed the later due flag even outside the review window. that does not mean an excluded player received that flag in a live season. we did not test a calendar date, completed signing or release in a save. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Draft record, rights term and automatic signing windows</h3><p>Reproduce the saved code priority, two or four year calculation, unsigned release pass and auto-sign candidate window.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmembership-056.html" class="card" data-topic="Development" data-find="development isolated tests player cache membership and repeated benchmark ids resolve organization and free-agent query fields against the cache, correct the callback base and test overlap through rank sampling.  player cache membership and repeated benchmark ids 
  build 01.003.001. guest addresses.  worked goalie example . 
  field correction 
  use  player +0x155  for free-agent status. the getter at 0x39c3220 reads its argument +0x14d, but 0x6814c70 passes player +8 when the adjustment argument is zero. the earlier pool report gave the displacement relative to the wrong base. the original list merge tests used supplied results, so their counts are unaffected. 

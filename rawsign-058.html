@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Unsigned pick decision and organization goalie limit · Franchise Lab</title><meta name="description" content="Reproduce enhancedkernel table 58, the deadline override, extra draw and goalie count block in the automatic signing pass.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-25 · Build 01.003.001</div><h1>Unsigned pick decision and organization goalie limit</h1>
+<p>Build 01.003.001. Guest addresses. Resource 9195, enhancedkernel table 58. <a href="sign-058.html">Worked examples</a>.</p>
+<h2>Input record at frame −0x5a8</h2>
+<p>At 0x375ef25–0x375f08b, the candidate player copy starts at frame −0x468. Offsets in this table are relative to the smaller decision record.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+8</td>
+<td>Player +0xac as an unsigned word, limited to 336. Draft selection input written by the draft updater</td>
+</tr>
+<tr>
+<td>+0xc</td>
+<td>Signed low byte at +0x2a8, the potential group, limited to 0–9</td>
+</tr>
+<tr>
+<td>+0x10</td>
+<td>Position class from +0x1b4 via 0x3b4af50. Forward 0, defense 1, goalie 2</td>
+</tr>
+<tr>
+<td>+0x14</td>
+<td><a href="rawrights-057.html">Rights due flag</a></td>
+</tr>
+<tr>
+<td>+0x18</td>
+<td>Primary team count from 0x3adfae0, limited to 1–48</td>
+</tr>
+<tr>
+<td>+0x1c</td>
+<td>Signed low byte at +0x1c8, current rating input, limited to 0–99</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How the decision is made</h2>
+<p>At 0x3cb6e10 set B to 15 × class and G to the potential group. All column numbers are zero-based. The three class blocks have identical decision values in this build.</p>
+<ul>
+<li>The first interpolation at 0x3cb6ee8 uses column B for rating and B + 1 + G for its result. Its last stack argument is zero.</li>
+<li>The second at 0x3cb6f49 uses integer truncation of 100 × selection / (7 × team count). Column 45 contains 1, 5, 7, 10, 15, 20, 30, 100. Column B + 13 supplies 100, 75, 25, 15, 10, 5, 1, 0. The last stack argument is one.</li>
+<li>Use the larger result. At 0x3cb6f94, if the flag equals one, replace that maximum with column B + 12 row G. This row series is 100, 100, 100, 25, 10, 1, 0, 0, 0, 0.</li>
+<li>The first draw has bound 100. The signed comparison at 0x3cb709f–0x3cb70ac writes 1 to output +0xc only for draw strictly below the cutoff. Column B + 14 enables a second draw for groups 3–9 after a pass. The second draw selects a separate value from column B + 11 via 0x38c3680 and writes output +8. It does not reverse the first decision.</li>
+</ul>
+<h2>Goalie check</h2>
+<p>0x375f090 reads output +0xc. The non-goalie byte OR the earlier 0x375f420 result bypasses the count comparison. Otherwise 0x375f0c3 requires organization +0x7f0 below four. That count comes from the <a href="raworg-055.html">full returned roster</a>. Passing reaches 0x375f720 for another check.</p>
+<p>The shared affiliate interpretation follows 0x375f420 to 0x3ae1d50, then 0x3b32a10. With links enabled it compares the selected affiliate ID against 48 mapping entries. Clearing the lowest matching bit and testing the remaining low 48 bits detects a second match. The test supplied the mask to the scalar tail and supplied the resulting flag at the decision. We did not run the vector comparisons or verify a live affiliate map.</p>
+<p><a href="methods.html">Output</a> covers 2,304 mask combinations, 3,895 first-decision checks across all five positions, count boundaries and eight complete roll sweeps. Pick tuples list cutoff, selection result, rating result, first pass and arrival at the next roster check. The fixture supplies player data, table access and rolls at the standard draw calls. It models the broadcast of 100 used for the diagnostic vector, reads the two scalar intermediates before vector packing and verifies the original decision word and caller branch. The diagnostic vector itself is unverified. We did not test the fallback random source, later contract checks or displayed potential labels.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="sign-058.html">Which unsigned picks does the AI try to sign?</a><small>How draft position, current rating, potential group, expiring rights and the goalie count affect the AI&#x27;s first signing decision.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-012.html">What a growth curve input of 30 means</a><small>Match calendar dates to growth curve inputs and separate the date helper from the daily job.</small></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a><small>Map both sets of usage counters, the five-appearance rule and all 25 role ranges that feed daily development.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Reproduce enhancedkernel table 58, the deadline override, extra draw and goalie count block in the automatic signing pass.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
