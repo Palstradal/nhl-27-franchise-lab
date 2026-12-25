@@ -17,9 +17,58 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">238 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">240 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawotmix-240.html" class="card" data-topic="Scoring" data-find="scoring isolated tests overtime bonus after the two early shot checks combine the shared double-overtime counter with exact shot distributions across 66 goalies. check 4,800 bonus calls through the ordinary and first-flag branches.  overtime bonus after the two early shot checks 
+<div id="reports"><a href="rawopportunity-242.html" class="card" data-topic="Scoring" data-find="scoring isolated tests five-skater penalty differential and attack share combine contact selection, resistance and call cutoffs across 16,896 ordered matchups, then check the independent team opportunity calculation.  five-skater penalty differential and attack share 
+ build 01.003.001. guest addresses.  results . all indices zero-based. for each of the 33 club ids 0–32 in the later opening state, take the 20 skaters, sorting forwards before defense, then descending stored overall and ascending local id. deal cyclically into four groups. these exposure groups use all skaters equally and can differ from legal line assignments. use the  save rating conversion  and style mapping at  shooter initialization . clip altered skills at 36 and 99. the comparisons never change group membership. 
+ one contact opportunity 
+ start from 0x382200b with positive  signed skill bytes  and read the five signed dwords at p + 0x21c through +0x23c, stride eight. use simengine 418 table 16. let a be the initiating weight after column 15, b the receiving weight, h and r the two matchup scores and d the level 3 cutoff. with all time percentages 100 and positive values, the ordinary call count per 100 opportunities against team a is 
+  t = sum(a on a) + sum(a on b) + skip
+r = sum(b on b)
+win(i,j) = integer_curve(24,25,h[i] − r[j])
+calls(a) = sum over i in a and j in b of
+           a[i] × b[j] × d[i] × (100 − win(i,j)) / (100 × t × r)
+  
+ exchange a and b for the reverse result. the first normalization combines the  side and initiator draws . the second is conditional on the receiving side. use the  signed gap routine  at 0x38ed100 and  indexed cutoff  at 0x3816120. assume independent uniform draws, the regular contact path, applicable rules and no fights. no timer or power play prediction is implied. 
+ controls 
+ average after normalizing each matchup, 512 per club. at s + 0x54 equal to 0 and skip 0, five fewer aggression points improved opponent calls minus own by 1.38–3.86 per club per 100 opportunities. the mean gain was 2.85. context 3 gave 2.78. at context 0 with skip weight 1,000 the gain fell to 0.37. the fixed cases isolate the counter effect. 
+ for five-on-five use the  separate team sums  from 0x38eb900 and 0x38153d0. ordinary counter zero, no pull, third weight zero. all cross differences were positive. divide attack a minus defense b by the sum of both differences. the  checks  verify the unchanged attack and defense pair for every aggression, discipline, hand-eye and balance control, then compare all matchups. this isolates first opportunity ownership from contact, possession history, shots, goals and special teams. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Five-skater penalty differential and attack share</h3><p>Combine contact selection, resistance and call cutoffs across 16,896 ordered matchups, then check the independent team opportunity calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcontactgate-241.html" class="card" data-topic="Scoring" data-find="scoring isolated tests the possession check before the penalty decision trace selectors 32 and 33, the signed gap curve, clock overrides and subtype 3 events before the penalty roll.  the possession check before the penalty decision 
+ build 01.003.001. guest addresses.  worked example . s is simulation state, u = s + 0x6ff0, p the initiator, q the recipient. signed skill bytes start at +0x190. scores and timestamps are signed dwords. columns are zero-based. 
+ scores 
+ at 0x3822051 and 0x3822068 the calls to 0x38ed050 select simgameskernel 5750 table 1 rows 32 and 33. divide each sum by 100 and truncate. use simengine 418 table 16 for both integer curves. 
+  
+ 
+ 
+ cache 
+ input by slot 
+ columns 
+ 
+ 
+ 
+ 
+ p + 0x22c 
+ 50 × hand-eye 13 + 40 × strength 23 + 10 × stick checking 22 
+ 18, 19 
+ 
+ 
+ q + 0x234 
+ 34 × puck control 17 + 33 × balance 4 + 33 × strength 23 
+ 22, 23 
+ 
+ 
+  
+ both curves take 36, 51, 67, 83, 99 to 0, 51, 67, 83, 99. at 0x380f004–c1 use  elapsed scaling  with selectors 13 and 14 respectively. negative elapsed gives zero. otherwise truncate after reducing by a percentage below 100, and promote zero to one. only selector 13 has active decay in this pair. 
+ 0x38ed100 subtracts q&#x27;s result from p&#x27;s. columns 24 and 25 map gaps 99, 32, 16, 0, −16, −32, −99 to 70, 60, 50, 20, 15, 5, 1. use 0x38c3220 on the descending axis. gap −1 still gives 20 while +1 gives 21. a roll strictly below the cutoff takes 0x380f233. otherwise the  fight and ordinary tests  can run. 
+ overrides and credits 
+ for side i use r = s + 0xc8 + 0x35f8 × i. the possession branch also wins with any of these conditions, even after a failed roll. 
+ 
+ initiator side r + 0x248 above 5. 
+ s + 0x58 at least 3, mapped mode s + 0x6f98 equal to 4 and event time minus s + 0x6d48 at least 120. 
+ period index at least 2 and event time at least 3480, with mapped mode 1 or receiving side  pulled byte  r + 0x344 set. 
+ 
+ at that last time boundary the initiator&#x27;s own pulled byte alone suppresses the fight attempt. a receiving queue above five also skips the fight. neither condition alone guarantees possession. 
+ 0x380f259 calls 0x380cb00 with subtype 3. simengine table 25 column 11 assigns 10% both, 10% recipient alone (0x0b), 10% initiator alone (0x2c), 70% neither. the stores at 0x380f262 and 0x380f269 put initiator side and time at s + 0x6e8c and +0x6e90 for the  next comparison . 
+  checks  cover 1,064 score pairs, 197 signed differences, 20,000 two-roll outcomes, all 100 record rolls and 720 state combinations. execution starts after the contact callback with the ordinary path supplied. the stoppage and secondary logging callback were skipped. timer insertion, special post-contact branches and subsequent possession duration are outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>The possession check before the penalty decision</h3><p>Trace selectors 32 and 33, the signed gap curve, clock overrides and subtype 3 events before the penalty roll.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawotmix-240.html" class="card" data-topic="Scoring" data-find="scoring isolated tests overtime bonus after the two early shot checks combine the shared double-overtime counter with exact shot distributions across 66 goalies. check 4,800 bonus calls through the ordinary and first-flag branches.  overtime bonus after the two early shot checks 
  build 01.003.001. guest addresses.  results . 
  use the  repeat mode  with s +0x6fa8 set for overtime. the counter bonus needs the separate byte at +0x6fa9. index 0 in this report represents the ordinary cutoff with no bonus. for indices 1–10, 0x38116aa increments the shared counter at +0x6fb0 and calls 0x38ee640. the additions are 15, 28, 40, 53, 67, 80, 85, 90, 95, 100. 
  hold the neutral five-on-five defense summary at 35, row zero. use the  split shooter pool  of total weight 50,084. for each goalie use its six target scores. form a histogram of ordinary cutoffs c weighted by shot context, flags, family, target,  early survival  and shooter weight. for each bonus b compute the weighted mean of clamp(c + b, 0, 100) over the survivors. multiply by the fraction reaching the comparison to get goals per 100 selections. applying the ceiling to the average instead of each cutoff changes the result. 
