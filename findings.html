@@ -17,9 +17,19 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">442 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawgoalguard-444.html" class="card" data-topic="Scoring" data-find="scoring isolated tests identifying the optional relief block follow the second goalie slot, be a pro identity and query result to the relief guard at team +0x3ac.  identifying the optional relief block 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">443 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawlastpull-445.html" class="card" data-topic="Development" data-find="development isolated tests when a relief decision produces credited seconds follow a goalie substitution through types 18 and 19, the goalie time accumulator, field 0xbf0 and nhl appearance credit.  when a relief decision produces credited seconds 
+ build 01.003.001. guest addresses.  worked example . 
+ time of the change 
+ use  the post-goal checks  with 25 counted shots for the game, nine in the period and deficits two and three respectively. the period comparison passes. the elapsed clock at 0x3801c46 controls immediate versus deferred. the event clock computation at 0x3801312–0x3801332 takes the earlier of the next second and the last second before the boundary. test that timestamp against a same-second control. 
+ goalie time accounting 
+ 
+ in the non-empty-net branch, 0x3800c82 uses event 18 for an exit and 19 for entry. the current selector and goalie slots at 0x3800dcf supply the player slot. the immediate substitution writes 18, 51, 19 in that order. 
+ 0x37f6cba reads the signed timestamp. the goalie call at 0x37f6e31 uses 0x37fcb90 with jump table 0xdfc2a78. event 19 at 0x37fced1 opens an interval. the side&#x27;s slot and start are at accumulator +0x6c and +0x6e with stride 42. event 18 at 0x37fd107 ignores a missing start, otherwise closes it, clears the start to −1 and adds elapsed time bounded to 0–1,200 to counter zero for the exiting slot. event 51 uses a different counter. 
+ at 0x37f7f11 the goalie result table 0xeefd840 maps counter zero to additive field 0xbf0. intercept the prior value and setter argument, then run the  positive-time and minute tests  on the new backup total. 
+ 
+  checks  cover two defenses, both slot orders, seven times, two timestamps and two opening counts. the fixture supplies a nonempty starter record with 2,400 prior seconds, a backup with none and a 1,200-second third period. the pending case captures the selector before the earlier fixture&#x27;s forced next-period step and restores it at regulation close. it uses no next-period events. the two third-period intervals always sum to 1,200. the score path and absence of further changes are inputs, not frequency estimates. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>When a relief decision produces credited seconds</h3><p>Follow a goalie substitution through types 18 and 19, the goalie time accumulator, field 0xbf0 and NHL appearance credit.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawgoalguard-444.html" class="card" data-topic="Scoring" data-find="scoring isolated tests identifying the optional relief block follow the second goalie slot, be a pro identity and query result to the relief guard at team +0x3ac.  identifying the optional relief block 
  build 01.003.001. guest addresses.  examples . 
  
  the allocation label at 0x37422c4 identifies system::beaprologic::instance. the store at 0x37422ec installs that pointer at 0xfa45ec0. 
