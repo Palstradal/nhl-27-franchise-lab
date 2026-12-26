@@ -17,9 +17,135 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">270 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawonecredit-272.html" class="card" data-topic="Development" data-find="development isolated tests one credited minute at the final rounding boundary cross the role 9 usage curve with 16 date values and hold incoming vectors fixed for a 13-clock comparison.  one credited minute at the final rounding boundary 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">274 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawpairfit-276.html" class="card" data-topic="Scoring" data-find="scoring isolated tests defense chemistry and the player-type matrix reproduce defensive role and scheme weights, asymmetric type lookups and all 720 six-player orders on 64 teams.  defense chemistry and the player-type matrix 
+ build 01.003.001. guest addresses.  results . 
+ data and dispatch 
+ at 0x3c85306 the  simulation builder  assigns consecutive defense entries slots 3 and 4. the +0x1b5 position supplies the primary. the alternate remains zero. resource 10595 table 82 columns 34 and 35 both give 100 at rows 3 and 4. the alternate cannot beat that. 
+ 0x3c85322 calls 0x3c73430. at 0x3c73170 find the player or coach scheme id in unsigned table 6 column 0. for range index k, columns 3k + 1 through 3k + 3 each give two sliders. table 20 columns 0–3 convert those to two groups and intensities. store the second group with an offset of three. the player record index of −1 resolves to zero. the coach uses pair index 0, 1 or 2. at 0x3c7a1c0 the two table 37 comparisons pass through the  profile curve  and are averaged with integer truncation. across all 233 scheme ids, 45 had one distinct category combination, 112 had two, 76 had three. 
+ type scores 
+ 0x3c8e050 uses column 21 + own type and row partner type. rows below are own type. the  style mapping  gives defensive 6, offensive 7, enforcer 8 and two-way 9. 
+  
+ 
+ 
+ own type 
+ 6 
+ 7 
+ 8 
+ 9 
+ 
+ 
+ 
+ 
+ 6 
+ 25 
+ 100 
+ 50 
+ 75 
+ 
+ 
+ 7 
+ 100 
+ 25 
+ 50 
+ 75 
+ 
+ 
+ 8 
+ 50 
+ 100 
+ 25 
+ 75 
+ 
+ 
+ 9 
+ 75 
+ 75 
+ 75 
+ 75 
+ 
+ 
+  
+ at 0x3c8e380 with both players active, position 100 and fourth term zero, each contributes floor((floor(typescore/4) + 25 + floor(curvedscheme/4))/2). use table 82 columns 36–37 for curvedscheme. sum both contributions and convert with columns 86–87. with both scheme scores 100, types 6 and 7 give raw 74 and modifier +2. types 6 and 6 give raw 54 and zero. 
+  checks  reuse the  input fixture , supply valid scratch arrays and bypass container allocation and cleanup. test all ten unordered type combinations at three matched scheme settings with selector 5. then take the six highest overall natural defenders per team, local id breaking ties, and their own lead coach. evaluate every ordered pair at every slot. check reversed order against both reversed component records and original total. compare all 720 assignments per team with descending overall. the 2,880 unordered placements are repeated uses of players and coaches, not independent samples. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Defense chemistry and the player-type matrix</h3><p>Reproduce defensive role and scheme weights, asymmetric type lookups and all 720 six-player orders on 64 teams.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawfitvalue-275.html" class="card" data-topic="Scoring" data-find="scoring isolated tests comparing maximum chemistry with maximum first-shot margin score 7,168 forward trios with saved staff, chemistry, shooter weights and three deployment assumptions.  comparing maximum chemistry with maximum first-shot margin 
+ build 01.003.001. guest addresses.  examples . 
+ individual unit 
+ 
+ use all 7,168 parent-team choices from the  wing permutation test . supply the  saved staff  to 0x3c84756. export the raw trio score via the  chemistry reducer . check that the first two exported values equal staff defense and staff offense plus the converted fit. initialize all three forwards with those modifiers active. use rested ratings and role input zero in the shooter helper. 
+ hold both defenders and the opposing five skaters at uniform 80, outside the forward modifier experiment. set both goalie vectors to six 80s, use the reference defense term and neutral shooters with hand zero, bias 7 and types 0 or 6. the  opportunity calculation  gives 80 attack and 57 defense for each uniform player. for summed forward attack a and defense d, use positive parts of a + 160 − 285 and 400 − d − 114. set the third weight to zero. check all 128 baseline units directly with 0x38153d0. 
+ normalize those weights to p and 1 − p. for each unit mix the individual  conversion results  with its  shooter weights . multiply the attacking mix by p and subtract the opponent mix times 1 − p. these rates are per 100 shared draws, conditional on the ordinary first-shot calculation. 
+ 
+ deployment and comparison 
+ for each of the 1,290,240 arrangements take the average margin across its four lines. repeat weighting by the sum of each center&#x27;s  20 recorded clock samples . profile 1 seconds are 18,864, 17,978, 17,929 and 17,229. profile 2 gives 17,512, 20,621, 20,166 and 13,701. these are fixed exposure weights. the calculation does not rerun the rotation after changing a line. 
+ group by unweighted chemistry sum. keep both extremes of scoring within each sum. compare the unconstrained maximum to the highest scoring lineup among maximum-chemistry orders.  checks  give mean gaps 0.00394, 0.00443 and 0.00863. the maximum gap was 0.12979 under profile 2. for that profile seven of the 26 teams that could improve their chemistry had at least one maximum-chemistry order worse than baseline. in one team every maximum-chemistry order was worse. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Comparing maximum chemistry with maximum first-shot margin</h3><p>Score 7,168 forward trios with saved staff, chemistry, shooter weights and three deployment assumptions.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawwingmix-274.html" class="card" data-topic="Scoring" data-find="scoring isolated tests every wing permutation for the opening depth charts exhaust 2,459,520 wing orders using 13,664 center and ordered-wing scores from the simulation chemistry routine.  every wing permutation for the opening depth charts 
+ build 01.003.001. guest addresses.  interpretation . 
+ use the  saved forward and coach inputs . keep the four selected centers at their original line numbers. give the other eight forwards indices 0–7 in their baseline order. spare centers can occupy wing slots. left and right remain distinct. do not use the secondary position field as an eligibility filter. 
+ 
+ for each center and each ordered pair of different indices use the simulation record builder at 0x3c86100. evaluate 0x3c73f60 at that center&#x27;s line number, followed by table 82 columns 86–87. this gives 4 × 8 × 7 = 224 relevant values per team. the other lines do not enter this trio&#x27;s  score . 
+ for a permutation w, line j takes indices w[2j] and w[2j+1]. the first permutation reproduces the baseline. for each team take the largest sum of the four converted modifiers. independently take the highest attainable minimum line value. the two objectives need not select the same permutation. 
+ compare with the  24 permutations of intact lines . both tests use the same baseline but allow different changes. neither changes the coach or player pool. 
+ 
+  checks  include 1,290,240 parent and 1,169,280 affiliate arrangements. parent teams gained 1.65625 points on average across the four lines. affiliates gained 2.41379. the count of arrangements with every line at least neutral was 225,143 for parents and 130,819 for affiliates. the smallest achievable penalty on the weakest line was −2 for two parent teams, −1 for ten and zero for twenty. these numbers describe the constructed depth charts before staff contributions, special teams and actual deployment. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Every wing permutation for the opening depth charts</h3><p>Exhaust 2,459,520 wing orders using 13,664 center and ordered-wing scores from the simulation chemistry routine.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawopenfit-273.html" class="card" data-topic="Scoring" data-find="scoring isolated tests opening records into forward chemistry link 939 saved forwards and 66 lead coaches to the game-impact scheme, type, position and profile inputs.  opening records into forward chemistry 
+ build 01.003.001. guest addresses.  results . 
+ player source 
+ 0x38430c8 calls 0x3843ca0. the input at 0x38440f2 is a league player. offsets in the first column below also apply to the  padded test rows . subtract eight for the unpadded row. the middle column gives dword offsets in the temporary 36-byte entry. 0x3843483–3588 builds the 32-byte game-impact input. 
+  
+ 
+ 
+ league player 
+ temporary 
+ game-impact input 
+ 
+ 
+ 
+ 
+ +0x94 dword id 
+ +0 
+ +0x1c 
+ 
+ 
+ +0x1ad and +0x1a5 signed bytes 
+ +4, +8 
+ +0xc via morale table 10 
+ 
+ 
+ +0x13a, +0x13b, +0x13d birth fields 
+ +0xc 
+ +0x10 age bounded 14–90 
+ 
+ 
+ +0x120 signed word 
+ +0x10 
+ +0x14 player scheme, 0–232 
+ 
+ 
+ +0x1b4 signed byte and field 35 
+ +0x14 
+ +0x18 type from 0x397c4c0 
+ 
+ 
+ +0x1b4 signed byte 
+ +0x18 
+ not copied here 
+ 
+ 
+ +0x1b5 signed byte 
+ +0x1c 
+ +8 primary, 0–4 
+ 
+ 
+ +0x1b6 signed byte 
+ +0x20 
+ not copied here 
+ 
+ 
+  
+ 0x3c86100 builds the  simulation record . verify its selector, primary, type, alternate zero, player scheme and assignment at +0xc through +0x20. the two profile fields become column 0–6 and one-based row 1–6 respectively. among 939 forwards, 156 player scheme ids and 22 profile ids occurred. of these players 393 had nonblank secondary positions. replacing the secondary with a different valid wing code left all six compact fields unchanged. 
+ line scoring 
+ select the  saved role-zero coach . parent teams 0–31 use ids 201–232 in order and team 32 uses 46. the  scheme decoder  gives one distinct five-category combination per coach for 201–232. all affiliate lead coaches and id 46 give four. 
+ sort by descending overall then local id. use the first four centers and pair the eight highest remaining forwards in order. omit teams lacking those counts. score each trio on each line with 0x3c73f60 and the  table 82 conversion . optimize the sum over 24 whole-line permutations. test reversed wing positions separately at the original line number. 
+  checks  supply october 1 age, field 35 and resolved player pointers. supply the profile lookup using table 10 and compare with 0x3d220f0. reuse the  scheme fixture  with position indices 0, 1, 2 and empty ability lists. across 128 baseline parent trios the converted values were −3 for three, −2 for 13, −1 for 34 and zero for 78. these are constructed lineups before staff additions. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Opening records into forward chemistry</h3><p>Link 939 saved forwards and 66 lead coaches to the game-impact scheme, type, position and profile inputs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawonecredit-272.html" class="card" data-topic="Development" data-find="development isolated tests one credited minute at the final rounding boundary cross the role 9 usage curve with 16 date values and hold incoming vectors fixed for a 13-clock comparison.  one credited minute at the final rounding boundary 
  build 01.003.001. guest addresses.  example and dates . 
  individual step 
  the  short date helper  at 0x3af02c0 feeds 0x3a1a555 and the  annual pass . evaluate the table 46 formula over calendar days. for each clock 63–78, scan role 9 at 72 ahl games, full attendance, credited average 0–30. feed the 0x38c15a0 multiplier to 0x38be650 with current and anchor 70, target 71, selectors 0–4. each common qualifying band is contiguous. at clock 70, average 14 yields 103 and all five return 70. at 15 the multiplier is 104 and all return 71. 
