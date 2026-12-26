@@ -8,30 +8,6 @@ function radio(selector, onChange) {
     onChange(btn.textContent);
   }));
 }
-if ($("#search")) {
-  const search = $("#search");
-  let topic = "All";
-  const cards = all(".card");
-  function filter() {
-    const words = search.value.trim().toLowerCase().split(/\s+/);
-    let count = 0;
-    cards.forEach(card => {
-      card.hidden = (topic !== "All" && card.dataset.topic !== topic) ||
-        !words.every(word => card.dataset.find.includes(word));
-      if (!card.hidden) count++;
-    });
-    $("#count").textContent = count + ($("#lookup") ? " note" : " report") + (count===1 ? "" : "s");
-    $("#empty").hidden = count > 0;
-  }
-  radio(".filters button", value => { topic = value; filter(); });
-  search.addEventListener("input", filter);
-  $("#reset").onclick = () => { search.value = ""; $(".filters button").click(); search.focus(); };
-  document.addEventListener("keydown", e => {
-    if (e.key === "/" && document.activeElement !== search && !e.ctrlKey && !e.altKey && !e.metaKey) {
-      e.preventDefault(); search.focus();
-    }
-    if (e.key === "Enter" && document.activeElement === search) $("#library").scrollIntoView();
-  });
   function calculate() {
     const goalie = $('.segments button[aria-pressed="true"]').textContent === "Goalie";
     const played = Number($("#gp").value);
@@ -54,8 +30,7 @@ if ($("#search")) {
     $("#gp").addEventListener("input",calculate);
     calculate();
   }
-  filter();
-}
+
 function lookupOffsets(data) {
   const res=$("#resource"), tab=$("#table"), col=$("#column"), box=$("#location");
   function update(){
@@ -88,9 +63,6 @@ function lookupOffsets(data) {
   }
   [res,tab,col].forEach(el=>el.addEventListener("input",update));
   update();
-}
-if($("#lookup") || location.pathname.split("/").pop().startsWith("raw")){
-  $('.links a[href="findings.html"]').setAttribute("aria-current","page");
 }
 for(const pre of all("article pre")){
   const btn=document.createElement("button");

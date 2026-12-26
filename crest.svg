@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 159">
+<defs>
+ <path id="stick" d="M48 141l-27 7Q7 150 9 142l1-7 31-3 93-128 7 4Z" fill="#dfae62" stroke="#172d43" stroke-width="4" stroke-linejoin="round"/>
+ <path id="stripe" d="M15 141l20-4m91-16L135 9" stroke="#fff4cc" stroke-width="5"/>
+ <path id="star" d="M0-8L2-2H8L3 2 5 8 0 4-5 8-3 2-8-2H-2Z" fill="#71f9d3"/>
+</defs>
+<use href="#stick"/><use href="#stick" transform="translate(176) scale(-1 1)"/>
+<path fill="#132946" stroke="#ceffef" stroke-width="3" d="M22 34L88 10L154 34L146 96Q134 127 88 153Q42 127 30 96Z"/>
+<path fill="#088a84" stroke="#63f4cc" stroke-width="2" d="M29 38L88 17L147 38L138 96Q122 127 88 144Q54 127 38 96Z"/>
+<path fill="#1a3853" stroke="#f6e2ba" stroke-width="2" d="M38 44L88 24L138 44L129 95Q114 123 88 134Q62 123 47 95Z"/>
+<use href="#star" x="88" y="38"/><use href="#star" transform="translate(68 43) scale(.65)"/><use href="#star" transform="translate(108 43) scale(.65)"/>
+<g text-anchor="middle" font-family="Impact,Arial Black,Arial" font-weight="900" fill="#fff4d7">
+<text x="84" y="79" font-size="42" font-style="italic" stroke="#0e2237" stroke-width="5" paint-order="stroke">27</text>
+<path d="M4 51Q88 37 172 51L169 81Q88 70 7 81Z" fill="#11263b" stroke="#fff1cb" stroke-width="2.5" transform="translate(0 31)"/>
+<text x="88" y="102" font-size="21.5" letter-spacing="1.4" textLength="147" lengthAdjust="spacingAndGlyphs">FRANCHISE</text>
+<text x="89" y="124" letter-spacing="2" font-size="16">WIKI</text>
+</g></svg>
