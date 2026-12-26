@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Who wins simulated faceoffs? · Franchise Lab</title><meta name="description" content="Faceoffs and defensive awareness set the contest weights. Away from center ice, a score deficit can outweigh a better rating.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>Who wins simulated faceoffs?</h1>
+<p><strong>The contest starts with 84% Faceoffs and 16% Defensive Awareness.</strong> The game then adjusts that score for the goal difference at some locations and converts it to a weight. Each player's chance is his share of the two weights.</p>
+<p>Against a player with both ratings at 80, a jump from 80 to 90 Faceoffs improved the chance of winning by almost seven percentage points. The next nine points bought less than one more percentage point.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Your Faceoffs</th>
+<th>Your Defensive Awareness</th>
+<th>Win chance when tied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60</td>
+<td>80</td>
+<td>40.00%</td>
+</tr>
+<tr>
+<td>75</td>
+<td>80</td>
+<td>44.44%</td>
+</tr>
+<tr>
+<td>80</td>
+<td>80</td>
+<td>50.00%</td>
+</tr>
+<tr>
+<td>90</td>
+<td>80</td>
+<td>56.90%</td>
+</tr>
+<tr>
+<td>99</td>
+<td>80</td>
+<td>57.87%</td>
+</tr>
+<tr>
+<td>99</td>
+<td>99</td>
+<td>58.33%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What changes when you're trailing?</h2>
+<p>At the center spot used after an ordinary goal, equal ratings give an even contest regardless of the margin. At the four other spots the trailing team gets help. Here both participants have 80 in each rating.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Your score margin</th>
+<th>Win chance away from center</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Down five</td>
+<td>61.49%</td>
+</tr>
+<tr>
+<td>Down two</td>
+<td>55.77%</td>
+</tr>
+<tr>
+<td>Down one</td>
+<td>52.94%</td>
+</tr>
+<tr>
+<td>Tied</td>
+<td>50.00%</td>
+</tr>
+<tr>
+<td>Up one</td>
+<td>47.06%</td>
+</tr>
+<tr>
+<td>Up two</td>
+<td>44.23%</td>
+</tr>
+<tr>
+<td>Up five</td>
+<td>38.51%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Why does a wing take the draw?</h2>
+<p>With all five ordinary assignments on the ice, the center takes 90% of draws. The other 10% splits 5/5 or 8/2 between the two wings depending on the spot and side. With fewer than five skaters the routine tries the center slot directly. If the center is there, he takes it.</p>
+<p>This is about the contest and the two recorded statistics. <a href="attempts-079.html">Faceoff development</a> uses attempts. The next attacking team has its own selection.</p>
+<p><a href="rawdrawface-336.html">Participant selection, margin curve and result IDs</a></p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li><li><a href="blocking-025.html">What does shot blocking actually change?</a><small>One rating helps suppress opportunities and changes which defender gets credit, at different stages of the simulation.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><h3>From the calculation</h3><pre><code>base = floor((84 * faceoffs + 16 * defensive_awareness) / 100)
+adjusted = floor(base * margin_percent / 100)
+weight = curve(table 7, columns 17 and 18, adjusted)
+</code></pre><p><a href="rawdrawface-336.html">Faceoff contest weights and participant selection</a></p><ul class="readlist"><li><a href="rawdrawface-336.html">Faceoff contest weights and participant selection</a><small>Trace the two faceoff draws, the active skill table and the score-dependent curve through event 7 and event 6.</small></li><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Faceoffs and defensive awareness set the contest weights. Away from center ice, a score deficit can outweigh a better rating.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
