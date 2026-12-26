@@ -17,9 +17,155 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">391 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawlatechecks-393.html" class="card" data-topic="Development" data-find="development isolated tests separating daily changes from annual usage cross both annual minutes totals at each post-season snapshot and distinguish history effects from the direct minute comparison.  separating daily changes from annual usage 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">398 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawshootbypass-400.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shootout bypass before the five-skater test distinguish event 45 from event 12 at the first comparison in 0x3811270 and check all three skater counts on both sides.  shootout bypass before the five-skater test 
+ build 01.003.001. guest addresses.  corrected results . 
+ at 0x3811293 zero the register holding the additional defense term. at 0x38112a3 compare the event with 12. event 45 takes 0x381137f, clears the advantage input and jumps to 0x38115c6. it never reaches the five-skater tests at 0x3811437 and 0x3811594 or the call to 0x38eac80 at 0x38115be. it retains the  goalie target  and  position lookup . the separate check at 0x381166e supplies the special finishing column. 
+ controls 
+ start clean with no active penalties or extra replacement. apply the  tiebreak mapper , first overtime setup at 0x3804b90 and strength calculation at 0x38003b0. at 0x3804bd7–0x3804bec modes 0 and 1 set the short-handed format flag on both sides. only mode 1 also sets the next byte. the count pair is stored at 0x3800452 and 0x3800502. 
+  
+ 
+ 
+ raw input 
+ mode 
+ flags 
+ counts 
+ 
+ 
+ 
+ 
+ 0 
+ 6 
+ 0, 0 
+ 5 and 5 
+ 
+ 
+ 3 
+ 0 
+ 1, 0 
+ 4 and 4 
+ 
+ 
+ 2 
+ 1 
+ 1, 1 
+ 3 and 3 
+ 
+ 
+  
+ supply those counts directly to the first listed attempt at 0x380acf0. the mode 6 case is a control. it ordinarily repeats overtime. the  saved custom rule  has raw value 2 if transferred unchanged. no claim is needed about the final penalties or exact count at the end of overtime. 
+  checks  use three summary values, three defensive rows, both sides, three count pairs and both event ids. all 54 shootout calls took the bypass. only the 18 five-defender ordinary controls reached the row helper. the all-80 forward probe gave difference −10 and cutoff 24 for context 1, target 0, type 1. 
+ the corrected roster calculation adds only the opposing goalie&#x27;s target score to the captured difference with the uniform 80 removed. the earlier addition of the opposing row term minus six was incorrect. all four dependent studies were rerun. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shootout bypass before the five-skater test</h3><p>Distinguish event 45 from event 12 at the first comparison in 0x3811270 and check all three skater counts on both sides.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshootrule-399.html" class="card" data-topic="Scoring" data-find="scoring isolated tests selecting shooters from opening attributes hold matchup rates constant and compare five visible selection rules with automatic bids and the calculated top five.  selecting shooters from opening attributes 
+ build 01.003.001.  results . use the  same 30 lineups , both  coach rank scenarios  and the  three-pair calculation  including list reuse. 
+ for visible rules, read each opening skater&#x27;s  rating slots  before the match adjustments. use stable descending order by each key, keeping the input order for remaining ties. 
+  
+ 
+ 
+ rule 
+ sort keys in priority order 
+ 
+ 
+ 
+ 
+ overall 
+ 0 
+ 
+ 
+ deking 
+ 7, 24 
+ 
+ 
+ wrist 
+ 24, 25 
+ 
+ 
+ d overall 
+ defense slot, 0 
+ 
+ 
+ d wrist 
+ defense slot, 24, 25 
+ 
+ 
+  
+ slots 12 through 17 in the modeled lineup are the six defense positions. the first five ordered entries get the named attempts. average over the remaining 13 without replacement. for the reference order use mean attempt probability across all 29 rival starters. neither rule adapts to the particular opponent. 
+  checks  list the mean percentage, team counts by sign of the change, minimum and maximum percentage point change and number of shared names in the first three. the reference reproduces 55.56207% and 55.34611%. for the defense wrist rule the corresponding gaps are 0.04403 and 0.04406 percentage points. the same sample identified and evaluated the rule. there is no independent season validation. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Selecting shooters from opening attributes</h3><p>Hold matchup rates constant and compare five visible selection rules with automatic bids and the calculated top five.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshootseries-398.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shootout win probability with list reuse average 13 random shooters per team without replacement and preserve their original order on the second trip.  shootout win probability with list reuse 
+ build 01.003.001.  interpretation . use  the shootout bypass . keep the  matchup probabilities and coach orders . use the first five entries, followed by independent uniform permutations of the other 13 skaters on each side. this models uniform repeated draws of unused indices at 0x382357d. use independent attempt rolls at constant rates. test both minimums. 
+ fixed order 
+ for an opening minimum of m pairs, calculate the lead and tie probabilities from the two goal distributions. after that, for a pair with probabilities p and q, add p × (1 − q) times the chance the pair is reached. carry a share p × q + (1 − p) × (1 − q) to the next pair. 
+ if tied through pair 18, reuse all 18 in the same order with sudden death from the first pair. the  third pass  can force a home success after the miss check. average home placement evenly. as a conservative bound, the entire probability of reaching pair 37 is the maximum possible change from replacing everything after pair 36. 
+ averaging the remaining 13 
+ write x = 1 − 2p and y = 1 − 2q. pair survival is (1 + xy) / 2 and a win on that pair is (1 − x)(1 + y) / 4. let w be the probability of winning within the random portion by sudden death, and t the chance of tying that entire portion, conditional on the order. 
+ the four quantities required are the means of w, t, t × w and t squared. multiplying the separate means of t and w would incorrectly draw a new order. expand the pair factors. for each team, average products containing a squared values and b single values over disjoint indices. the coefficient of u to power a and v to power b in the product of (1 + u × x² + v × x) over players, divided by choose(n,a) × choose(n − a,b), is that average. combine the two teams&#x27; averages using the pair expansion. 
+  checks  compare the four averages to exhaustive order pairs for lengths 1–5, including 14,400 pairs at length 5. require complementary win probabilities on exchanging sides and a balanced original mean. the output lists win, reach pair 19 and reach pair 37 for each alternative. no simulated season or random sample of shootout outcomes is used. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shootout win probability with list reuse</h3><p>Average 13 random shooters per team without replacement and preserve their original order on the second trip.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshootorder-397.html" class="card" data-topic="Scoring" data-find="scoring isolated tests first-three goal distributions for modeled lines combine coach key 5, five unlocked slots and scoring rates, then calculate the goal distribution after three pairs.  first-three goal distributions for modeled lines 
+ build 01.003.001.  results . 
+ for each of the  30 lineups  supply the regular 18 in modeled lineup order. use stored position types, the opening head coach column,  group 3  and common rank 20 or 21 of 33. the respective tables by column are 76/75/74/77/76 and 74/77/78/75/79. supply the opening attributes to  field 67 and contribution key 5 . include  numeric potential  for table 79 and input 22 from the saved abilities where weighted. hold irrelevant inputs constant. 
+ run all five vacancy writes. take the first three. at rank 20, five clubs had the same bid on slots three and four. at rank 21, six did. changing the rank altered seven first-three sets and ten ordered trios. these are controlled rank comparisons, not simultaneous standings. 
+ use setting 1, the opposing starter,  no team defense adjustment  and effective regular positions. choose the alternate five by mean scoring chance over opponents, then take the first three. for each directed matchup, start each team&#x27;s probability vector at one for zero goals. for an attempt with probability p update each cell k to its previous value times (1 − p) plus the previous cell k − 1 times p. treat missing cells as zero. after three attempts per team, sum joint cells above the opponent&#x27;s goal total for the lead and equal cells for a tie. 
+  checks  use independent draws. over the 870 ordered matchups, twice the original lead probability plus tie probability must equal one on average. the alternate opponent stays on its automatic order. the result excludes sudden death. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>First-three goal distributions for modeled lines</h3><p>Combine coach key 5, five unlocked slots and scoring rates, then calculate the goal distribution after three pairs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshootpick-396.html" class="card" data-topic="Scoring" data-find="scoring isolated tests reconstructing shootout bids and equal-score decisions follow selector 67 to input 13, contribution key 5 and the five unlocked assignment writes for unit 19.  reconstructing shootout bids and equal-score decisions 
+ build 01.003.001. guest addresses.  worked example . 
+ at 0x397dd3e selector 67 goes to 0x38f1490. the source starts at evaluation +0x2e. the result goes to +0x170 at 0x397dd8c. at 0x3781bba the same selector is requested for the store at 0x3781bdb to vector +0x34. this is input 13, which was unused in the earlier pp and pk tests. 
+ for skaters use enhancedkernel 9195 table 83. let x be the sum over  slots  7, 13, 14, 16, 17, 24, 25 multiplied by 30, 10, 15, 5, 10, 15, 15 respectively. the tested integer result equals clamp(floor((x − 5000) / 43), 0, 99). 
+  coach key 5  uses columns 10 and 11. truncate each product individually before adding. no subsequent age or style multiplier is selected for this key. 
+  
+ 
+ 
+ table 
+ field 67 
+ overall 
+ ability input 22 
+ potential 
+ 
+ 
+ 
+ 
+ 74, 77, 78 
+ 50 
+ 25 
+ 25 
+ 0 
+ 
+ 
+ 75 
+ 80 
+ 10 
+ 10 
+ 0 
+ 
+ 
+ 76 
+ 70 
+ 5 
+ 25 
+ 0 
+ 
+ 
+ 79 
+ 70 
+ 0 
+ 0 
+ 30 
+ 
+ 
+  
+ 0x3d147c6–0x3d147d9 supplies unit 19 at both ends of the range. at 0x3d159c0 use the five slot ids at 0xe011e70 + 28 × 19 + 8. the vacancy calls visit 0–4. at 0x3d16cae request key 5 via 0x37813b0. goalie type 3 returns zero earlier. the scan at 0x3d1699c prefers a greater value, or on equality the new candidate if its type matches. thus the last matching candidate wins among tied leaders. without a match the first leader survives. mark the winner at 0x3d169de and write the slot at 0x3d169ed. 
+  checks  use 500 shuffled lists of 18 skaters and two goalies with tied or random positive bids. supply the cache entry, no overrides and five empty slots. verify field 67 on 1,000 random inputs and one-skill changes. for ability inputs see  the packing calculation . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Reconstructing shootout bids and equal-score decisions</h3><p>Follow selector 67 to input 13, contribution key 5 and the five unlocked assignment writes for unit 19.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawslotcurve-395.html" class="card" data-topic="Scoring" data-find="scoring isolated tests event 45 and the defense conversion column verify effective position from the shootout list, sweep 603 curve inputs and compare both positions across 540 skaters and 29 opponents.  event 45 and the defense conversion column 
+ build 01.003.001. guest addresses.  results . 
+ selection 
+ start at 0x380acf0 with pass 1 and a three-pair minimum. supply the shooter list leader at side +0x1a0 with s+0x134fc clear. at 0x380b0dc form the skater pointer using 640 bytes per slot. at 0x380b2fb load position +0x10 into s+0x6efc. follow the  draw and comparison path  to 0x380b527. with context 1, target 0, type 1, opening roll 99 and all skills 80, both sides reach difference −10. cutoffs are 24 for positions 0–2 and 36 for 3–4. 
+ at 0x381166e the scoring event 45 keeps argument five equal to 1, even with s+0x6f0c clear. 0x381169a sets argument four if the position is at least 3. in 0x38ead20 use simengine table 28. set base = 14 + 6 × shooting setting + 3 × defense flag. use base as x and base + 2 as y. clamp opposition minus raw shot plus team input to −100 through 100. compare both y values over all 201 integer differences at each setting. at setting 1 there are 176 defense wins, 25 ties and a maximum difference of 23 cutoff points. this is the finishing gate alone. 
+ roster check 
+ reuse the  30 lineup model  with the  saved shooting selector  and two alternatives. capture each of 18 shot branches at 0x38116a5. remove the uniform 80 goalie score and replace it with the opposing starter&#x27;s  target value . do not add an ordinary row adjustment.  event 45 skips it . use neutral team input, ordinary stage, no changes during the attempt and uniform rolls. compare positions for every pairing. to rank actual slots, use the defense curve only for the six defense slots and average over opponents before ranking. 
+  checks  report percentage points. the first trace prints the difference with 80 removed. the final lineup statistic compares the highest three mean rates among all 18 with the highest three among the 12 forwards. those are averages of attempt probabilities, with no series simulation. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Event 45 and the defense conversion column</h3><p>Verify effective position from the shootout list, sweep 603 curve inputs and compare both positions across 540 skaters and 29 opponents.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshootrate-394.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shootout shot type and linked cutoffs trace event 48 into accepted shot draws, feed event 45 into finishing and integrate the miss and conversion rules over six goalie targets.  shootout shot type and linked cutoffs 
+ build 01.003.001. guest addresses.  results . s is the simulation and u is s+0x6ff0. 
+ accepted draws 
+ at 0x380b2ea the selected record goes to s+0x6e70. its +0x20 and +0x10 supply the hand bit and effective position. the caller at 0x380b322 passes event 48 to 0x38106d0. at 0x381073c clear all three context flags. rolls 0–7 give context 2, otherwise 1. at 0x38108cb  target selection  gives 25, 25, 5, 20, 20 and 5 draws in target order for either hand and context. 
+ 0x38108f7 jumps to 0x3810a30. repeat 0x38ea930 until the result is 0 or 1. in simengine table 32, context 1 gives 0 slap, 10 wrist and 90 retries. context 2 gives 5 slap, 70 wrist and 25 retries. with independent uniform draws the three accepted branches have weights 345, 28 and 2 out of 375, ordered as context 1 wrist, context 2 wrist and context 2 slap. 
+ linked gates 
+ at 0x3810a6b type zero sets the slap flag. use shooter +0x1a8 for wrist accuracy or +0x1a3 for slap. the event supplies first flag 1 to 0x38ea8a0 even though the stored flag is zero. at 0x380b4e1 a roll equal to the miss cutoff m misses. for the survivor the caller at 0x380b522 passes event 45. at 0x381166e the event differs from 12, so argument five of 0x38ead20 is 1. the position comparison at 0x381169a selects a separate curve for position at least 3. the final roll must be below cutoff c. 
+ for each branch and target multiply the joint weight by clamp(99 − m, 0, 100) × clamp(c, 0, 100) / 10000. sum over the 18 combinations. at forward position 1 with context 1, wrist and target 0, the cutoffs are 19 and 24, giving 19.2% on that branch. 
+  checks  use s+0x54 equal to 2 and u+0x54 equal to 1, side 0 attacking, five per side, defending summary 35 and row zero, neutral team term, all six goal scores 80 and no override. repeat the baseline with three per side. supply the draws, skip event location and logging, and bypass the unused shot weight via negative elapsed time. probe equality and the succeeding roll on the early gate, equality and the preceding roll on the final gate. change each skill separately to 70, 90 or 99 and report every altered cutoff pair. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shootout shot type and linked cutoffs</h3><p>Trace event 48 into accepted shot draws, feed event 45 into finishing and integrate the miss and conversion rules over six goalie targets.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlatechecks-393.html" class="card" data-topic="Development" data-find="development isolated tests separating daily changes from annual usage cross both annual minutes totals at each post-season snapshot and distinguish history effects from the direct minute comparison.  separating daily changes from annual usage 
  build 01.003.001.  interpretation . repeat the  dated schedules  with one snapshot before each daily check after game 84 and one after the last. at each snapshot apply the  annual role calculation  with four input combinations. 
   
  
