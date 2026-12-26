@@ -17,9 +17,89 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">411 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">413 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawtogether-413.html" class="card" data-topic="Development" data-find="development isolated tests combined scoring and minutes reviews trace both morale writes and adjustment requests on the same working record across 79,200 controlled skater results.  combined scoring and minutes reviews 
+<div id="reports"><a href="rawseriesmood-415.html" class="card" data-topic="Development" data-find="development isolated tests playoff series recognition to player morale connect the bracket score loop to four event 26 rows, the club status multiplier and the component cap.  playoff series recognition to player morale 
+ build 01.003.001. guest addresses.  results . 
+ 0x3b1f0ad reads  round code  at league +0x1b4. 0x3b1f144 hands it to 0x3b1f1b0. the key from 0x3998e40 and length table at 0xdfd14a0 feed 0x3a71250. in the tested best-of-five and best-of-seven branches, 0x3a714a3 checks score availability and 0x3a7161b and 0x3a71637 compare wins against half the series length. winner and loser go to frame −0x38 and −0x3c. without a clinch the false return skips the events at 0x3b1f49d. 
+ with the service present, 0x3b1f4d9–0x3b1f522 selects the following  team events  via 0x3c4d550 or 0x3c4d530. each uses playermorale 7818 table 38. trait t is personalitytrait1, p+0x1a7. percentages below are for t = 1 through 10. 
+  
+ 
+ 
+ round and side 
+ index 
+ base 
+ percent by trait 
+ 
+ 
+ 
+ 
+ 7 winner 
+ 0 
+ 75 
+ 100 through 6, then 105, 110, 125, 150 
+ 
+ 
+ 7 loser 
+ 1 
+ by status 
+ same as index 0 
+ 
+ 
+ 6 winner 
+ 2 
+ 25 
+ 100 through 8, then 105, 110 
+ 
+ 
+ 4–6 loser 
+ 3 
+ by status 
+ same as index 2 
+ 
+ 
+  
+ base losses are −5, −5, −10, −15 in  status order . truncate base × percent / 100 toward zero. reasons by index 0–3 are 18, 19, 21, 22 for parent clubs and 16, 17, 20, 22 for other clubs. the team-performance byte at p+0x194 is bounded after addition. 
+  checks  cover 9,120 series states including both home orderings, incomplete schedules and every legal winning sequence under five saved configurations. nhl rounds 4–7 use seven slots. ahl rounds 4–5 use five. another 1,600 supplied player cases check all four events, four statuses, two club branches, ten trait values and five starting levels. the harness supplies scheduled scores, skips unrelated standings updates and event transport, then separately exercises the recipient and component write. no live postseason save was used. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Playoff series recognition to player morale</h3><p>Connect the bracket score loop to four event 26 rows, the club status multiplier and the component cap.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawwinmood-414.html" class="card" data-topic="Development" data-find="development isolated tests team result events and personalitytrait1 decode six game outcomes from playermorale table 38, team event 26 and the signed team-performance change.  team result events and personalitytrait1 
+ build 01.003.001. guest addresses.  player examples . p is the padded working player. 
+ select the event 
+ 0x4fb15c6–d1 pairs 0xfcf with score. compare the two scores at 0x3b0310a. the winning side is copied at 0x3b0fd99 and compared with the current side at 0x3b10535. exclude ties. fields 0x4b9 and 0x4d3 land at frame −0x160c4 and −0x15fdc. the overtime and shootout interpretation also follows the letters o, s and r generated at 0x36df4c2–f4f0. test each flag for equality to one. 
+  
+ 
+ 
+ context 
+ win 
+ regulation loss 
+ loss with either flag 
+ 
+ 
+ 
+ 
+  playoff gametype  
+ 4 
+ 5 
+ 6 
+ 
+ 
+ other,  stage 1  
+ 17 
+ 18 
+ 19 
+ 
+ 
+ other, remaining stages 
+ 14 
+ 15 
+ 16 
+ 
+ 
+  
+ 0x3b0ff54–0x3b100f7 prepares the four alternatives. the calls at 0x3b1065e, 0x3b1072c, 0x3b10848 and 0x3b10c62 enter 0x3c4d570. it builds event 26 with result index i and team in the first two fields. the receiver at 0x3a1d0ac subtracts two from the event number. entry 24 at 0xdfcc7c4 reaches 0x3a1d3c5 and forwards both fields at 0x3a1d41d. 
+ apply per player 
+ 0x3a20cf2 requires enabled byte +0x34 = 1. the loop at 0x3a20e60 reads a player id and loads p. at 0x3a20e8a the unsigned byte is  personalitytrait1 , p+0x1a7. call 0x3d238b0 with i, trait t and club index value g from the manager array at +0x678 or its fallback. tested g = 0–3. all four entries agree for every game row above. 
+ playermorale 7818 table 38 starts at decimal 21667. the 60 little-endian word indices start at +14. the 300 signed 16-bit values start at +134. at column 3i read base[g]. column 3i + 1 contains 100 for every tested row, bypassing the random draw. column 3i + 2 supplies percent[t − 1]. divide base × percent by 100 toward zero. the three stage-1 rows return zero. 
+ 0x3a20ebe sends selector 0, reason −1 for these six nonzero game rows. 0x3a21da6 writes p+0x194 after adding and bounding to 0–99. reason −1 bypasses the reason table at 0x3a21e1e. changed values still clear p+0x193 and reach the rating request at 0x3a226ce. 
+  checks  cover 12,800 selections, 800 table inputs and 1,200 component trials including clamps. tests isolate score and flag preparation, event construction, and the player loop with one supplied player. they bypass the queue, roster retrieval and affiliate lookup, use league year 2026 and stop before rating distribution. playoff shootout flags and inconsistent stage combinations are branch controls. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Team result events and personalitytrait1</h3><p>Decode six game outcomes from PlayerMorale table 38, team event 26 and the signed team-performance change.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtogether-413.html" class="card" data-topic="Development" data-find="development isolated tests combined scoring and minutes reviews trace both morale writes and adjustment requests on the same working record across 79,200 controlled skater results.  combined scoring and minutes reviews 
  build 01.003.001. guest addresses.  results . p is the padded working player. 
  order and flags 
  enter after the player read at 0x3a23d1d.  production  runs first at 0x3a23d2a. if the  organization  at p+0x1b7 differs from −1,  minutes  follow at 0x3a23d48. in the missing-organization control only production ran. 
