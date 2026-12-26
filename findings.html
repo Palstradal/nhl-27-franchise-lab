@@ -17,9 +17,65 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">490 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">492 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawthree-492.html" class="card" data-topic="Scoring" data-find="scoring isolated tests a controlled three-man exchange through the four-man draw preserve four-man membership, recompute only two short chemistry groups and verify opportunity weights for all 172 exchanges.  a controlled three-man exchange through the four-man draw 
+<div id="reports"><a href="rawrolecheck-494.html" class="card" data-topic="Scoring" data-find="scoring isolated tests position sensitivity after the importer compare assigned roles with two alternative input lists and carry converted scores into staff-adjusted modifiers on 540 skaters.  position sensitivity after the importer 
+ build 01.003.001. guest addresses.  results . 
+ reuse all  300 groups . for variant 0 replace role 3 only when the primary code at padded +0x1b5 is below 3. for variant 1 replace every role with the primary code mapped through  the importer  before calling 0x3c86100. in particular, map both 3 and 4 to 3. a preliminary control had passed 4 directly and overcounted changed role lists. the reported results use the corrected conversion. 
+ hold order, membership, staff and saved selectors fixed. check that identical role vectors give identical fit results. rerun the full and smaller scorers and compare  named outputs  with empty ordinary lists. 
+  output  gives unit and player counts. in variant 0, 69 pp units change roles. fifteen change raw score and three improve their converted score. no pk unit in this sample has a forward assigned a point role. in variant 1 the converted values rise in 13 pp and five pk units. thirty-five pp modifiers rise. seven pk modifiers rise and three fall. shot context and team selection are outside this comparison. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Position sensitivity after the importer</h3><p>Compare assigned roles with two alternative input lists and carry converted scores into staff-adjusted modifiers on 540 skaters.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawslots-493.html" class="card" data-topic="Scoring" data-find="scoring isolated tests importing unit membership and compact roles map six input lists, ten special-teams descriptors and the role lookup that feeds the simulation chemistry builder.  importing unit membership and compact roles 
+ build 01.003.001. guest addresses.  interpretation . 
+ the staffing routine at 0x3842ef0 stores its fourth argument at stack +0x38. at 0x38435a0 this becomes the base for six calls to 0x38443c0. 
+  
+ 
+ 
+ input offset 
+ call 
+ destination rows 
+ unit ids 
+ 
+ 
+ 
+ 
+ +0x10 
+ 0x3843607 
+ 0–3 
+ 0–3 
+ 
+ 
+ +0x48 
+ 0x38436a1 
+ 0–2 
+ 4–6 
+ 
+ 
+ +0x80 
+ 0x3843748 
+ 0–2 
+ 11–13 
+ 
+ 
+ +0xb8 
+ 0x38437e5 
+ 3–5 
+ 14–16 
+ 
+ 
+ +0xf0 
+ 0x3843898 
+ 0–1 
+ 7–8 
+ 
+ 
+ +0 
+ 0x3843959 
+ 2–3 
+ 9–10 
+ 
+ 
+  
+ for the two pk groups read the 24-byte descriptors at 0xdfc4810 and 0xdfc4860. the two pp groups use immediates. fields are source row +0, destination index +8 and unit id +0x10. destination +0x98 receives the id. source rows have stride 48 with begin and end pointers at +0 and +8. members have stride 40. player index +0x20 feeds the destination array at +0x10 with count +0x4c. role +0x10 feeds the array at +0x58 with count +0x94. signed input codes 1–4 read dwords 1,2,3,3 at 0xdef7d20. others become zero. at most five members are copied. 
+  checks  supply the destination allocation at 0x384443d and model six andn operations as sign masking before the original upper clamps. exercise the ten  standard layouts , empty second rows and 120 single-field cases with one to five members and codes −1 through 6. check all indices, roles, counts and unit ids. the caller that originally writes the source position remains outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Importing unit membership and compact roles</h3><p>Map six input lists, ten special-teams descriptors and the role lookup that feeds the simulation chemistry builder.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawthree-492.html" class="card" data-topic="Scoring" data-find="scoring isolated tests a controlled three-man exchange through the four-man draw preserve four-man membership, recompute only two short chemistry groups and verify opportunity weights for all 172 exchanges.  a controlled three-man exchange through the four-man draw 
  build 01.003.001. guest addresses.  results . 
  use  units 11–16 . in each pair of units from 14–16 try each equal slot once. require identical primary position at padded +0x1b5. keep the same nine skaters assigned on the short kill. recalculate both changed scores with the original coach at indices 3–5, roles 0,3,3. retain the four-man scores. for each player join the new short score to the original full score using  the signed reducer . all players still have their original number of assignments. 
  hold ordinary chemistry inputs empty. use the opening staff, then  refresh  from equal counts to 4–5. sum attack a and defense d for each unchanged four-man group. supply five opponents with every skill 80. compare both integer weights at 0x38153d0 with floor(1.2 × max(0,400 − d)) and floor(0.9 × max(0,a − 285)). divide the first by their sum. average the three fractions equally per club. these checks cover 90 baseline groups and 516 groups after exchanges. 
