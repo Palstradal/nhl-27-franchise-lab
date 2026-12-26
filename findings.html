@@ -17,9 +17,116 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">358 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">362 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawlinebase-360.html" class="card" data-topic="Scoring" data-find="scoring isolated tests coach contribution cache and seven weighted scores reproduce coachingkernel 73–79 dispatch, input order, rounding and post-weight style and age modifiers.  coach contribution cache and seven weighted scores 
+<div id="reports"><a href="rawpkfit-364.html" class="card" data-topic="Scoring" data-find="scoring isolated tests pk key 4 from opening skater records to forward choices connect saved ability packing, four weighted inputs, player style and pk1 vacancy writes in 30 controlled forward pools.  pk key 4 from opening skater records to forward choices 
+ build 01.003.001. guest addresses.  comparison . 
+ save and input checks 
+ use the  padded rows  for skaters only. in the 0x3b4f7b0 serializer branch, frame −0x214 relative to −0x340 is +0x12c. in the row at +0x1c4 that puts three signed dword ids at +0x2f0 and three tiers at +0x2fc. the shuffle and inserts through 0x3b4f7dd serialize alternating runtime id and tier pairs starting at player +0x290. at 0x3979cb7–0x3979cda those pairs populate evaluation +0x2a4. the six saved dwords agree across five files for all 4,291 skaters. we counted 331 with at least one ability. 
+ formula 
+ for  coach key 4  define c =  field 64 , f = field 66, s = fourth style category at saved +0x298, x =  ability input 21 . c uses 40% body checking, 15% each strength, aggressiveness and speed, and 5% each fighting skill, acceleration and discipline before normalization. f uses 70% faceoffs, 25% defensive awareness and 5% poise. s uses speed, acceleration, agility, balance and endurance in the  style table . 
+  
+ 
+ 
+ table 
+ c 
+ f 
+ s 
+ x 
+ 
+ 
+ 
+ 
+ 74 
+ 35 
+ 25 
+ 20 
+ 20 
+ 
+ 
+ 75 
+ 40 
+ 40 
+ 10 
+ 10 
+ 
+ 
+ 76 
+ 35 
+ 35 
+ 15 
+ 15 
+ 
+ 
+  
+ truncate each term separately after division by 100. apply column 14 at style index. forward styles 0 and 4 retain 100%, styles 1, 2, 3 and 5 retain 80%. then apply the  line factor and position . field 66 also supplies the separate draw adjustment when a winger competes for center without secondary center. 
+  checks  use  modeled pools  and run the ordinary unit 11 vacancy scan for slots 0 then 1, removing the first winner. each of 30 pools has twelve forwards. test codes −2 and −1 disable line weighting and abilities separately. positive codes raise one  skill slot  for all candidates. compare unordered pairs. the experiment supplies cached key 4 from the tested formula, reconstructs ability membership at tier 1 after validating saved tiers, and holds style, line order and eligible pool fixed. it does not include competition from defensemen. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>PK key 4 from opening skater records to forward choices</h3><p>Connect saved ability packing, four weighted inputs, player style and PK1 vacancy writes in 30 controlled forward pools.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlineability-363.html" class="card" data-topic="Scoring" data-find="scoring isolated tests x-factor lookup inside the coach contribution calculation map evaluation ability pairs to all seven best lines inputs with 2,951 distinct skater lists and tier checks.  x-factor lookup inside the coach contribution calculation 
+ build 01.003.001. guest addresses.  examples . 
+ at 0x3781db2 call 0x39995f0 with evaluation +0x2a4 as the start of three id and tier dword pairs, stride 8. the packer at 0x3999610 accepts tiers 1–3. at 0x3781dcc call 0x38f6320. its 0x38f6100 stage uses  conversion  at 0x38efcf0. the next stage at 0x38f6560 consumes eligible records of stride 0x98 and outputs records of stride 0x70. compare input +0xc to one and require nonzero count +0x50. ids are behind +0x18. 
+ for k from 0 to 6, search the odd elements of xfactorskernel 2580 table 2 column 3k. skip id −1. on a match use column 3k + 1 at the pair index. column 3k + 2 selects an optional table 3 multiplier. all stock selectors in this pass are −1. add 99 per match and clamp the sum to 0–100. at 0x3781dd1–0x3781f94 the seven values go into  coach vector  inputs 17–23 or zero on the empty path. 
+  
+ 
+ 
+ input 
+ matched skater ids 
+ primary use 
+ 
+ 
+ 
+ 
+ 17 
+ 1, 3, 4, 5, 7, 8, 9, 11, 12, 13 
+ forward key 0 and some pp key 2 formulas 
+ 
+ 
+ 18 
+ 18, 19, 21, 22, 24, 25 
+ forward key 1 
+ 
+ 
+ 19 
+ 3, 4, 5, 6, 7, 8, 9, 11, 13, 15 
+ pp key 2 
+ 
+ 
+ 20 
+ 0, 1, 3, 5, 6, 8, 9 
+ pp key 3 
+ 
+ 
+ 21 
+ 16, 17, 18, 19, 22, 23, 24, 25 
+ pk key 4 
+ 
+ 
+ 22 
+ 1, 3, 4, 11 
+ shootout key 5 
+ 
+ 
+ 23 
+ 0, 1, 2, 3, 6, 8, 9, 22, 24, 25 
+ defense key 6 
+ 
+ 
+  
+ registration at 0x5c9b6af–0x5c9b6c4 identifies unit 19 as shootout.  unit lookup  is by requested job. check individual column pairs in tables 74–79 before assuming a weight. for example 76 uses both 17 and 19 for key 2, 77 uses 17 alone for the ability part of that key, and 79 omits input 21 for pk. 
+  checks  run the packer, conversion, sum and copy stages with synthetic backing arrays. they cover singles across three tiers and six selectors, rejected tiers 0 and 4, and all distinct ascending lists of one to three ids at tier 1. the last six rows force all ability inputs to 99 to measure individual key sensitivity. they do not assume such a player exists. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>X-Factor lookup inside the coach contribution calculation</h3><p>Map evaluation ability pairs to all seven Best Lines inputs with 2,951 distinct skater lists and tier checks.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpkline-362.html" class="card" data-topic="Scoring" data-find="scoring isolated tests penalty-kill vacancy scoring by even-strength forward line follow pk key 4 through the line multiplier, integer comparison, tie rule and assignment byte.  penalty-kill vacancy scoring by even-strength forward line 
+ build 01.003.001. guest addresses.  example . 
+ the line registration at 0x5c9b393–0x5c9b643 matches the slot layout at 0xe011e70, stride 28. 0x3d146c0 sends groups 7–8 and 9–10 (power play), 11–13 and 14–16 (penalty kill) to 0x3d157b0. an unfilled spot reaches 0x3d16540. its 0xdefad90 lookup maps targets 1–4 to types 1, 1, 2 and 2. center defaults to type 0. 
+ 
+ at 0x3d16b4f for ids 11–16 read  contribution key 4 . for requested types 0 and 1 call 0x3d16d40 before the position multiplier. ids 7–10 use keys 2 or 3 without this step. 
+ read signed assignments via 0x397e200 at the pointer stored in evaluation +0x2c0. find the first byte at indices 0–3 other than −1 or 5. in resource 4651 table 14 column 19 the four percentages are 95, 100, 110, 110. no qualifying entry means 100. truncate the product divided by 100. 
+ 0x3d16bdb uses  position helper  block 22 for pk, 12 for pp. for the center adjustment the curve uses table 15 columns 10–11. at 0x3d16c4e scale the already truncated result and truncate again. 
+ the ordinary scan at 0x3d16942 skips flagged candidates. a higher score replaces the winner. equality replaces it if the new player&#x27;s +4 matches the requested type, including a second exact match. check 0x3d1699c and 0x3d169a6. at 0x3d169de mark +0x274 and at 0x3d169ed store the slot byte at the unit index. contrast the  regular line tie rule . 
+ 
+  checks  execute the vacancy scan, position calculation and assignment writes with supplied cache values, temporary handle management skipped and no overrides. sweep ten unit ids, two target types, five line states and 100 inputs. some combinations deliberately place a defenseman on a forward line to isolate the target-type test. two-candidate checks reverse matching centers and include the wing case. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Penalty-kill vacancy scoring by even-strength forward line</h3><p>Follow PK key 4 through the line multiplier, integer comparison, tie rule and assignment byte.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlineroute-361.html" class="card" data-topic="Scoring" data-find="scoring isolated tests dispatch into the age-sensitive coach table map 233 coach scheme ids, stage branches and the one-based ranking lookup to the six coach formula tables.  dispatch into the age-sensitive coach table 
+ build 01.003.001. guest addresses.  examples . 
+ the coach branch at 0x37815ab calls 0x390bca0. the  staff service  at interface +0x20 uses slot +0x148 → 0x3844a60. the team query at 0x3844ab2 uses role zero. its  scheme byte  at +0x2a goes through 0x3f46000 and 0x3c8d380. coachingkernel 10595 table 13 pairs are unsigned in this interpretation. read the matching column 1 value as c. codes 0–39, 40–79, 80–119, 120–159 and 160–200 map to 0, 2, 1, 3 and 4. codes 201–230 cycle through that same order, 231–232 map to 3. 
+ 0x3844b1e calls 0x3b1f680 using the primary league coordinates.  stage  +0x1b0 maps 1 to g 0, 3–4 to g 3, 5 to 4 or 5 depending on +0x1b4 equal to 7, and 6–11 to 6. at stage 2, key 193 values 0–6 produce groups 1, 1, 2, 3, 3, 3 and 1. saved key 193 is 6. 
+ at 0x3844b38 call 0x3af1a30 with selector 2. if dates differ 0x3aea010 rebuilds the list. scan league +0x61c for the team, count +0x618. return one-based position a on a hit. 0x3adfae0 supplies primary team count b. service result +0x20, +0x30 and +0x60 supply c, g and a. the coach scorer clamps b to 5–48 and a to 1–48. see  selector formula . 
+ only (g,c) = (3,4) reaches table 79 when floor(100a/b) ≥ 61. at g 6 use tables 76, 75, 74, 74 or 75, 76 respectively for c 0 through 4. only c 3 switches, from 74 to 75 at 51%. 
+  checks  use the saved head rows for team indices 0–31 and saved settings. the fixture supplies league coordinates and key 193, executes the stage and scheme helpers and walks a date-matched synthetic reversed list of 32 or 33 teams. it tests every valid position, group and column. the sort itself, a missing team and later-season staff changes are outside this check. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Dispatch into the age-sensitive coach table</h3><p>Map 233 coach scheme IDs, stage branches and the one-based ranking lookup to the six coach formula tables.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlinebase-360.html" class="card" data-topic="Scoring" data-find="scoring isolated tests coach contribution cache and seven weighted scores reproduce coachingkernel 73–79 dispatch, input order, rounding and post-weight style and age modifiers.  coach contribution cache and seven weighted scores 
  build 01.003.001. guest addresses.  examples . 
  0x3d1117b constructs the coach helper at 0x3781480. 0x3781fa9 calls 0x3c863b0 for skaters. 0x3781fc0–0x378202c loops over seven results and stores by player id. 0x37813b0 looks up the id and integer key. the legacy helper is a separate branch. 
  at input v use +8 for selector c, +0xa8 for denominator b, +0xac for age, +0xb0 for  style index , +0xb4 for group g, +0xb8 for numerator a. the vector pointer is +0x18. in coachingkernel 10595 table 73, find floor(100a/b) within inclusive pairs in column 6g. read selector s from column 6g + 1 + c at that pair index. choose table 74 + s for s in 1–5, else 74. tested g 0–6, c 0–4 and positive ratios up to 100%. group 3 column choice 4 changed from table 76 to 79 at 24/40 versus 25/40. these are internal selectors. 

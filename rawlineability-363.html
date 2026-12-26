@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>X-Factor lookup inside the coach contribution calculation · Franchise Lab</title><meta name="description" content="Map evaluation ability pairs to all seven Best Lines inputs with 2,951 distinct skater lists and tier checks.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>X-Factor lookup inside the coach contribution calculation</h1>
+<p>Build 01.003.001. Guest addresses. <a href="lineability-363.html">Examples</a>.</p>
+<p>At 0x3781db2 call 0x39995f0 with evaluation +0x2a4 as the start of three ID and tier dword pairs, stride 8. The packer at 0x3999610 accepts tiers 1–3. At 0x3781dcc call 0x38f6320. Its 0x38f6100 stage uses <a href="rawability-091.html">conversion</a> at 0x38efcf0. The next stage at 0x38f6560 consumes eligible records of stride 0x98 and outputs records of stride 0x70. Compare input +0xc to one and require nonzero count +0x50. IDs are behind +0x18.</p>
+<p>For k from 0 to 6, search the odd elements of XFactorsKernel 2580 table 2 column 3k. Skip ID −1. On a match use column 3k + 1 at the pair index. Column 3k + 2 selects an optional table 3 multiplier. All stock selectors in this pass are −1. Add 99 per match and clamp the sum to 0–100. At 0x3781dd1–0x3781f94 the seven values go into <a href="rawlinebase-360.html">coach vector</a> inputs 17–23 or zero on the empty path.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Matched skater IDs</th>
+<th>Primary use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td>1, 3, 4, 5, 7, 8, 9, 11, 12, 13</td>
+<td>Forward key 0 and some PP key 2 formulas</td>
+</tr>
+<tr>
+<td>18</td>
+<td>18, 19, 21, 22, 24, 25</td>
+<td>Forward key 1</td>
+</tr>
+<tr>
+<td>19</td>
+<td>3, 4, 5, 6, 7, 8, 9, 11, 13, 15</td>
+<td>PP key 2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0, 1, 3, 5, 6, 8, 9</td>
+<td>PP key 3</td>
+</tr>
+<tr>
+<td>21</td>
+<td>16, 17, 18, 19, 22, 23, 24, 25</td>
+<td>PK key 4</td>
+</tr>
+<tr>
+<td>22</td>
+<td>1, 3, 4, 11</td>
+<td>Shootout key 5</td>
+</tr>
+<tr>
+<td>23</td>
+<td>0, 1, 2, 3, 6, 8, 9, 22, 24, 25</td>
+<td>Defense key 6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Registration at 0x5c9b6af–0x5c9b6c4 identifies unit 19 as shootout. <a href="rawpkline-362.html">Unit lookup</a> is by requested job. Check individual column pairs in tables 74–79 before assuming a weight. For example 76 uses both 17 and 19 for key 2, 77 uses 17 alone for the ability part of that key, and 79 omits input 21 for PK.</p>
+<p><a href="methods.html">Checks</a> run the packer, conversion, sum and copy stages with synthetic backing arrays. They cover singles across three tiers and six selectors, rejected tiers 0 and 4, and all distinct ascending lists of one to three IDs at tier 1. The last six rows force all ability inputs to 99 to measure individual key sensitivity. They do not assume such a player exists.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="lineability-363.html">Which X-Factors help a skater get special-teams minutes?</a><small>One qualifying X-Factor supplies 99 of 100 possible ability points in a coach category. See which abilities count.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Map evaluation ability pairs to all seven Best Lines inputs with 2,951 distinct skater lists and tier checks.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
