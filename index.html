@@ -14,11 +14,633 @@
 <p>Explore how NHL 27 simulates a game, develops prospects and evaluates your roster.</p>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
-<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>490 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>562 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>20 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>14 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>19 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>13 entries</small></div></a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg><div><h3>Bugs &amp; Oversights <span>↗</span></h3><p>Unexpected results in offline Franchise, the tests behind them and what remains uncertain.</p><small>95 entries</small></div></a></div></section>
+<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>500 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>572 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>20 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>14 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>19 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>13 entries</small></div></a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg><div><h3>Bugs &amp; Oversights <span>↗</span></h3><p>Unexpected results in offline Franchise, the tests behind them and what remains uncertain.</p><small>103 entries</small></div></a></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">522 reports</span></div>
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">532 reports</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="traitceiling-538.html" class="card" data-topic="Development" data-find="development isolated tests which generated rookies can reach the late trait roll? only three starting templates could reach a trait roll at ages 17 to 20, all at age 17.  which generated rookies can reach the late trait roll? 
+<div id="reports"><a href="rookiereview-548.html" class="card" data-topic="Development" data-find="development isolated tests same overall, different scoring targets two 80 overall rookies can need 14 versus 34 points for a positive statistical adjustment. compare the same line at different shooting tendencies.  same overall, different scoring targets 
+ two 80 overall rookies can face very different expectations. in the opening comparison pool, our generated playmaker and sniper needed 14 points in 84 nhl games to earn a positive statistical request. the other three forward examples needed 34. 
+  
+ 
+ 
+ generated example 
+ at 75 overall 
+ at 80 overall 
+ 
+ 
+ 
+ 
+ grinder 
+ 14 
+ 34 
+ 
+ 
+ playmaker 
+ 14 
+ 14 
+ 
+ 
+ sniper 
+ 14 
+ 14 
+ 
+ 
+ power forward 
+ 14 
+ 34 
+ 
+ 
+ two-way forward 
+ 14 
+ 34 
+ 
+ 
+ defensive defenseman 
+ 22 
+ 22 
+ 
+ 
+ offensive defenseman 
+ 26 
+ 30 
+ 
+ 
+ two-way defenseman 
+ 26 
+ 30 
+ 
+ 
+  
+ these are examples with attainable starting skills. the game classifies the player using ratings and comparisons with other players. a style label alone cannot supply the answer. the request is one step in development. a positive request does not guarantee a visible overall gain. 
+ when personal scoring and team scoring diverge 
+ take the  80 overall playmaker on a strong first line . give both versions exactly 751 independent five-on-five opportunities spread over 84 games, with no other scoring. at the shooting endpoint he has a 76.0% modeled chance of reaching 14 points. at the passing endpoint it is 50.2%. yet the team expects about 0.68 fewer goals when he shoots more. 
+ we selected 751 because it is the first opportunity count at which the passing version reaches a 50% chance. it is a way to compare the two scoring rates, not a typical season workload. the game does not make a separate 76% development roll. the uncertainty here comes from whether the player scores enough points. 
+  calculation and assumptions  ·  appearance thresholds  ·  what changes the classifier  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Same Overall, different scoring targets</h3><p>Two 80 Overall rookies can need 14 versus 34 points for a positive statistical adjustment. Compare the same line at different shooting tendencies.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="shottrade-547.html" class="card" data-topic="Scoring" data-find="scoring isolated tests when to leave the shot to a teammate in 396 forward combinations more shooting cost the line goals. most exceptions occurred on the top unit.  when to leave the shot to a teammate 
+ an 80 overall playmaker on one top unit finished 6.74% of his attempts. the other four skaters, weighted by who would actually shoot, finished 7.84%. giving the playmaker more shots increased his own points and reduced team goals. 
+  
+ 
+ 
+ same top unit, per 100 shared opportunities 
+ shoots less 
+ shoots more 
+ 
+ 
+ 
+ 
+ playmaker goals 
+ 0.566 
+ 1.116 
+ 
+ 
+ playmaker assists 
+ 1.255 
+ 1.067 
+ 
+ 
+ playmaker points 
+ 1.821 
+ 2.184 
+ 
+ 
+ team goals 
+ 4.844 
+ 4.754 
+ 
+ 
+  
+ his center was the biggest reason. the center converted 13.14% and took 38.46% of the attempts available to teammates. the playmaker only gets an assist on some of those goals. that makes shooting more attractive to him individually even when the team would score more if he passed. 
+ where did this happen? 
+ in  90 opening groups , these are the forward comparisons where more shooting reduced team scoring. there were 900 comparisons per row and rating. 
+  
+ 
+ 
+ unit 
+ 75 overall 
+ 80 overall 
+ 
+ 
+ 
+ 
+ first 
+ 196 
+ 160 
+ 
+ 
+ second 
+ 20 
+ 20 
+ 
+ 
+ third 
+ 0 
+ 0 
+ 
+ 
+  
+ comparing only the three forwards misses an important part of the decision. in 2,071 of the 2,520 favorable cases at 80 overall, the rookie actually finished worse than the other forwards combined. the two defensemen also took some of the redistributed shots. including those attempts changed the answer. 
+ the comparisons hold everyone else fixed and end at the first shot. a coach changing ice time or a different goalie can change the result. 
+  two break-even calculations  ·  related position test  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>When to leave the shot to a teammate</h3><p>In 396 forward combinations more shooting cost the line goals. Most exceptions occurred on the top unit.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rookielines-546.html" class="card" data-topic="Scoring" data-find="scoring isolated tests when is a rookie better off passing? shooting more helped the rookie’s own points in every test, but some forward combinations lost goals.  when is a rookie better off passing? 
+ a forward who shoots more can take shots away from a better finisher. that did not cost the team in the  uniform teammate test , but it did with actual teammates from the opening rosters. 
+ in this test, compare two otherwise identical generated skaters at the most and least shot-oriented tendencies available to their type. keep the same four teammates and five-on-five assignment. 
+  
+ 
+ 
+ skater 
+ comparisons 
+ more personal points when shooting more 
+ more team goals when shooting more 
+ 
+ 
+ 
+ 
+ 75 overall forward 
+ 2,700 
+ 2,700 
+ 2,484 
+ 
+ 
+ 80 overall forward 
+ 2,700 
+ 2,700 
+ 2,520 
+ 
+ 
+ 75 overall defenseman 
+ 1,080 
+ 1,080 
+ 0 
+ 
+ 
+ 80 overall defenseman 
+ 1,080 
+ 1,080 
+ 0 
+ 
+ 
+  
+ the effect by player type at 80 overall 
+ these are average changes per 100 shared opportunities. each style has its own  shooting range . a bigger swing can reflect a wider range. 
+  
+ 
+ 
+ type 
+ personal points 
+ team goals 
+ 
+ 
+ 
+ 
+ grinder 
+ +0.221 
+ +0.049 
+ 
+ 
+ playmaker 
+ +0.370 
+ +0.112 
+ 
+ 
+ sniper 
+ +0.275 
+ +0.083 
+ 
+ 
+ power forward 
+ +0.277 
+ +0.082 
+ 
+ 
+ two-way forward 
+ +0.391 
+ +0.123 
+ 
+ 
+ defensive defenseman 
+ +0.102 
+ −0.253 
+ 
+ 
+ offensive defenseman 
+ +0.091 
+ −0.232 
+ 
+ 
+ two-way defenseman 
+ +0.064 
+ −0.178 
+ 
+ 
+  
+ if the goal is to improve the rookie’s box score, the higher shooting endpoint won throughout this comparison. if the goal is to improve the line, look at who else could take those shots. these are matched scenarios with a fixed opponent. they do not cover every generated build or forecast a full season. 
+  method and controls  ·  position and finishing  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>When is a rookie better off passing?</h3><p>Shooting more helped the rookie’s own points in every test, but some forward combinations lost goals.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rookieshots-545.html" class="card" data-topic="Scoring" data-find="scoring isolated tests when a rookie’s scoring helps his line in 223 opening rookie profiles, more shooting helped individual points in every case. team scoring split by position.  when a rookie’s scoring helps his line 
+ with four teammates at 80 in every skill, all 223 generated skaters earned more expected points at the most shot-oriented tendency their style allows. the effect on the team depended on position. 
+  
+ 
+ 
+ moving from least to most shooting 
+ forwards 
+ defensemen 
+ 
+ 
+ 
+ 
+ profiles tested 
+ 145 
+ 78 
+ 
+ 
+ more personal points 
+ 145 
+ 78 
+ 
+ 
+ more team goals 
+ 145 
+ 0 
+ 
+ 
+ average change in personal points 
+ +0.224 
+ +0.066 
+ 
+ 
+ average change in team goals 
+ +0.034 
+ −0.131 
+ 
+ 
+  
+ changes are per 100 shared opportunities at five-on-five. more shooting raised expected goals and cost assists in every comparison. 
+ an 81 overall power forward gained 0.325 goals and lost 0.211 assists per 100 opportunities when moving from shootpass 7 to 2. his line gained 0.111 goals. a 66 overall defensive defenseman gained 0.128 goals and lost 0.024 assists moving from 15 to 9. his line lost 0.162 goals. 
+ the difference comes from whose attempts are displaced. the defenseman can gain a point on his own goal even if the other skaters would have scored more often.  position affects finishing  before any comparison of those players’ shooting skills. 
+ only five of these rookies were at least 70 overall. the test changes one field at a time on the opening profiles. it does not establish a universal rule for nhl-ready players or a way to change that field in franchise. 
+  calculation  ·  supported tendencies  ·  opening nhl groups  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>When a rookie’s scoring helps his line</h3><p>In 223 opening rookie profiles, more shooting helped individual points in every case. Team scoring split by position.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="traitbounds-544.html" class="card" data-topic="Development" data-find="development isolated tests which starting traits can a generated player actually get? big shooter needs more power than a generated sniper can have. only offensive defensemen have a route to the starting one timer specialist trait.  which starting traits can a generated player actually get? 
+  big shooter is out of reach in the stock rookie generator.  the starting check needs at least 88 slap shot power and shootpass below five. no eligible template can supply both. 
+  
+ 
+ 
+ skater 
+ maximum slap power 
+ shootpass 
+ big shooter rule 
+ 
+ 
+ 
+ 
+ sniper 
+ 87 
+ 2–7 
+ has the rule, misses power 
+ 
+ 
+ defensive defenseman 
+ 85 
+ 9–15 
+ has the rule, misses both checks 
+ 
+ 
+ offensive defenseman 
+ 88 
+ 4–12 
+ can pass both checks, lacks the rule 
+ 
+ 
+  
+ an offensive defenseman can start with one timer specialist. at 88 slap power, a draw of four on shootpass and a successful 3% roll will do it. accounting for all three conditions, the probability is about  one in 9,019  for an offensive defenseman in the first generation block of an average class. no forward can pass its starting rule on these templates. 
+ what else is possible? 
+ of 59 rules with a skill or prerequisite check, 21 can award anything to these freshly generated skaters. the other 38 include eight special moves that need at least 90 deking. the highest template tops out at 87. 
+  
+ 
+ 
+ style 
+ speedster 
+ dangler 
+ risky dangler 
+ setup man 
+ 
+ 
+ 
+ 
+ playmaker 
+ 14.472% 
+ 1.1132% 
+ 0.22264% 
+ 0.5794% 
+ 
+ 
+ sniper 
+ 14.472% 
+ 2.024% 
+ 0.4048% 
+ 0.122% 
+ 
+ 
+ power forward 
+ 11.0888% 
+ 0.3904% 
+ 0.07808% 
+ 0.122% 
+ 
+ 
+ two-way forward 
+ 11.0888% 
+ 0.488% 
+ 0.0976% 
+ 0.122% 
+ 
+ 
+  
+ these are chances for each trait at generation under the same block and class assumptions. setup man low has its own roll at the same rate as setup man. risky dangler requires dangler first. a sniper’s higher dangler rate comes partly from drawing passcarry above eight more often than a playmaker. 
+ the block refers to  generation before sorting . the limits apply to raw generated attributes and  initial traits . existing rosters, edits and later development are separate cases. 
+  calculation and tests  ·  type mismatch  ·  all tendency ranges  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Which starting traits can a generated player actually get?</h3><p>Big Shooter needs more power than a generated sniper can have. Only offensive defensemen have a route to the starting One Timer Specialist trait.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="draftweight-543.html" class="card" data-topic="Scoring" data-find="scoring isolated tests at the same overall, who is more likely to shoot? compare generated skaters at the same overall while preserving the connection between wrist shots, draft skills and tendency.  at the same overall, who is more likely to shoot? 
+ for two generated  80 overall  skaters, a sniper usually gets a higher shooting weight than a playmaker. against a power forward, the sniper’s advantage is small. even two players of the same type can differ considerably. 
+  
+ 
+ 
+ player compared with an 80 overall sniper 
+ higher weight 
+ tie 
+ lower weight 
+ 
+ 
+ 
+ 
+ playmaker 
+ 23.15% 
+ 0.00% 
+ 76.85% 
+ 
+ 
+ power forward 
+ 41.66% 
+ 13.50% 
+ 44.84% 
+ 
+ 
+ two-way forward 
+ 24.80% 
+ 8.03% 
+ 67.17% 
+ 
+ 
+  
+ these comparisons use the actual generated wrist skills and  shooting tendencies . both players have the same usage. they are independent draws conditioned on reaching 80 in the first generation block of an average class. this block precedes the sort and does not mean first-round picks. 
+ how big is the difference? 
+ hold the other four skaters at a combined weight of 160. for each generated profile, divide its weight by that weight plus 160. average those individual shares. 
+  
+ 
+ 
+ player at 80 overall 
+ possible weights 
+ average share of ordinary shots 
+ 
+ 
+ 
+ 
+ sniper 
+ 42–68 
+ 25.39% 
+ 
+ 
+ power forward 
+ 42–68 
+ 25.33% 
+ 
+ 
+ two-way forward 
+ 31–68 
+ 22.36% 
+ 
+ 
+ playmaker 
+ 28–66 
+ 21.37% 
+ 
+ 
+ grinder 
+ 27–43 
+ 17.56% 
+ 
+ 
+ offensive defenseman 
+ 27–54 
+ 19.42% 
+ 
+ 
+ two-way defenseman 
+ 29–48 
+ 18.80% 
+ 
+ 
+ defensive defenseman 
+ 11–33 
+ 12.84% 
+ 
+ 
+  
+ for an individual player, shootpass can tell you more than the label. a playmaker at weight 66 takes 29.2% of these shots. a sniper at weight 42 takes 20.8% in the same spot. both profiles are supported at 80 overall. 
+ the calculation ends at ordinary shooter selection. it does not predict shot accuracy, assists, ice time or season totals.  calculation and checks  ·  how individual shooting trades off with assists  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>At the same Overall, who is more likely to shoot?</h3><p>Compare generated skaters at the same Overall while preserving the connection between wrist shots, draft skills and tendency.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rookiebias-542.html" class="card" data-topic="Scoring" data-find="scoring isolated tests how the draft sets a player’s shooting tendency snipers and power forwards share a tendency range. playmakers can draw either end of a much wider one.  how the draft sets a player’s shooting tendency 
+ a generated sniper and a power forward get the same range for shootpass. a playmaker can be just as eager to shoot as either one, but can also roll a much stronger preference for passing. smaller numbers favor shooting. 
+ at equal wrist skills of 80 and the same usage, a playmaker has  23.15%  probability of a higher shot-selection weight than a sniper, 9.17% of a tie and 67.68% of a lower weight. this comparison draws each player independently. it does not include differences in their starting wrist skills. 
+  
+ 
+ 
+ style 
+ shootpass range 
+ shot weight range 
+ mean weight 
+ 
+ 
+ 
+ 
+ grinder 
+ 6–12 
+ 28–44 
+ 35.23 
+ 
+ 
+ playmaker 
+ 2–12 
+ 28–64 
+ 43.12 
+ 
+ 
+ sniper 
+ 2–7 
+ 40–64 
+ 51.76 
+ 
+ 
+ power forward 
+ 2–7 
+ 40–64 
+ 51.76 
+ 
+ 
+ two-way forward 
+ 2–11 
+ 30–64 
+ 44.40 
+ 
+ 
+ enforcer forward 
+ 6–15 
+ 6–22 
+ 14.70 
+ 
+ 
+ defensive defenseman 
+ 9–15 
+ 12–35 
+ 25.41 
+ 
+ 
+ offensive defenseman 
+ 4–12 
+ 28–54 
+ 38.93 
+ 
+ 
+ enforcer defenseman 
+ 10–15 
+ 6–17 
+ 12.21 
+ 
+ 
+ two-way defenseman 
+ 5–11 
+ 30–49 
+ 38.24 
+ 
+ 
+  
+ these are  relative weights , not shot percentages. if four teammates have a combined weight of 160, the 64-weight player gets 64 / 224 or 28.6% of ordinary selections. at weight 28 he gets 28 / 188 or 14.9%. rest, assignment and special cases can change that comparison. 
+ the generator takes three separate draws for shootpass, passcarry and offensive/defensive bias. in this step the limits come from style. neither overall nor the common skill draw changes them. all 669 values on the 223 generated skaters fit the recovered ranges. 
+  generation details and modding reference  ·  on-ice selection  ·  assists and goals  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>How the draft sets a player’s shooting tendency</h3><p>Snipers and power forwards share a tendency range. Playmakers can draw either end of a much wider one.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="traitrates-541.html" class="card" data-topic="Development" data-find="development isolated tests how often does a prospect start with traits? compare starting trait odds by style and see how duplicate rules and apparently conflicting traits interact.  how often does a prospect start with traits? 
+ a blank list is common across the board. a two-way forward has about a 45% chance of getting a trait from the basic starting rolls. a two-way defenseman has no chance in this pass because of a  player-type mismatch . 
+ these estimates assume independent uniform draws and skills below all special cutoffs. high skills can open other rules, including  guaranteed speedster  on four forward types. these percentages describe starting traits only. 
+  
+ 
+ 
+ player type 
+ one or more 
+ two or more 
+ 
+ 
+ 
+ 
+ grinder 
+ 37.77% 
+ 6.60% 
+ 
+ 
+ playmaker 
+ 34.25% 
+ 6.05% 
+ 
+ 
+ sniper 
+ 38.18% 
+ 7.75% 
+ 
+ 
+ power forward 
+ 44.69% 
+ 10.63% 
+ 
+ 
+ two-way forward 
+ 45.49% 
+ 11.46% 
+ 
+ 
+ enforcer forward 
+ 46.46% 
+ 11.06% 
+ 
+ 
+ defensive defenseman 
+ 19.17% 
+ 0.82% 
+ 
+ 
+ offensive defenseman 
+ 25.90% 
+ 2.93% 
+ 
+ 
+ two-way or enforcer defenseman 
+ 0% 
+ 0% 
+ 
+ 
+ each goalie type 
+ 9.75% 
+ 0.25% 
+ 
+ 
+  
+ two chances and two opposites 
+ an enforcer forward has two finishes hits rolls, 5% and 15%. both must fail to miss the trait, so the chance of receiving it is  19.25% . it still occupies only one slot. 
+ the game can also give a grinder both hard backchecker and lazy backchecker. their joint chance is 0.1%, or one in 1,000 under the same assumption. none of the opening skaters had both. four skaters did have another surprising combination, finishes hits and non physical. both pairs survived the tested annual reviews. the names alone cannot tell us what either combination does in a simulated game. 
+ comparing one draft class 
+ using the 248 actual profiles gives an expectation of 71.7 players with traits and 88.0 total awards. the save had 67 players and 84 awards. nobody had more than three. even though the writer has 32 slots, the chance of a class with no fourth trait was about 82% with these inputs. 
+  calculation and controls  ·  annual review  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How often does a prospect start with traits?</h3><p>Compare starting trait odds by style and see how duplicate rules and apparently conflicting traits interact.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="traitwriter-540.html" class="card" data-topic="Development" data-find="development isolated tests why two-way defensemen can start without traits two defenseman types get no starting rolls. enforcer forwards can receive puck moving d, pinching d and rush joining d.  why two-way defensemen can start without traits 
+ the  starting routine  gives  zero rolls to two-way defensemen and enforcer defensemen . this holds even with perfect draws. in the opening generated class all 29 two-way defensemen and all three enforcer defensemen had empty trait lists. 
+ an enforcer forward can receive puck moving d, pinching d and rush joining d. the table puts eight rules labeled for two-way defensemen and one labeled for enforcer defensemen on the same numeric key as four enforcer rules. the game compares that number. erasing all player-type labels left the test results unchanged. 
+  
+ 
+ 
+ generated player 
+ starting rolls 
+ what to make of it 
+ 
+ 
+ 
+ 
+ defensive defenseman 
+ 15 
+ six defensive labels and nine offensive labels share this key. 
+ 
+ 
+ offensive defenseman 
+ 7 
+ a separate set of offensive rules applies. 
+ 
+ 
+ enforcer defenseman 
+ 0 
+ no matching rule. 
+ 
+ 
+ two-way defenseman 
+ 0 
+ no matching rule. 
+ 
+ 
+ enforcer forward 
+ 13 
+ receives the mixed list above. 
+ 
+ 
+  
+ a roll can still fail the skill or tendency check. for example, this routine gives a defensive defenseman the big shooter opportunity when slap shot power reaches 88 and shootpass is below five. an offensive defenseman misses that opportunity here. 
+ the “any” rule 
+ responsible has a 5% rule labeled any. it specifies −1, which matches none of the 13 standard generated player types. giving the rule a matching number in a private test made it work. 
+ this is a mismatch between labels and behavior. we cannot tell from the labels alone which assignments the designers wanted. existing rosters and  later development  have other ways of producing traits. a blank list on draft day says little about a two-way defenseman’s future. 
+  code and test details  ·  generated style codes  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Why two-way defensemen can start without traits</h3><p>Two defenseman types get no starting rolls. Enforcer forwards can receive Puck Moving D, Pinching D and Rush Joining D.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="traitsource-539.html" class="card" data-topic="Development" data-find="development isolated tests where a rookie’s first traits come from a separate draft routine explains why low-rated rookies already have traits that the annual review cannot award.  where a rookie’s first traits come from 
+ a prospect can start with net presence or hard backchecker even when the  later development check  has that trait switched off. an earlier draft routine uses its own player-type rules. many of them need only a matching type and a successful roll. there is no overall minimum in this routine. 
+ of 248 generated prospects in the opening class, 67 already held traits.  63 were below 70 overall  and all 80 traits on those 63 players had rules with no skill, tendency or prerequisite check. their presence alone tells you little about the prospect’s ceiling. 
+ what can a trait tell you? 
+ 
+ a generated power forward has a 10% starting roll for net presence. a playmaker gets 1%. neither row checks size, strength or scoring. 
+ for playmakers, snipers, power forwards and two-way forwards, speedster checks both speed and acceleration at 86 or better. the three opening examples had 86/86, 87/87 and 87/87. their overalls were 79, 79 and 81. 
+ some traits depend on another successful award. a 20% risky dangler roll still needs dangler in the list when it is evaluated. 
+ 
+ these are the rules for this starting pass. edited players, existing rosters and later development can produce different combinations. this test says nothing about an effect on scoring or growth after assignment. 
+ what the saves confirm 
+ the 248 players included 181 with no traits, 51 with one, 15 with two and one with three. using the saved inputs and constructed rolls, the rules reproduced every occupied slot  in order , together with every empty slot. all three guaranteed speedster outcomes were present. we cannot recover the actual draws from those results. 
+  code and checks  ·  later draft review  ·  starting skills  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Where a rookie’s first traits come from</h3><p>A separate draft routine explains why low-rated rookies already have traits that the annual review cannot award.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="traitceiling-538.html" class="card" data-topic="Development" data-find="development isolated tests which generated rookies can reach the late trait roll? only three starting templates could reach a trait roll at ages 17 to 20, all at age 17.  which generated rookies can reach the late trait roll? 
  age matters even when every skill stays the same. an 83 overall playmaker with the strongest starting skills in his template had a  3% speedster roll at 17 . at 18 the same skills gave him no roll. 
  i checked the ordinary starting templates for ages 17 through 20. only three styles could reach an individual addition roll, all at age 17. 
   

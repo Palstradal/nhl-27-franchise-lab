@@ -17,9 +17,202 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">536 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">546 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawtraitceiling-538.html" class="card" data-topic="Development" data-find="development isolated tests limits of the rookie trait scorer bound each enabled trait by the strongest jointly supported ratings across 12 templates and integer review ages 17 to 20.  limits of the rookie trait scorer 
+<div id="reports"><a href="rawrookiereview-548.html" class="card" data-topic="Development" data-find="development isolated tests from shooting opportunities to a positive season request run the season role and point comparison, then evaluate how different shot shares affect the probability of reaching that point total.  from shooting opportunities to a positive season request 
+ build 01.003.001.  examples  ·  checks . 
+ rebuild the 16  generated examples  as skater records. recompute all six  stored categories  from unadjusted skills. use the second opening state and the  33-organization cutoff reconstruction . assign the forward comparison category from that same skill vector. supply no older  retained category . for each profile run the  annual calculation  and check both sides of the first positive threshold t at 84 games. 
+ at 75 overall the forward examples use indices 6 or 7. at 80 the playmaker and sniper use 5, the others 4. defense indices move from 13 to 12. these are performance comparisons, separate from the line assignment used in the shot test. 
+ conditional workload calculation 
+ reuse both endpoint rates for all 7,560 assignments. a first attempt can yield at most one personal point. let p be personal goals plus both assist rates divided by 100. assume n independent identical shared opportunities and no other points. in this model the chance of at least t points is one minus the binomial mass below t. 
+ start at (1 − p) raised to n. multiply term j by p × (n − j) / ((1 − p) × (j + 1)) to obtain the next. search the smallest integer n at which the upper tail reaches one half, verifying both sides. use the same n in both versions when comparing their probabilities. this probability model is an analytical comparison. the game uses the actual point total. 
+ for the first-line example t = 14. the shooting endpoint reaches one half at 626 opportunities and the passing endpoint at 751. at 626 the two probabilities are 50.11% and 25.56%. at 751 they are 75.97% and 50.16%. team change is n times the  per-opportunity goal difference . no rest, special teams, changing lines or subsequent distribution of the statistical request is modeled. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From shooting opportunities to a positive season request</h3><p>Run the season role and point comparison, then evaluate how different shot shares affect the probability of reaching that point total.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshottrade-547.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two break-even finishing rates for a shooter derive separate team and individual thresholds from teammate shot shares, finish rates and conditional assist probabilities.  two break-even finishing rates for a shooter 
+ build 01.003.001.  example  ·  checks . repeat all 7,560  paired rookie assignments . 
+ let s be the rookie’s share of the five shooter weights, g his conversion, and c the probability of his team getting the chance. for each of the other four players i use share bᵢ of their  four-player  total, finish fᵢ and probability aᵢ of crediting the rookie with either assist on that player’s goal. use  ordinary credit , with each scorer excluded. 
+ 
+ h = sum of bᵢ × fᵢ. this is the other skaters’ conversion per attempt. 
+ a = sum of bᵢ × fᵢ × aᵢ. this is the rookie’s assist rate per teammate attempt. 
+ team scoring changes by c × change in s × (g − h). 
+ rookie scoring changes by c × change in s × (g − a). 
+ 
+ the explanation assumes all other ratings and weights stay fixed. compare both predictions with complete credit recalculations to within 1e−10. there were no ties in these tests. a cannot exceed h since each assist probability is between zero and one. when a &lt; g &lt; h, higher shot share raises the rookie’s points and lowers the line’s goals. 
+ for the largest team loss among 80 overall forward comparisons, the playmaker has g = 6.7393%, a = 2.3013% and h = 7.8428%. over the 180 unfavorable assignments at this rating, average g was 6.8384% and h was 7.4878%. the 2,520 favorable assignments averaged 6.8616% and 5.2984% respectively. the opposing inputs were fixed. these counts describe the comparison grid, not frequencies in a season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Two break-even finishing rates for a shooter</h3><p>Derive separate team and individual thresholds from teammate shot shares, finish rates and conditional assist probabilities.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrookielines-546.html" class="card" data-topic="Scoring" data-find="scoring isolated tests matched shooting endpoints in opening units place 16 attainable rating and style profiles into 90 opening groups with both hand values, holding teammates fixed.  matched shooting endpoints in opening units 
+ build 01.003.001.  examples  ·  checks . 
+ use the  opening group selection . for each of 30 clubs take the first three trios and first three pairs in corresponding order. preserve the teammates’ raw skills, styles, hands and tendencies. keep coach and chemistry modifiers at zero. use fresh players, the appropriate shooter row for each group, the ordinary two-assist calculation, opponent skills and goalie inputs of 80 and opposing defense summary 35. these are constructed units drawn from the roster. 
+ for each type that can reach the supplied 75 or 80 overall, take all  supported common points  under average class block zero which give that overall with neutral individual draws. use the lower middle point, execute  skill generation , and keep that vector fixed. this picks a reproducible example, with no weighting by rarity. test all three forward slots or both defense slots with both hand codes. 
+ in each assignment change only shootpass between its  template endpoints . use 0x3821f95 for the shooter, the standard  five-on-five calculation  and  both assist credits . cross-check side weights on the first six assignments per template. verify the direction against the candidate’s finishing rate relative to the weighted mean of the other four. 
+ five forward types × three positions × two hands × 90 groups give 2,700 comparisons per rating. three defense types × two positions × two hands × 90 give 1,080. the two enforcer templates do not reach these ratings in the  stock generated draws . no power plays, rebounds, shift changes or penalties enter. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Matched shooting endpoints in opening units</h3><p>Place 16 attainable rating and style profiles into 90 opening groups with both hand values, holding teammates fixed.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrookieshots-545.html" class="card" data-topic="Scoring" data-find="scoring isolated tests rookie shootpass endpoints and personal scoring check all 1,834 supported profile and tendency combinations against the five-on-five chance, finishing and assist equations.  rookie shootpass endpoints and personal scoring 
+ build 01.003.001.  examples  ·  checks . 
+ for each of 223 generated skaters in the  paired draft pool , preserve the 25 player skills, style, primary position and hand. use every value in the type’s  starting support  including the saved one. keep the other skaters uniform at 80, tendency seven, hand zero, and style index zero for forwards or six for defense. 
+ run the  single-skater comparison  with shooter role zero and the  ordinary assist calculation . verify the same chance weights against the full five-on-five line routine once for every profile. verify overall, attack, defense, assist weight, individual finish, defense contribution and goals allowed unchanged across all supported tendency values. all intermediate shot weights, goals, assists, individual points and team goals fell between their endpoint values. 
+ subtract the largest shootpass result from the smallest. given a shooter’s conversion g, a fixed sum w of teammate weights and their weighted mean finish h, team conversion is (w × g + w × h) / (w + w). increasing the shooter’s weight w helps the line exactly when g exceeds h. this comparison holds the line’s chance of earning the first shot fixed. assists instead depend on teammate goals and recipient weights. 
+ the 145 forwards cover overall 49–81 and the 78 defensemen 48–66. use the test as a check on the opening class. it omits stronger teammate variation, rebounds, penalties, fatigue, varying assignments and later growth. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Rookie ShootPass endpoints and personal scoring</h3><p>Check all 1,834 supported profile and tendency combinations against the five-on-five chance, finishing and assist equations.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitbounds-544.html" class="card" data-topic="Development" data-find="development isolated tests stock support for skill-based starting traits intersect starting trait rows with attainable skill and bias ranges, then integrate each opportunity over common and individual draws.  stock support for skill-based starting traits 
+ build 01.003.001.  interpretation  ·  checks . 
+ bounds 
+ use the  pre-sort common points  from every supported class and slot for a generated type. for each of the five checked  skills , enumerate every supported point and each individual draw. confirm that 0x3cbe619 with the top supported point and individual values four reaches all five maxima jointly. for bias tests take minimum shootpass and maximum passcarry from the  type’s own draws . run the  original writer  with all rolls zero. it agrees with the individual support calculation on every special row. 
+ there are 20 reachable rows from five ids each for generated types 1–4, plus one row for generated type 7. the unreachable rows comprise two for id 27, four for id 11 and 32 across ids 30–37. this count is by row, so it includes type variants. the responsible wildcard failure is separate. 
+ for positive controls on keys 0 and 6, hold shootpass at four. both fail big shooter at slap power 87 and succeed at 88. these are controlled inputs outside the stock templates. the  numeric keys  differ from the generation type numbers. 
+ individual probabilities 
+ for each common point, count individual draws out of five that meet the skill threshold. multiply the two rates at the  same  point if two skills are required. multiply by the fraction of bias draws meeting the strict condition and the row probability. for risky dangler multiply by dangler eligibility at this point. the other prerequisite chains fail their own skill checks. weight by the frequency of the shared point and divide by 10,000. this assumes independent uniform draws. 
+ for generated type 7 in average class block zero the chance of 88 slap power is 3.08%. shootpass four accounts for 12 draws in 100. multiplying by 3% gives 0.011088%. the maximum rate after fixing the common point is 0.36%. 
+ the five checked skills on each of 223 opening skaters fell inside the joint envelope for at least one supported point. three special awards were present, all speedster. that one class is a consistency check and cannot validate the rare rates by frequency. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Stock support for skill-based starting traits</h3><p>Intersect starting trait rows with attainable skill and bias ranges, then integrate each opportunity over common and individual draws.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdraftweight-543.html" class="card" data-topic="Scoring" data-find="scoring isolated tests joint distribution of rookie overall and shot selection preserve wrist accuracy and power in the overall distribution and integrate the separate shootpass draw.  joint distribution of rookie overall and shot selection 
+ build 01.003.001.  results  ·  checks . 
+ use the  common point distribution  selected by generated type, block and class. at each common point, the 25 skater skills use  separate five-way draws . conditioning on overall couples these draws. using a second independent wrist draw after selecting overall would break that relationship. 
+ 
+ skip common points where both the lowest and highest possible raw  overall  lie on the same side of the desired rating. this uses the  ordered endpoint and rating checks . 
+ for the category with slots 19, 20, 24 and 25, enumerate all 625 draw combinations. keep the normalized contribution, wrist accuracy and wrist power together. convolve all remaining categories into a single distribution. combine them and apply the final rating limits. summing over both wrist scores must reproduce the original overall distribution at that point. 
+ keep the requested overall. multiply the wrist-pair counts by their common point frequencies. cross each pair with the independent  shootpass counts  for that type. execute 0x3821f95 with row zero and position zero or three. for the comparison use the product of the two conditional distributions. for the share example average w / (w + 160) across outcomes. 
+ 
+ the test verified 167 full overall distributions and 934 distinct shooter inputs. the main comparison uses average class, block zero. at 80 overall the playmaker’s 23.15% win rate against the sniper also held in blocks zero and four under all three classes. the block-one comparison at 80 lacks support. no probability is assigned to that case. 
+ all comparisons assume independent uniform draws and no intervening adjustments. two skaters drawn from the same sorted class need not be independent. neither the enforcer forward nor enforcer defenseman template reaches these rating targets on the tested stock inputs. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Joint distribution of rookie Overall and shot selection</h3><p>Preserve wrist accuracy and power in the Overall distribution and integrate the separate ShootPass draw.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrookiebias-542.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from draft template to shootpass, passcarry and odbias trace the three tendency draws, style tables, player bytes and ordinary shooter weights.  from draft template to shootpass, passcarry and odbias 
+ build 01.003.001. guest addresses.  results  ·  checks . 
+ three draws 
+ at 0x3a38813–0x3a3881d the skater type is capped at 9. calls at 0x3a38977, 0x3a389a0 and 0x3a389c9 enter 0x3cbfb70 with selector j = 0, 1 and 2 and the same  generated style . the selector at 0xdfd8e38 supplies 100000 × table + 8. these are enhancedkernel resource 9195 tables. column 8 stores pairs starting at row 2j. 
+ for the ordered stock endpoints l and h the result is l + floor((h − l + 1) × draw / 100), clamped to 1–15. draws run from 0 through 99, so the individual integers can differ slightly in probability. sniper values 2–7 receive 17, 17, 16, 17, 17 and 16 draws respectively. 
+  
+ 
+ 
+ generated type 
+ table 
+ shootpass 
+ passcarry 
+ odbias 
+ 
+ 
+ 
+ 
+ 0 
+ 93 
+ 6–12 
+ 5–9 
+ 5–11 
+ 
+ 
+ 1 
+ 98 
+ 2–12 
+ 1–9 
+ 1–11 
+ 
+ 
+ 2 
+ 103 
+ 2–7 
+ 5–9 
+ 1–11 
+ 
+ 
+ 3 
+ 99 
+ 2–7 
+ 4–9 
+ 4–12 
+ 
+ 
+ 4 
+ 107 
+ 2–11 
+ 5–9 
+ 5–11 
+ 
+ 
+ 5 
+ 92 
+ 6–15 
+ 1–9 
+ 6–10 
+ 
+ 
+ 6 
+ 91 
+ 9–15 
+ 6–10 
+ 6–14 
+ 
+ 
+ 7 
+ 96 
+ 4–12 
+ 3–11 
+ 5–11 
+ 
+ 
+ 8 
+ 105 
+ 10–15 
+ 7–9 
+ 7–14 
+ 
+ 
+ 9 
+ 106 
+ 5–11 
+ 5–11 
+ 5–11 
+ 
+ 
+  
+ storage and checks 
+ in selector order the stores at 0x3a38989, 0x3a389b2 and 0x3a389d5 land at outer +0x24b, +0x24c and +0x24e. subtract 0x68 for career player offsets. read back with 0x3b4b0e0 using  fields 172, 153 and 151 . the opening padded save offsets are +0x270, +0x25d and +0x25b. 
+ execute 2,000 triples covering every percentile in every field, offsetting the three supplied draws to catch swaps. repeat through both random-provider branches. confirm saved values for the  generated group  fall in support. use the  ordinary shooter call  at 0x3821f95 with role zero, center or defense position, both wrist ratings 80, no rest adjustment and actual type multipliers. count all 10,000 pairs for each comparison. these are conditional weights before eligibility, fatigue and line composition. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From draft template to ShootPass, PassCarry and OdBias</h3><p>Trace the three tendency draws, style tables, player bytes and ordinary shooter weights.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitrates-541.html" class="card" data-topic="Development" data-find="development isolated tests starting trait probabilities and duplicate rows combine multiple chances per id, derive starting slot-count distributions and check retention of opposing labels.  starting trait probabilities and duplicate rows 
+ build 01.003.001.  player examples  ·  checks . uses the  initial writer  and the  annual evaluator . 
+ count unique awards 
+ for each eligible id multiply its row failure probabilities to get q. starting with probability one at zero slots, each id changes the mass at count k to q times the old mass at k plus (1 − q) times the old mass at k − 1. unavailable counts contribute zero. all calculations use fractions until display. 
+ for the opening profiles and the low-skill controls, every prerequisite tested is guaranteed present or guaranteed absent by the time it is read. this is checked before applying the independent-id calculation. no type reaches the storage limit. the published rates assume independent uniform draws between zero and 99. the tests supply draws directly. 
+ repeated rows 
+ on key 9 split each two-draw grid at both stock thresholds. run all four regions through the writer with just the pair of matching rows. even a successful first row leaves a second draw. check the list after each trial and weight by region size. 
+  
+ 
+ 
+ trait 
+ cutoffs 
+ winning pairs out of 10,000 
+ 
+ 
+ 
+ 
+ pinching d 
+ 1 and 3 
+ 397 
+ 
+ 
+ finishes hits 
+ 5 and 15 
+ 1,925 
+ 
+ 
+ hip checker 
+ 1 and 1 
+ 199 
+ 
+ 
+  
+ opposing pairs 
+ supply successful draws only for 17 and 18 on key 4, or 10 and 14 on key 8. verify both slots through the original writer. run each pair through annual mode at six ages and four uniform rating levels with zero draws. the loss checks visited both entries in 10 of 24 trials for each pair. all four ids have the active switch off, so both pairs stayed intact in all trials. the opening inventory counts each matched player once across five related files. no skater had 17 and 18 together. four held 10 and 14 together. their origin was not established. 
+ the  ordinary shooter test  did not read these trait fields. neither that result nor the slot test establishes an effect on other calculations. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Starting trait probabilities and duplicate rows</h3><p>Combine multiple chances per ID, derive starting slot-count distributions and check retention of opposing labels.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitwriter-540.html" class="card" data-topic="Development" data-find="development isolated tests numeric player types in the rookie trait writer run the 32-slot writer on all 13 styles. separate decimal type keys from labels and test private numeric corrections.  numeric player types in the rookie trait writer 
+ build 01.003.001. guest addresses.  examples  ·  checks  ·  starting conditions . 
+ where the numbers come from 
+ the  generator  writes style 5–10 for forwards, 1–4 for defensemen and 0–2 for goalies. field 35 maps to +0x1e8 on skaters and +0x1df on goalies. at 0x39a480f the conversion yields keys 4–9, 0–3 and 10–12 respectively. avoid using rating-table indices as starting trait keys. 
+ 0x65d74e0 loads the player type id column name. the base-ten conversion at 0x65d759e stores a signed 32-bit value at record +0x240. the same numeric conversion preserved every distinct stock type, including −1. in a rule tree node the type is at +0x264, trait at +0x26a, two skill thresholds at +0x26c and +0x26d, bias boundary and operator at +0x26e and +0x26f, chance at +0x270 and prerequisite at +0x271. the exact equality check has no wildcard branch. 
+ reproduction 
+ 
+ supply parsed rule nodes in index order, string copies, traversal, set allocation and insertion, nonempty-string answers, draws and cleanup. execute 0x39a4530, the normal type conversion, skill and bias comparisons, prerequisite and duplicate searches, and the actual field getter 0x3b4b0e0 and setter 0x3b4bcd0. read all 32 bytes at player +0x26d. each matching row used a draw, even with a failed condition. 
+ check the saved profiles with constructed draws, then 260 controlled profiles with independently supplied draw sequences. the ordered bytes and all roll cutoffs matched the separate model. test both sides of 85 deking with passcarry 8/9, 88 slap shot power with shootpass 4/5 and both speedster skills at 85/86. include duplicate, retained, cleared and full lists. 
+ blank all player-type descriptions and repeat zero draws across 13 styles. nothing changes. retarget only the eight two-way defenseman rows to key 3 in memory. that player goes from zero draws to eight, seven awards with low skills. separately change −1 to key 5. responsible now passes on a zero draw for a playmaker. 
+ 
+ these tests establish the behavior of the supplied stock rules in this writer. neither a table change on disk nor a live season was used. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Numeric player types in the rookie trait writer</h3><p>Run the 32-slot writer on all 13 styles. Separate decimal type keys from labels and test private numeric corrections.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitsource-539.html" class="card" data-topic="Development" data-find="development isolated tests starting trait assignment and player fields trace draft calls, type keys, roll order, strict bias operators and the 32-field writer.  starting trait assignment and player fields 
+ build 01.003.001. guest addresses.  interpretation  ·  checks . 
+ at 0x3a361ce the draft batch calls 0x39a3c50 with both switches one. the provider at 0x65d8180 initializes the playertraits table through 0x65d6a90. the active and stock rule slices agree. there are 146 indexed rows. the batch dispatch at 0x39a427d reaches 0x39a4530. this precedes the  later three-slot pass . 
+ reconstructed order 
+ 
+ with the reset switch set, clear fields 54 through 85 inclusive. otherwise seed the membership set from all nonzero fields in that range. 
+ read field 35. at 0x6988740 add 10 for a goalie, subtract one otherwise. compare directly with the numeric rule type at 0x39a4980. 
+ draw in 0–99 at 0x39a49a3 for matching rows. skip on draw ≥ probability. test an optional required id against current membership, then the first skill, second skill and bias where present. 
+ reject duplicate ids. search fields 54–85 from the start. write the first empty one at 0x39a489c and insert the id into membership. a full list leaves no slot. goalie saves in these comparisons expose six slots. the goalie rules here offer only two. 
+ 
+ at 0x39a57a0 the inclusive  skill tests  use field 107 for slap shot power, 98 for deking, 8 for passing, 11 for speed and 94 for acceleration. at 0x39a5850 bias fields are shootpass 172, passcarry 153 and offdefbias 151. operators 0, 1 and 2 mean strictly greater, strictly less and equal respectively. the stock rows use the first two. an empty condition bypasses its helper. 
+ save check 
+ filter the  paired opening pool  by eligibility, pool membership and source byte 2 at +0x1b9. the resulting player indices span 4519–4766. read fields at +0x1c4 plus field number. each constructed draw is zero for an observed id and 99 for the others. a 100% row still has to succeed whenever eligible. compare the resulting list with the entire stored span, including padding, and check it across the pair. this checks compatibility with the saved profiles and rule order. it is neither a second independent class nor an estimate of roll frequencies. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Starting trait assignment and player fields</h3><p>Trace draft calls, type keys, roll order, strict bias operators and the 32-field writer.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitceiling-538.html" class="card" data-topic="Development" data-find="development isolated tests limits of the rookie trait scorer bound each enabled trait by the strongest jointly supported ratings across 12 templates and integer review ages 17 to 20.  limits of the rookie trait scorer 
  build 01.003.001.  interpretation .  output . 
  for each  generation type  except zero-weight type 10, take the union of supported common points over all table 102 selectors. forwards use both center and wing curves. use the actual skill generator for the favorable vector and the  overall calculation . type 5 and 8 top out at point 10. the other tested types reach point 100. 
  why testing the upper end is sufficient here 
