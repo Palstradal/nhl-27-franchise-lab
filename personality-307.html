@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Does a better personality fit always help the team? · Franchise Lab</title><meta name="description" content="A single personality type can move team defense and line chemistry in opposite directions.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>Does a better personality fit always help the team?</h1>
+<p>A skater's personality type enters two separate calculations. It helps set the line or pair chemistry applied to skaters, and it affects how every teammate evaluates the group. <strong>Those effects can disagree.</strong></p>
+<p>We changed just one skater's personality type at a time in 30 constructed lineups. Each of the 540 skaters tried the other six types. Their seven traits and personality subtype stayed fixed.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>What changed after rounding?</th>
+<th>Cases out of 3,240</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neither adjustment</td>
+<td>2,163</td>
+</tr>
+<tr>
+<td>Only the team defensive adjustment</td>
+<td>994</td>
+</tr>
+<tr>
+<td>Only the line or pair adjustment</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Both moved the same way</td>
+<td>12</td>
+</tr>
+<tr>
+<td>They moved opposite ways</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, moving one forward from type 2 to type 4 cost a point of line chemistry. His own teammates component rose seven points. The team defensive adjustment improved one step. Replacing just his contribution would have left that adjustment unchanged. The other players' responses were enough to move it.</p>
+<h2>What to look for</h2>
+<p>A chemistry change on one line cannot tell you the whole effect. The underlying fit score changed 764 times, but only 83 crossed a boundary that changed the applied line or pair adjustment. The separate <a href="context-306.html">team adjustment</a> moved 1,017 times.</p>
+<p>These are sensitivity tests with full teammate recalculation. The substitute types may be uncommon with the fixed traits. Counts are not trade probabilities. The two adjustments use different scales and do not cancel point for point.</p>
+<p><a href="rawpersonality-307.html">Field change and controls</a></p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li><li><a href="blocking-025.html">What does shot blocking actually change?</a><small>One rating helps suppress opportunities and changes which defender gets credit, at different stages of the simulation.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawpersonality-307.html">One personality byte, two simulation effects</a><small>Change only padded byte +0x1ad and re-evaluate both line conversion and the 22-player team calculation.</small></li><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · A single personality type can move team defense and line chemistry in opposite directions.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
