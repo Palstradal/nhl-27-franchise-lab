@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How many NHL points would justify signing this prospect? · Franchise Lab</title><meta name="description" content="The top two unsigned forwards avoided a scoring penalty at 26 and 20 points in 84 games. A positive adjustment required 38 and 34.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="bugs-and-oversights.html">Bugs &amp; Oversights</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg>Bugs &amp; Oversights</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>How many NHL points would justify signing this prospect?</h1>
+<p>The answer depends on the player's skills by review time. <strong>For the 81-rated forward in this test, 26 points avoided a penalty and 38 earned a positive scoring adjustment.</strong> For the 77-rated forward the cutoffs were 20 and 34.</p>
+<p>I compared the three highest-rated forwards and defensemen from the <a href="outside-607.html">325 opening unsigned skaters</a>. The comparison uses a full 84-game NHL workload and the opening coaches of the club holding each player's rights.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Opening player</th>
+<th>Rating used at review with depth minutes</th>
+<th>Points for no penalty</th>
+<th>First positive adjustment</th>
+<th>Mean change in next natural target at 40 points vs staying outside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward 81</td>
+<td>82</td>
+<td>26</td>
+<td>38</td>
+<td>+0.0055</td>
+</tr>
+<tr>
+<td>Forward 77</td>
+<td>81</td>
+<td>20</td>
+<td>34</td>
+<td>+0.0590</td>
+</tr>
+<tr>
+<td>Forward 71</td>
+<td>73</td>
+<td>0</td>
+<td>14</td>
+<td>+0.1080</td>
+</tr>
+<tr>
+<td>Defenseman 67, first</td>
+<td>68</td>
+<td>0</td>
+<td>22</td>
+<td>+0.0019</td>
+</tr>
+<tr>
+<td>Defenseman 67, second</td>
+<td>67</td>
+<td>0</td>
+<td>22</td>
+<td>+0.0495</td>
+</tr>
+<tr>
+<td>Defenseman 66</td>
+<td>67</td>
+<td>0</td>
+<td>22</td>
+<td>−0.0016</td>
+</tr>
+</tbody>
+</table></div>
+<p>Those small numbers in the last column are averages over possible profile changes and growth rolls. A player receives whole rating points. The scoring adjustment can also change current skills by much more than the effect on the next natural target.</p>
+<h2>Why the same 40 points meant different things</h2>
+<p>At 40 points the 81-rated forward earned a +1 scoring request. On the tested skill distribution, he finished June at 83 in a depth role. His next natural base was 84, just as it was after staying unsigned. Reapplying his performance skills still gave 84. The small improvement in the average next target came from his <a href="hiddenstep-552.html">hidden growth profile</a>.</p>
+<p>For the first 67-rated defenseman, the performance calculation alone added 0.0105 to the mean target. His opening staff reduced that advantage by about 0.0086. For the second, the scoring adjustment added 0.0495 and the opening staff left that difference intact. A coach's direct effect varies with the player and the rest of the staff.</p>
+<p>The last defenseman's small negative result came from <a href="stepflip-611.html">a reversal in the hidden growth weights</a>. These examples do not establish that dressing a 66-rated defenseman for 84 NHL games is realistic.</p>
+<p>Points were supplied directly. No extra points were assumed for PP1. Eligibility, injuries, camp, morale and the probability of earning these minutes are separate questions. The alternative was a full year outside the NHL and AHL, with no NHL production or parent-club Teaching.</p>
+<p><a href="rawsignbar-609.html">Calculation and checks</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawsignbar-609.html">Scoring bands and next-target expectations with both staffs</a><small>Sweep 0–100 NHL points, distribute each request and integrate the opening coaches over 100 initial annual draws per profile.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · The top two unsigned forwards avoided a scoring penalty at 26 and 20 points in 84 games. A positive adjustment required 38 and 34.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
