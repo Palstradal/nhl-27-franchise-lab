@@ -17,9 +17,264 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">338 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawinjurydepth-340.html" class="card" data-topic="Scoring" data-find="scoring isolated tests roster availability and injury admission two roster branches duplicate the same admission bit. the or check at 0x39d214e rules out the zero-flag duration path.  roster availability and injury admission 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">340 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawhurt-342.html" class="card" data-topic="Ratings" data-find="ratings isolated tests injury rating deductions by skill and reader compare two skill readers across 31,680 cases. includes all 44 injury ids at the exact availability threshold and the role of the requested rating mode.  injury rating deductions by skill and reader 
+ build 01.003.001. guest addresses.  interpretation . 
+ reading the tables 
+ 0x39d1650 copies injury type and remaining days to +9 and +0xd of the local record. for a nonzero type, 0x3767b60 uses the  type map  and clamps days to 0–120. at 0x3cb9aa0 use enhancedkernel 9195 table 109 for skaters and 111 for goalies. relative to the 15-column entry, +6 gives three inclusive day ranges, +7 lists affected skill ids until zero, and +8 onward give the corresponding signed adjustments indexed by range. the helper collects negative values. 
+ for skaters 0x3a8e920 calls 0x3a8eef0. tables 0xdfc32b0 and 0xdfc3380 pair output slots with injury ids for skills. goalies use 0x3a8e700 and 0x3a8f3b0 with 0xdfc3320 and 0xdfc33f0. the reader uses the first matching entry. for example, type 38 repeats slot 3. the output at five days gets one deduction of three points. both readers clamp the resulting skill to 0–99. 
+ which requests see the deductions? 
+ the effective mode must be at least 3. at 0x3a8ef1e and 0x3a8f3ce, dword 0xef03f10 equal to 1 forces mode 0. its file value is 1, but 0x3a90932 and 0x3a90abc replace it with a service result from 0x39c2af0. the tests supply 1 and 4 independently of requested mode. 
+ 0x396ef00 and 0x396ef70 can translate request 1 to mode 3 and request 0 to mode 1 for a team entry. the  goalie rotation  call at 0x377d902 supplies mode 1 directly. at 0x3a8f76c that mode goes to 0x3a8f3b0. a linear scan found 30 immediate mode 1 arguments in the first tested caller region. that scan does not settle all runtime paths or the provider of match fields at 0x381f0ec and 0x3820c72. 
+ deltas at the availability boundary 
+ read each pair as  skill slot  → change from 80. use the goalie column for types 30–44. id 10 is an artificial test here because its weight is zero on the traced  result path . 
+  
+ 
+ 
+ type id 
+ remaining days 
+ skill slot → delta 
+ 
+ 
+ 
+ 
+ 1 
+ 3 
+ 1 → -10, 3 → -6, 4 → -5, 10 → -4, 21 → -10 
+ 
+ 
+ 2 
+ 3 
+ 2 → -6, 5 → -9, 10 → -3, 20 → -5, 23 → -4 
+ 
+ 
+ 3 
+ 3 
+ 3 → -5, 4 → -5, 5 → -8, 11 → -6, 17 → -2, 21 → -7 
+ 
+ 
+ 4 
+ 3 
+ 2 → -6, 5 → -10, 19 → -9, 20 → -10, 24 → -3, 25 → -3 
+ 
+ 
+ 5 
+ 3 
+ 2 → -6, 5 → -10, 19 → -9, 20 → -10, 24 → -3, 25 → -3 
+ 
+ 
+ 6 
+ 3 
+ 2 → -5, 6 → -2, 9 → -6, 11 → -2, 14 → -1 
+ 
+ 
+ 7 
+ 1 
+ 5 → -6, 7 → -4, 17 → -6, 20 → -6, 22 → -9, 25 → -5 
+ 
+ 
+ 8 
+ 7 
+ 3 → -3, 7 → -5, 15 → -5, 17 → -5 
+ 
+ 
+ 9 
+ 7 
+ 3 → -4, 7 → -7, 13 → -7, 15 → -9, 17 → -7 
+ 
+ 
+ 10 
+ 30 
+ 3 → -4, 7 → -8, 13 → -10, 15 → -11, 17 → -8 
+ 
+ 
+ 11 
+ 3 
+ 1 → -7, 3 → -3, 4 → -4, 7 → -2, 21 → -9 
+ 
+ 
+ 12 
+ 3 
+ 1 → -7, 3 → -3, 4 → -4, 7 → -2, 21 → -9 
+ 
+ 
+ 13 
+ 3 
+ 1 → -7, 3 → -2, 4 → -4, 7 → -4, 21 → -8 
+ 
+ 
+ 14 
+ 3 
+ 1 → -7, 3 → -2, 4 → -4, 7 → -4, 21 → -8 
+ 
+ 
+ 15 
+ 3 
+ 1 → -7, 3 → -2, 4 → -3, 5 → -2, 7 → -4, 21 → -7 
+ 
+ 
+ 16 
+ 3 
+ 1 → -7, 3 → -2, 4 → -3, 5 → -2, 7 → -4, 21 → -7 
+ 
+ 
+ 17 
+ 3 
+ 1 → -7, 3 → -4, 4 → -4, 5 → -4, 7 → -2, 21 → -6 
+ 
+ 
+ 18 
+ 3 
+ 1 → -7, 3 → -4, 4 → -4, 5 → -4, 7 → -2, 21 → -6 
+ 
+ 
+ 19 
+ 3 
+ 1 → -7, 3 → -2, 4 → -6, 7 → -2, 17 → -2, 21 → -5 
+ 
+ 
+ 20 
+ 3 
+ 1 → -8, 3 → -3, 4 → -2, 7 → -2, 21 → -6 
+ 
+ 
+ 21 
+ 3 
+ 1 → -8, 3 → -3, 4 → -2, 7 → -2, 21 → -6 
+ 
+ 
+ 22 
+ 3 
+ 15 → -3, 19 → -5, 20 → -9, 22 → -4, 24 → -3, 25 → -5 
+ 
+ 
+ 23 
+ 3 
+ 15 → -3, 19 → -5, 20 → -9, 22 → -4, 24 → -3, 25 → -5 
+ 
+ 
+ 24 
+ 3 
+ 7 → -5, 11 → -2, 15 → -3, 17 → -5, 24 → -4, 25 → -7 
+ 
+ 
+ 25 
+ 3 
+ 7 → -5, 11 → -2, 15 → -3, 17 → -5, 24 → -4, 25 → -7 
+ 
+ 
+ 26 
+ 3 
+ 2 → -2, 11 → -4, 20 → -2, 22 → -2, 23 → -3, 25 → -3 
+ 
+ 
+ 27 
+ 3 
+ 2 → -2, 11 → -4, 20 → -2, 22 → -2, 23 → -3, 25 → -3 
+ 
+ 
+ 28 
+ 3 
+ 7 → -3, 11 → -4, 13 → -4, 17 → -4, 20 → -4, 25 → -6 
+ 
+ 
+ 29 
+ 3 
+ 7 → -3, 11 → -4, 13 → -4, 17 → -4, 20 → -4, 25 → -6 
+ 
+ 
+ 30 
+ 3 
+ 2 → -3, 3 → -8, 5 → -8, 6 → -3, 7 → -3, 16 → -3 
+ 
+ 
+ 31 
+ 3 
+ 1 → -1, 2 → -6, 3 → -4, 15 → -5, 16 → -7 
+ 
+ 
+ 32 
+ 1 
+ 8 → -7, 10 → -3, 12 → -3, 14 → -1, 17 → -7 
+ 
+ 
+ 33 
+ 3 
+ 1 → -4, 2 → -4, 3 → -6, 14 → -2, 15 → -5 
+ 
+ 
+ 34 
+ 1 
+ 8 → -4, 9 → -7, 12 → -3, 14 → -3, 17 → -8, 18 → -7 
+ 
+ 
+ 35 
+ 3 
+ 8 → -6, 10 → -2, 12 → -2, 13 → -3, 14 → -4, 17 → -6 
+ 
+ 
+ 36 
+ 3 
+ 2 → -7, 3 → -5, 7 → -5, 14 → -2, 15 → -1, 16 → -4 
+ 
+ 
+ 37 
+ 3 
+ 2 → -5, 3 → -2, 9 → -2, 15 → -5, 16 → -7, 18 → -2 
+ 
+ 
+ 38 
+ 5 
+ 3 → -3, 7 → -1 
+ 
+ 
+ 39 
+ 3 
+ 2 → -5, 3 → -2, 7 → -1, 9 → -1, 18 → -1 
+ 
+ 
+ 40 
+ 3 
+ 2 → -8, 3 → -4, 4 → -4, 15 → -5, 16 → -3 
+ 
+ 
+ 41 
+ 3 
+ 8 → -4, 9 → -4, 10 → -2, 12 → -3, 17 → -4, 18 → -4 
+ 
+ 
+ 42 
+ 3 
+ 8 → -5, 9 → -2, 10 → -3, 13 → -3, 17 → -5, 18 → -2 
+ 
+ 
+ 43 
+ 3 
+ 8 → -5, 9 → -5, 10 → -2, 13 → -1, 17 → -5, 18 → -5 
+ 
+ 
+ 44 
+ 3 
+ 8 → -4, 9 → -4, 10 → -3, 13 → -1, 17 → -4, 18 → -4 
+ 
+ 
+  
+  checks  covered 44 types, days 1–120, requested modes 1–3 and two global values. used the +0x1c8 skill block, other local state zero and inline storage for adjustment lists. allocation and cleanup calls were skipped. mode 3 with global 4 changed 133 available type/day pairs excluding id 10. the input skill block stayed unchanged in every test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Isolated tests</span><h3>Injury rating deductions by skill and reader</h3><p>Compare two skill readers across 31,680 cases. Includes all 44 injury IDs at the exact availability threshold and the role of the requested rating mode.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawhealdays-341.html" class="card" data-topic="Scoring" data-find="scoring isolated tests daily healing and the one-use minutes field follow whole minutes through the player writer into the daily recovery and cancellation rolls in enhancedkernel 109 and 111.  daily healing and the one-use minutes field 
+ build 01.003.001. guest addresses.  examples . 
+ input 
+ at 0x39d2cf9 read  icetimeinseconds  key 0xbf0. on the selector 1 path with local type zero, 0x39d2fdf–0x39d300d substitutes zero when key 0xd46 is nonpositive, otherwise subtracts 0xd47 from that time. selector 0 and an existing type bypass this subtraction. the two keys are unlabelled here. the seventh argument to 0x3767380 goes through signed division by 60 at 0x37679c8–0x37679f5 when storing a positive duration. the low byte goes to local +0xf. 
+ in the write block at 0x3afc0c1, local +0xf becomes player +0x169, +0xd becomes +0x16a (remaining), +0xb becomes +0x16e (initial) and +9 becomes +0x171 (type). only nonnegative seconds were tested. 
+ daily player loop 
+ 0x39d3bf1 calls 0x39d4730 under calendar conditions. the loop reads a player at 0x39d4974. at 0x39d4a53, step = 1 + (draw below 7), with draw in 0–99. if the unsigned minutes byte is positive, 0x37670d0 receives type, minutes and the constant 8. it calls 0x3cb9e80. 
+ 
+ find the  type entry  in enhancedkernel 9195 table 109 or 111. column +3 selects a band for minutes with 0x38c3130. clamp to 1–20. bands are 20–15, 14–10 and 9–1 inclusive. 
+ column +4 supplies low and high per band. with a fresh 0–99 draw u, let p = min(99, u + 8). 0x38c3680 selects low + floor((high − low + 1) × p / 100), bounded to the pair. some cutoffs exceed 100. 
+ subtract one from the step if a final 0–99 draw is strictly below the cutoff. sum min(100, cutoff) over u to get cancellations per 10,000 draw pairs. 
+ reaching zero clears the injury. otherwise subtract the step from remaining days. 0x39d4959 clears +0x169. the ordinary remaining-days update leaves the original date pair in place until clearance. 
+ 
+ without minutes, use e(0) = 0, e(1) = 1 and e(n) = 1 + 0.93 e(n−1) + 0.07 e(n−2). these are counts of healing calls. calendar skips, another injury, or new minute writes change the projection. 
+  checks  cover 57,887 comparisons at the cutoff boundaries across 44 ids, 12,000 base draws at 1–120 days, and nine seconds inputs through the duration writer, player write block and two daily updates. the first update used a one-day base step and forced cancellation when eligible. the outer time lookup was traced separately. no player-specific service or report callback was active. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Daily healing and the one-use minutes field</h3><p>Follow whole minutes through the player writer into the daily recovery and cancellation rolls in enhancedkernel 109 and 111.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawinjurydepth-340.html" class="card" data-topic="Scoring" data-find="scoring isolated tests roster availability and injury admission two roster branches duplicate the same admission bit. the or check at 0x39d214e rules out the zero-flag duration path.  roster availability and injury admission 
  build 01.003.001. guest addresses.  examples . 
  who counts as unavailable? 
  let r be the roster pointer at wrapper +0x40. the population loop around 0x3a8fa69 stores player pointers starting at r +0x1060 and counts them at +0x11a0. position byte player +0x1b4 equal to 4 selects the goalie list and count r +0x12e8. others increment r +0x1244. 
