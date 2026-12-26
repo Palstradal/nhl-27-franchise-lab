@@ -17,9 +17,119 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">279 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrestclock-281.html" class="card" data-topic="Scoring" data-find="scoring isolated tests first-use rest, period reset and endurance controls reproduce the reset pair at skater +0x28 and +0x2c, compare equal-clock endurance extremes and calculate reweighted selection shares.  first-use rest, period reset and endurance controls 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">285 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawgoalcredit-287.html" class="card" data-topic="Development" data-find="development isolated tests playoff credit, target distance and usage truncation compare all five poise offset bands, regular workloads of 82 and 84 opportunities, and integer thresholds for six goalie roles.  playoff credit, target distance and usage truncation 
+ build 01.003.001. guest addresses.  examples . 
+ use the  playoff comparison  for all 53 young pro goalies. for day j use min(n, 1 + floor(nj/200)) opportunities, with n either 82 or 84. multiply by scheduled appearances over n, rounding half up. supply 60 minutes per appearance. run phase zero and final clock 70. 
+ for 0 and 16 playoff appearances pair the same  poise draws  at 0, 5, 50, 75 and 95, weighted 5, 20, 50, 20 and 5. the draw can be skipped when the base is zero. each workload has 5,300 equally weighted player and roll combinations after expansion. at 22 appearances both denominators gave 0, 0, 0, 19 and 40 higher final poise values. at 60 the middle band gave 26 improvements for 82 opportunities and 21 for 84. other skill vectors matched throughout. 
+ independent single-skill control 
+ use  0x38c15a0 and 0x38be650  with start and current 70. scan from five appearances to the opportunity count, excluding the early fallback. require movement under all five curve selectors. the table gives the first appearance count with 84 opportunities and clock 70. 
+  
+ 
+ 
+ internal goalie roles 
+ gap 1 
+ gap 2 
+ gap 3 
+ gap 4 
+ gap 5 
+ 
+ 
+ 
+ 
+ 19–21 
+ 71 
+ 36 
+ 25 
+ 18 
+ 15 
+ 
+ 
+ 22–23 
+ 77 
+ 39 
+ 27 
+ 20 
+ 16 
+ 
+ 
+ 24 
+ 80 
+ 41 
+ 28 
+ 21 
+ 17 
+ 
+ 
+  
+  checks  include clocks 64 and 76, actual role modifier ranges and final overall changes. the single-skill table assumes no prior movement relative to the anchor. the full player tests retain earlier movement. these thresholds concern this final update and do not impose a minimum on a complete season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Playoff credit, target distance and usage truncation</h3><p>Compare all five Poise offset bands, regular workloads of 82 and 84 opportunities, and integer thresholds for six goalie roles.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcuprun-286.html" class="card" data-topic="Development" data-find="development isolated tests playoff appearances through the final skill pass route playoff counters into poise, replay the final growth loop and compare credited seconds, league and no-appearance controls.  playoff appearances through the final skill pass 
+ build 01.003.001. guest addresses.  examples . 
+ use the  young skater  and  goalie  samples with their 33-organization cutoffs. fix phase zero, skater profile 2 and 60 credited minutes per regular goalie appearance. reclassify during the regular-season steps. on the final pass bound each skill to the opening anchor and target interval and reclassify. 
+ 
+ set  stage  5, gametype 7 and league type 0 or 1. supply the appearance bit. use the  result dispatcher  for seconds, events 6 and 2 or 8 and 4 and the writes at 0x3d41b20. verify both regular rows remain zero in this isolated counter fixture. 
+ add the playoff fields to a copy of the regular workload. through 0x3a1aab0 supply evaluation age on june 18, 2027 and draw 50. use the  poise return  for slot 16 or 11 and recompute target overall. the playoff count is the sum at +0x19f and +0x136. no statistical adjustment is supplied. 
+ run 0x3a1b4e0 through 0x3a1b7eb at clock 70 and final flag 1. check frame −0x12278 against 0x38c15a0 on the six regular inputs alone. compare poise, recomputed overall and the complete non-poise skill vector. the latter stayed unchanged across the tested playoff edits. 
+ 
+  checks  compare 4, 12, 16 and 24 appearances, plus 28 on the nhl path. the upper controls follow the  saved round lengths . at 16 repeat with one second and with appearances reassigned to the other competition. also test the maximum number of team opportunities without playing. these are independently supplied results, with no playoff achievement, award or championship variable. the final measurement is at loop exit. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Playoff appearances through the final skill pass</h3><p>Route playoff counters into Poise, replay the final growth loop and compare credited seconds, league and no-appearance controls.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawwristshare-285.html" class="card" data-topic="Scoring" data-find="scoring isolated tests decomposing a wrist accuracy increase factor the margin change into three exact contributions and verify the sum against 696 direct comparisons.  decomposing a wrist accuracy increase 
+ build 01.003.001. guest addresses.  examples . 
+ use the  one-point calculation  at slot 24 for position 3. repeat with four uniform 80 teammates, then with the highest and lowest overall options of the same team in positions 0, 1, 2 and the other defense slot. use saved hand, tendency and style for real teammates. keep the opposing defense reference, goalie 80 and candidate&#x27;s own six-defender adjustment fixed across the edit. the teammate substitutions affect opportunity and scoring inputs. they do not rebuild the other five members of that defense summary. 
+ let p be the attack opportunity probability, s the candidate&#x27;s normalized shooter share, f his conversion rate, c the weighted conversion of the other four and a the opponent&#x27;s conditional conversion. rates are per 100 selections. use subscripts 0 and 1 for before and after. 
+  old attack rate = c + s0 × (f0 − c)
+opportunity = (p1 − p0) × (old attack rate + a)
+finish = p1 × s0 × (f1 − f0)
+selection = p1 × (s1 − s0) × (f1 − c)
+margin change = opportunity + finish + selection
+  
+ this order assigns the interaction between selection and finishing to selection. the defensive score and conversion term remain fixed. recompute both full margins separately and check their difference to 1e−10. confirm the uniform controls against the original test. 
+  checks  show 76 negative selection contributions per group. in the 50 uniform cases with a net loss, the mean opportunity contribution was zero, finish added 0.001944 and selection cost 0.006170. all 50 had higher individual goals. among the remaining 182, three lost margin in both roster-based groups and four only in the higher-overall group. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Decomposing a wrist accuracy increase</h3><p>Factor the margin change into three exact contributions and verify the sum against 696 direct comparisons.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtimedmix-284.html" class="card" data-topic="Scoring" data-find="scoring isolated tests adding assigned rows and timed shooter selection normalize each second&#x27;s five shooter weights before aggregating by players and opposing defensive selector.  adding assigned rows and timed shooter selection 
+ build 01.003.001. guest addresses.  examples . 
+ repeat the  30-club replay  with the higher-overall goalie for each side. for each skater&#x27;s refreshed ratings, pass the  assigned row  to 0x38ea420. use the same role throughout the clock. in the three lower forward rows, 38, 80 and 90 of the 90 players respectively lost weight after all rounding. 
+ generate the same paired clocks for seeds 0–59 in each profile. in the  rest replay  use the first-entry 120, prior exit −1 and selector 4 for each active second. check the five active indices against an independent replay with the same rolls. keep the latter&#x27;s defense selector at side +0x318. the clocks use tied score and fixed line rankings. 
+ for each active five, test row zero at full rest, assigned row at full rest and assigned row with elapsed adjustment. in the third case use max(1, floor(weight × percent / 100)). normalize by the five-player total  before  accumulating. merge identical ordered sides and opposing defense row only after that division. multiply by opportunity probability and player conversion as in the earlier test. other rest-sensitive calculations are held fixed. 
+  checks  reproduce the two baseline scoring means within 1e−8. change tuples give strict sign reversals, mean absolute margin change and largest absolute margin change. for rotation 1, using assigned rows and timed weights together moved the margin by at most 0.00797 goals per 100. the mean absolute difference between top-only and full timed groups was 0.22352. rotation 2 gave 0.00705 maximum and 0.22800 mean respectively. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Adding assigned rows and timed shooter selection</h3><p>Normalize each second&#x27;s five shooter weights before aggregating by players and opposing defensive selector.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshotrow-283.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from assignment bytes to shooter row follow the two roster scans into stack +0x28 and p+0x10 before 0x38ea420, including duplicate and empty controls.  from assignment bytes to shooter row 
+ build 01.003.001. guest addresses.  examples . 
+ primary assignments 
+ 0x3819600 on its skater branch at 0x38217e1 uses 0x364f4c0 and 0x364f520 for row and column counts. the input at stack +0x30 supplies a block at +0xbc or +0x11a according to whether stack +0x18 equals one or differs. 0x364f540 returns one byte, sign extended before the comparison to p+4. 
+  
+ 
+ 
+ scan order 
+ group 
+ byte offset in block 
+ assignment by column 
+ first matched row 
+ 
+ 
+ 
+ 
+ first 
+ 1 defense 
+ 12 + 2 × row + column 
+ 3, 4 
+ stack +0x20 
+ 
+ 
+ second 
+ 0 forward 
+ 3 × row + column 
+ 1, 0, 2 
+ stack +0x28 
+ 
+ 
+  
+ the mapping begins at 0xeefdbb4. each scan records every match by row but retains its first match for the effective assignment. at 0x38219d2 a strictly earlier defensive row wins over a forward row. the forward wins an equal row. when both scans miss, the style test at 0x3821b09 gives forward row 3 position 0 or defensive row 2 position 3 in the two styles tested. duplicate and missing assignments are diagnostic inputs. 
+ weight and verification 
+ with modifiers off, 0x3821bdf and 0x3821c0a calculate the two team inputs. 0x3821c24 stores the selected zero-based row back at stack +0x28. 0x3821f95 passes that row to  0x38ea420  with position at p+0x10. column 2 of simengine table 34 contains 100, 99, 98, 97. column 3 contains 100 throughout. this input is separate from the career role code. 
+  checks  cover 2,752 combinations of both blocks, no match, every single slot and every pair of slots for two styles at ratings 36, 80, 90 and 99. test shootpass zero. skip the intervening additional group setup and restore the skater register before the shooter call. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From assignment bytes to shooter row</h3><p>Follow the two roster scans into stack +0x28 and P+0x10 before 0x38ea420, including duplicate and empty controls.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawskillpoint-282.html" class="card" data-topic="Scoring" data-find="scoring isolated tests one-point skater sensitivity across six calculations track 16,497 single-point changes across overall, opportunity, selection, assist, finish and six-player defense calculations.  one-point skater sensitivity across six calculations 
+ build 01.003.001. guest addresses.  examples . 
+ take the 660 opening parent skaters and change each of  slots 1–25  independently by one, skipping three capped fields. recompute  overall  before evaluating. hold hand, style, primary position, shootpass, shooter row zero and neutral modifiers fixed. use position 3 for the candidate defenseman. the other four slots use uniform 80, hand zero, tendency 7 and types 0 or 6. 
+ 
+ sum the  attack and defense scores  against a uniform opposing five. candidate scores a and d give weights a + 35 and 172 − d. use the first weight over the sum for p. 
+ use  shooter selection  and  finishing  with reference defense summary 35, row zero and six goalie scores of 80. for assist credit exclude the scorer, retain full eligibility and use the ordinary  one-assist floor . replace center index zero in that calculation with the candidate’s assignment. 
+ for goals allowed, place the candidate defender alongside five uniform 80 defenders in the  six-player summary . keep all six uniform for forward comparisons. resolve row zero, then apply its term to eligible opponent paths before conversion. check each distinct candidate contribution against the assignment replay. multiply the opposing mixture by 1 − p. 
+ 
+  output  starts each f or d row with skill and eligible count. the next 13 counts are changes above 1e−10 in overall, attack, defense, shooter weight, assist weight, individual finishing rate, defense term, individual goals, assists, points, team goals for, goals against and margin. next are margin losses and changed margins at unchanged overall. divide the last six signed means by 100,000. the latter are rates per 100 draws. the six-player term check spans 69 distinct defender contributions. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>One-point skater sensitivity across six calculations</h3><p>Track 16,497 single-point changes across Overall, opportunity, selection, assist, finish and six-player defense calculations.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrestclock-281.html" class="card" data-topic="Scoring" data-find="scoring isolated tests first-use rest, period reset and endurance controls reproduce the reset pair at skater +0x28 and +0x2c, compare equal-clock endurance extremes and calculate reweighted selection shares.  first-use rest, period reset and endurance controls 
  build 01.003.001. guest addresses.  examples . 
  stored time 
  at 0x38223f8–409 the constructor writes two signed dwords to p+0x28 and p+0x2c, 120 and −1. in the close routine 0x3800530, fourth argument nonzero reaches 0x3800c8a. for each entry below side +4, the store at side +0x410 + 640i restores the same pair. see calls at 0x380ab20 and 0x380ab36. the zero argument follows a separate deadline path. at 0x3822bd2 the −1 sentinel preserves stored rest. after a real exit at 0x3814b8f the next entry uses the difference. 
