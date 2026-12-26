@@ -17,9 +17,81 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">426 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawmatchclock-428.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two paths into 0x3814920 trace the second write to s+0x6f68, test 2,016 mode and team inputs and count calls at the two shift updates.  two paths into 0x3814920 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">428 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawclockuse-430.html" class="card" data-topic="Development" data-find="development isolated tests event spacing through 0x38c15a0 compare matched shot and contact schedules with deadline checks, then run the development counter and all position-compatible usage rows.  event spacing through 0x38c15a0 
+ build 01.003.001.  examples . use  shift ledger checks  for each bench, one rotation at a time, holding score tied and unit strengths fixed. start at zero on both clocks. one path checks each due shift. the other checks only at the earlier contact or shooting deadline. no pending faceoff, penalty, goal or extra clock interruption. 
+ use the  two opening draws and tie handling . seed the schedule separately at 430000 plus period index. for contact use weight 190 against the count-specific skip, increment only on a selection and schedule from the updated count. on a tie redraw the shot interval at the existing shot count. for an ordinary  shot clock  schedule from the current count at frequency 2. give the sides a combined 230 against the skip weight and advance the count on 80% of side selections. these fixed inputs keep the schedule independent of lineup quality. 
+ each rotation uses the same 4,393 event times over 60 separate periods grouped by threes. accumulate the ledger seconds per player and round at the result level. give every skater 20 team games and 20 appearances. run  0x38c15a0  for roles 0 through 9 on each forward and 10 through 18 on each defender. 
+  
+ 
+ 
+ rotation 
+ positions with different whole minutes 
+ higher factor 
+ equal 
+ lower 
+ 
+ 
+ 
+ 
+ 1 
+ 3 
+ 16 
+ 158 
+ 0 
+ 
+ 
+ 2 
+ 5 
+ 7 
+ 148 
+ 19 
+ 
+ 
+  
+  output  gives zero-based position, mean seconds per result, credited totals, truncated averages and changed factors in deadline then event order. the 16 to 17 example uses position 6 in rotation 2. the direction reversal uses position 4 in rotation 1. no assumption that a specific saved skater held any of these roles. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Event spacing through 0x38c15a0</h3><p>Compare matched shot and contact schedules with deadline checks, then run the development counter and all position-compatible usage rows.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawclockcredit-429.html" class="card" data-topic="Scoring" data-find="scoring isolated tests scheduled exits, grouped replacements and time credited follow the per-position exit time into the replacement&#x27;s start and the next unit&#x27;s group clock.  scheduled exits, grouped replacements and time credited 
+ build 01.003.001. guest addresses.  worked example . use b for the bench, j for a zero-based position, p for the outgoing player. all clock values below are 32-bit seconds. 
+ 
+ in the ordinary five-skater path of  0x3814920 , the deadline at b+0x384+4j is compared with the supplied time near  0x3814bd7 . 
+ the exit path near  0x3814b77  uses the scheduled end minus entry for the shift length. the stores at  0x3814b8f  and  0x3814b92  update p+0x2c and b+0x36c+4j with that end. 
+ replacements are visited in slot order near  0x3814cd0 . at  0x3814d68  the previous end supplies the next start. other paths can correct this value near  0x3814d84 . 
+ the first replacement in a fresh group establishes the group clock at b+0x324 or b+0x328 near  0x381516d  and  0x381518e . the ordinary deadline uses that clock plus the duration at b+0x31c or b+0x320 and stagger b+0x354+4j, bounded below by the incoming start. 
+ 
+ reproduction 
+ use the  staggered bench  with descending unit values, tied score and one draw stream per seed. compare deadline checks against checks at multiples of 5, 10, 20 and 25. close the ledger at 1,200 via  0x3800530  and accumulate event types 8 and 5 through  0x37fc7d0 . check adjacent endpoints, coverage of each slot and 6,000 credited seconds. the transfer measure is half the sum of absolute changes in individual totals. 
+  
+ 
+ 
+ interval 
+ transferred seconds, rotation 1 
+ rotation 2 
+ 
+ 
+ 
+ 
+ 5 
+ 97.53 
+ 153.81 
+ 
+ 
+ 10 
+ 177.69 
+ 266.31 
+ 
+ 
+ 20 
+ 194.88 
+ 267.50 
+ 
+ 
+ 25 
+ 215.50 
+ 293.34 
+ 
+ 
+  
+  checks  cover 32 seeds per rotation. seed zero in rotation 1 also matched the full second-by-second ledger. all 1,280 paired first exits matched. reconstructed lineups agreed at sampled decision times. between checks the ledger can assign time retrospectively. the event sequence can consume the same draw stream in a different order. no whistles, injuries, special teams or score changes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Scheduled exits, grouped replacements and time credited</h3><p>Follow the per-position exit time into the replacement&#x27;s start and the next unit&#x27;s group clock.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmatchclock-428.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two paths into 0x3814920 trace the second write to s+0x6f68, test 2,016 mode and team inputs and count calls at the two shift updates.  two paths into 0x3814920 
  build 01.003.001. guest addresses.  timing example . 
  0x3807a21 loads the manager from 0xfa79880. the  three-period path  clears s+0x6f68 at 0x3807a3f. at 0x3807cb4 take the mode dword through 0xfa478b0. modes 1001–1006, mode 50 and an absent manager bypass the later enable. otherwise 0x380807e and 0x3808098 test the ids in s+0x34 and s+0x44. either passing 0x3ad9c70 sets the flag before 0x38070b0. 
  for the supplied single league, l+0x10 holds the count, l+0x14 + 4i the id and l+0xd4 + 4i its paired value. getters 0x3bc0790 and 0x3bdba30 receive l+0x10. a matched id with value zero passes. this test supplies the league rows and makes no assumption about a saved owner. 
