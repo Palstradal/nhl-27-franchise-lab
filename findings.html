@@ -17,9 +17,34 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">518 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawtiedload-520.html" class="card" data-topic="Development" data-find="development isolated tests goalie order and the distribution of starts weight each of 84 goalie decisions by the preceding lineup order and the club&#x27;s actual rest days.  goalie order and the distribution of starts 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">520 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawnethealth-522.html" class="card" data-topic="Scoring" data-find="scoring isolated tests the unused goalie comparison deduction check the copied injury bytes, the comparison ratings and the separate availability result for all 15 goalie injury types.  the unused goalie comparison deduction 
+ build 01.003.001. guest addresses.  examples .  checks . 
+ local comparison 
+ in 0x377d8a0, the valid first and second slots call 0x3a8b160 at 0x377d914 and 0x377d972. each call resolves the player through roster +0x1060 + 8 × index. the copy at 0x39d1650 puts player +0x171 and +0x16a into local +9 and +13 decimal. the normal return at 0x3a8b19c clears eax without evaluating either field. 
+ a nonzero result would retain first rating minus 30 at 0x377d929 or subtract 30 from the second rating at 0x377da5e. the code at 0x377da6d instead receives the original pair. these are comparison values. the deduction would not write a permanent attribute. 
+ tests 
+ use type ids 30 through 44 from the  goalie injury groups . use both slots and three durations per type, at the threshold, one day beyond and 30 days. keep the other goalie healthy. 
+ 
+ check both copied fields and both returns in 180 direct calls. check the actual incoming comparisons and strict higher winner in 90 override tests. 
+ with no individual override, 0x3a8b0f0 calls 0x39d1780. types 32 and 34 allow one remaining day, 38 allows five and the other twelve allow three. all 30 boundary cases passed lineup validation. all 60 longer cases requested best lines on the tested cpu path. 
+ for type 30, compare healthy, three and four days for the higher-rated goalie in both orders. at 84 vs 83, roles 20, zero comparison words and even matchup, enumerate 100 draws per order and rest state through the  automatic selection fixture . all 1,200 comparisons received the supplied ratings. 
+ 
+ the last test supplies the working records to the draw independently of validation. whether the inactive deduction was intentional is unknown. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>The unused goalie comparison deduction</h3><p>Check the copied injury bytes, the comparison ratings and the separate availability result for all 15 goalie injury types.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreorder-521.html" class="card" data-topic="Scoring" data-find="scoring isolated tests when the postgame worker requests best lines trace the postgame lineup decision for status 3 through 6 and compare club control, captain counts and injury windows.  when the postgame worker requests best lines 
+ build 01.003.001. guest addresses.  examples .  checks . 
+ route 
+ on the path where the results object&#x27;s byte +0x5c is clear, 0x3b03155 saves that byte and 0x3b177f7 branches to 0x3b178a0. the worker builds a lineup at 0x3b178c8 via 0x37808b0 and calls 0x3780330 at 0x3b178da with esi, ecx and r8d zero. the next goalie selection also uses 0x37808b0 at 0x3afc43e before reading the first goalie. this is one path through the results worker. 
+ the constructor stores the result of 0x3b00340 at +0x284 and  user club membership  at +0x290. the settings lookup defaults to zero and can read league key 142 or 143. the five opening primary rows have 2 and 0 respectively. key 144 controls a  separate goalie option . 
+ decision with r8d zero 
+ with the  assignment switch  on, test 18 skaters, two goalies, active status one, valid unit assignments and one captain with two alternates. the probe runs the row writer and reader in memory, supplies the control fields, and runs 0x3755ee0 inside 0x3780330. the two lineup orders each passed 192 times with status 6. 
+ 
+ 0x377e0d0 checks the skater rows and then all active players. one unavailable skater or goalie produces status 3. type 1 for a skater and type 30 for a goalie each had a  three-day threshold . four days failed. three days passed for either goalie. 
+ a defender in the first goalie slot produces status 4. the assigned goalies have their own position, availability and active checks. 
+ removing the captain while leaving two alternates produces status 5 for the ordinary club tested. 
+ a cpu club keeps status 6. otherwise 0x37803b6 transfers to 0x373c830. a user club keeps status 5 or 6. with status 0 through 4, settings 0, 1 and 2 select 0x373c830, 0x37396a0 and the message path through 0x3780448 respectively. 
+ 
+ the probe stops before executing those actions. it doesn&#x27;t establish how often this path runs or exclude independent lineup updates. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>When the postgame worker requests Best Lines</h3><p>Trace the postgame lineup decision for status 3 through 6 and compare club control, captain counts and injury windows.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtiedload-520.html" class="card" data-topic="Development" data-find="development isolated tests goalie order and the distribution of starts weight each of 84 goalie decisions by the preceding lineup order and the club&#x27;s actual rest days.  goalie order and the distribution of starts 
  build 01.003.001. guest addresses.  examples .  checks . 
  use the  calendar  shared by five opening files once. each nhl club has 84 distinct dates, including 8 to 15 dates immediately after a game. use the  repeat-day flag  for that club. keep role and overall fixed, comparison words at zero, opponent gap at zero and the override off. supply healthy goalies and independent uniform draws. exclude trades, injuries, relief and playoff dates. 
  count selections in both orders 
