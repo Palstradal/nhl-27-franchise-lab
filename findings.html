@@ -17,9 +17,60 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">462 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">463 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpacebar-464.html" class="card" data-topic="Development" data-find="development isolated tests integer season rates at every eligible game count recover exact nonnegative and positive rates and check 6,720 boundaries at 50 through 84 appearances.  integer season rates at every eligible game count 
+<div id="reports"><a href="rawdtype-465.html" class="card" data-topic="Development" data-find="development isolated tests comparing expected scoring with the positive season threshold match shooting, assist credit, overall and internal performance roles across 928 defender variants.  comparing expected scoring with the positive season threshold 
+ build 01.003.001.  examples . 
+ for each opening parent defenseman, vary record +0x1e7 from 1 to 4. verify  style indices  6–9 and all 25 skill bytes. refresh +0x1cb from the corresponding ratings table. hold the opening organization pool cutoffs fixed. first retain the original role, then run the  role classifier  on the new weighted score. 
+ run the  five-on-five comparison  in slot 3. each rate is per 100 shared draws with one first attempt. use the season routine at 0x397ec90 for 84 appearances, zero through 100 points, and the refreshed overall. binary search the first positive result t and test the adjacent pair with goals below and assists at t. 
+ for individual points p per 100 draws, the number of shared draws per game at which expected points reach t is 100 × t / (84 × p). this is a rate comparison. it gives neither actual shifts nor the probability of hitting t. 
+  
+ 
+ 
+ index 
+ mean goals 
+ mean assists 
+ mean team goals 
+ mean draws needed per game, original role 
+ reclassified 
+ 
+ 
+ 
+ 
+ 6 
+ 0.260 
+ 1.114 
+ 2.669 
+ 22.60 
+ 21.59 
+ 
+ 
+ 7 
+ 0.260 
+ 1.204 
+ 2.669 
+ 29.02 
+ 27.16 
+ 
+ 
+ 8 
+ 0.147 
+ 1.217 
+ 2.774 
+ 22.89 
+ 22.41 
+ 
+ 
+ 9 
+ 0.260 
+ 1.204 
+ 2.669 
+ 29.02 
+ 29.44 
+ 
+ 
+  
+  output  compares columns in header order. indices 7 and 9 had identical direct scoring but different reclassified targets in 107 cases. index 8 reduced shot selection and increased team scoring in all 232 neutral comparisons. that result depends on the alternative shooters and the opposing goalie. no lineup selection, pair fit or future rank change enters this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Comparing expected scoring with the positive season threshold</h3><p>Match shooting, assist credit, Overall and internal performance roles across 928 defender variants.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpacebar-464.html" class="card" data-topic="Development" data-find="development isolated tests integer season rates at every eligible game count recover exact nonnegative and positive rates and check 6,720 boundaries at 50 through 84 appearances.  integer season rates at every eligible game count 
  build 01.003.001.  examples . 
  at 0x397ed36–3e the skater route truncates 100 times total regular points divided by nhl regular appearances. at 0x397ed55 it calls 0x38c1070. compare the returned value to current overall. for each rate r below, minimum points = floor((r × games + 99) / 100). column one of the two rates avoids a negative request. column two starts a positive request. 
   
