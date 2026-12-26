@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Draft pass 2 and the Potential transform · Franchise Lab</title><meta name="description" content="Follow sorted rookies into X-Factor mode 1 and verify the separate Potential curves for skaters and goalies.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>Draft pass 2 and the Potential transform</h1>
+<p>Build 01.003.001. Guest addresses. <a href="abilitydraft-330.html">Worked examples</a>. This is the other direct call to 0x38f6b10 beside the <a href="rawabilityodds-328.html">development path</a>.</p>
+<h2>Which players enter?</h2>
+<p>0x3a36380 walks <a href="raworder-201.html">sorted rookie rows</a> at stride 30. At 0x3a36ea5–0x3a36f2a it gathers player copies of stride 0x438. This precedes the type 2 check for <a href="rawdraftprofile-200.html">profile assignment</a>. At 0x3a37480 use the value returned for selector 0, bounded to 6–48. 0x38f6a90 interpolates resource 2580 table 5 columns 4 and 5 through 0x38c3220 with last flag 0 and clamps to 5–100. Inputs 24, 32, 33 and 48 yielded 30, 40, 41 and 60 rows. The supplied input is varied independently here.</p>
+<p>At 0x3a375b7 input +8 becomes 1. The loop uses successive player copies from the front of the list, bounded by that limit and available rows, in batches of up to 50. 0x3a37687 calls 0x39999c0, 0x3a376e3 calls 0x38f6b10 and 0x3a3797f uses the shared 0x3999af0 writer.</p>
+<h2>New candidates</h2>
+<p>The age and Overall check and <a href="rawabilityskills-327.html">skill scoring</a> remain in place. At 0x38f79ad input mode 1 selects pass 2 at 0x38f79c8. Relative to the ability record use these columns, reading index 2 in each selector.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Age</th>
+<th>Potential</th>
+<th>Style</th>
+<th>Overall</th>
+<th>Final axis and output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 skater</td>
+<td>25</td>
+<td>26</td>
+<td>27</td>
+<td>28</td>
+<td>21 and 24</td>
+</tr>
+<tr>
+<td>10 goalie</td>
+<td>17</td>
+<td>18</td>
+<td>19</td>
+<td>20</td>
+<td>13 and 16</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0x38f858a use 0x38c42a0 with table 5 column 1 for the incoming score. For skaters use table 7 selector 2, Potential axis 26 and first output 19. For goalies use selector 0, axis 8 and first output 1. Both flags are 1. For incoming scores 1–150, Potential 80 produced 99 for skaters and 0 for goalies. The last axis point is 80 and lower inputs clamp there. At incoming 40 and Potential 95 the outputs were 102 and 87. Carry the full value into the style curve.</p>
+<p><a href="methods.html">Checks</a> compared every step to direct interpolator calls in 360 mixed cases plus opening and sensitivity tests. The opening reconstruction used the earlier snapshot and <a href="rawvolume-208.html">eligibility test</a>. Only six records reached 70 Overall, all type 2 and within even the smallest tested row limit. Individual cutoffs were checked on both sides with the remaining rolls forced to miss. The <a href="rawabilityfirst-329.html">first-success calculation</a> assumes independent uniform draws. No original roll stream, tied ordering or full draft replay claimed.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="abilitydraft-330.html">Why can a 74 Overall rookie already have an X-Factor?</a><small>A 74 Overall prospect could receive Unstoppable Force in the draft pass even though the regular development check gave him no chance.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-176.html">Manager day, saved season and two year consumers</a><small>Follow settings 0, 2 and 25 into the manager and compare the two year calculations across 1,440 controlled inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Follow sorted rookies into X-Factor mode 1 and verify the separate Potential curves for skaters and goalies.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
