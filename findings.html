@@ -17,9 +17,67 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">445 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">447 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpullcost-447.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from the automatic substitution to scoring exposure replace the goalie at 899 elapsed, check all six refreshed matchup scores, and apply them to a late event sample.  from the automatic substitution to scoring exposure 
+<div id="reports"><a href="rawpreshot-449.html" class="card" data-topic="Scoring" data-find="scoring isolated tests the extra draws before the goal comparison simengine table 21 changes the number of draws before conversion using a per-side count and the gap in seconds.  the extra draws before the goal comparison 
+ build 01.003.001. guest addresses.  worked example . 
+ on input type 12, 0x38112d7 enters 0x3816180 before scoring. the attacking side supplies the index, stride four. subtract its previous timestamp at s+0x6f90 from the current one, store the new timestamp, increment s+0x6f88 and use the new count. 0x3804ad5 clears both counts on the  period reset segment . keep these distinct from the  earlier attempts . 
+ 0x38ee0e0 reads simengine table 21. columns 6 and 7 interpolate count anchors 0, 8, 16, 24 and 30 to offsets +5, +2, 0, −10 and −30 using 0x38c3220 with final argument one. add this to a 0–99 draw and clamp to 0–99. use column zero to choose the time band, then subtract weights left to right until negative. 
+  
+ 
+ 
+ gap in seconds 
+ zero extra 
+ one 
+ two 
+ three 
+ 
+ 
+ 
+ 
+ 0–20 
+ 80 
+ 15 
+ 5 
+ 0 
+ 
+ 
+ 21–60 
+ 50 
+ 30 
+ 15 
+ 5 
+ 
+ 
+ 61–80 
+ 40 
+ 30 
+ 20 
+ 10 
+ 
+ 
+ 81–100 
+ 35 
+ 30 
+ 25 
+ 10 
+ 
+ 
+ 101–125 and tested above 
+ 30 
+ 26 
+ 24 
+ 20 
+ 
+ 
+  
+ the table gives weights before the offset. for each extra draw below 70, increment a second count. with at least one extra draw the call at 0x38162ef records event 0x42 with both counts. no gameplay label is assumed. the goal roll follows at 0x3811714. 
+  results  use the  history fixture  with three goals allowed, 80 goalie, 84 shooter and cutoff 11. supply mode 5 with the separate dword at +8 clear. run the original 0x3939360 calls with initial values 0–4095. hold the current time at 3,200 and vary supplied count and previous timestamp. each shorter draw list matched the start of the longer one. the 7,700 additional comparisons use all 100 first rolls at seven counts and eleven gaps. the shots are isolated states. no inference about the distribution of live random states follows. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>The extra draws before the goal comparison</h3><p>Simengine table 21 changes the number of draws before conversion using a per-side count and the gap in seconds.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawhistory-448.html" class="card" data-topic="Scoring" data-find="scoring isolated tests score history versus the finishing threshold exercise the goal updater before the next ordinary finish and compare thresholds across score and attempt histories.  score history versus the finishing threshold 
+ build 01.003.001. guest addresses.  player explanation . 
+ run 0x3815ef0 zero, one, three or six times. the normal goal path increments the scoring total, adjusts the two margins at s+0x6e80 and updates game and period margins at team +0x284 and +0x288. it writes the last conceded time at team +0x2b4. verify these margins, time and all six cached  goalie terms . penalty lists and extra-attacker flags are clear. do not run the later substitution choice. 
+ next run 0x3811270 through the ordinary comparison at 0x3811774. the shot-type argument is 12. 0x38112d7 calls 0x3816180 for the attacking side. its per-period count and prior time are at s+0x6f88 and s+0x6f90 with four-byte stride. supply the previous values and verify both writes. the extra draws precede the  scoring cutoff  at 0x38116a5. the late overtime modifier is off. 
+  checks  use two defending sides, four goal counts, six contexts, six targets, two shot flags and six combinations of attacking count, time gap and supplied draws. give the goalie 80 in each slot and shooter 84, with defense summary 35 and normal scoring. test roll zero, cutoff minus one and cutoff for each, including the exact strict comparison. all 10,368 passed. thresholds ranged from 10 to 26 by shot inputs. changing only the history never changed one. 
+ the supplied-roll path uses a null mode pointer. the event-66 branch can consume additional draws. separate 65, 80 and 95 goalie controls demonstrate that the finish can still respond to the goalie. this is an isolated comparison with artificial score histories, not an estimate of shot quality as the score changes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Score history versus the finishing threshold</h3><p>Exercise the goal updater before the next ordinary finish and compare thresholds across score and attempt histories.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpullcost-447.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from the automatic substitution to scoring exposure replace the goalie at 899 elapsed, check all six refreshed matchup scores, and apply them to a late event sample.  from the automatic substitution to scoring exposure 
  build 01.003.001. guest addresses.  meaning . 
  use the  30 reconstructed teams  and both opening goalies. write the ratings at match player +0x190, with alternate input flag +0x278 clear. feed the  period deficit  of three on 12 attempts and game deficit two on 26, period elapsed 899, event time 3,300. the call at 0x3801c57 toggles the selector. the refresh at 0x3801c65 calls 0x38064f0. compare the six dwords at s+0x6f1c plus 24 times the defending side with  the rating formula , before and after, on both sides and in both orders. all 120 swaps matched. 
  use the  event check clock , 60 schedules, mirroring both benches. restrict shooting selections to 900 through 1,079 elapsed, before the last two minutes. keep 596 oriented observations. these are sampled tied-score rotations reused on both sides of the comparison. the change decision is a separate test. this holds usage, opportunities, staff and fit fixed while varying the six conversion scores. 
