@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How many games does a backup get for growth? · Franchise Lab</title><meta name="description" content="Automatic rotation can leave a backup well short of the NHL performance thresholds, even with every appearance lasting 60 minutes.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>How many games does a backup get for growth?</h1>
+<p>A goalie who stays on the bench can get a team game on his record without getting a personal appearance. In the daily growth calculation that distinction matters once he has played five times. For a goalie in internal role 21, playing 20 full games out of 82 gives a <strong>30% usage multiplier</strong>. Playing all 82 gives 125%. These percentages scale one part of growth.</p>
+<h2>A controlled season</h2>
+<p>Take 82 team games, including 12 on the day after another game. Keep the matchup ratings level. Assume the selected goalie plays the entire game, with no injuries, relief, manual choices or overrides.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Lower-rated goalie</th>
+<th>Expected appearances</th>
+<th>Chance of reaching 30 appearances</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same role as the starter</td>
+<td>22.4</td>
+<td>3.03%</td>
+</tr>
+<tr>
+<td>Different roles, higher goalie listed first each game</td>
+<td>14.2</td>
+<td>0.00023%</td>
+</tr>
+<tr>
+<td>Different roles, last starter stays listed first</td>
+<td>15.7</td>
+<td>0.0195%</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the different-role tests, the higher goalie also has the stronger role. The last two cases test the uncertainty about lineup order between games. They are mathematical projections under the <a href="rotation-264.html">automatic rotation</a>.</p>
+<p>The <a href="relief-041.html">season performance adjustment</a> opens its negative check at 30 NHL appearances and its positive check at 45. The modeled backups rarely even reached 30. A single second of relief can add an appearance and change that result. Natural development and <a href="credit-136.html">Poise credit</a> have separate rules.</p>
+<h2>A minute can matter</h2>
+<p>With 68 NHL appearances in 82 team games, role 21 got a 102% multiplier at an average of 60 credited minutes and 57% at 61. Reaching 61 requires the average to cross the boundary after rounding each game's time. An occasional overtime game alone may leave that average at 60.</p>
+<p><a href="rawstartload-268.html">Probability calculation and usage tests</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li><li><a href="aging-014.html">What happens at 26, at 27 and in a player&#x27;s thirties?</a><small>Separate the birthday cutoff for daily development from performance changes and the later start of decline.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawstartload-268.html">Goalie starts, opportunities and usage distributions</a><small>Combine the 100-way goalie draw with separate team and appearance counters, integer usage and season eligibility.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Automatic rotation can leave a backup well short of the NHL performance thresholds, even with every appearance lasting 60 minutes.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
