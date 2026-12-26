@@ -64,4 +64,16 @@
  .jump{justify-content:space-between;gap:6px}.links a{font-size:13px}.links{flex-wrap:wrap}
  .guide-links{flex-direction:column}#topics h2{font-size:22px}.guide{padding:19px 0}
 }
+.issue h2 a{color:var(--ink)}
+.issue h2{margin-top:6px}
+.issue .scope{color:var(--quiet);font-size:.95em}
+.issue:target{border-left:3px solid var(--green);padding-left:16px}
+.issue-intro{border-radius:10px;background:#eef6f5;padding:18px 22px}
+.issue-intro p{margin:6px 0 12px}
+.issue-intro ol{margin:0;padding-left:1.35em}
+.issue-intro a{display:inline-block;padding:3px 0}
+.links a{white-space:nowrap}
+@media(min-width:861px) and (max-width:1120px){nav,.links{gap:12px}.links a{font-size:14px}nav .brand{font-size:17px}}
+@media(max-width:610px){.links{display:grid;grid-template-columns:auto auto auto;gap:8px 12px}.links a{font-size:13px}.issue-intro{padding:14px}}
+@media(max-width:365px){.links{grid-template-columns:auto auto}}
 @media print{.rail,.jump,.tabbar{display:none}.wikigrid{display:block}.tab-body[hidden],.tab-body[role] .fallback{display:block!important}}
