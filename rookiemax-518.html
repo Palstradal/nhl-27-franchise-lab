@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How close can a generated prospect start to 99? · Franchise Lab</title><meta name="description" content="Compare the highest starting skill rolls by type, the draft rank needed for 95 Potential and what is missing from a path to 99.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="bugs-and-oversights.html">Bugs &amp; Oversights</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg>Bugs &amp; Oversights</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>How close can a generated prospect start to 99?</h1>
+<p><strong>The best initial Overall in this skill test was 83.</strong> A skater can draw 95 base Potential at the first position on the internal rookie list. These are different fields. The list includes returning players and precedes the draft.</p>
+<h2>Highest starting builds</h2>
+<p>I replaced one low-rated generated player of the same type at a time in the opening pool. Each row uses the best initial skill inputs from the first shuffled block in an Average class. The last column is the best <strong>unadjusted</strong> profile roll at that test rank, using rookie quality 1.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Starting Overall</th>
+<th>Internal position</th>
+<th>Best base Potential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Playmaker, sniper or power forward</td>
+<td>83</td>
+<td>1</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Two-way forward</td>
+<td>82</td>
+<td>1</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Defensive, offensive or two-way defenseman</td>
+<td>81</td>
+<td>1–2</td>
+<td>95 if first, 91 if second</td>
+</tr>
+<tr>
+<td>Grinder</td>
+<td>80</td>
+<td>2</td>
+<td>91</td>
+</tr>
+<tr>
+<td>Either generated goalie style</td>
+<td>74</td>
+<td>5–6</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Enforcer forward</td>
+<td>55</td>
+<td>1,103–1,171</td>
+<td>88</td>
+</tr>
+<tr>
+<td>Enforcer defenseman</td>
+<td>53</td>
+<td>1,194–1,220</td>
+<td>88</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are independent examples. They cannot all have first place in one class. The positions depend on the rest of the pool and use saved Overall as the sorting proxy. The enforcers have a much lower range of starting draws. The grinder benefits from an Average class here. A <a href="odds-205.html">Strong class</a> rules out that particular 80 in this block.</p>
+<h2>Which one would I look for?</h2>
+<p>For a fast start I'd look for an 83 playmaker or sniper who won the top profile draw. Both score 83.9 internally. The playmaker has 87 passing and 84 wrist accuracy. The sniper has 85 passing and 87 wrist accuracy. Both have 90 speed and acceleration. A power forward comes close at 83.7 with 87 balance and body checking. The best starting defenseman by the finer rating is the two-way at 81.9. These are starting attributes, not a ranking of career outcomes.</p>
+<p>Among the 248 real generated prospects, 202 were 18 and 46 were 17 on June 18. The highest starting Overall was an 81 power forward with a stored Potential of 91. A 79 playmaker and a 79 two-way forward also had 91. Nobody in that set started at the theoretical 83.</p>
+<h2>Does 95 Potential lead to 99 Overall?</h2>
+<p><strong>Still open.</strong> One existing player in the opening roster had 99 Overall and 95 stored Potential. He was already 29. That record cannot tell us how a generated player develops.</p>
+<p>Starting from 83 with a 95 profile, the fast annual curve and favorable draws requested 90 and then 94. Even granting every request in full, the sequence stayed at 94 until the last step asked for 95. A separate high-production test at 95 asked for one statistical point. High morale then asked for two more. That adds up to 98. Starting the same test at 96 gave requests adding up to 99.</p>
+<p>The missing step is a verified route from a generated player's actual skills to that higher base or an equivalent combination of changes. The statistical and morale layers can be <a href="unwind-503.html">removed</a>. Reaching 99 during a season and keeping it through the review are separate questions.</p>
+<p><a href="rawrookiemax-518.html">Rolls, skill vectors and limits</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawrookiemax-518.html">Starting ceilings and the missing point between 95 and 99</a><small>Pair the initial skill generator with conditional profile draws and compare annual targets to high-rating statistical and morale requests.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Compare the highest starting skill rolls by type, the draft rank needed for 95 Potential and what is missing from a path to 99.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
