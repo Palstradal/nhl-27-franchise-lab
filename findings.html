@@ -17,9 +17,71 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">580 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawallshots-582.html" class="card" data-topic="Scoring" data-find="scoring isolated tests including follow-up credit in the shootpass comparison preserve the first shooter through every reservation and reconcile goals, assists and total points for all five skaters.  including follow-up credit in the shootpass comparison 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">583 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawyearinput-585.html" class="card" data-topic="Development" data-find="development isolated tests checking what the annual target generator actually receives link the skater array copies, zero-step growth initializer, annual advance, target export and reapplication with the profile held fixed.  checking what the annual target generator actually receives 
+ build 01.003.001. guest addresses.  example  ·  output . 
+ repeat  the stored scoring tests . at each 2027 preparation use the selected natural array as player p+0x1c8. model a skater in an organization on the ordinary growth path with no morale differences. supply the opening profile for all six point totals. use each player&#x27;s age on june 18, 2027 as a common age control. no exact processing day is inferred. 
+ 
+ run the evaluation copy at 0x3979c61–0x3979ca0, testing both e+0x14 and e+0x2e. at 0x397ace0 initialize the growth record with the profile at e+8. require the  zero-step initializer  to reproduce all 26 skills at growth +0x3e without a target draw. 
+ execute the  one-year advance  from 0x3a1c05d through the return at 0x3a1c06c. use the  distribution controls  including the independent rating and style mask. allow the  first faceoff draw  after a positive request. run 0x397c9d0 with selector one. compare the resulting skills with growth +0x3e and verify the exported rating independently. 
+ compare the full target vector, annual draws, returned profile and final stream state against an advance using the old target directly. supply the new target to the reapplication loop and recheck current, start and target separately. stop before the center volume bonus. 
+ 
+ use seven states giving first draws 7, 25, 46, 60, 69, 89 and 96. these are matched controls with no probability weighting. in a separate substitution, using the lower june natural vector changed all 77 skill targets and 24 target overalls. the ordinary 462 trials cover the same 77 player and draw pairs six times. the setup supplies attributes and profile between isolated calls and fixes random state independently of the season draws. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Checking what the annual target generator actually receives</h3><p>Link the skater array copies, zero-step growth initializer, annual advance, target export and reapplication with the profile held fixed.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawyearcarry-584.html" class="card" data-topic="Development" data-find="development isolated tests from the closing skater record to yearly reapplication verify the five skater arrays through the packed player record and test signed performance changes at annual preparation.  from the closing skater record to yearly reapplication 
+ build 01.003.001. guest addresses.  worked example  ·  checks . 
+ use the  11 losses  and a unique value in every tested byte as a separate control. use the skater branch in the closing writer called at 0x3a1a669 and the direct skater reader reached from 0x3a1bed7. execute the following byte copy ranges in memory. branch endpoints in the reader include the last shared store. 
+  
+ 
+ 
+ packed fields, decimal 
+ writer start 
+ reader start 
+ last reader store 
+ 
+ 
+ 
+ 
+ 2–86 
+ 0x3b4daeb 
+ 0x3b3c5ad 
+ 0x3b3dfba 
+ 
+ 
+ 94–129 
+ 0x3b4df31 
+ 0x3b3e04d 
+ 0x3b3f055 
+ 
+ 
+ 133–151 
+ 0x3b4e10a 
+ 0x3b3f0a7 
+ 0x3b3f35f 
+ 
+ 
+ 153–190 
+ 0x3b4e22c 
+ 0x3b3f385 
+ 0x3b3f8fc 
+ 
+ 
+  
+ compare all five 26-byte arrays at player +0x1c8 with stride 33. check  target fields  and  start fields  independently. use a control without a performance layer and six  scoring requests  per player. use 84 appearances, no playoffs, 2027, fixed ranks and distribution state 101717 + 937 × zero-based loss index. keep the  stored differences after skill limits . 
+ at 0x3a1c080 take the ordinary player path. at 0x3a1c148 select array 3 and at 0x3a1c155 select array 0. for slots 1–25 add the signed byte from array 3 to current, clamping to 0–99. no additional clipping occurred. require unchanged start and performance arrays. stop at 0x3a1c1b0. rerate independently by style, corresponding to the later call at 0x3a1c2c0. the slot-zero flag is never added as a skill. 
+ the test supplies the current rating after recalculation and runs selected field transfers, skipping unrelated fields, league list handling, new target generation, the center volume bonus, morale and profile movement. these are separate in-memory stages, with no external season or save writes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From the closing skater record to yearly reapplication</h3><p>Verify the five skater arrays through the packed player record and test signed performance changes at annual preparation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawanchorreset-583.html" class="card" data-topic="Development" data-find="development isolated tests selecting the next natural skill vector compare four combinations of league year and target validity across 1,560 closing vectors at the annual evaluation input.  selecting the next natural skill vector 
+ build 01.003.001. guest addresses.  example  ·  checks . 
+ the  yearly worker  reaches 0x3a1bca0 at 0x3aec610 for group zero. its list labels identify annual preparation for daily growth. at 0x3a1bd9b the call to 0x3ada490 returns signed league year at manager +0x18 minus 2026. the later decrement at 0x3a1bdc4 is separate. keep the result at frame −0xbcc. 
+ use an ordinary skater, distinct from the separate career player identified at 0x3a1beae. with p at frame −0x580, current starts at p+0x1c8, the starting array at +0x1e9, previous target at +0x20a, performance differences at +0x22b and morale at +0x24c. use 26 bytes per skater vector. 
+  if year_difference &gt; 0 and target[0] != 0
+    copy target into current
+else
+    take the current path, with morale inactive in these tests
+copy current into start
+pass player to evaluation
+  
+ the tests at 0x3a1bf32 and 0x3a1bf41 lead through 0x3a1bff0 to the copy at 0x3a1bffd. the copy at 0x3a1c03f precedes evaluation at 0x3a1c058 and replacement of the target at 0x3a1c07b. the test supplies the memory copies after checking their arguments, emulates the packed zero fill and stops at evaluation entry. 
+ repeat  the workload and calendar controls  on the first schedule. read the actual target vector supplied to the closing skill loop, including the  poise calculation  with draw 50. check that all slots except poise and overall still match the opening target. poise changed in 1,454 assignments. compare the four input cases on every assignment and verify both current and start. three one-point and eight two-point drops returned to their pre-review overall. equal overall does not require identical skills. 
+ the comparisons isolate two stages and assume the target reached yearly preparation unchanged. the load and save callbacks, list membership, statistical changes, subsequent annual draw and timing of any visible update are outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Selecting the next natural skill vector</h3><p>Compare four combinations of league year and target validity across 1,560 closing vectors at the annual evaluation input.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawallshots-582.html" class="card" data-topic="Scoring" data-find="scoring isolated tests including follow-up credit in the shootpass comparison preserve the first shooter through every reservation and reconcile goals, assists and total points for all five skaters.  including follow-up credit in the shootpass comparison 
  build 01.003.001.  examples  ·  output . 
  repeat the  original endpoint comparison . hold all five assist weights, ice positions, hands and conversion rates fixed across the two endpoints. check individual shot rates against the context-weighted calculation and retest recovery weights for all four classes in 180 center assignments. the initial team selection and the first-shot-only results must match the earlier study. 
  use  f, h, r and g  with the continuation fraction already included in r. let c be the team&#x27;s chance of attacking. sum all successful recoveries ending with scorer s after opening shooter a. 
