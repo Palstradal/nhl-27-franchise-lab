@@ -17,9 +17,85 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">432 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawclockscore-434.html" class="card" data-topic="Scoring" data-find="scoring isolated tests comparing scoring under the two check schedules use paired event schedules at 0 / 0, mirror the benches and compare rest-adjusted shooter and opponent weights in 870 directions.  comparing scoring under the two check schedules 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">433 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawexpect-435.html" class="card" data-topic="Development" data-find="development isolated tests writing the coach award benchmark follow the gm status map and head coach level into coaching table 23, staffing byte 17 and the jack adams comparison.  writing the coach award benchmark 
+ build 01.003.001. guest addresses.  examples . 
+ the producer at 0x3bfa3d0 supplies selector 1 at 0x3bfa50b. the role-zero coach lookup at 0x3bfa55b provides byte +0x23 bounded to 1–10. the service at 0xfa796c8 provides  gm team status . 0x3a21c90 reads a dword at +0x678 + 4 × team id with fallback 1. conversion at 0x38364a0 and the later clamp limit the category to 0–3. the 24-byte input row holds level at +8, category at +12 and team id at +16. 
+ at 0x3bfa605 the call to 0x3c8da90 uses coaching resource 10595 table 23. input +8 equal to 1 selects the first four columns. the other four are a separate branch. read row level minus one, clamp the result to 0–100 and store at output row +8. the 16-byte row carries the team key at +12. 
+  
+ 
+ 
+ status / level 
+ 1 
+ 2 
+ 3 
+ 4 
+ 5 
+ 6 
+ 7 
+ 8 
+ 9 
+ 10 
+ 
+ 
+ 
+ 
+ 0 
+ 35 
+ 37 
+ 39 
+ 41 
+ 43 
+ 44 
+ 45 
+ 46 
+ 48 
+ 50 
+ 
+ 
+ 1 
+ 48 
+ 49 
+ 50 
+ 51 
+ 52 
+ 53 
+ 54 
+ 55 
+ 56 
+ 57 
+ 
+ 
+ 2 
+ 55 
+ 56 
+ 56 
+ 57 
+ 57 
+ 58 
+ 59 
+ 60 
+ 61 
+ 62 
+ 
+ 
+ 3 
+ 58 
+ 59 
+ 59 
+ 60 
+ 60 
+ 62 
+ 64 
+ 66 
+ 68 
+ 70 
+ 
+ 
+  
+ only one entry differs on the alternate branch, 41 instead of 51 for category 1 level 4. the traced producer sets 1. at 0x3bfa791 the low byte goes to staffing node +0x35, hence  record +0x11 . the  award  reads this byte at 0x3bf91ba and obtains a separate status at evaluation. do not assume the two status reads must agree over time. 
+  checks  exercise all 40 cells under three selectors and 1,320 single-key copies preserving the other 17 bytes. invert each saved level and benchmark to find its unique implied category. compare against  two independent roster selections . the vacancy is excluded from the june 18 roster comparison. five files represent two opening states. four equal-record candidates are tested at six percentages with both flag values. the benchmark calculation alone does not establish how often the award is won. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Writing the coach award benchmark</h3><p>Follow the GM status map and head coach level into coaching table 23, staffing byte 17 and the Jack Adams comparison.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawclockscore-434.html" class="card" data-topic="Scoring" data-find="scoring isolated tests comparing scoring under the two check schedules use paired event schedules at 0 / 0, mirror the benches and compare rest-adjusted shooter and opponent weights in 870 directions.  comparing scoring under the two check schedules 
  build 01.003.001.  results . this is a conditional calculation built from isolated routines. 
  use the 60  event schedules  with frequency 2. retain shooting times with a side selection, including those that do not advance the shot counter. check every generated event second against the earlier generator. both benches receive the same event times. use bench seeds 2j and 2j + 1, profiles 0 / 0, lower-ranked units in descending strength, tied score, endurance 80 and initial rest 120. run 0x3814920 at zero then either at every deadline or once per event. mirror the two benches for each schedule. 
  for each of 2,611 retained times in both directions, take the five active skaters, b+0x318 and the  selector 4 percentages  from player +0x1e0 with elapsed since +0x24. of 5,222 oriented samples, 3,902 had a different five. another 574 had the same five with different percentages. the defensive selector differed in 2,386 samples, overlapping the other counts. 
@@ -2337,7 +2413,7 @@ if score &gt; 0:
  +0xc is coach  level  from coach +0x23 bounded to 1–10. 
  +0x10 is the  staffing record  at +0x11, node +0x35, read at 0x3bf91ba and capped at 100. only positive denominators were tested. 
  +0x14 is the  standings percentage  from 0x3bdbb50 truncated to an integer and bounded to 0–100. 
- +0x18 is flag f, one for a 0x3bccfd0 result in 7–18 inclusive. category and flag labels remain open. 
+ +0x18 is flag f, one for a 0x3bccfd0 result in 7–18 inclusive. the  category comes from gm status . the result byte also enters the  coach review . 
  +0x1c and +0x20 are coach and team keys. the selected keys go to output +0x10 and +0x14. 
  
  ranking 
