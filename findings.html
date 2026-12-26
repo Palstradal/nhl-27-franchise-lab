@@ -17,9 +17,67 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">314 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">317 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawcontactpace-316.html" class="card" data-topic="Scoring" data-find="scoring isolated tests contact timing and the expected number of calls trace both initial deadlines, contact priority, post-selection interval and the skip counter through 1,200 seconds of fixed exposure.  contact timing and the expected number of calls 
+<div id="reports"><a href="rawcupstats-319.html" class="card" data-topic="Scoring" data-find="scoring isolated tests applying the stage adjustment to skater credit measure individual goals and both assist credits with the stage term isolated and reconcile both team totals.  applying the stage adjustment to skater credit 
+ build 01.003.001.  results . 
+ use the same  timed production calculation  for each complete lineup and its 29 opponents. for each rotation reuse the 72,000 seconds of active slots and rest scales. make a second copy of the opposing target vector with five added to each entry, equivalent to  the extra term at 0x38115f3 . keep every other input including goalie choice, staff and fit unchanged. 
+ for skater i, sum the change in his goal probability and the changes in every teammate&#x27;s goal probability weighted by i&#x27;s conditional first and second credit shares. the latter shares stay constant within a given active state and scorer. exposure and shooter counts must match exactly. the four means across clubs must reproduce the earlier team results within 1e−8. 
+  checks  give pooled percentage loss as 100 × (1 − sum after / sum before). the next three columns describe individual percentage losses in goals, with equal weight per skater. slot ranges exclude their upper endpoint. wrist accuracy groups include both endpoints. rank reversals require a strict sign change. the two examples per position show largest relative and largest absolute goal losses in that order. this measures the stage term alone. it does not test player id exceptions. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Applying the stage adjustment to skater credit</h3><p>Measure individual goals and both assist credits with the stage term isolated and reconcile both team totals.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcupfinish-318.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from league stage to five extra opposition points connect league stage to the simulation selector and the extra target term at the ordinary conversion cutoff.  from league stage to five extra opposition points 
+ build 01.003.001. guest addresses.  results . s is the simulation and u = s + 0x6ff0. s+0x54 and u+0x54 are different fields. 
+ stage lookup 
+ the first team id read at 0x3803488 is retained in ebx. on the league lookup path 0x380364c calls 0x3af1540 with flag 1. 0x3af2d40 returns the entry&#x27;s dword +0x1b0. at 0x3803661–7d subtract one and index 0xdee9b10 if the unsigned result is below four. otherwise 0x380389c assigns 3. codes 50 and 1001–1006 at the global service&#x27;s first dword bypass this lookup and directly assign 3. the effect is therefore not exclusive to playoffs. 
+  
+ 
+ 
+ league stage 
+ s+0x54 
+ contact factor 
+ extra opposition 
+ 
+ 
+ 
+ 
+ 1 
+ 0 
+ 53% 
+ 0 
+ 
+ 
+ 2 
+ 1 
+ 75% 
+ 0 
+ 
+ 
+ 3 or 4 
+ 2 
+ 85% 
+ 0 
+ 
+ 
+ 5 
+ 3 
+ 100% 
+ 5 
+ 
+ 
+  
+ both stages 3 and 4 advance to 5 at 0x3afabba–cc. stage 5 is the  playoff stage . the  round code  is a separate field at +0x1b4. this test supplies stage values and membership lists and uses saved league configurations. it does not observe a live manager. the control uses stage 3 or 4 on the ordinary lookup. 
+ direction and magnitude 
+ 
+ 0x38ed290 reads table 16 column 15. verified all four  contact multipliers  for input weights 1 through 99. 
+ 0x38115c9–f3 supplies equality to 3 as argument five of 0x38eacc0. table 28 column 32 adds 5 to every  target adjustment . at 0x3811656–66 this joins the opposition sum before the  ordinary goal lookup . checked 3,240 pairs of position, hand, context, target, shot and flag states. every captured difference increased by five. 
+ reuse the  timed roster calculation  unchanged. adding 5 to each goalie target in the final sum is algebraically equivalent here. no goalie skill is edited. the regular baseline matches both previous rotations. compare signs of the two directed differences per team pair. 
+ 
+  output  includes 1,080 stage and service controls, neutral player tests and 870 directions per rotation. both sides keep the preferred goalie. the mean is across directed matchups. no interaction with changes in the number or type of shot opportunities is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From league stage to five extra opposition points</h3><p>Connect league stage to the simulation selector and the extra target term at the ordinary conversion cutoff.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshiftcalls-317.html" class="card" data-topic="Scoring" data-find="scoring isolated tests contact weights between changes separate saved selection weights from current contact strength at each sampled event with both teams changing.  contact weights between changes 
+ build 01.003.001. guest addresses.  results . 
+ two different times 
+ 0x3807a3f clears s+0x6f68 on the three-period path. at 0x380e56f both changes receive the same address s+0x6eb0. a departure at 0x3814ba6 sets the byte. 0x38153f3–400 consumes it and, on refresh, rebuilds both  initiation lists  using selector 11. with initial weight 60, rest 120 and context 0 the result was 31 at elapsed 25. at 26 the cached value stayed 31, while a refresh gave 28. at 50 those values were 28 and 25. 
+ selector 13 is evaluated at  contact time . both selectors share the first  recovery group . use selector 11 at the most recent scheduled change of either team, then 13 at the event. selectors 12, 14 and 15 remained at 100%. the approximation assumes refresh at the scheduled second. if game processing batches changes, the actual refresh second can differ. 
+ paired estimates 
+ use the  full lineup construction  with original skills and style, omitting staff and fit changes. per team take 12 forwards and six defenders. per rotation use 12 pairs of  timed shifts  at a tied score, 435 opposing pairs and both orders. that gives 10,440 exposures per variant. sample the  delays and skip decisions  with the same random inputs across variants. on each accepted contact calculate the conditional  ordinary call expectation  over both directions, initiators, targets and cutoffs. stop at 1,200 seconds. 
+  output  uses 0 for change-time selection weights, 1 for full recovery throughout and 2 for recalculating both scores on each contact. the 53%, 85% and 100% factors multiply each initiating weight before the shared skip draw. no fights, special teams, score feedback, forced stoppages or injury substitutions. the timer and line draws are sampled. the conditional pairing calculation is weighted exactly. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Contact weights between changes</h3><p>Separate saved selection weights from current contact strength at each sampled event with both teams changing.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcontactpace-316.html" class="card" data-topic="Scoring" data-find="scoring isolated tests contact timing and the expected number of calls trace both initial deadlines, contact priority, post-selection interval and the skip counter through 1,200 seconds of fixed exposure.  contact timing and the expected number of calls 
  build 01.003.001. guest addresses.  roster results . 
  counter and deadlines 
  the  three-period route  clears s+0x6fe5. 0x3804b00 zeroes the contact count s+0x6ea0 on the period reset. both initial draws at 0x3801080 and 0x3801095 call 0x38ed2d0. frame −0x78 is the contact deadline. frame −0x7c subsequently uses the  shot interval . 
