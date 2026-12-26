@@ -17,9 +17,128 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">433 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">435 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawexpect-435.html" class="card" data-topic="Development" data-find="development isolated tests writing the coach award benchmark follow the gm status map and head coach level into coaching table 23, staffing byte 17 and the jack adams comparison.  writing the coach award benchmark 
+<div id="reports"><a href="rawcupstaff-437.html" class="card" data-topic="Development" data-find="development isolated tests from playoff term to staff thresholds isolate the playoff term across six results and three ranking sets for the 66 opening staffs, then compare modifiers and teaching outcomes.  from playoff term to staff thresholds 
+ build 01.003.001.  examples . use the 33 parent and 33 affiliate staff groups from the  opening records . each has four ordered coaches. supply the same 32 rank positions to each club separately. these are individual controls, not standings for a simultaneous league. 
+ in order of goals for, goals against, pp goals for and pp goals against, use zero-based positions (17,17,17,17), (23,8,23,8) and (8,23,8,23). feed codes 0, 15, 16, 17, 18 and 12 into the  team score . verify each of 1,188 staff updates via 0x3c83770 against the role and scheme formula. reuse the same initial staff for each comparison. 
+ run  four game modifiers  with the resulting six ratings per coach. for  teaching  use age 20, tier 2, slot 3, and each position group separately. the favorable and adverse probabilities are disjoint within each stock coach. for this slot each success moves one place. convolve the independent per-coach probabilities, counting opposing moves that cancel as unchanged. for changed examples, test repeated draws 0, 1, 5, 10, 25, 50 and 99 against 0x3c86ee0. 
+  
+ 
+ 
+ group 
+ rank scenario 
+ points without playoff result 
+ cup win 
+ staffs with even-strength change 
+ with teaching change 
+ 
+ 
+ 
+ 
+ nhl 
+ middle 
+ 1,700 
+ 3,199 
+ 2 
+ 2 
+ 
+ 
+ nhl 
+ weak 
+ −5,682 
+ −4,183 
+ 6 
+ 7 
+ 
+ 
+ nhl 
+ strong 
+ 4,682 
+ 6,181 
+ 3 
+ 3 
+ 
+ 
+ ahl 
+ middle 
+ 250 
+ 1,000 
+ 4 
+ 0 
+ 
+ 
+ ahl 
+ weak 
+ −2,470 
+ −1,720 
+ 2 
+ 5 
+ 
+ 
+ ahl 
+ strong 
+ 1,970 
+ 2,720 
+ 4 
+ 0 
+ 
+ 
+  
+  output  gives five counts per code pair in order of staffs with any level change, number of coaches whose level changed, staffs with different even-strength modifiers, staffs with any game modifier difference and staffs with any teaching probability difference. example positions 0, 1 and 2 are forward, defense and goalie. no assumption of automatic retention, renewal, review order or unchanged assignments. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From playoff term to staff thresholds</h3><p>Isolate the playoff term across six results and three ranking sets for the 66 opening staffs, then compare modifiers and teaching outcomes.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawroundcoach-436.html" class="card" data-topic="Development" data-find="development isolated tests from series result to coach review connect the clinching score comparison at 0x3a7161b to team byte +0x2e8, coach score table 19 and the jack adams flag.  from series result to coach review 
+ build 01.003.001. guest addresses.  examples . 
+ at 0x3a716bb–d5 the  series comparison  passes winner id, loser id, round and a comparison-only byte to 0x3a719d0. the 0x3b1f25d caller supplies zero for that byte. the jump table at 0xdfccdd8 gives these target pairs. 
+  
+ 
+ 
+ round 
+ winner 
+ loser 
+ nhl terms in that order 
+ 
+ 
+ 
+ 
+ 2 
+ 7 
+ 13 
+ 50 / 50 
+ 
+ 
+ 3 
+ 8 
+ 14 
+ 100 / 100 
+ 
+ 
+ 4 
+ 9 
+ 15 
+ 200 / 200 
+ 
+ 
+ 5 
+ 10 
+ 16 
+ 300 / 300 
+ 
+ 
+ 6 
+ 11 
+ 17 
+ 400 / 400 
+ 
+ 
+ 7 
+ 12 
+ 18 
+ 999 / 500 
+ 
+ 
+  
+ if the losing club already has code 5 in round 7, 0x3a71a9b selects 19 and 20 instead. both give the default −500 nhl and −250 ahl terms. the test supplies that previous value. it does not establish a normal cup path into this branch. for  bracket sizes  use the actual round code rather than the team&#x27;s number of series played. 
+ if either value differs and the comparison-only byte is clear, 0x3a71add and 0x3a71aea request both writes via 0x3bdaa60. the cache branch calls 0x37c0b60, matching the word at +8 in a 0x2ec-byte team row and writing +0x2e8. 0x3bccfd0 retrieves that byte through 0x37c09f0. the  coach review  uses the result mapping at 0x3bf7c1a. the  award path  subtracts seven and compares unsigned against 12 at 0x3bf9209. 
+  controls  capture arguments before the prior series test&#x27;s intercepted call, then replay the result routine in a separate fixture. across 1,824 bracket states in one opening configuration, 920 clinched and 904 supplied no winner. independently test rounds 2–7 against both probe states and every pair of prior values 0–20. check cache writes and getters, all 256 award inputs and the coach score terms. external submission and object lifetime calls were skipped. no save was updated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From series result to coach review</h3><p>Connect the clinching score comparison at 0x3a7161b to team byte +0x2e8, coach score table 19 and the Jack Adams flag.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawexpect-435.html" class="card" data-topic="Development" data-find="development isolated tests writing the coach award benchmark follow the gm status map and head coach level into coaching table 23, staffing byte 17 and the jack adams comparison.  writing the coach award benchmark 
  build 01.003.001. guest addresses.  examples . 
  the producer at 0x3bfa3d0 supplies selector 1 at 0x3bfa50b. the role-zero coach lookup at 0x3bfa55b provides byte +0x23 bounded to 1–10. the service at 0xfa796c8 provides  gm team status . 0x3a21c90 reads a dword at +0x678 + 4 × team id with fallback 1. conversion at 0x38364a0 and the later clamp limit the category to 0–3. the 24-byte input row holds level at +8, category at +12 and team id at +16. 
  at 0x3bfa605 the call to 0x3c8da90 uses coaching resource 10595 table 23. input +8 equal to 1 selects the first four columns. the other four are a separate branch. read row level minus one, clamp the result to 0–100 and store at output row +8. the 16-byte row carries the team key at +12. 
@@ -2413,7 +2532,7 @@ if score &gt; 0:
  +0xc is coach  level  from coach +0x23 bounded to 1–10. 
  +0x10 is the  staffing record  at +0x11, node +0x35, read at 0x3bf91ba and capped at 100. only positive denominators were tested. 
  +0x14 is the  standings percentage  from 0x3bdbb50 truncated to an integer and bounded to 0–100. 
- +0x18 is flag f, one for a 0x3bccfd0 result in 7–18 inclusive. the  category comes from gm status . the result byte also enters the  coach review . 
+ +0x18 is flag f, one for a 0x3bccfd0 result in 7–18 inclusive. the  category comes from gm status . the  series writer  supplies this result byte to the  coach review  as well. 
  +0x1c and +0x20 are coach and team keys. the selected keys go to output +0x10 and +0x14. 
  
  ranking 
@@ -3525,7 +3644,7 @@ swapslots = pickother xor (secondoverall &gt; firstoverall)
  
  
   
- round names for these codes remain open. a zero total bypasses the update at 0x3c837db. otherwise it feeds 0x3c83100. 
+ the  series result writer  maps these codes to rounds, winners and losers. a zero total bypasses the update at 0x3c837db. otherwise it feeds 0x3c83100. 
   checks  cover four stat getters, 200 sort tests, 3,072 combinations of rankings, team counts and result bytes, and the tied example. the final columns list place, nhl against and for, then ahl against and for. the fixture supplies team records, rebuilds the sorted index lookup for one club, mirrors the overlapping memory move and broadcasts the original limit of 48. it uses the game&#x27;s interpolation in the separate term check. timing and composition of the stat rows remain outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>ProcessPlayoffsOver team score</h3><p>From four named team totals to ordered ranks, integer percentiles and the signed coaching input from resource 10595 table 19.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawhiring-257.html" class="card" data-topic="Development" data-find="development isolated tests free-agent level conversion and staff writes follow the free-agent level bytes through six draws, exact interpolation, signed staff fields and two different rating lookups.  free-agent level conversion and staff writes 
  build 01.003.001. guest addresses.  hiring examples . 
  for a found record, 0x38398cd supplies node +0x20. the list builder from 0x38398d7 reads six unsigned bytes at node +0x58 through +0x5d. each item has stride 0x58, index at +0x10 and level at +0x30. the direct numerical field at +0x20 is zero here. 
