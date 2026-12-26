@@ -17,9 +17,86 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">387 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">391 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawriskrole-389.html" class="card" data-topic="Development" data-find="development isolated tests role tests for the 84-game workload pair compare opening, target and pre-review role estimates against the 222 lower final overall outcomes.  role tests for the 84-game workload pair 
+<div id="reports"><a href="rawlatechecks-393.html" class="card" data-topic="Development" data-find="development isolated tests separating daily changes from annual usage cross both annual minutes totals at each post-season snapshot and distinguish history effects from the direct minute comparison.  separating daily changes from annual usage 
+ build 01.003.001.  interpretation . repeat the  dated schedules  with one snapshot before each daily check after game 84 and one after the last. at each snapshot apply the  annual role calculation  with four input combinations. 
+  
+ 
+ 
+ output 
+ earlier skills 
+ minutes 
+ 
+ 
+ 
+ 
+ aa 
+ pp2 
+ pp2 
+ 
+ 
+ ab 
+ pp2 
+ pp1 
+ 
+ 
+ ba 
+ pp1 
+ pp2 
+ 
+ 
+ bb 
+ pp1 
+ pp1 
+ 
+ 
+  
+ use the sign of bb minus aa for each snapshot. for the last one also measure bb minus ba and ba minus aa. their signed differences before taking signs add to the observed difference. this decomposition uses the heavier record for the direct test. it does not assume changing minutes on the other record has the same effect. 
+  checks  give the sequence of signs followed by direct and earlier effects. of 1,760 lower forward results across the calendars, 1,696 had a negative direct test and 64 had a zero direct test with negative history. those 64 entered the annual comparison in roles 2 and 1 respectively. all 160 lower defense results had a negative direct test. another 32 defense ties combined a positive direct effect with a negative history effect. 
+ the trace rows contain job date, short clock, games, whole average, incoming precise score and two forward ratings, role, factor and resulting overall. a reported factor can be diagnostic if the daily eligibility check skips the write. in the forward example the april 26 and june 5 checks both received the full 84 games. on june 5 the incoming score was 837 on each path. role 2 gave 104 and 107. the heavier path reached 85 and then entered role 1 on the annual pass. this is separate from  the 15-minute boundary . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Separating daily changes from annual usage</h3><p>Cross both annual minutes totals at each post-season snapshot and distinguish history effects from the direct minute comparison.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawroleskill-392.html" class="card" data-topic="Development" data-find="development isolated tests finding the forward roles with a 15-minute upper boundary reduce two forward usage transitions to a score range and a comparison of weighted ratings, then change one attribute at a time.  finding the forward roles with a 15-minute upper boundary 
+ build 01.003.001. guest addresses.  worked example . 
+ use the  annual skill route ,  opening pool  and original  secondary weights . s is the precise score in tenths. a combines the first four style category scores with weights 30, 30, 30 and 10 percent. c uses 40% body checking, 15% each strength, aggressiveness and speed, and 5% each fighting skill, acceleration and discipline. normalize the weighted mean over 50–93 and bound it per table 79. compare the integer values after truncation. 
+ at 0x3afcb35 the caller provides zero for the other comparison. the check at 0x38f196e therefore passes for bounded a. at 0x38f1962 equality counts as a at least c. other tests at 250 or more cannot pass with the refreshed values. 
+  
+ 
+ 
+ s with this pool 
+ a below c 
+ a at least c 
+ 
+ 
+ 
+ 
+ 743–763 
+ 7 
+ 6 
+ 
+ 
+ 764–815 
+ 4 
+ 5 
+ 
+ 
+  
+ at full nhl participation only roles 4 and 7 in this range have the fourth boundary at 15. for defense the corresponding boundary of 20 belongs to role 14, s from 732 through 743 inclusive. these score ranges depend on the installed rank cutoffs. 
+  checks  pass all 10,000 a and c pairs at each of six forward scores through 0x38f1850 with the remaining bounded field set to 99. check all scores 0–999 on defense. compare with the boundary read from progression 9 for 939 opening forwards and 524 defensemen. for each forward in the two bands, raise one of  slots 1–25  by one, hold the pool fixed and count 4/5 and 6/7 exchanges in either direction. use the newly computed precise score to compare whole ratings. recompute usage with 0x38c15a0 for 84 appearances in 84 opportunities. no records are written back. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Finding the forward roles with a 15-minute upper boundary</h3><p>Reduce two forward usage transitions to a score range and a comparison of weighted ratings, then change one attribute at a time.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawdaterisk-391.html" class="card" data-topic="Development" data-find="development isolated tests daily checks between game 84 and the annual pass combine 259 generated daily batches with 32 saved nhl calendars and compare 16,640 paired skater schedules.  daily checks between game 84 and the annual pass 
+ build 01.003.001.  worked example . 
+ use the  september 15 boundary  for 2026 through the day before a supplied june 18, 2027 review. the  scheduler  gets maximum id 4,768 and year 2026. the first eligible batch is october 2 with clock 0 and the last included batch is june 17 with clock 69. select each player&#x27;s batches by inclusive local id. count games through the job day, using the preceding day&#x27;s clock. before the first appearance supply a pro league response of zero at 0x3a1b629 and require 100%. 
+ repeat  the paired assignments  on every nhl team calendar from  the opening schedule . for each pair, retain the working record just before the first job strictly after the final game. also retain the record after the last job. give both the same annual call at short clock 70, with poise draw 50 and all 84 games. no playoff counters enter these inputs. 
+  checks  list signs in the order without, then with later jobs. negative means pp1 finished lower. each sample prints opening overall, target, pp2 pair, pp1 pair and the clock and games played at each job. a result triple contains final overall, role and usage factor. each opening player contributes 32 correlated comparisons. require one common direction across all schedules for each player at each cutoff before converting schedule counts to player counts. 
+ the  opening saves  predate this schedule of jobs. the test generates the batches using their player ids and supplied fixed upper bound. future roster changes and actual review dates remain open. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Daily checks between game 84 and the annual pass</h3><p>Combine 259 generated daily batches with 32 saved NHL calendars and compare 16,640 paired skater schedules.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreviewrole-390.html" class="card" data-topic="Development" data-find="development isolated tests annual usage role from the working player follow the annual caller, pre-review record, role reset and skill inputs through the original lookup and classification functions.  annual usage role from the working player 
+ build 01.003.001. guest addresses.  interpretation . 
+ record lifetime 
+ at 0x3a1a5cd set p to frame −0x468. the annual loop passes p as the third argument to 0x3afa4a0 at 0x3a1a6ac. on the  ordinary league read , 0x3b4013b resets p+0x2de to −1. exclude the special id processed again at 0x3b3bd97. 
+ after  layer removal and bounding , the performance branch can store differences in array 3 at 0x3a1ac2f. the target update at 0x3a1a5e8 writes array 2. at 0x3a1a5f0 the annual caller passes p+0x1c8, p and final flag 1 to 0x3a1b4e0. at 0x3a1b50d it retains p in r15. at 0x3a1b5ed it requests 0x3afc790 with force zero. 
+ inputs on a blank role 
+ 
+ 0x3afc830 and 0x3afc8a0 subtract the signed skill differences at p+0x24d from p+0x1c9 onward. clamp to 0–99. the skater loop processes 25 skills. it skips the overall byte. 
+ the skater style at p+0x1e8 and position at p+0x1b4 go to 0x397c4c0. forwards build the  secondary values  at 0x3afc964, 0x3afc98b and 0x3afc9a8. 
+ at 0x3afcb1a the score request uses the temporary skills. at 0x3afcb3c the call to 0x38f1850 uses the precise score, group and secondary values. see  the reconstructed pool . 
+ 
+  checks  execute the reader tail and the annual call from 0x3a1a5f0 through the role return at 0x3a1b5f2. supply bounded skills, zero adjustments, a ready service and fixed cutoffs. use scratch buffers and the numeric routines 0x3cbc440 and 0x3cbcbe0 for the two score wrappers. skip allocation and destruction and supply the vector broadcast of 99. check all five classification inputs and the returned role for both workloads at all four timings. on pp1 at offset zero repeat with two overall extremes and a bypassed reset. this joins isolated slices. it does not trace an entire season in a running game. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual usage role from the working player</h3><p>Follow the annual caller, pre-review record, role reset and skill inputs through the original lookup and classification functions.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawriskrole-389.html" class="card" data-topic="Development" data-find="development isolated tests role tests for the 84-game workload pair compare opening, target and pre-review role estimates against the 222 lower final overall outcomes.  role tests for the 84-game workload pair 
  build 01.003.001.  worked examples .  checks . 
  select 520 skaters with team index below 66, age below 26 on june 18, 2027 and opening overall below target. index below 33 identifies the parent group. keep the  33-club role cutoffs  fixed. apply both workloads from  the crossed test  at phases 0, 10, 20 and 30. 
  for each comparison flag a role if progression table 9, column 2 + role, row 3 equals the pp2 whole-minute average. that is 15 for slot 0 or 20 for slot 12. reclassify at each of four snapshots. the annual model uses the incoming skills bounded by the anchor and target before the annual growth step. 
