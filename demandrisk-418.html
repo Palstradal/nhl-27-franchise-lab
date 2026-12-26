@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How much do minutes matter on a losing team? · Franchise Lab</title><meta name="description" content="On a .500 record, 43 of 275 skaters reached demand range when kept one minute below their role minimum at half a point per game.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>How much do minutes matter on a losing team?</h1>
+<p>At half a point per game, <strong>one minute below the role minimum</strong> moved 43 of 275 skaters into trade-demand range over 60 games on a team alternating wins and regulation losses. At the minimum, zero reached it. On a team winning once every three games and losing the other two in regulation, the same comparison was <strong>93 versus 37</strong>.</p>
+<h2>First time in range by game 60</h2>
+<p>Each column reuses the same 275 opening NHL skaters. The minutes are rounded game minutes at the <a href="timemood-412.html">lower edge of each player's neutral range</a>, or one minute below it every night.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Repeating record</th>
+<th>0.5 points/game at minimum</th>
+<th>0.5 one minute low</th>
+<th>Scoreless at minimum</th>
+<th>Scoreless one minute low</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Win, loss</td>
+<td>0</td>
+<td>43</td>
+<td>0</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Win, loss, loss</td>
+<td>37</td>
+<td>93</td>
+<td>91</td>
+<td>179</td>
+</tr>
+<tr>
+<td>Win, loss, OT loss</td>
+<td>24</td>
+<td>65</td>
+<td>29</td>
+<td>164</td>
+</tr>
+<tr>
+<td>Four losses, win</td>
+<td>71</td>
+<td>145</td>
+<td>142</td>
+<td>234</td>
+</tr>
+<tr>
+<td>All losses</td>
+<td>89</td>
+<td>199</td>
+<td>223</td>
+<td>268</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unmarked losses are in regulation. With one win in three, swapping one regulation loss for an OT loss kept 28 more half-point scorers out of range at low minutes. <a href="winmood-414.html">Some players lose less morale in overtime</a>.</p>
+<h2>How soon?</h2>
+<p>Even in the scoreless, low-minutes, all-loss stress test, nobody qualified by game 15. The first qualified after 18 games, and 98 had qualified by 30. In the half-point test with alternating wins and losses and low minutes, the first qualified after 42.</p>
+<p>These are <strong>threshold crossings</strong>, not a forecast of trade requests. Each player had a separate hypothetical schedule with three games a week. The check used a passing roll every Sunday. Roles, age, teammate relationships and other outside influences stayed fixed. No trades or subsequent changes to deployment were simulated.</p>
+<p><a href="rawdemandrisk-418.html">Weekly test and controls</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawdemandrisk-418.html">Testing demand eligibility over a schedule</a><small>Combine the two review buffers, team-result deltas and weekly demand gate in 137,500 player-week checks.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · On a .500 record, 43 of 275 skaters reached demand range when kept one minute below their role minimum at half a point per game.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
