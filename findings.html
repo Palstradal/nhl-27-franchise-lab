@@ -17,9 +17,46 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">319 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">321 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawcupcurve-321.html" class="card" data-topic="Scoring" data-find="scoring isolated tests where the five opposition points change the cutoff split the playoff conversion difference into five integer steps and recover team and individual rates.  where the five opposition points change the cutoff 
+<div id="reports"><a href="rawscreenopt-323.html" class="card" data-topic="Scoring" data-find="scoring isolated tests wing orders under two chemistry objectives compare two chemistry objectives and first-shot scoring margins across 1,290,240 four-line assignments.  wing orders under two chemistry objectives 
+ build 01.003.001.  results . 
+ for each of 32 complete parent forward groups, fix the  four centers . evaluate 56 ordered pairs per center using the  two line inputs . repeat the empty-list, original and tier controls for the starting pairs. use only the game-impact score in the  staff and first-shot margin . the lineup calculation changes which orders qualify, never the skater attributes used to evaluate them. 
+ for all 40,320 permutations per club record the sum of converted lineup values, the sum of converted game-impact values, and the margin with equal weights and two deployment profiles. maximize the first two separately. count a shared maximum whenever a single assignment achieves both. for scoring comparisons use absolute tolerance 1e−10 and retain every tie. 
+  checks  found a joint maximum of both chemistry sums on 19 teams. eleven gave up at least one game-impact point to maximize the lineup sum and two gave up two. the game-impact objective repeats the prior scoring overlap on 30, 30 and 28 teams. among the 30 teams that could strictly improve the lineup sum, the best lineup sum allowed a scoring decline on 15, 16 and 17 teams respectively. all maximizing orders declined on 4, 6 and 3. 
+ example output lists baseline sums, maximum sums, number of lineup maxima, number common to both, and minimum and maximum game-impact sums among lineup maxima. the second tuple gives baseline margin, worst and best margin among lineup maxima, best among game-impact maxima, and unrestricted best. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Wing orders under two chemistry objectives</h3><p>Compare two chemistry objectives and first-shot scoring margins across 1,290,240 four-line assignments.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlistfit-322.html" class="card" data-topic="Scoring" data-find="scoring isolated tests saved skater and goalie ability slots identify two saved ability layouts and compare paired forward chemistry calculations across 244 constructed units.  saved skater and goalie ability slots 
+ build 01.003.001. guest addresses and  padded league rows .  results . 
+ each row has three consecutive signed 32-bit ids and then three companion integers interpreted as tiers. an unused entry is −1 with companion 0. occupied entries precede unused ones. offsets are relative to the player, with eight subtracted when working from the unpadded data. 
+  
+ 
+ 
+ position 
+ first id 
+ first tier 
+ ids in range 
+ occupied players 
+ 
+ 
+ 
+ 
+ skater 
+ +0x2f0 
+ +0x2fc 
+ 0–25 
+ 331 of 4,291 
+ 
+ 
+ goalie 
+ +0x26c 
+ +0x278 
+ 26–30 
+ 19 of 478 
+ 
+ 
+  
+ the five opening files agree by local id. there were 701 skater entries and 19 goalie entries. active tiers were 1 through 3. all lists were unique within player and packed. these offsets are identified from the saved field patterns, id classes and successful packer checks. the intervening record service lookup is supplied. only forwards enter the chemistry test. 
+ run the  opening trio builder  and retain the six fields at +0xc through +0x20. in the  lineup packer  supply id and tier interleaved at node +0x88 with stride 8. check both output lists and counts. execute 0x3c73f60 with the correct row, verify the selected ids and fourth terms against  0x38f56f0 , then run the conversion block at 0x3c75223. the isolated output uses scratch row zero for every line after scoring. 
+  checks  compare the simulation result, empty lineup lists, original lists, all occupied tiers forced to 1 and empty lists again. both empty cases match simulation raw and converted values. two parent first lines changed from 47 or 49 raw to 99, moving from −1 to +5. there is no assumption that the actual interface uses the same alternate position, assignments or other non-ability inputs. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Saved skater and goalie ability slots</h3><p>Identify two saved ability layouts and compare paired forward chemistry calculations across 244 constructed units.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcupcurve-321.html" class="card" data-topic="Scoring" data-find="scoring isolated tests where the five opposition points change the cutoff split the playoff conversion difference into five integer steps and recover team and individual rates.  where the five opposition points change the cutoff 
  build 01.003.001. guest addresses.  results . 
  use  0x38ead20  for the integer cutoff c. in simengine 28 the forward input column is 20 and defense is 23. output is the next column when  s+0x6f0c  is clear and two columns later when set. this shot flag is distinct from the league context. on the forward clear path the five consecutive drops beginning at −25 are 2, 3, 3, 3 and 2 percentage points. 
  for each of the 870 directed pairings reuse the  timed share  of each shooter against each selected defense row. multiply by the probability of each route and surviving both early exits. group this mass by position class, flag and signed difference d before adding the stage term. the cached difference already includes the reference defense term. replace it with the opponent&#x27;s term only on the clear path. 
