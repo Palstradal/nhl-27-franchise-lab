@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Can one minute over a season change a prospect&#x27;s growth? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html" aria-current="page">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="player-growth.html">Player growth</a> <span>›</span> <a href="topic-1-3.html">Role and ice time</a></nav><article><h1>Can one minute over a season change a prospect&#x27;s growth?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawminuteedge-620.html">Code &amp; tests</a></p><p><strong>Yes, right at a workload cutoff.</strong> In a controlled 84-game season, each rookie center played 16 credited minutes every game. I then took a single minute away in one game and kept everything else fixed. The centers responded in opposite directions.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rookie</th>
+<th>Total minutes</th>
+<th>Growth rate at the last review</th>
+<th>June natural Overall</th>
+<th>Next natural base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Started at 81</td>
+<td>1,343</td>
+<td>104%</td>
+<td>82</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Started at 81</td>
+<td>1,344</td>
+<td>107%</td>
+<td>84</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Started at 77</td>
+<td>1,343</td>
+<td>125%</td>
+<td>81</td>
+<td>81</td>
+</tr>
+<tr>
+<td>Started at 77</td>
+<td>1,344</td>
+<td>70%</td>
+<td>79</td>
+<td>81</td>
+</tr>
+</tbody>
+</table></div>
+<p>The game <a href="rawusage-010.html">rounds each game's minutes</a> and uses the whole-number part of the season average in this calculation. At 1,343 credited minutes the input is 15. At 1,344 it's 16. You could see nearly the same ice time on the clock and land on different sides of the cutoff.</p>
+<h2 id="part-1">Where did each player do best?</h2>
+<p>With a fixed workload of 9 to 24 whole minutes per game, the 81-rated player reached his highest June natural rating at <strong>16 to 21 minutes</strong>. At 22 he dropped back to 82. The 77-rated player's best June stretch was <strong>12 to 15 minutes</strong>. Their internal roles changed as they developed. A player's opening Overall alone cannot tell you which row the game will use in June.</p>
+<p>Taking the minute from game 1, 42 or 84 gave the same result at this boundary. Many other changes in the growth rate left Overall unchanged. Those percentages apply to a growth calculation, so a 125% rate never meant a 25% increase in Overall.</p>
+<p>This compares two specific players before the scoring adjustment. Their underlying skills matched across the cutoff after the natural reset. <a href="minutecarry-621.html">Adding the scoring adjustment</a> changed what one player took into the new season.</p>
+<p><a href="rawminuteedge-620.html">Workload checks and role changes</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="minutecarry-621.html">Can a workload difference survive the summer reset?</a></li><li><a href="lineminutes-619.html">Can the same second-line minutes help one rookie and hurt another?</a></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a></li><li><a href="minutes-134.html">One more minute can help a prospect or erase the benefit</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawminuteedge-620.html">One credited minute at a workload boundary</a></li><li><a href="rawusage-010.html">The usage modifier behind daily growth</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · One more credited minute over 84 games raised one center&#x27;s June natural Overall by two and lowered the other&#x27;s by two. Both next natural bases held.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawminuteedge-620.html">One credited minute at a workload boundary</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
