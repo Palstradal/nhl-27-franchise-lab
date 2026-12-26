@@ -17,9 +17,66 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">516 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">518 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrookiemax-518.html" class="card" data-topic="Development" data-find="development isolated tests starting ceilings and the missing point between 95 and 99 pair the initial skill generator with conditional profile draws and compare annual targets to high-rating statistical and morale requests.  starting ceilings and the missing point between 95 and 99 
+<div id="reports"><a href="rawtiedload-520.html" class="card" data-topic="Development" data-find="development isolated tests goalie order and the distribution of starts weight each of 84 goalie decisions by the preceding lineup order and the club&#x27;s actual rest days.  goalie order and the distribution of starts 
+ build 01.003.001. guest addresses.  examples .  checks . 
+ use the  calendar  shared by five opening files once. each nhl club has 84 distinct dates, including 8 to 15 dates immediately after a game. use the  repeat-day flag  for that club. keep role and overall fixed, comparison words at zero, opponent gap at zero and the override off. supply healthy goalies and independent uniform draws. exclude trades, injuries, relief and playoff dates. 
+ count selections in both orders 
+ for each order and rest state, pass 0 through 99 to the  selection test  through the 0x3afc6cb path to 0x377d8a0. count how often a wins. for b first, exchange both overall and role inputs, then count selections of slot two. 
+  
+ 
+ 
+ overall a/b 
+ roles a/b 
+ a on ordinary date, a/b first 
+ a on repeat, a/b first 
+ mean a starts if last starter stays first 
+ 
+ 
+ 
+ 
+ 78/78 
+ 21/21 
+ 80/20 
+ 30/70 
+ 42.48 
+ 
+ 
+ 84/83 
+ 20/20 
+ 80/80 
+ 30/30 
+ 61.31 
+ 
+ 
+ 87/86 
+ 19/20 
+ 90/80 
+ 40/30 
+ 68.15 
+ 
+ 
+ 87/87 
+ 20/19 
+ 80/10 
+ 30/60 
+ 33.97 
+ 
+ 
+  
+ distribution 
+ begin with weight one at (zero a starts, a first). on each date choose the column using the last starter unless that date restores a. for a state with weight w, count k and cutoff c, add w × c at (k+1, a) and w × (100−c) at (k, b). check that the weights sum to 100 raised to 84 before dividing. count k in 40 through 44 for neither goalie reaching 45. average each club&#x27;s result with equal weight. 
+ independent check for the first row with no resets, starting at p = 1. after a rested date replace p with 0.5 + 0.6 × (p−0.5). after a repeat replace it with 0.5 − 0.4 × (p−0.5). the sum of the updated probabilities reproduces the expected starts. in the second row, use 0.8 × 84 minus half the number of repeats. 
+ the first row&#x27;s 26.98% ranges from 25.22% to 29.25% by schedule. at matchup gaps −15 and +15 the averages become 27.97% and 26.49%. see  appearance counters  for the assumptions connecting starts to games played. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Goalie order and the distribution of starts</h3><p>Weight each of 84 goalie decisions by the preceding lineup order and the club&#x27;s actual rest days.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawslotwrite-519.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goalie row 18 through the team record trace team assignment row 18 through both writer fields, the league reader and the annual setting change.  goalie row 18 through the team record 
+ build 01.003.001. guest addresses.  examples . 
+ from the selection to the writer 
+ on the  swap branch , 0x377daaa exchanges two 32-bit indices at lineup +0x1a0 and +0x1a4. the call to 0x3777c10 at 0x377dac2 clears assignments with 0x3a8ecd0, then rebuilds them. row 18 takes two entries. let h be the pointer at lineup +0x268 and v the pointer at h+0x40. for roster index i and goalie slot j the byte at v + 0x1ee + 94 × i + j is set at 0x3a8cc8d. 
+ 0x3a4a6b0 sees the modified flag h+0x48. at its call to 0x3b95330 capture team id and v+0x1c. for row i, the loop base is this pointer plus 0x1f1 + 94 × i. at 0x3b966d3 and 0x3b96705 the two negative displacements are 31 and 30 bytes. field keys are 0xd588f930 and 0x4c81a88a. with an active manager, 0x3b6d510 selects 0x3ae1df0. at 0x3ae28ca and 0x3ae28ef selectors 82 and 33 feed the matching byte stores. the  roster resolver  can change row order. test with both ids present. 0x3a8b330 searches entries with status 1 for this unit. 
+ timing and scope 
+ 0x3ad70e8 reads primary setting 128 and 0x3ad7105 sets byte 0xeefd180. for a populated manager, team below primary count and no player-career service, 0x3974a20 and 0x39967f0 allow the assignment writes only with this flag on. clearing can still run with it off. in all five files primary and second values were 0 and 1. 
+ use the  year advance and worker gate  with opening keys 25, 81 and 174, group 0 and mode 4. on the 2026 path the call at 0x3aec081 reaches 0x3aeeb40. its loop exit at 0x3aef05d sets the flag and requests key 128 value 1. the separate  late season path  at 0x3af553a writes zero. the fixture exercises the gate and these stores separately, skipping the intervening team processing and setting persistence. 
+  checks  use synthetic complete assignments and 20 valid roster indices, two prior goalie slots, both flag values and team ids 0–31. the test captures the writer arguments, then runs the two field operations and supplies their outputs to the corresponding reader. a fresh lineup is built in another buffer. database success, elapsed dates and intervening resets remain untested. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Goalie row 18 through the team record</h3><p>Trace team assignment row 18 through both writer fields, the league reader and the annual setting change.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrookiemax-518.html" class="card" data-topic="Development" data-find="development isolated tests starting ceilings and the missing point between 95 and 99 pair the initial skill generator with conditional profile draws and compare annual targets to high-rating statistical and morale requests.  starting ceilings and the missing point between 95 and 99 
  build 01.003.001. guest addresses.  results . 
  initial attributes 
  use  class 1, slot 0, 32 teams  and both shared draws 99. check 0x3cbe330 against the highest point of positive weight. for types 5 and 8 the point is 10. for all other tested types it is 100. exclude type 10, which has zero weight in  all seven generation groups . use the high end of the individual draws in 0x3cbe619 or 0x3cbe861, reversing the choice for reversed endpoints. at point 100 every tested vector also results from neutral individual draws. use the  rating model . full constructed vectors appear in the  checks  in  skill order , excluding slot zero. 
