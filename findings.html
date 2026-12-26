@@ -17,9 +17,60 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">531 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">534 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawtraitlimit-533.html" class="card" data-topic="Development" data-find="development isolated tests last skater trait and style table access isolate the strong gap loop boundary and the group selector in the style calculation.  last skater trait and style table access 
+<div id="reports"><a href="rawtraitcliff-536.html" class="card" data-topic="Development" data-find="development isolated tests trait removal threshold and calendar controls replay first-removal risk on 32 calendars per league and hold skills constant at the removal boundary.  trait removal threshold and calendar controls 
+ build 01.003.001.  examples . repeat the  first-event calculation  for the 202 original holders. keep the 27 with higher nhl first-removal probability on the original paired calendars. for each, repeat both assignments on all 32 calendar indices. compare the minimum and maximum probabilities in addition to the 864 same-index pairs. the schedules change, while attendance and credited workloads within a league stay fixed. 
+ at the first nhl review with a positive removal chance, keep the original slots and individual skills and supply overall 74 or 75 separately to  the evaluator . compare every candidate and cutoff to the model. all 27 skipped the removal draw at 74. all 27 reached a 100 cutoff at 75 and lost at least one slot even at draw 99. these are isolated inputs. only two of the original first-risk records actually had overall 75. 
+ for the defenseman with stored trait 38, the four selected inputs on february 5 are slap accuracy 78, slap power 83, agility 82 and puck control 76. at 75 the addition gate is zero and the removal gate and individual removal cutoff are 100. both the observed age 24 and the age-20 control give this removal result. the age-20 addition gate is eight. later dated rows in the  output  describe conditional risk  if the original entries were still held . they are not repeated losses of one trait. 
+ the actual boundary tests use table 20 columns 14–23 in resource 2580. the check near 0x38faa18 compares age and 0x38faa26 compares overall, before the interpolation call at 0x38faa77. the 27 original paths include 12 first-risk records with speedster as a possible loss. an individual may have several candidates. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Trait removal threshold and calendar controls</h3><p>Replay first-removal risk on 32 calendars per league and hold skills constant at the removal boundary.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitpath-535.html" class="card" data-topic="Development" data-find="development isolated tests first trait event across scheduled jobs combine dated changes in natural skills with exact probabilities of a first trait gain or removal.  first trait event across scheduled jobs 
+ build 01.003.001.  examples . use the  520-player sample , full attendance and the first two workload options for each position. calendar index is player ordinal modulo 32 within each league. credit 1,228 nhl or 1,080 ahl minutes for forwards, 1,629 or 1,466 for defense. supply no minutes in the other league. 
+ apply the  actual review condition  at scheduled jobs before june 9, 2027 and a final clock of 67 on that date. use the june 18 age reference for annual poise with draw 50. for traits use age on the review date, the opening potential field and the post-step skills and overall. hold the ranking pool fixed. omit statistical and morale changes. 
+ first-event probabilities 
+ keep the  original three slots  conditional on no prior event. let l be the chance of at least one successful removal and a the chance of at least one successful addition while the slots are unchanged. set a to zero if every slot is full. compute each chance as its  gate probability  times one minus the product of the candidate failure probabilities. use only held ids for l and absent scanned ids for a. 
+  still = 1
+for each entered review:
+    firstremoval += still × l
+    firstaddition += still × (1 − l) × a
+    still *= (1 − l) × (1 − a)
+  
+ a removal counts first even if the player regains the entry during that review. the probabilities assume independent uniform draws. each path checks that the three outcomes sum to one using fractions. the script preserves the original slots while computing survival and stops attributing risk to players after their first event. 
+  output  gives league 0 nhl and 1 ahl. the 202 holders received 759 nhl and 515 ahl reviews. first-removal probability was higher on 27 nhl paths, equal on 175 and lower on none. the nhl sum is 39.49 expected first removals against 26.97 in the ahl. this is a conditional comparison for the chosen workloads. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>First trait event across scheduled jobs</h3><p>Combine dated changes in natural skills with exact probabilities of a first trait gain or removal.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitshot-534.html" class="card" data-topic="Scoring" data-find="scoring isolated tests trait fields versus the ordinary shooter input match 69 getter calls to their registrations and exercise local storage with the trait fields populated.  trait fields versus the ordinary shooter input 
+ build 01.003.001. guest addresses.  player comparison .  read list and controls . 
+ field transfer 
+ the  local match providers  at 0x6724920 and 0x6721e80 read synthetic integer columns from the second of two rows. populate every tested trait even though the real request list can be narrower. use the original setters and readers from the tables below. confirm that every value survives the round trip before executing the player reads. 
+  
+ 
+ 
+ class 
+ dispatch table 
+ setter +0x98 
+ getter +0x38 
+ trait properties 
+ 
+ 
+ 
+ 
+ skater 
+ 0xe79a9f0 
+ 0x3727d30 
+ 0x3718010 
+ 0xe4a–0xe85 
+ 
+ 
+ goalie 
+ 0xe79aab8 
+ 0x3728650 
+ 0x3718040 
+ 0x5f5–0x5f7 
+ 
+ 
+  
+ the property numbers are distinct from the  stored trait values . the registration names start with skater_trait_ or goalie_trait_. the 69 direct calls through +0x38 in 0x3819600 through the return at 0x3822611 use none of them. the two shared keys are player id and position. the skater branch adds 40 keys and the goalie branch 27. 
+ the two shared answers are supplied. run the class-specific read blocks starting at 0x381f0f3 or 0x3820c79, including the four zero skater modifiers at 0x3821275. verify every encountered key against the static list. use 0x3821770 for style conversion and set a first-row assignment for the  shooter call  at 0x3821f95. this is a sequence of numeric blocks, with setup and assignment supplied. 
+ controls and scope 
+ the fixture uses raw style 6 for forward classes and 2 for defense, all ordinary skills 80, hand 0 and shootpass 7. compare the constructed bytes through +0x27f and both x-factor vectors. all 244 skater toggles and four goalie toggles matched the input-off result. one case per position enables every trait property at once as a diagnostic. changing the first x-factor and tier changed the separate vector in all five classes. changing shootpass and wrist accuracy moved the weight in each of the four skater classes. 
+ field 172 in the  saved skater  is shootpass. the named exchange at 0x53878df–0x53878fc and 0x531931a–0x5319351 passes it directly. the export function also references exhibitionplayerxfactor. that exchange alone cannot establish which upstream writer supplied a particular franchise match. the test starts with independently controlled storage columns and stops before  event flags , selection draws or finishing. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Trait fields versus the ordinary shooter input</h3><p>Match 69 getter calls to their registrations and exercise local storage with the trait fields populated.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtraitlimit-533.html" class="card" data-topic="Development" data-find="development isolated tests last skater trait and style table access isolate the strong gap loop boundary and the group selector in the style calculation.  last skater trait and style table access 
  build 01.003.001. guest addresses.  results .  trait formula . 
  excluded skater id 60 
  the skater loop initializes r12d to zero at 0x38fadd9, increments at 0x38fadec and exits on equality with 59 at 0x38fadef–0x38fadf3. the final index visited is 58, which becomes stored id 59. index 59 has an enabled record in table 14 and maps to strong gap. at 0x38fab36 the existing-trait loss route accepts it. 
