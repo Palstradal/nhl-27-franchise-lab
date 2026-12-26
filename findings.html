@@ -17,9 +17,54 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">494 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpointcredit-496.html" class="card" data-topic="Scoring" data-find="scoring isolated tests scorer exclusion and two assist slots at five-on-four reconstruct first and second assist credit for all five skaters in the 96 fixed-membership exchanges.  scorer exclusion and two assist slots at five-on-four 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">495 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawstrength-497.html" class="card" data-topic="Development" data-find="development isolated tests total points and special-teams subtotals in the season cache trace two special-teams subtotals through result inputs, byte storage, team aggregation and the nhl season selector.  total points and special-teams subtotals in the season cache 
+ build 01.003.001. guest addresses.  results . 
+  
+ 
+ 
+ game result id 
+ read 
+ aggregate dword 
+ returned row byte 
+ meaning 
+ 
+ 
+ 
+ 
+ 0xbf4 
+ 0x3b12af6 
+ +0xfc 
+ +0x55 
+ pp assist input inferred 
+ 
+ 
+ 0xbf3 
+ 0x3b12b0e 
+ +0x100 
+ +0x56 
+ pp goals 
+ 
+ 
+ 0xbf9 
+ 0x3b12b26 
+ +0x10c 
+ +0x57 
+ sh assist input inferred 
+ 
+ 
+ 0xbf8 
+ 0x3b12b3e 
+ +0x110 
+ +0x58 
+ sh goals 
+ 
+ 
+  
+ 0x545fbef and 0x545fc12 identify the two goal fields by name. the companion fields are inferred from pairing, order and the separate pp and sh point displays at 0x517b600 and 0x517b696. display offsets are a different layout. supply the four getter returns and replay the moves through 0x3b1337d. use the  cache insert and update  from 0x3b1bb6b and 0x3b1b3a9. the insert uses relative bytes +0x2d through +0x30 in its destination record. the update uses +0x55 through +0x58 in the cache node. 
+ materialize the selected keys and six scoring counters in the  returned collection . run the real zero-extension reads at 0x3b541e3 through 0x3b5422e and the earlier packed addition fixture. at 0x3b1e2d0, selector 3 adds +0xfc and +0x100. selector 4 adds +0x10c and +0x110. the  season caller  sets selector 2 and uses +0 and +0x18 at 0x3b1e301. feed that sum to  0x397ec90  and stop at 0x397ed60. 
+  checks  cover nine boundary values on insertion and update plus the two-team control. no saturation occurs before the low byte is stored in these routines. the ordinary cases cross two profiles, two adjacent totals, one or two teams, four distributions and three goal shares. only the regular competition code is used. the tests supply the aggregate totals and split inputs separately. they do not replay the event that earned each point or the later distribution to attributes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Total points and special-teams subtotals in the season cache</h3><p>Trace two special-teams subtotals through result inputs, byte storage, team aggregation and the NHL season selector.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpointcredit-496.html" class="card" data-topic="Scoring" data-find="scoring isolated tests scorer exclusion and two assist slots at five-on-four reconstruct first and second assist credit for all five skaters in the 96 fixed-membership exchanges.  scorer exclusion and two assist slots at five-on-four 
  build 01.003.001. guest addresses.  results . 
  use the same membership, controls and five-on-four goals as  the point exchange . at equal counts initialize each of the five skaters with the  original staff and ordinary chemistry . use the regular slot, type and adjusted skills for the passing weight at +0x1ec. hold that weight by player across the swap, even as the shooting slot changes. 
  for each scorer,  exclude him from the first credit . for each possible first recipient exclude him as well from the second. scale the equal-strength second vector by 82/78 for the  extra-skater branch . the expected skater mass per ordinary goal is 1 + 1 + 0.82 × 0.99 = 2.8118. require this total before and after each swap. keep the assist arrays in the original player order and use player-indexed goals after exchanging slots. 
