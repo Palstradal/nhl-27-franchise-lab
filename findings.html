@@ -17,9 +17,72 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">362 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">365 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpkfit-364.html" class="card" data-topic="Scoring" data-find="scoring isolated tests pk key 4 from opening skater records to forward choices connect saved ability packing, four weighted inputs, player style and pk1 vacancy writes in 30 controlled forward pools.  pk key 4 from opening skater records to forward choices 
+<div id="reports"><a href="rawppout-367.html" class="card" data-topic="Scoring" data-find="scoring isolated tests pp1 choice versus a fixed five-on-four scoring objective connect sequential pp1 choices and post-selection roles to retained shooter weights, current slot conversion and first-shot team share.  pp1 choice versus a fixed five-on-four scoring objective 
+ build 01.003.001. guest addresses.  results . 
+ run  best lines vacancies  for unit 7 on each controlled roster under formulas 74–76. assign  roles  to the five players. calculate first-shot expectations using  retained weights and current slot . initial even-strength slots and rows follow the modeled lineups. opposing attack 320, defense 228, uniform goalie 80, setting 1, fresh skaters and counter zero. 
+ for player i let w be its retained shooter weight, g its current goals per 100 selections. shot share is w / sum(w). conditional team conversion is sum(w × g) / sum(w). multiply by  ordinary side share  to include the opponent. a finisher leads if his w or w × g equals the corresponding maximum, allowing ties. this compares the role with the known scoring calculation. there is no extra role multiplier supplied and no causal test of changing a strategy byte in isolation. 
+ 
+ suppress ability inputs only in the contribution calculation and repick pp1. each formula changed membership on 22 teams. one, two and zero additional teams respectively changed slot order only. 
+ restrict the two point slots to d and the front three to forwards. the original front three were already all forwards. repick in the same order. 
+ freeze the original center and membership. permute slots 1–4, require forwards in 1 and 2, and keep the largest result including the original. the reported improvement count uses a tolerance of 1e−8. 
+ 
+  checks  report all-team and changed-only ranges. the third comparison uses only strict improvements for its changed subset. no full-duration shift weighting, short-handed goals, rebounds, role-specific bonus, live line persistence or season projection. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>PP1 choice versus a fixed five-on-four scoring objective</h3><p>Connect sequential PP1 choices and post-selection roles to retained shooter weights, current slot conversion and first-shot team share.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpprole-366.html" class="card" data-topic="Scoring" data-find="scoring isolated tests power-play roles after unit selection map three scores in resource 4651 to four sets of team strategy bytes and verify their exclusions and ties.  power-play roles after unit selection 
+ build 01.003.001. guest addresses.  examples . 
+ for ids 7–10, 0x3d15ab5–0x3d15dcc builds one vector per occupied candidate in unit traversal order. 0x3d15986 calls 0x3d02d10. input +0x2a0 counts rows at pointer +0x18, stride 0x78. the vector pointer is at row +0x10. index 1 holds field 93, 2–7 the  six categories , 8–14  fields 61–67 . 
+ resource 4651 table 14 
+ read index and percentage pairs of columns in the following order. stop the term list at zero. truncate each term separately. strict improvement replaces a leader. return compact indices clamped to 0–4. 
+ 
+ columns 16–17 at 0x3d02d47. inputs 2 and 1 at 90 and 10. store finisher at result +0x14. 
+ columns 14–15 at 0x3d02ea6. inputs 3 and 12 at 75 and 25. at 0x3d02fbf reject the first winner. store distributor at +0x10. 
+ columns 12–13 at 0x3d0301d. inputs 5, 3 and 4 at 70, 15 and 15. no exclusion. store carrier at +0x18. 
+ 
+ category 2 in this vector combines four shot skills. input 3 combines passing, puck control, hand-eye and deking. input 4 includes offensive awareness, poise and discipline. input 12 is field 65, also used in  point scoring . 
+ role names 
+ 0x3d159a4 passes distributor, finisher, carrier to 0x3990940. its map node holds unit id followed by those values at +4, +8 and +0xc. the transfer starting 0x3987e4d uses team +0x230. for pp1 the byte stores at 0x3987fd6, 0x3988009 and 0x398803c put finisher, carrier and distributor into a record starting at frame −0xf0. the named strategy field mapping near 0x54a2ccd gives the following offsets. 
+  
+ 
+ 
+ unit id 
+ carrier 
+ distributor 
+ finisher 
+ 
+ 
+ 
+ 
+ 7 
+ +0x9a 
+ +0x9b 
+ +0x9c 
+ 
+ 
+ 8 
+ +0xa9 
+ +0xaa 
+ +0xab 
+ 
+ 
+ 9 
+ +0x7d 
+ +0x7e 
+ +0x7f 
+ 
+ 
+ 10 
+ +0x8b 
+ +0x8c 
+ +0x8d 
+ 
+ 
+  
+  checks  compare 1,000 synthetic four- and five-entry sets, explicit ties and three sets of 60 modeled pp units against an independent selector. the fixture mirrors a vector blend and a constant broadcast. output triples are distributor, finisher, carrier in storage order. no test of a downstream shot or assist modifier is implied. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Power-play roles after unit selection</h3><p>Map three scores in resource 4651 to four sets of team strategy bytes and verify their exclusions and ties.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpppick-365.html" class="card" data-topic="Scoring" data-find="scoring isolated tests pp key 3, point weights and the first two units resolve power-play point style and shot weights, then run sequential role-specific vacancy choices over 18-skater pools.  pp key 3, point weights and the first two units 
+ build 01.003.001. guest addresses.  comparison . 
+ at 0x3d159c0 use the slot list at 0xe011e70 + 28 × unit + 8. for ids 7 and 8 the order is 0–4. for vacant slots 0x3d15a64 calls 0x3d16540. requested type 2 routes to  coach key 3  at 0x3d16b48, even if the candidate is a forward. other pp targets use key 2. position block 12 gives the full 100% for either point in primary columns 12–16. the later  position calculation  can also inspect a secondary. 
+ use coachingkernel 10595 tables 74–76 columns 6–7. inputs are  field 65 , field 93 and  ability input 20 . weights are 50/40/10 for 74 and 75 and 70/20/10 for 76. truncate each percentage term, sum and scale by column 15 indexed by  style . factors for indices 0–9 are 70, 70, 98, 70, 70, 70, 70, 100, 70 and 85 percent. no direct age multiplier in these tables. 
+ field 65 uses enhancedkernel tables 79 for forwards and 75 for defensemen. in both, columns 5 and 6 use weights 35, 25, 25, 10 and 5 on slots 20, 19, 14, 17 and 15. column 0 gives limits 50 and 88. for weighted sum s with weights totaling 100, clamp floor((s − 5000) / 38) to 0–99. 
+  checks  use the  30 controlled groups . assume unadjusted attributes for both overall and secondary ratings. rebuild only fields used by the tested keys, including categories, field 61, 64–66 and ability matches. execute each vacancy routine with the calculated contribution and remove the winner before the next opening. reset for pk. unit indices 0 and 1 in the output denote pp1 and pp2. ability removal is simultaneous for all candidates. no locked slots, external overrides or simulation outcome are assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>PP key 3, point weights and the first two units</h3><p>Resolve power-play point style and shot weights, then run sequential role-specific vacancy choices over 18-skater pools.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpkfit-364.html" class="card" data-topic="Scoring" data-find="scoring isolated tests pk key 4 from opening skater records to forward choices connect saved ability packing, four weighted inputs, player style and pk1 vacancy writes in 30 controlled forward pools.  pk key 4 from opening skater records to forward choices 
  build 01.003.001. guest addresses.  comparison . 
  save and input checks 
  use the  padded rows  for skaters only. in the 0x3b4f7b0 serializer branch, frame −0x214 relative to −0x340 is +0x12c. in the row at +0x1c4 that puts three signed dword ids at +0x2f0 and three tiers at +0x2fc. the shuffle and inserts through 0x3b4f7dd serialize alternating runtime id and tier pairs starting at player +0x290. at 0x3979cb7–0x3979cda those pairs populate evaluation +0x2a4. the six saved dwords agree across five files for all 4,291 skaters. we counted 331 with at least one ability. 
