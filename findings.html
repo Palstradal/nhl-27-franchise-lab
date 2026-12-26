@@ -17,9 +17,386 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">255 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawhiring-257.html" class="card" data-topic="Development" data-find="development isolated tests free-agent level conversion and staff writes follow the free-agent level bytes through six draws, exact interpolation, signed staff fields and two different rating lookups.  free-agent level conversion and staff writes 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">261 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawpoisefield-263.html" class="card" data-topic="Ratings" data-find="ratings isolated tests field 9 is poise on both paths resolve both field 9 labels, confirm the ordinary goalie refresh gate and compare skater overall with the actual attack, defense and finishing calculations.  field 9 is poise on both paths 
+ build 01.003.001. guest addresses.  outcome . this resolves the two gaps in the  attribute map . 
+ the two exporters at 0x5387358 and 0x538785f request field 9 with third argument zero, then pass the returned value with the string poise at 0xdab2ace. match the named imports and simulation loads as follows. 
+  
+ 
+ 
+ record 
+ career offset 
+ import label 
+ simulation field 
+ read and store 
+ match offset 
+ 
+ 
+ 
+ 
+ goalie 
+ +0x1d3 
+ 0x5318850 
+ 0x515 
+ 0x381f3ed to 0x381f3fd 
+ +0x19b 
+ 
+ 
+ skater 
+ +0x1d8 
+ 0x53191fc 
+ 0xd74 
+ 0x3820fec to 0x3820ffc 
+ +0x1a0 
+ 
+ 
+  
+ in the position 4 branch, 0x38199ac clears match record +0x278 and 0x38199b3 sets assignment 5. this supports the ordinary, unrefreshed  goalie calculation . the field copies above contain no gametype test. the  skater refresh  can change slot 16 along with other skills, so isolate it when testing one cause. 
+  checks  run career writes and reads, then supply those results to the two named export blocks. pass the value across the import setter and field reader boundaries and verify the final byte. all 64 inputs from 36 through 99 were tested for each of five positions. this supplies the intermediate service results and skips serialization. 
+ for the later opening group, recalculate  overall  with slot 11 for goalies or 16 for skaters raised by up to ten. on skaters include the recomputed slot 0 and run 0x38eb900 with arguments 0, 2 and final input 0 or 4. call 0x38eab60 for both wrist and slap, comparing both rating and returned adjustment. controls move slots 14, 6, 24 and 19 separately. no broader player selection, career or special event change was modeled. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Isolated tests</span><h3>Field 9 is Poise on both paths</h3><p>Resolve both field 9 labels, confirm the ordinary goalie refresh gate and compare skater Overall with the actual attack, defense and finishing calculations.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawplaypoise-262.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goalie ai limits versus the franchise matchup separate four named goalie ai settings from the six franchise scores and test the optional refresh and ordinary shot cutoff.  goalie ai limits versus the franchise matchup 
+ build 01.003.001. guest addresses.  results . 
+ ai selector 
+ the registration at 0x4495d2a groups these settings under ai/goalie/ratings/poise. the reader at 0x4470140 has an enable check and can reuse an existing value. on its selection branch starting at 0x44701d9, the following are the compiled initial values. 
+  
+ 
+ 
+ input 
+ setting object 
+ value 
+ 
+ 
+ 
+ 
+ other 
+ 0xfb0ae00 
+ 1 
+ 
+ 
+ 6, test at 0x4470327 nonpositive 
+ 0xfb0ae50 
+ 1 
+ 
+ 
+ 6, same test positive 
+ 0xfb0aea0 
+ 2.5 
+ 
+ 
+ 7–10, 84, 85, 89 
+ 0xfb0aef0 
+ 4 
+ 
+ 
+  
+ read through object +0x48 then +0x34. the result goes to ai state +0x4fc at 0x4470209. the caller at 0x447c615 continues to 0x4470380. the seven codes also match the  playoff appearance group . the ai selector is not a franchise shot multiplier. 
+ simulation inputs 
+ at 0x3803bbe the  overtime mode  selects s +0x134e8 or +0x134f0 into +0x134f8. the defaults are 300 and 1,200 seconds. a separate branch at 0x3803d2e tests gametype 10 to choose 1,200 versus 600 seconds. its route through 0x3803c5b requires a league type in 9, 24, 25, 26, 30 and a nonzero flag at 0x3803c71. the nhl and ahl league types 0 and 1 miss this branch. 
+ at 0x38064f0 the goalie record supplies +0x190 directly or uses 0x3822d90 if +0x278 is set. at 0x3806561 through 0x38065dd call 0x38eab10 six times. compare  goalie scores and cutoffs  via 0x38115f8 with the shooter held at 86. the ai value is stored in its own state. no direct read of those four setting objects was found in the tested sim blocks. the  goalie input branch  explicitly clears +0x278 at 0x38199ac. 
+  checks  exercise all 256 code bytes in the two selectors separately. the paired checks supply ai codes 6 and 10 and sim modes 1 and 6 respectively. they run each side of that comparison on the same goalie input with refresh off and then forced on with mode 1 and supplied modifiers 3, 2, 0, 0. this second case tests a branch, without claiming these modifiers normally reach goalies. the control subtracts ten from poise when at least 46, otherwise adds ten. these isolated routines do not measure other ai behavior or a complete playoff simulation. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Goalie AI limits versus the Franchise matchup</h3><p>Separate four named goalie AI settings from the six Franchise scores and test the optional refresh and ordinary shot cutoff.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawaffstaff-261.html" class="card" data-topic="Development" data-find="development isolated tests staff comparisons within the same organization pair every rostered young player with both saved staffs, enumerate the teaching outcomes and compare next annual targets on matching draws.  staff comparisons within the same organization 
+ build 01.003.001.  player interpretation . 
+ use the opening group with the later first daily date. resolve  33 parent and affiliate pairs  using current team and organization fields. select current teams 0–65 and ages 18–26 on june 18, 2027. this is an assumed age date. keep every input except the four staff rows fixed. read each  opening staff  using the fifth signed rating, role and scheme. 
+ for both assignments enumerate the  profile distribution  using independent uniform draws. apply the combined change and bound the index. a lower index is favorable. for each resulting profile use the  same annual target comparison  against the unchanged profile at all 100 first-roll values. keep the secondary input at 50. stop at the target. age 26 still qualifies for teaching here but no longer changes this early annual target. 
+  
+ 
+ 
+ expected outcomes across 873 
+ parent coaches 
+ affiliate coaches 
+ 
+ 
+ 
+ 
+ improved profile 
+ 5.713 
+ 1.848 
+ 
+ 
+ worse profile 
+ 1.086 
+ 3.813 
+ 
+ 
+ higher potential score 
+ 5.346 
+ 1.708 
+ 
+ 
+ lower potential score 
+ 0.878 
+ 3.036 
+ 
+ 
+ higher annual target 
+ 1.860 
+ 0.491 
+ 
+ 
+ lower annual target 
+ 0.501 
+ 1.238 
+ 
+ 
+ net annual target points 
+ +1.619 
+ −0.934 
+ 
+ 
+  
+ the per-player comparison uses the sign of the difference in expected target points, calculated with exact fractions. for the 635 on affiliate teams it favored parent staff in 232 cases and affiliate staff in 71. for the 238 on parent teams the counts were 59 and 11. the remainder tied. 
+  checks  include position, age, staff composition and the absence of a qualifying 20-year-old defenseman in the five relevant organization pairs. these are alternate staff assignments on fixed records, without transactions or interim changes to coach ratings. no season forecasts or observed annual gains are included. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Staff comparisons within the same organization</h3><p>Pair every rostered young player with both saved staffs, enumerate the Teaching outcomes and compare next annual targets on matching draws.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawopenstaff-260.html" class="card" data-topic="Scoring" data-find="scoring isolated tests opening staff to first-shot differential saved levels, effective bonuses, 465 paired comparisons and three supplied postseason scenarios using opening staff records.  opening staff to first-shot differential 
+ build 01.003.001. guest addresses.  interpretation . 
+ group the  264 saved staff rows  by team byte. recalculating weighted level from six raw ratings reproduces all 264 stored +35 bytes. compute the  four staff modifiers  at 0x3c84756. for each parent team the first two equal those from representative role 0 values of 8,000 or 10,000 for offense and defense. the other two channels are inactive at 5 on 5. 
+  
+ 
+ 
+ channel 
+ 33 parent clubs 
+ 33 affiliates 
+ 
+ 
+ 
+ 
+ offense 
+ 24 at +1, 9 at +2 
+ 14 at −3, 19 neutral 
+ 
+ 
+ defense 
+ 10 at +3, 23 at +5 
+ 17 at −3, 16 neutral 
+ 
+ 
+ power play 
+ 1 at −3, 17 neutral, 12 at +1, 3 at +2 
+ 2 at −5, 17 at −3, 10 neutral, 3 at +1, 1 at +2 
+ 
+ 
+ penalty kill 
+ 1 at −3, 16 neutral, 13 at +3, 3 at +5 
+ 12 at −3, 15 neutral, 6 at +3 
+ 
+ 
+  
+ use the  same top-unit construction and goal model  on 31 teams with at least six assigned defenders. update all six and recalculate the goalie adjustment. use fit 55 for both groups, first pair, even strength. for each replacement average over 30 opponents using their saved team modifiers. restoring the actual staff on both sides gives zero league mean difference over the 930 ordered cases. 
+ separately, for each unordered pair, compute the sign of expected goals for minus against with common bonuses on both teams. compare with each team&#x27;s own bonus. of 465 pairs, 317 differ in modifiers. there were 56 strict reversals from common +1/+5 and 65 from common zero. zero is a control outside the parent sample. this does not account for rebound sequences, deployment or changing line fit. 
+ change only the evaluated team&#x27;s staff 
+ feed the  postseason score  through the rating writes once. keep opening opponents. the following are alternate evaluations of each team separately, using 32 as the supplied denominator. index order is gf, ga, pp goals, pp goals against, starting at zero. 
+  
+ 
+ 
+ indices and result code 
+ score 
+ teams changing either bonus 
+ mean differential change per 100 
+ 
+ 
+ 
+ 
+ 23, 8, 23, 8 with 0 
+ −5,682 
+ 11 
+ −0.05253 
+ 
+ 
+ 17, 17, 17, 17 with 0 
+ 1,700 
+ 2 
+ +0.00483 
+ 
+ 
+ 8, 23, 8, 23 with 12 
+ 6,181 
+ 7 
+ +0.02736 
+ 
+ 
+  
+  checks  give all bonus counts, aggregate paired effects and change distributions. no team results are taken from a later season. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Opening staff to first-shot differential</h3><p>Saved levels, effective bonuses, 465 paired comparisons and three supplied postseason scenarios using opening staff records.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstaffgain-259.html" class="card" data-topic="Development" data-find="development isolated tests coach development after the playoffs trace the team score through role shares, scheme weights, per-stage truncation, stored signed ratings and a recomputed coach level.  coach development after the playoffs 
+ build 01.003.001. guest addresses.  worked example . 
+ start with the  team score . in 0x3bf7700, iterate staff in team and coach key order via 0x19a4650. at 0x3bf7886 copy six signed words from node +0x30 through +0x3a to the array addressed by input row +0x10, row stride 0x78. role and scheme go to +0x60 and +0x64. at 0x3bf79d0 role 0 sets the lead index at input +0x228. use +0x22c as the count. these tests supply exactly one role 0. 
+ split the points 
+ 0x3c83770 sends nonzero totals to 0x3c83100 with category −1 and level recalculation enabled. this category skips the extra scaling by the lead coach&#x27;s influence band. use resource 10595. read table 13 column 0 as unsigned bytes in pairs. match the scheme and take column 1 to choose the following column of table 15. 
+  
+ 
+ 
+ column 
+ example scheme 
+ offense 
+ defense 
+ pp 
+ pk 
+ teaching 
+ influence 
+ 
+ 
+ 
+ 
+ 0 
+ 0 
+ 17 
+ 17 
+ 17 
+ 17 
+ 17 
+ 15 
+ 
+ 
+ 1 
+ 80 
+ 7 
+ 35 
+ 7 
+ 35 
+ 10 
+ 6 
+ 
+ 
+ 2 
+ 40 
+ 35 
+ 7 
+ 35 
+ 7 
+ 10 
+ 6 
+ 
+ 
+ 3 
+ 151 
+ 10 
+ 23 
+ 10 
+ 23 
+ 17 
+ 17 
+ 
+ 
+ 4 
+ 160 
+ 15 
+ 15 
+ 15 
+ 15 
+ 30 
+ 10 
+ 
+ 
+  
+ define share(x,w) as x times w divided by 100, truncating toward zero each time. 
+ 
+ use table 15 column 16 indexed by role. compute p = share(team score, role weight). weights are 40, 25, 25, 10. 
+ use column 12 plus the  list index . the pair is 100 and 0 for the first record, 50 and 50 for the other three. compute a and b by applying share separately to p with each weight. 
+ for each skill add share(a, lead weight) plus share(b, own weight) to the original rating. clamp to −30 through 11,000. do not redistribute lost fractions or overflow. 0x3c835bf writes the new value. the separate sum of actual changes is bounded to −1,000 through 4,000 at 0x3c8360f. 
+ for the coach level multiply the new ratings by 275, 275, 150, 150, 100 and 50 from table 0 column 73. divide each product by 1,000 with truncation, then sum. look up column 74 at 0x3c8371f and add one. the four write paths starting at 0x3bf7c61 use 0x3bf8980 and store signed ratings and the level at node +0x4b. the fixture stops before the storage call at 0x3bf7e0d. 
+ 
+ opening records 
+ find a unique section with three leading dwords 11624, 264 and 0. rows follow at stride 44. key +0, team +4, ratings +8 through +18, level +35, role +40 and scheme +42 are  decimal  row offsets. in all five local saves, the same 264 keys cover teams 0–65 with roles 0–3 in order. these samples represent one opening staff assignment. 
+  checks  compare stored results against the formula for 932 scheme and role cases, 960 mixed staffs, 80 size and cap cases and all five sets of 66 teams using supplied scores. tests rebuild ordered nodes and exercise the iterator, calculations and writes in memory. the harness mirrors a vector broadcast, blend and shifts for the level calculation. no season or save advances. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Coach development after the playoffs</h3><p>Trace the team score through role shares, scheme weights, per-stage truncation, stored signed ratings and a recomputed coach level.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrankcoach-258.html" class="card" data-topic="Development" data-find="development isolated tests processplayoffsover team score from four named team totals to ordered ranks, integer percentiles and the signed coaching input from resource 10595 table 19.  processplayoffsover team score 
+ build 01.003.001. guest addresses.  examples . 
+ at 0x3bf67d0, the  league type  0 and 1 loops dispatch to 0x3bf7700 at 0x3bf6bcf and 0x3bf6e82. at 0x3bf6b76 and 0x3bf6e21, n is the team set count bounded to 5–48. at 0x3bf6f20 use the team stats query with selector 1, filter on key 9 and collect four 16-byte team and total records per matching team. the fields below use the  team row  pointer. 
+  
+ 
+ 
+ stat 
+ query key 
+ row offset 
+ named read 
+ score input 
+ nhl / ahl column 
+ 
+ 
+ 
+ 
+ goals against 
+ 0xb3 
+ +0x54 
+ 0x39f0174 
+ +0x23c 
+ 3 / 4 
+ 
+ 
+ goals for 
+ 0xa5 
+ +0x50 
+ 0x39ef793 
+ +0x240 
+ 5 / 6 
+ 
+ 
+ pp goals against 
+ 0xb6 
+ +0x60 
+ 0x39f04b0 
+ +0x244 
+ 7 / 8 
+ 
+ 
+ pp goals for 
+ 0xb5 
+ +0x5c 
+ 0x39ef9bc 
+ +0x248 
+ 9 / 10 
+ 
+ 
+  
+ at 0x3bf75e0 sort the four lists separately. the comparator at 0x3c1e6c0 places larger values first. at 0x3c1dbcc start the index at zero and at 0x3c1dc01 increment for every row. the small sort retained input order for ties. the separate path for more than 32 teams is untested for ordering. 
+ at 0x3bf7baf bound each index to 0–48. at 0x3c83820 compute floor(100 × index / n). call 0x38c3220 on table 19 of coaching resource 10595, column 2 against the listed column, last flag zero. sum all four. the last position of 32 uses 96, leaving the 100 endpoint unused. 
+ add table 19 column 0 for nhl or 1 for ahl, indexed from the team byte returned by 0x3bccfd0 at 0x3bf7c0a. at 0x3bf7c1a use the mapping at 0xdfd52ac. code 12 sets a separate flag at +0x24c and overrides index 6 with 7. 
+  
+ 
+ 
+ code 
+ nhl 
+ ahl 
+ 
+ 
+ 
+ 
+ outside 7–18 
+ −500 
+ −250 
+ 
+ 
+ 7 or 13 
+ 50 
+ 25 
+ 
+ 
+ 8 or 14 
+ 100 
+ 50 
+ 
+ 
+ 9 or 15 
+ 200 
+ 100 
+ 
+ 
+ 10 or 16 
+ 300 
+ 150 
+ 
+ 
+ 11 or 17 
+ 400 
+ 200 
+ 
+ 
+ 18 
+ 500 
+ 250 
+ 
+ 
+ 12 
+ 999 
+ 500 
+ 
+ 
+  
+ round names for these codes remain open. a zero total bypasses the update at 0x3c837db. otherwise it feeds 0x3c83100. 
+  checks  cover four stat getters, 200 sort tests, 3,072 combinations of rankings, team counts and result bytes, and the tied example. the final columns list place, nhl against and for, then ahl against and for. the fixture supplies team records, rebuilds the sorted index lookup for one club, mirrors the overlapping memory move and broadcasts the original limit of 48. it uses the game&#x27;s interpolation in the separate term check. timing and composition of the stat rows remain outside this test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>ProcessPlayoffsOver team score</h3><p>From four named team totals to ordered ranks, integer percentiles and the signed coaching input from resource 10595 table 19.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawhiring-257.html" class="card" data-topic="Development" data-find="development isolated tests free-agent level conversion and staff writes follow the free-agent level bytes through six draws, exact interpolation, signed staff fields and two different rating lookups.  free-agent level conversion and staff writes 
  build 01.003.001. guest addresses.  hiring examples . 
  for a found record, 0x38398cd supplies node +0x20. the list builder from 0x38398d7 reads six unsigned bytes at node +0x58 through +0x5d. each item has stride 0x58, index at +0x10 and level at +0x30. the direct numerical field at +0x20 is zero here. 
  at 0x3f29977, 0x3f2b078 and 0x3f2cc31 a successful lookup passes node +0x24 as argument two to 0x3c0ee80. its +0x34 through +0x39 are the same six offsets. starting at 0x3c0f071 clamp each byte to 1–10. at 0x3c0f1c3 call 0x3c72c90. the order is offense, defense, pp, pk, teaching, influence. 
@@ -9210,7 +9587,7 @@ stored_stat_change = written − natural
  +0x1d3 
  faceoffs 
  100 
- unnamed 
+ poise 
  9 
  
  
@@ -9248,7 +9625,7 @@ stored_stat_change = written − natural
  
  16 
  +0x1d8 
- unnamed 
+ poise 
  9 
  speed 
  11 
@@ -9327,7 +9704,7 @@ stored_stat_change = written − natural
  
  
   
-  two exceptions matter.  the text list puts stick low before stick high, but the goalie record stores high first. field 9 is absent from the two naming lists. it reads and writes skater slot 16 or goalie slot 11. poise is a candidate from the separate default attribute names, but that list has a different ordering and does not establish the mapping. 
+ the text list puts stick low before stick high, but the goalie record stores high first. field 9 is absent from these two naming lists. the  separate named exports  identify it as poise at skater slot 16 and goalie slot 11. 
  what the linked moves mean 
  
  skater acceleration, speed, agility and balance move together. the upward group also includes slot 16. 

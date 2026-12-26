@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Goalie AI limits versus the Franchise matchup · Franchise Lab</title><meta name="description" content="Separate four named goalie AI settings from the six Franchise scores and test the optional refresh and ordinary shot cutoff.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>Goalie AI limits versus the Franchise matchup</h1>
+<p>Build 01.003.001. Guest addresses. <a href="playpoise-262.html">Results</a>.</p>
+<h2>AI selector</h2>
+<p>The registration at 0x4495d2a groups these settings under AI/Goalie/Ratings/Poise. The reader at 0x4470140 has an enable check and can reuse an existing value. On its selection branch starting at 0x44701d9, the following are the compiled initial values.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Setting object</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Other</td>
+<td>0xfb0ae00</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6, test at 0x4470327 nonpositive</td>
+<td>0xfb0ae50</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6, same test positive</td>
+<td>0xfb0aea0</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>7–10, 84, 85, 89</td>
+<td>0xfb0aef0</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read through object +0x48 then +0x34. The result goes to AI state +0x4fc at 0x4470209. The caller at 0x447c615 continues to 0x4470380. The seven codes also match the <a href="rawcompetition-080.html">playoff appearance group</a>. The AI selector is not a Franchise shot multiplier.</p>
+<h2>Simulation inputs</h2>
+<p>At 0x3803bbe the <a href="rawovertime-049.html">overtime mode</a> selects S +0x134e8 or +0x134f0 into +0x134f8. The defaults are 300 and 1,200 seconds. A separate branch at 0x3803d2e tests GameType 10 to choose 1,200 versus 600 seconds. Its route through 0x3803c5b requires a league type in 9, 24, 25, 26, 30 and a nonzero flag at 0x3803c71. The NHL and AHL league types 0 and 1 miss this branch.</p>
+<p>At 0x38064f0 the goalie record supplies +0x190 directly or uses 0x3822d90 if +0x278 is set. At 0x3806561 through 0x38065dd call 0x38eab10 six times. Compare <a href="rawnet-020.html">goalie scores and cutoffs</a> via 0x38115f8 with the shooter held at 86. The AI value is stored in its own state. No direct read of those four setting objects was found in the tested sim blocks. The <a href="rawpoisefield-263.html">goalie input branch</a> explicitly clears +0x278 at 0x38199ac.</p>
+<p><a href="methods.html">Checks</a> exercise all 256 code bytes in the two selectors separately. The paired checks supply AI codes 6 and 10 and sim modes 1 and 6 respectively. They run each side of that comparison on the same goalie input with refresh off and then forced on with mode 1 and supplied modifiers 3, 2, 0, 0. This second case tests a branch, without claiming these modifiers normally reach goalies. The control subtracts ten from Poise when at least 46, otherwise adds ten. These isolated routines do not measure other AI behavior or a complete playoff simulation.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="playpoise-262.html">Does goalie Poise count four times as much in playoff sims?</a><small>The named playoff Poise setting and the Franchise goalie shot calculation use different inputs. Compare 478 goalies under both settings.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Separate four named goalie AI settings from the six Franchise scores and test the optional refresh and ordinary shot cutoff.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

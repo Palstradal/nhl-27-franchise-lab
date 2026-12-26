@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ProcessPlayoffsOver team score · Franchise Lab</title><meta name="description" content="From four named team totals to ordered ranks, integer percentiles and the signed coaching input from resource 10595 table 19.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>ProcessPlayoffsOver team score</h1>
+<p>Build 01.003.001. Guest addresses. <a href="rankcoach-258.html">Examples</a>.</p>
+<p>At 0x3bf67d0, the <a href="rawcompetition-080.html">league type</a> 0 and 1 loops dispatch to 0x3bf7700 at 0x3bf6bcf and 0x3bf6e82. At 0x3bf6b76 and 0x3bf6e21, N is the team set count bounded to 5–48. At 0x3bf6f20 use the team stats query with selector 1, filter on key 9 and collect four 16-byte team and total records per matching team. The fields below use the <a href="rawdeployment-233.html">team row</a> pointer.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Query key</th>
+<th>Row offset</th>
+<th>Named read</th>
+<th>Score input</th>
+<th>NHL / AHL column</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goals against</td>
+<td>0xb3</td>
+<td>+0x54</td>
+<td>0x39f0174</td>
+<td>+0x23c</td>
+<td>3 / 4</td>
+</tr>
+<tr>
+<td>Goals for</td>
+<td>0xa5</td>
+<td>+0x50</td>
+<td>0x39ef793</td>
+<td>+0x240</td>
+<td>5 / 6</td>
+</tr>
+<tr>
+<td>PP goals against</td>
+<td>0xb6</td>
+<td>+0x60</td>
+<td>0x39f04b0</td>
+<td>+0x244</td>
+<td>7 / 8</td>
+</tr>
+<tr>
+<td>PP goals for</td>
+<td>0xb5</td>
+<td>+0x5c</td>
+<td>0x39ef9bc</td>
+<td>+0x248</td>
+<td>9 / 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 0x3bf75e0 sort the four lists separately. The comparator at 0x3c1e6c0 places larger values first. At 0x3c1dbcc start the index at zero and at 0x3c1dc01 increment for every row. The small sort retained input order for ties. The separate path for more than 32 teams is untested for ordering.</p>
+<p>At 0x3bf7baf bound each index to 0–48. At 0x3c83820 compute floor(100 × index / N). Call 0x38c3220 on table 19 of coaching resource 10595, column 2 against the listed column, last flag zero. Sum all four. The last position of 32 uses 96, leaving the 100 endpoint unused.</p>
+<p>Add table 19 column 0 for NHL or 1 for AHL, indexed from the team byte returned by 0x3bccfd0 at 0x3bf7c0a. At 0x3bf7c1a use the mapping at 0xdfd52ac. Code 12 sets a separate flag at +0x24c and overrides index 6 with 7.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>NHL</th>
+<th>AHL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outside 7–18</td>
+<td>−500</td>
+<td>−250</td>
+</tr>
+<tr>
+<td>7 or 13</td>
+<td>50</td>
+<td>25</td>
+</tr>
+<tr>
+<td>8 or 14</td>
+<td>100</td>
+<td>50</td>
+</tr>
+<tr>
+<td>9 or 15</td>
+<td>200</td>
+<td>100</td>
+</tr>
+<tr>
+<td>10 or 16</td>
+<td>300</td>
+<td>150</td>
+</tr>
+<tr>
+<td>11 or 17</td>
+<td>400</td>
+<td>200</td>
+</tr>
+<tr>
+<td>18</td>
+<td>500</td>
+<td>250</td>
+</tr>
+<tr>
+<td>12</td>
+<td>999</td>
+<td>500</td>
+</tr>
+</tbody>
+</table></div>
+<p>Round names for these codes remain open. A zero total bypasses the update at 0x3c837db. Otherwise it feeds 0x3c83100.</p>
+<p><a href="methods.html">Checks</a> cover four stat getters, 200 sort tests, 3,072 combinations of rankings, team counts and result bytes, and the tied example. The final columns list place, NHL against and for, then AHL against and for. The fixture supplies team records, rebuilds the sorted index lookup for one club, mirrors the overlapping memory move and broadcasts the original limit of 48. It uses the game's interpolation in the separate term check. Timing and composition of the stat rows remain outside this test.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="rankcoach-258.html">How does the team affect coach development?</a><small>Four team rankings feed the postseason evaluation of coaches. A power-play goal can improve two of them, and ties receive separate positions.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-176.html">Manager day, saved season and two year consumers</a><small>Follow settings 0, 2 and 25 into the manager and compare the two year calculations across 1,440 controlled inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · From four named team totals to ordered ranks, integer percentiles and the signed coaching input from resource 10595 table 19.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
