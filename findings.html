@@ -17,9 +17,108 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">583 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">591 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawyearinput-585.html" class="card" data-topic="Development" data-find="development isolated tests checking what the annual target generator actually receives link the skater array copies, zero-step growth initializer, annual advance, target export and reapplication with the profile held fixed.  checking what the annual target generator actually receives 
+<div id="reports"><a href="rawrightsrate-593.html" class="card" data-topic="Development" data-find="development isolated tests isolating the organization field on the fixed growth path change only the organization field, keep contract status one and replay 30,700 ordinary requests against 307 fixed targets.  isolating the organization field on the fixed growth path 
+ build 01.003.001. guest addresses.  examples  ·  checks . 
+ take the  307 earlier records  selected by the birthday window with internal year 2025. keep the player, age, style, group, step, curve, zero initial adjustment and contract status one fixed. use the setters at 0x4318590 and 0x43197e0 and verify the two evaluation fields. 
+ with pro organization −1, supply first draws 0 and 99. require the  alternate calculation  to consume neither and match the stored target without an adjustment. change the organization to zero. execute the ordinary request on all 100 first draws per player. compare each request and the feedback outcome at draw 50 with the  table model . compute expected downward feedback from the sum of threshold probabilities across the 100 draws. the mean is 0.985702 points per ordinary request in this cohort. 
+ the fixed target beat 13,194 ordinary outcomes, tied 4,530 and trailed 12,976. it exceeded the maximum for 29 players, matched the maximum for 36 and fell below it for 242. no fixed target exceeded the initial unadjusted profile score in these 307 records. four matched it. these observations leave other possible starting gaps open. 
+ the comparison ends at the requested rating. the counterfactual organization is a field control. it supplies no new contract, league assignment, staff effect or game statistics. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Isolating the organization field on the fixed growth path</h3><p>Change only the organization field, keep contract status one and replay 30,700 ordinary requests against 307 fixed targets.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawopenbranch-592.html" class="card" data-topic="Development" data-find="development isolated tests branch selection across 2,929 positive opening gaps reproduce both the saved target and signed feedback with the year-sensitive branch, then test seven alternative snapshot and year combinations.  branch selection across 2,929 positive opening gaps 
+ build 01.003.001. guest addresses.  examples  ·  checks . 
+ take the  positive-gap cohort  and the two  opening roster states . use birthday age on june 18, 2026, a zero initial signed adjustment, the opening skill rating and the original group, step and curve. use internal year 2025 from  setting 25 . 
+ 
+ test all 100 ordinary first draws. require the stored target and a feasible set of strictly interior negative feedback thresholds, with enough draws to produce the saved adjustment. for a matching first draw, supply zeros for the required decrements and 99 for the remaining draws. 
+ independently check the direct request at 0x38be830 with no feedback. the  special path  needs status one, organization −1, an ordinary player and a birth-based draft year one or two behind the supplied internal year. 
+ transfer the earlier status, organization and birthday to the evaluation. run stage initialization at 0x397aec0, then the advance from 0x397f094 to 0x397f2d5. check the actual branch, draw consumption, rating request and signed adjustment against both stored outputs. stop before skill distribution. 
+ 
+ there were 2,418 ordinary-only matches, 29 alternate-only matches and 482 compatible with either. of the ambiguous records, the earlier state selects 204 ordinary and 278 alternate. for each roster state also test internal years 2024–2027 against the two possible output sets. only the earlier 2025 pairing leaves zero mismatches. alternative inputs are sensitivity checks, not alternate save histories. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Branch selection across 2,929 positive opening gaps</h3><p>Reproduce both the saved target and signed feedback with the year-sensitive branch, then test seven alternative snapshot and year combinations.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawopenscores-591.html" class="card" data-topic="Development" data-find="development data checks comparing fields 10 and 19 on 4,769 records match opening player records across five saves and separate stored profile adjustments from the age cap on field 10.  comparing fields 10 and 19 on 4,769 records 
+ build 01.003.001.  examples  ·  checks . 
+ compare the date of birth, position and padded  attribute fields  7, 10, 16, 19, 21–25 and 49 in all five opening files. require exact agreement on these fields. use june 18, 2026 for the age comparison. compute the original score from group and step alone. add signed field 23 and clamp to 0–99 for the profile score. apply the  export cap  at 27 to reproduce field 10. 
+ the direct byte pairs at 0x3b4dbab and 0x3b3c685 transfer skater +0x227 to and from field 19. goalies use 0x3b4d0ed and 0x3b3c269 with player +0x21e. 
+  
+ 
+ 
+ age 
+ skaters differing 
+ goalies differing 
+ 
+ 
+ 
+ 
+ under 25 
+ 901 
+ 97 
+ 
+ 
+ 25 
+ 55 
+ 6 
+ 
+ 
+ 26 
+ 36 
+ 2 
+ 
+ 
+ 27 and older 
+ 469 
+ 54 
+ 
+ 
+  
+ for the 2,929 positive unadjusted gaps at ages 17–25, supply zero initial signed offset and test whether any ordinary first draw supports both saved target and adjustment. this initial check accepts a loss up to the feedback draw count. it leaves 29 cases for a separate branch check. the age-25 one-point subset uses opening current overall, unlike the  next annual input test , which uses the saved target as a hypothetical future starting point. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>Comparing fields 10 and 19 on 4,769 records</h3><p>Match opening player records across five saves and separate stored profile adjustments from the age cap on field 10.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtwoscores-590.html" class="card" data-topic="Development" data-find="development isolated tests the profile changes before the secondary score comparison verify the independent field getters and compare matched season requests with two versions of the target-side byte.  the profile changes before the secondary score comparison 
+ build 01.003.001. guest addresses.  example  ·  checks . 
+ start each of the  29 skaters  with first draw zero and feedback draw 94. use the actual year write with a one-point drop. require secondary skater field 19 to equal field 10 plus one. test the original record and a second scratch copy with just field 19 set equal to 10. 
+ at 0x3b4b0e0 the skater table at 0xdfcf8f0 uses field index minus two. field 10 reaches 0x3b4b66a and sign-extends player +0x1e5. field 19 reaches 0x3b4b672 and sign-extends +0x227. require distinct readbacks on the original. the constructor at 0x397a1bd reads the same five profile bytes and rebuilds the same score on both. 
+ use age 26, hold current rating at the prior target and inject requests −3, −1, +1 and +3 at 0x3a1ac48. compare the  profile result  and secondary write on every draw in both versions. the comparison at 0x3a1ac94 comes after the change at 0x3a1ac6d. 
+  if profile changed and (new score &gt; field 19 or new score &gt; current)
+    field 19 = new score
+  
+ of 11,600 pairs, 928 downgraded and 725 upgraded the profile. all paired profiles matched. the extra fields converged in 575 upgrades. in 150 upgrades the step changed but the score did not rise above current. this isolates the follow-up roll and does not establish every use of the secondary value. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The profile changes before the secondary score comparison</h3><p>Verify the independent field getters and compare matched season requests with two versions of the target-side byte.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlastwrite-589.html" class="card" data-topic="Development" data-find="development isolated tests annual feedback in skater fields 10, 19 and 23 test 290 annual writes, both sides of the 95 cutoff and the separate score sent to target slot 29.  annual feedback in skater fields 10, 19 and 23 
+ build 01.003.001. guest addresses.  example  ·  output . 
+ use all 29  one-point skaters aged 25 . for each use first draws 0, the last failure, the first success and 99. for each failed first draw supply 0, 94, 95 and 99 at 0x38bed4e. require bound 100 and threshold 95. at 0x38bed53 a signed result at least 95 bypasses the decrement at 0x38bed5c. clamp the signed profile adjustment at 0x38bed85. 
+ the  annual copy  exports evaluation +0xfc to target slot 29 via 0x397c9d0. this value was set before the annual feedback. transfer the returned 12-byte profile from evaluation +8 to player +0x2a8 via 0x3a1c2c5–0x3a1c2ed. supply the current natural rating as the rerated value and run  0x3b4cf87  for the june 18, 2027 age control. the age-27 export cap is inactive here. 
+  
+ 
+ 
+ skater field 
+ player offset 
+ read as 
+ 
+ 
+ 
+ 
+ 10 
+ +0x1e5 
+ potential from the updated profile 
+ 
+ 
+ 19 
+ +0x227 
+ secondary target value from slot 29 
+ 
+ 
+ 23 
+ +0x2ab 
+ signed profile adjustment 
+ 
+ 
+  
+ run the direct  packed writer and reader  for these fields. rebuild a fresh evaluation at 0x397a1bd from the reread profile. require field 10 to match this score, field 19 to retain the original score and field 16 to equal the new natural target. this compares the named potential field with another stored value. no user interface label or design intent is inferred for field 19. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual feedback in skater fields 10, 19 and 23</h3><p>Test 290 annual writes, both sides of the 95 cutoff and the separate score sent to target slot 29.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlastroll-588.html" class="card" data-topic="Development" data-find="development isolated tests the reference calculation changes at the last young step verify the one-point request and feedback rule through the actual skill distributor for all 154 skaters in the opening control.  the reference calculation changes at the last young step 
+ build 01.003.001.  examples  ·  output . 
+ use the  154 one-point controls . keep each saved target vector as the next starting vector and use the opening profile. use the  annual initializer and advance  at each supplied age. run one stream per first draw, using the same selection as the  profile study . check the target, count of draws inside 0x38be870 and signed adjustment against the integer model. when no gain was requested, require all 26 bytes to stay identical. 
+ through age 24, both the mixed request and the reference request truncate to zero. at starting age 25 the reference rate reaches 100% and the cap is one. a miss now trails that reference by one. progression table 6 column 26 index 4 gives a threshold of 95. a passing second draw decrements the signed adjustment. the later limits are −16 to +15 and profile score 0–99. for a first-draw success probability p with room to move, the three probabilities are p, (1 − p) × 0.95 and (1 − p) × 0.05. 
+ among 2,900 trials on 29 skaters aged 25, 930 gained a target point, 1,831 lost a profile point and 139 retained the gap. success changed 2–21 individual skills. the second draws here follow each selected stream. their observed split is a sample. the probability table uses the exact thresholds under independent uniform draws. the  subsequent birthday limit  can still affect realization. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The reference calculation changes at the last young step</h3><p>Verify the one-point request and feedback rule through the actual skill distributor for all 154 skaters in the opening control.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlastpoint-587.html" class="card" data-topic="Development" data-find="development isolated tests the smallest positive request in the young growth table compare the minimum positive gap and the first integer request on nine age steps, five curves, six profile steps and every first draw.  the smallest positive request in the young growth table 
+ build 01.003.001. guest addresses.  examples  ·  checks . 
+ use the ordinary increase path at 0x397f2af and 0x38be870. follow the  two-rate and two-cap calculation  with progression table 6. the input step for starting age y is y − 17 on this path. for each control, mix the rate and cap with the weight from column 16 and column 17 + profile step. with rate r in integer percent and positive cap, the minimum gap for a positive request is ceil(100 / r). a zero rate or cap has no feasible gap. the output uses 100 as a sentinel for that case. 
+ at each of 27,000 combinations, check gaps 1 and 2 and both sides of the calculated minimum when available. limit the extra probes to gaps 1–30. use group 1, zero signed adjustment and secondary draw 50. check the request and feedback tests against the independent integer calculation. starting age 17 is a zero-rate control. at 25, 1,095 of 3,000 equally enumerated combinations hit 100%. the six profile steps are not equally prevalent. 
+ for the roster check, take later opening skaters with current team ids below 66 and age 17–25 on june 18, 2027. subtract saved target overall from  profile score including signed adjustment . among 567 positive gaps there were 154 gaps of one. all 413 larger gaps had at least one successful draw. this is a substitution using the saved profile and target. it omits intervening poise, performance, coaching, changes of league and other profile writes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The smallest positive request in the young growth table</h3><p>Compare the minimum positive gap and the first integer request on nine age steps, five curves, six profile steps and every first draw.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawyearprofile-586.html" class="card" data-topic="Development" data-find="development isolated tests isolating the indirect effect of a season through potential trace signed scoring requests through the seasonal profile write, packed fields, annual constructor and target distribution.  isolating the indirect effect of a season through potential 
+ build 01.003.001. guest addresses.  examples  ·  checks . 
+ use the  11 reset vectors . apply the same six scoring totals, age control, 84 games and fixed ranks. enumerate 100 draws per nonzero request at 0x38c17e0. check the last passing and first failing draws when available, plus 0 and 99, using the  under-27 caller  at 0x3a1ac48. use a supplied birthday for the age check. the extra skater byte at player +0x227 follows a separate comparison. 
+ transfer group, step, selector, signed adjustment and stored age from player +0x2a8 through the skater writer starting at 0x3b4daeb. read back via 0x3b3c5ad. verify the profile at evaluation +8 and the score at +0xfc via 0x397a1bd–0x397a1f2. hold the starting skills and first annual draw fixed across profile alternatives. run all 100 first draws, each with the first matching stream state in the sequence 101717 × i for i starting at one. include skill distribution and the initial faceoff adjustment. when the new score is at or below the starting rating, require the flat branch to take no annual target draw for these young players. 
+ count unchanged outcomes for failed profile draws. under independent uniform first draws the 28 positive scenarios gave 41,799 higher targets out of 280,000 weighted combinations. the 34 negative scenarios gave 22,760 lower targets out of 340,000. four zero requests had no effect. in 18 negative scenarios a successful change disabled the young roll, but the unchanged profile already had no draw capable of increasing overall. 
+ these are comparisons within a small selected sample. the first draws are exhaustive, later draws have a representative continuation, and the scoring distributions and calendar are supplied. the season performance layer is kept outside these natural target means. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Isolating the indirect effect of a season through Potential</h3><p>Trace signed scoring requests through the seasonal profile write, packed fields, annual constructor and target distribution.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawyearinput-585.html" class="card" data-topic="Development" data-find="development isolated tests checking what the annual target generator actually receives link the skater array copies, zero-step growth initializer, annual advance, target export and reapplication with the profile held fixed.  checking what the annual target generator actually receives 
  build 01.003.001. guest addresses.  example  ·  output . 
  repeat  the stored scoring tests . at each 2027 preparation use the selected natural array as player p+0x1c8. model a skater in an organization on the ordinary growth path with no morale differences. supply the opening profile for all six point totals. use each player&#x27;s age on june 18, 2027 as a common age control. no exact processing day is inferred. 
  
