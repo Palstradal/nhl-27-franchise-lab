@@ -17,9 +17,66 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">298 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">301 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawattempts-300.html" class="card" data-topic="Scoring" data-find="scoring isolated tests isolating attempt volume from the share of the draw solve a time and counter probability distribution for the ordinary opportunity timer and check by direct enumeration.  isolating attempt volume from the share of the draw 
+<div id="reports"><a href="rawpairmood-303.html" class="card" data-topic="Scoring" data-find="scoring isolated tests rebuilding the teammate comparison trace personalitytype and personalitytrait0 through 6 into the directed teammate calculation.  rebuilding the teammate comparison 
+ build 01.003.001. guest addresses.  results . 
+ input map 
+ the bindings at 0x4307cea through 0x43083e5 name the getters 0x430b820 through 0x430b8a0. use the  padded player base , eight bytes before the getter base. at 0x3979f82 the evaluation receives these as dwords. 
+  
+ 
+ 
+ field 
+ player byte 
+ evaluation 
+ 
+ 
+ 
+ 
+ personalitysubtype 
+ +0x1a5 signed 
+ +0xcc 
+ 
+ 
+ personalitytrait0 through 6 
+ +0x1a6 through +0x1ac unsigned 
+ +0xd4 through +0xec 
+ 
+ 
+ personalitytype 
+ +0x1ad signed 
+ +0xd0 
+ 
+ 
+  
+ at 0x3a1c9c2 and 0x3a1c9ce the manager gets moralekernel 6053 and playermoralekernel 7818. the pair path at 0x3a262d4 uses the evaluating player first. its type k selects table 27, 28, 29, 24, 23, 22 or 21 for k = 0 through 6. at 0x3d205b0 column 8 indexed by the other type is always 60 here. 
+ 0x3d1e950 takes the first age minus the second, each limited to 14–75, through 6053 table 20 columns 6 and 7 with flag 1. clamp to −20 through 20. subtype is passed into the input block but this helper only uses the ages. 
+ trait differences 
+ at 0x3d233d0, k selects a  profile table  through 0xdfd80d0. for each i from 0 to 6 use column 15 row i as j. when the first trait is zero skip the term. when only the other trait is zero substitute column 16 row j. otherwise use both directly. 
+  difference = my_trait[i] − other_trait_or_substitute[i]
+change[i] = curve(7818 table 40 + i, column 5, column j, difference, flag 1)
+pair = clamp(60 + age_adjustment + sum(change), −1, 124)
+  
+ the seven signed byte tables begin at decimal 22524 + 96i, data at record +30. 0x3d210c0 gets 124 from 6053 table 15 column 0 row 6. trait 0 always selects a flat zero column here. trait 3 added up to 25 in the roster test. the numeric trait names are confirmed. descriptive personality labels remain open. 
+  checks  compare the reconstructed calculation using engine curves with execution from 0x3a262d4 to 0x3a26444. all 15,246 directed comparisons, 5,929 single-trait controls and 123 age gaps matched. these tests start after the eligibility filter. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Rebuilding the teammate comparison</h3><p>Trace personalitytype and personalitytrait0 through 6 into the directed teammate calculation.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmoodnet-302.html" class="card" data-topic="Scoring" data-find="scoring isolated tests team morale in the finishing curve follow the signed team term into the first-shot curve and compare common and unequal adjustments.  team morale in the finishing curve 
+ build 01.003.001. guest addresses.  results . 
+ at 0x3811690 the defending side supplies the signed  team term  at simulation +0x478 + side × 0x35f8 as argument six to  0x38ead20 . for each distinct tested group, flag and delta, the direct call with term w matched a call with zero term and delta increased by w. apply the adjustment before the curve. 
+ use the  split exposure pool  of 50,084 weight units. cache target contributions by target k, goalie score z and w from −5 to +5. sum the seven-draw masses times the returned chance over all groups, flags, deltas and targets and divide by 50,084 × 100^7 for goals per 100 selections. all 66 neutral results matched the previous scorer. 
+ rebuild  team inputs  with k = 0, b = 1 and components (70, 70, j, 90 − j / 4, 70) for j in 20, 40, 60, 80. from −4 to +5 the smallest individual reduction was 0.3563 per 100 and the largest 0.5803. 
+ in the  output , common end flips compare the neutral order with both goalies at the upper term. the second count puts the strictly better neutral goalie at the lower term and the other at the upper term. strict reversals exclude ties. the unequal terms model separate team contexts. neither the extreme inputs nor their frequency were measured across seasons. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Team morale in the finishing curve</h3><p>Follow the signed team term into the first-shot curve and compare common and unequal adjustments.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawteammates-301.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two different team morale fields separate team cache fields +4 and +8 and reproduce the two-stage morale calculation in resource 6053 table 33.  two different team morale fields 
+ build 01.003.001. guest addresses.  examples . 
+ per-player calculation 
+ at 0x3a25d60 the enabled branch loops over the supplied player ids. after 0x3a25f70 it reads selectors 0–5 at 0x397dfe0. the five components are at evaluation +0xb4 through +0xc4 and the ordinary total at +0xc8. the signed player bytes +0x1ad and +0x1a5 feed evaluation +0xd0 and +0xcc at 0x3979f82–98. call them k and b. limit k to 0–6 and b to 1–6. component names follow the  label order inference . 
+ 0x3a26da0 clips the components and total to 0–99. 0x3d1f440 reads moralekernel 6053 table 33. let j = 10k. all seven columns j + 7 use weights 5, 0, 95, 0, 0. each product truncates separately. use the engine interpolator 0x38c3220 with the indicated final flag. 
+  base = floor(5 × component0 / 100) + floor(95 × component2 / 100)
+factor = curve(j + 8, j + 9, personal_total, 0)
+scaled = floor(base × factor / 100)
+contribution = clamp(curve(j, j + b, scaled, 1), −50, 125)
+  
+ 0x3d1f668 writes the contribution to output +8. output +12 holds a different intermediate. the caller returns +8. at 0x3a25ecb add that result to one sum and at 0x3a25eda add ordinary morale to the other. with more than one player, divide both by player count using signed truncation. only the contribution mean is clamped to 0–99 here. the ordinary total and contribution means become ecx and edx respectively at 0x3a25f3e. 
+ cache and shot read 
+ 0x3a252f0 writes the ordinary mean then the contribution mean at frame −0x3a and −0x39 before 0x3bdadc0. they map to record +0x2e2 and +0x2e3. at 0x3a256a6 and 0x3a256aa the team node receives the contribution mean at +8 and ordinary mean at +4. the  shot adjustment  reads +8. a second caller at 0x3a25140 averages selector 5 but passes the existing +8 value from 0x3a256f0. this path alone cannot rebuild the separate score. 
+  output  checks 500 mixed groups, all 42 k and b pairs on matched totals and three 20-player replacement series. the table in the example uses k = 0 and b = 1. contributions 44 and 103 average to 73 after truncation at ten of each. capping 103 before averaging would give the wrong result. the fixture supplies components, the completed sums, cache nodes and mode 4, skips allocation and event notifications and intercepts the database writer. the player update that precedes the calculation and ui binding remain separate. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Two different team morale fields</h3><p>Separate team cache fields +4 and +8 and reproduce the two-stage morale calculation in resource 6053 table 33.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawattempts-300.html" class="card" data-topic="Scoring" data-find="scoring isolated tests isolating attempt volume from the share of the draw solve a time and counter probability distribution for the ordinary opportunity timer and check by direct enumeration.  isolating attempt volume from the share of the draw 
  build 01.003.001. guest addresses.  results . 
  use weights a and b from  0x38153d0  at equal strength. read the  delay distribution  d at 0x38ebd20 for each counter n over all 100 rolls. obtain skip weight z from 0x38ebe60 with s+0x6fe5 clear. apply a constant whistle pass probability w of 0.8 from the  empty-list comparison  or 1 for the control. 
   p(n) = w × (a + b) / (a + b + z(n))
