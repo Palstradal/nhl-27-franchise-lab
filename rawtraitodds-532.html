@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Trait scoring and assignment order · Franchise Lab</title><meta name="description" content="Reproduce both trait gates, weighted skills, modifiers, success cutoffs and slot priority.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="bugs-and-oversights.html">Bugs &amp; Oversights</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg>Bugs &amp; Oversights</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>Trait scoring and assignment order</h1>
+<p>Build 01.003.001. Guest addresses. <a href="traitodds-532.html">Player examples</a> and <a href="rawsecondlist-531.html">storage</a>. Table and column indices below start at zero. Trait numbers are the stored bytes starting at one.</p>
+<h2>Gates and order</h2>
+<p>Resource 2580 table 20 supplies two grids. At 0x38fa976–0x38faaca use columns 4,5,6 onward for additions and 14,15,16 onward for losses. The axes are Overall and age. Skip the draw below either axis minimum. Addition starts at 70 and age 17. Loss starts at 75 and age 19. Each test is draw 0–99 strictly below the interpolated cutoff. Generation mode 1 suppresses the loss action after the gate draws.</p>
+<p>Resolve losses for the current three slots, then try additions absent from those slots. The skater addition loop visits stored IDs 1–59 and the goalie loop visits 1–3. At 0x38fb150 the fifth entry of column 1 switches a whole trait on or off, including removal. The first four entries independently control the four skill terms. Skater IDs passing both the scan and the switch are 4, 13, 15, 20, 22, 23, 36–52 and 54–59. All three goalie IDs are enabled. See <a href="methods.html">the checks</a> for the name map. At 0x4576679–0x4576924 the skaterTrait parser indexes 61 labels at 0xe808680 starting with none. The goalie IDs use a separate local numbering scheme.</p>
+<h2>Score for one candidate</h2>
+<p>Use table 14 with stride 53 for skaters and 15 with stride 37 for goalies. Record base is stride × (stored ID − 1). Column 2 supplies four <a href="rawattributes-008.html">skill indices</a>. The offsets below are relative to this base.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Skater gain</th>
+<th>Skater loss</th>
+<th>Goalie gain</th>
+<th>Goalie loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Additional four switches</td>
+<td>3</td>
+<td>29</td>
+<td>3</td>
+<td>21</td>
+</tr>
+<tr>
+<td>First rating axis</td>
+<td>4</td>
+<td>30</td>
+<td>4</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Spacing between axes</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Four weights</td>
+<td>20</td>
+<td>46</td>
+<td>12</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Final input axis</td>
+<td>21</td>
+<td>47</td>
+<td>13</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Final cutoff curve</td>
+<td>22</td>
+<td>48</td>
+<td>14</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Four modifiers start</td>
+<td>24</td>
+<td>49</td>
+<td>16</td>
+<td>33</td>
+</tr>
+<tr>
+<td>Priority on success</td>
+<td>28</td>
+<td>28</td>
+<td>20</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Select axis +1 for center or goalie, +2 for wing and +3 for defense. At 0x38fb3e4–0x38fb44a truncate each enabled curve result × weight ÷ 100 separately, then sum. Reject zero. A uniform 90 center at age 22, style 1 and potential 90 scores 5 + 2 + 0 + 8 = 15 for Speedster. The Overall adjustment raises 15 to 73. The final cutoff is 25.</p>
+<p>Apply age, potential, style and Overall in order. An index of −1 skips that stage. The score axes are table 20 columns 0–3. For age, potential and Overall use tables 16, 17 and 18 respectively, each with unsigned values, block width nine, second axis +8 and first curve +1. The style stage at 0x38fb632–0x38fb672 uses table 19 column 1 + style whenever enabled. Finish with the record's final curve. A positive cutoff permits a draw. On success return the priority, otherwise reject.</p>
+<h2>Choose winners</h2>
+<p>0x38fae28–0x38fae68 inserts a successful candidate ahead on equality. Keep the top three, place them in first free slots and leave survivors alone. Skater 49 has priority 30, the other enabled candidates 20. Goalie 1 has 50, the others 20. For an empty list, assuming independent uniform draws, the chance of at least one award is the addition probability times one minus the product of all individual failure probabilities.</p>
+<p>The independent model reuses the original one- and two-axis interpolation routines. It matched 5,281 complete outputs, 23,399 candidate visits and 10,980 draws including their cutoffs and order. The 512 constructed comparisons vary ratings, age, held IDs, position, potential, style and mode. The 4,769 saved profiles use annual mode.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="traitodds-532.html">How players gain and lose traits</a><small>Which traits persist, how players earn a first trait and why a successful roll can still leave a trait out.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-176.html">Manager day, saved season and two year consumers</a><small>Follow settings 0, 2 and 25 into the manager and compare the two year calculations across 1,440 controlled inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Reproduce both trait gates, weighted skills, modifiers, success cutoffs and slot priority.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
