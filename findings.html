@@ -17,9 +17,52 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">321 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawscreenopt-323.html" class="card" data-topic="Scoring" data-find="scoring isolated tests wing orders under two chemistry objectives compare two chemistry objectives and first-shot scoring margins across 1,290,240 four-line assignments.  wing orders under two chemistry objectives 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">323 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawabilityloss-325.html" class="card" data-topic="Development" data-find="development isolated tests empty output and the x-factor write guard check the output count and validity flag separately at the ability converter and player writer.  empty output and the x-factor write guard 
+ build 01.003.001. guest addresses.  results . 
+ the two player readers at 0x3b3d124 and 0x3b3dfc0 request fields 88–90 then 91–93. they interleave the returned dwords at player +0x290 + 8j and +0x294 + 8j. the exports at 0x3b4d3f0 and 0x3b4deae separate them again. the  saved record layout  and the runtime player offsets are different. 
+ after the  age and overall checks , 0x38fbe80 can compact the remaining ids and tiers. 0x38f90a0 sets output +0x4c to one only for source +0xc equal to one and a nonzero count at source +0x50. the output id and tier pointers are at +0x10 and +0x60. output +0x50 is the resulting ability count. 
+ at 0x3a1b969–84 a positive number of result records allows the call to 0x3999af0 with the first record&#x27;s +0x270 subobject. the writer still requires +0x4c equal to one. if accepted, it replaces all three pairs including unused slots. a result containing zero abilities can still count as one result record. 
+  tests  used single-player mode 0. in the one-slot grid vary all ids 0–30, tiers 1–3, ages 26, 35 and 40, supplied overall and skills 75, 80, 84, 85, 86 and 87. force the initial gain roll to 99, loss roll to 0 and subsequent draws to 0. 1,170 proposals were empty. to isolate the guard for initial lengths 1–3, change only +0x4c on the same empty output. each forced write copied three unused pairs. 
+ separately use the 350 occupied lists, june 18, 2026 ages and current opening ratings with two extreme streams and ten seeded streams each. there were 2,391 calls without a proposal. among accepted changes, classification checks removed ids before added ids and tier increases before decreases. single-slot records had 14 tier reductions. the schedule, initial player lookup, service allocation and persistence to disk are outside the test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Empty output and the X-Factor write guard</h3><p>Check the output count and validity flag separately at the ability converter and player writer.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawabilityage-324.html" class="card" data-topic="Development" data-find="development isolated tests the two age and overall checks before x-factor selection follow the annual call to the x-factor routine, verify 128 table anchors and compare 2,240 age and overall inputs.  the two age and overall checks before x-factor selection 
+ build 01.003.001. guest addresses.  results . 
+ at 0x3a1b7eb–7ff flags can skip this part of annual processing. when taken, 0x3a1b92b refreshes current overall and stores it at player +0x1c8. 0x39999c0 builds one input. its +0x28 points to the  current attribute block , with overall at byte zero. +0x40 is style, +0x48 position class (0 center, 1 wing, 2 defense, 3 goalie), +0x4c age limited to 14–80, +0x50  potential , +0x54 local id and +0x58 the ability input. 0x3999610 packs only tiers 1 through 3. 
+ 0x3a1b964 calls 0x38f6b10 with input mode 0 and one player. the same routine handles both position classes of skaters and goalies. the following call to 0x38fa680 feeds a separate three-byte writer at 0x3999b50, outside this test. 
+ resource 2580, table 5 
+  
+ 
+ 
+ check 
+ overall axis 
+ age axis 
+ result columns in age order 
+ call 
+ draw 
+ 
+ 
+ 
+ 
+ add or raise 
+ 6 
+ 7 
+ 8–15 
+ 0x38f702e 
+ 0x38f7075 
+ 
+ 
+ remove or reduce 
+ 16 
+ 17 
+ 18–25 
+ 0x38f70eb 
+ 0x38f7135 
+ 
+ 
+  
+ below the first value of either axis skip the corresponding draw. the second check starts at age 19 and overall 75. otherwise use 0x38c42a0 with both flags set, overall then age, and compare a draw from 0 through 99 strictly below the returned integer. a zero cutoff still consumes a draw. the axes are independent of style, potential and current ability count at this step. 
+ 0x38f73f5 tests the second result first. candidate helper 0x38f7af0 receives modes 2 and 3 on that route. at 0x38f7870–7c the first result requires no proposed change from the second route to enter modes 0 and 1. individual cutoffs at 0x38f895a also use strict comparison. the proposal precedes the player&#x27;s write guard. 
+  checks  compare each recorded cutoff with the original interpolator called separately, plus every anchor against the decoded data. age rows list overall 69, 70, 75, 80, 83, 84, 85, 86, 87, 88 and 90. supplied storage, draws, position and attributes. the fixture zero-extends compact unsigned bytes for tables 6–8, including 150. it emulates two byte broadcasts and masked selects, and uses the verified interpolation arithmetic controls. neither a live schedule nor independence of the game random stream is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>The two age and Overall checks before X-Factor selection</h3><p>Follow the annual call to the X-Factor routine, verify 128 table anchors and compare 2,240 age and Overall inputs.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawscreenopt-323.html" class="card" data-topic="Scoring" data-find="scoring isolated tests wing orders under two chemistry objectives compare two chemistry objectives and first-shot scoring margins across 1,290,240 four-line assignments.  wing orders under two chemistry objectives 
  build 01.003.001.  results . 
  for each of 32 complete parent forward groups, fix the  four centers . evaluate 56 ordered pairs per center using the  two line inputs . repeat the empty-list, original and tier controls for the starting pairs. use only the game-impact score in the  staff and first-shot margin . the lineup calculation changes which orders qualify, never the skater attributes used to evaluate them. 
  for all 40,320 permutations per club record the sum of converted lineup values, the sum of converted game-impact values, and the margin with equal weights and two deployment profiles. maximize the first two separately. count a shared maximum whenever a single assignment achieves both. for scoring comparisons use absolute tolerance 1e−10 and retain every tie. 
