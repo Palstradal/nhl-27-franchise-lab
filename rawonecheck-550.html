@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Single-skill crossings between forward indices 5 and 4 · Franchise Lab</title><meta name="description" content="Reproduce seven attainable single-skill changes, refresh both secondary scores and check the 84-game comparison.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="bugs-and-oversights.html">Bugs &amp; Oversights</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg>Bugs &amp; Oversights</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>Single-skill crossings between forward indices 5 and 4</h1>
+<p>Build 01.003.001. <a href="onecheck-550.html">Example</a> · <a href="methods.html">Checks</a>. Use the same <a href="rawroleodds-549.html">cutoffs and variables</a> as the joint distribution test.</p>
+<p>Search generated type 3 from the supported point set. Keep all individual draws except the target skill fixed and require a one-point increase that remains within that skill’s possible draws. Reconstruct draws for both sides and execute 0x3cbe619. Check all 25 returned skill slots, recompute each category, run the <a href="rawsecondary-006.html">secondary calculations</a> and compare the <a href="rawdefense-149.html">season and daily roles</a>.</p>
+<p>All seven pairs came from common point 86. Each had A = 78, fresh U = 75 and C increasing from 78 to 79. Both the daily and season routes changed from index 5 to 4. Each row below is a separate pair.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Changed slot</th>
+<th>Before and after</th>
+<th>Precise score before and after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 Body Checking</td>
+<td>84 → 85</td>
+<td>800 → 801</td>
+</tr>
+<tr>
+<td>12 Fighting Skill</td>
+<td>82 → 83</td>
+<td>800 → 800</td>
+</tr>
+<tr>
+<td>23 Strength</td>
+<td>83 → 84</td>
+<td>800 → 803</td>
+</tr>
+<tr>
+<td>8 Discipline</td>
+<td>83 → 84</td>
+<td>800 → 800</td>
+</tr>
+<tr>
+<td>2 Aggressiveness</td>
+<td>82 → 83</td>
+<td>801 → 801</td>
+</tr>
+<tr>
+<td>1 Acceleration</td>
+<td>85 → 86</td>
+<td>800 → 801</td>
+</tr>
+<tr>
+<td>21 Speed</td>
+<td>85 → 86</td>
+<td>801 → 802</td>
+</tr>
+</tbody>
+</table></div>
+<p>The body-checking example starts with the following values in <a href="rawattributes-008.html">skill order</a>.</p>
+<pre><code class="language-text">86 83 86 84 84 82 83 83 84 83 77 82 85 83 83 74 84 78 84 85 86 81 83 84 84
+</code></pre>
+<p>Find the first positive request by binary search and test the adjacent threshold. Supply the same NHL totals as all goals and all assists. The table on the example page summarizes selected totals for the two roles. This is a search for witnesses, so the number of pairs found is not a frequency estimate. No later growth, older statistical category or changed league cutoff is supplied.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="onecheck-550.html">One point of Body Checking can change the season target by 20</a><small>One extra point of Body Checking can raise an 80 Overall power forward’s positive scoring target from 14 to 34 points.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><h3>From the calculation</h3><pre><code class="language-text">86 83 86 84 84 82 83 83 84 83 77 82 85 83 83 74 84 78 84 85 86 81 83 84 84
+</code></pre><p><a href="rawonecheck-550.html">Single-skill crossings between forward indices 5 and 4</a></p><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-176.html">Manager day, saved season and two year consumers</a><small>Follow settings 0, 2 and 25 into the manager and compare the two year calculations across 1,440 controlled inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Reproduce seven attainable single-skill changes, refresh both secondary scores and check the 84-game comparison.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

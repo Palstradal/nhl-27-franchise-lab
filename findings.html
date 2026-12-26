@@ -17,9 +17,74 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">546 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">548 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrookiereview-548.html" class="card" data-topic="Development" data-find="development isolated tests from shooting opportunities to a positive season request run the season role and point comparison, then evaluate how different shot shares affect the probability of reaching that point total.  from shooting opportunities to a positive season request 
+<div id="reports"><a href="rawonecheck-550.html" class="card" data-topic="Development" data-find="development isolated tests single-skill crossings between forward indices 5 and 4 reproduce seven attainable single-skill changes, refresh both secondary scores and check the 84-game comparison.  single-skill crossings between forward indices 5 and 4 
+ build 01.003.001.  example  ·  checks . use the same  cutoffs and variables  as the joint distribution test. 
+ search generated type 3 from the supported point set. keep all individual draws except the target skill fixed and require a one-point increase that remains within that skill’s possible draws. reconstruct draws for both sides and execute 0x3cbe619. check all 25 returned skill slots, recompute each category, run the  secondary calculations  and compare the  season and daily roles . 
+ all seven pairs came from common point 86. each had a = 78, fresh u = 75 and c increasing from 78 to 79. both the daily and season routes changed from index 5 to 4. each row below is a separate pair. 
+  
+ 
+ 
+ changed slot 
+ before and after 
+ precise score before and after 
+ 
+ 
+ 
+ 
+ 5 body checking 
+ 84 → 85 
+ 800 → 801 
+ 
+ 
+ 12 fighting skill 
+ 82 → 83 
+ 800 → 800 
+ 
+ 
+ 23 strength 
+ 83 → 84 
+ 800 → 803 
+ 
+ 
+ 8 discipline 
+ 83 → 84 
+ 800 → 800 
+ 
+ 
+ 2 aggressiveness 
+ 82 → 83 
+ 801 → 801 
+ 
+ 
+ 1 acceleration 
+ 85 → 86 
+ 800 → 801 
+ 
+ 
+ 21 speed 
+ 85 → 86 
+ 801 → 802 
+ 
+ 
+  
+ the body-checking example starts with the following values in  skill order . 
+  86 83 86 84 84 82 83 83 84 83 77 82 85 83 83 74 84 78 84 85 86 81 83 84 84
+  
+ find the first positive request by binary search and test the adjacent threshold. supply the same nhl totals as all goals and all assists. the table on the example page summarizes selected totals for the two roles. this is a search for witnesses, so the number of pairs found is not a frequency estimate. no later growth, older statistical category or changed league cutoff is supplied. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Single-skill crossings between forward indices 5 and 4</h3><p>Reproduce seven attainable single-skill changes, refresh both secondary scores and check the 84-game comparison.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawroleodds-549.html" class="card" data-topic="Development" data-find="development isolated tests counting the season classification at fixed rookie overall preserve four linked rating inputs over every skill draw, verify the overall distribution and run 726 classifier cases at 80 overall.  counting the season classification at fixed rookie overall 
+ build 01.003.001.  interpretation  ·  checks . 
+ the second opening state, reconstructed with  33 organizations , gives forward score cutoffs 872, 839, 816, 764 and 743. all precise scores from 800 to 809 land in tier four. the  role comparison  gives index 5 if a ≥ u and a ≥ c, otherwise 4. the respective positive thresholds in 84 games are 14 and 34 points. 
+ 
+ s is the precise  overall score , before division by ten for display. 
+ a combines the first four category integers with weights 30, 30, 30 and 10. u is the sixth category integer,  field 207 , supplied fresh. 
+ c uses table 79 selector 64. combine strength, body checking, aggressiveness, fighting skill, speed, acceleration and discipline with weights 15, 40, 15, 5, 15, 5 and 5. normalize the sum between 5,000 and 9,300 to a truncated 0–999 score, then multiply by 6,554 and shift right 16. 
+ 
+ keep correlated inputs together 
+ at each supported  common point , each individual skill contributes to one of six disjoint categories. carry its c contribution alongside that category’s raw sum. normalize only after finishing the category. combine the first four categories for the rating numerator, a numerator and partial c. combine the final two for the rest of the rating numerator, u and the rest of c. then finish s, a and c and filter on displayed 80. 
+ the individual mass is 5 raised to 25. check that each filtered total agrees with the  separate overall calculation . weight by common point frequency. this preserves correlations and assumes independent uniform draws. the main result uses average class block zero. 
+ direct checks 
+ the test ran all 726 distinct s, a, u, c combinations through 0x397ec90 with 14 points. selector 63 was supplied as zero because the  bounded secondary scores  cannot reach the override. check each returned role against the inequality and each signed result with its actual style on the fixed-role path. recheck neutral examples using the full secondary calculation. all populated power-forward draw columns supporting 80 returned 3.179042941% needing 14. wins on equality contributed 3.156208852 percentage points. column 3 produced no 80 overall case. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Counting the season classification at fixed rookie Overall</h3><p>Preserve four linked rating inputs over every skill draw, verify the Overall distribution and run 726 classifier cases at 80 Overall.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrookiereview-548.html" class="card" data-topic="Development" data-find="development isolated tests from shooting opportunities to a positive season request run the season role and point comparison, then evaluate how different shot shares affect the probability of reaching that point total.  from shooting opportunities to a positive season request 
  build 01.003.001.  examples  ·  checks . 
  rebuild the 16  generated examples  as skater records. recompute all six  stored categories  from unadjusted skills. use the second opening state and the  33-organization cutoff reconstruction . assign the forward comparison category from that same skill vector. supply no older  retained category . for each profile run the  annual calculation  and check both sides of the first positive threshold t at 84 games. 
  at 75 overall the forward examples use indices 6 or 7. at 80 the playmaker and sniper use 5, the others 4. defense indices move from 13 to 12. these are performance comparisons, separate from the line assignment used in the shot test. 
