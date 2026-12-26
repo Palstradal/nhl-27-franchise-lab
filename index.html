@@ -14,11 +14,364 @@
 <p>Explore how NHL 27 simulates a game, develops prospects and evaluates your roster.</p>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search findings, formulas, and tests" aria-label="Search all reports"><kbd>/</kbd></label>
 </div><img class="rink" src="rink.svg" alt="" width="510" height="312"></div></section>
-<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>514 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>648 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>20 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>14 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>19 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>13 entries</small></div></a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg><div><h3>Bugs &amp; Oversights <span>↗</span></h3><p>Unexpected results in offline Franchise, the tests behind them and what remains uncertain.</p><small>143 entries</small></div></a></div></section>
+<section id="topics" class="wrap"><div class="sectionline"><h2>Browse the wiki</h2><a href="./#library">All reports ↓</a></div><div class="directory"><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><div><h3>Scoring <span>↗</span></h3><p>How the sim turns a line matchup into a shooter, a shot and a goal.</p><small>514 entries</small></div></a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg><div><h3>Player growth <span>↗</span></h3><p>How prospects develop through ice time, production, age and potential.</p><small>664 entries</small></div></a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg><div><h3>Lines &amp; ice time <span>↗</span></h3><p>Which players get chances and how rest and minutes affect their development.</p><small>20 entries</small></div></a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg><div><h3>Goaltending <span>↗</span></h3><p>Target selection, save ratings, rebound control and goalie development.</p><small>14 entries</small></div></a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg><div><h3>Player ratings <span>↗</span></h3><p>Why the same upgrade can change a playmaker and a sniper differently.</p><small>19 entries</small></div></a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><div><h3>Modding reference <span>↗</span></h3><p>Find tuning tables, attribute slots, address types and build checks.</p><small>13 entries</small></div></a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg><div><h3>Bugs &amp; Oversights <span>↗</span></h3><p>Unexpected results in offline Franchise, the tests behind them and what remains uncertain.</p><small>149 entries</small></div></a></div></section>
 <div class="wrap layout"><section id="library">
-<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">577 reports</span></div>
+<div class="sectionline"><h2>Research library</h2><span id="count" aria-live="polite">585 reports</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Methods</button></div>
-<div id="reports"><a href="rightsrate-593.html" class="card" data-topic="Development" data-find="development isolated tests the fixed growth rule can beat the best ordinary roll across 307 opening cases the two growth rules averaged almost the same gain, yet individual targets differed by several points.  the fixed growth rule can beat the best ordinary roll 
+<div id="reports"><a href="thirdtarget-601.html" class="card" data-topic="Development" data-find="development isolated tests can last year&#x27;s scoring change a future target after the bonus is gone? a first-season scoring adjustment could change a third-season target through the next performance review in 49 of 1,323 comparisons.  can last year&#x27;s scoring change a future target after the bonus is gone? 
+  it can, but the effect took a particular sequence of events.  the previous bonus had to change how the next season was judged. the new performance roll then had to change the player&#x27;s development profile, and the next annual calculation had to give a different target. 
+ a forward finished his second season with 40 points in 84 games. both versions started year three at 78 overall. we supplied the same rolls and followed what happened. 
+  
+ 
+ 
+ step 
+ no first-year bonus 
+ with bonus from a 90-point first year 
+ 
+ 
+ 
+ 
+ second performance request 
+ +3 
+ +1 
+ 
+ 
+ chance of a favorable profile move 
+ 20% 
+ 5% 
+ 
+ 
+ potential on a roll that only passed the first check 
+ 83 
+ 80 
+ 
+ 
+ next target on annual draw 45 
+ 82 
+ 79 
+ 
+ 
+  
+ that three-point difference was the largest in our test. other players could benefit. a 23-year-old with an 82 base went from a target of 82 to 84 on one matched draw. 
+ how common was this in the test? 
+ across 441 skaters with three different first-season scoring totals, 51 of 1,323 comparisons gave a different second request. in 16 the next natural target could improve and in 33 it could fall. in two the profile could change but the target stayed the same on every tested roll. 
+ only  49,536 of 13,230,000 weighted roll combinations  changed the target overall, about 0.37%. most players never reached the first step in this chain. this is a narrow effect of the temporary adjustment. the test excludes the first season&#x27;s  direct change to potential , changes to ice time, teaching and changes in scoring. it cannot establish the total benefit of a good season. 
+  starting rating and adjusted rating  ·  how the two rolls were paired  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Can last year&#x27;s scoring change a future target after the bonus is gone?</h3><p>A first-season scoring adjustment could change a third-season target through the next performance review in 49 of 1,323 comparisons.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="thirdbase-600.html" class="card" data-topic="Development" data-find="development isolated tests what remains of a scoring bonus two seasons later? across two controlled seasons the third natural starting overall always matched. adding the second scoring adjustment produced 184 differences.  what remains of a scoring bonus two seasons later? 
+ we gave a forward a 90-point first season, then compared him with a version that received no first-year scoring adjustment. in year two both scored 40 points in 84 games. the two versions began year three at  the same natural 77 overall . their adjusted skills rated  81 and 78 . 
+  
+ 
+ 
+ stage 
+ no first-year adjustment 
+ with first-year adjustment 
+ 
+ 
+ 
+ 
+ old adjustment removed in year two 
+ 76 
+ 77 
+ 
+ 
+ new request for 40 points 
+ +3 
+ +1 
+ 
+ 
+ year two closing overall including the new changes 
+ 79 
+ 78 
+ 
+ 
+ year three natural base 
+ 77 
+ 77 
+ 
+ 
+ after applying the year two skill changes again 
+ 81 
+ 78 
+ 
+ 
+  
+ the game judged the same 40 points differently on the two paths. the old bonus had already been removed. the game was now carrying a different set of  new  scoring changes. 
+ how often the difference lasted 
+  
+ 
+ 
+ stage 
+ different skills out of 1,323 
+ different overall 
+ 
+ 
+ 
+ 
+ after removing old adjustment 
+ 300 
+ 237 
+ 
+ 
+ after natural year-end calculation 
+ 190 
+ 136 
+ 
+ 
+ with second scoring adjustment 
+ 287 
+ 236 
+ 
+ 
+ year three natural base 
+ 87 
+ 0 
+ 
+ 
+ year three with second adjustment 
+ 260 
+ 184 
+ 
+ 
+  
+ only poise still differed in the 87 natural bases. the second scoring request differed in 51 comparisons, yet  233 pairs stored different skill adjustments . the same request can take different skill increases to achieve when it starts from different attributes. 
+ this isolates one way the first year&#x27;s scoring can affect later ratings. we held out its direct effect on potential, repeated the same schedule with fixed minutes and used one distribution stream per skater. these figures describe controlled tests. they do not measure the odds in a live career. 
+  two reviews and the next reset  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>What remains of a scoring bonus two seasons later?</h3><p>Across two controlled seasons the third natural starting Overall always matched. Adding the second scoring adjustment produced 184 differences.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="secondbar-599.html" class="card" data-topic="Development" data-find="development isolated tests why the same 40 points can change potential odds next year earlier scoring changed the next positive threshold in 80 of 1,323 comparisons, through the development path or a retained defensive rating.  why the same 40 points can change potential odds next year 
+ a young forward needed  14 points in 84 games  for his next positive statistical growth request in the control. after a 90-point first season he needed  34 . at the second review his natural overall was 78 in both versions. 
+ the difference was his stored defensive category. it was 70 in the control and 80 with the old performance changes included. the game removed those changes from his skills, but the scoring comparison still used the higher category. 
+  
+ 
+ 
+ second season with 40 points 
+ control 
+ with prior scoring changes 
+ 
+ 
+ 
+ 
+ requested adjustment 
+ +3 
+ +1 
+ 
+ 
+ chance of a profile improvement 
+ 20% 
+ 5% 
+ 
+ 
+ potential on a successful roll 
+ 83 
+ 83 
+ 
+ 
+ potential otherwise 
+ 80 
+ 80 
+ 
+ 
+  
+ a second way to move the threshold 
+ another forward needed 34 points after the same 90-point experiment. his  daily growth path  had already taken him to 77 instead of 75. he would still have needed 34 if the game had recalculated his defensive category. in that case, changing the underlying skills was enough. 
+ across 441 skaters and three prior totals, the first positive request came  earlier in 22 comparisons and later in 58 . at a fixed 40 new points, the request changed in 51 comparisons. the average potential result across all 100 profile draws improved in 15 comparisons and worsened in 29. 
+ these comparisons isolate what the first season&#x27;s temporary skill changes can do. the first performance roll for potential is held out, and the second season uses the same usage schedule and league rankings. a strong season can also  raise potential directly . 
+  comparison order and threshold search  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Why the same 40 points can change Potential odds next year</h3><p>Earlier scoring changed the next positive threshold in 80 of 1,323 comparisons, through the development path or a retained defensive rating.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="secondyear-598.html" class="card" data-topic="Development" data-find="development isolated tests can a temporary scoring boost affect natural growth? a temporary scoring adjustment can change the next season’s usage role. in 237 comparisons, a rating difference remained after removing the old adjustment.  can a temporary scoring boost affect natural growth? 
+  yes, through the role used to evaluate ice time.  the game can remove every point of a scoring adjustment and still find different skills underneath. while the adjustment was active, the skater could move into another role. that changed how much natural growth he received for the same minutes. 
+ the same 1,373 minutes, two different results 
+ one forward started year two with a natural rating of 79 and a target of 80. his previous 90-point season earned a seven-point request. we let that adjustment affect his skills, then removed it at the next review. 
+  
+ 
+ 
+ version 
+ year two starting overall with any bonus 
+ usage factor 
+ overall after removal 
+ 
+ 
+ 
+ 
+ no previous bonus 
+ 79 
+ 113% 
+ 80 
+ 
+ 
+ bonus with the original role held fixed 
+ 86 
+ 113% 
+ 80 
+ 
+ 
+ bonus with role recalculated 
+ 86 
+ 100% 
+ 79 
+ 
+ 
+  
+ it worked in the other direction too. a forward with an 80 base and 83 target had a factor of 70% without the bonus. with the previous 50-point result, his factor started at 125% and later changed to 107%. after removal his skills rated 81 instead of 80. 
+ how often did this happen in the test? 
+ we tested 441 young skaters with three previous point totals each. the comparison was against the same player with the same target and no old adjustment. 
+  
+ 
+ 
+ previous request 
+ lower natural overall 
+ same 
+ higher 
+ 
+ 
+ 
+ 
+ negative 
+ 2 
+ 76 
+ 8 
+ 
+ 
+ zero 
+ 0 
+ 372 
+ 0 
+ 
+ 
+ positive 
+ 85 
+ 638 
+ 142 
+ 
+ 
+  
+ in all, 300 comparisons differed in skills and 237 in overall. holding the daily roles fixed removed every difference in the cleaned skills. 
+ this measurement comes  after removal, before the next scoring review and final growth calculation . it does not establish a permanent gain or loss. we replayed the same calendar and minutes, froze the first year&#x27;s performance effect on potential and held league rankings fixed. a real season can change all three. 
+  two-season test and controls  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Can a temporary scoring boost affect natural growth?</h3><p>A temporary scoring adjustment can change the next season’s usage role. In 237 comparisons, a rating difference remained after removing the old adjustment.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="poiseexit-597.html" class="card" data-topic="Development" data-find="development isolated tests how two skaters can reach 82 with different awareness a higher poise value sometimes lets a skater reach the same target overall earlier. that can leave fewer increases for other skills.  how two skaters can reach 82 with different awareness 
+ take the  same two-way forward  at 81 overall. give one version 79 poise and the other 80. set both to grow to 82. they start with the same random state and get the same first four increases outside poise. 
+  
+ 
+ 
+ starting poise 
+ overall after four steps 
+ steps needed 
+ final defensive awareness 
+ final offensive awareness 
+ 
+ 
+ 
+ 
+ 79 
+ 81 
+ 5 
+ 84 
+ 86 
+ 
+ 
+ 80 
+ 82 
+ 4 
+ 83 
+ 85 
+ 
+ 
+  
+  the game stops distributing increases once the player reaches the target overall.  the player with 79 poise needed one more step. that step raised both awareness ratings together. the extra points left this particular player&#x27;s line scores unchanged. 
+ when the simulation sees a difference 
+ with another draw, both versions reached 83. this time the extra step lifted checking, strength, shot blocking, stick checking and aggressiveness. that raised the player&#x27;s contribution to line defense from 59 to 60. 
+ of 10,300 matched pairs, 1,145 differed outside poise. in each of these, the player starting with lower poise needed one to seven additional steps. substituting the completed targets into the line and shooting calculations changed at least one tested input in  449 pairs . attack rose by one in 168 and defense rose by one in 149. those groups overlap. 
+ this is a result of the overall cutoff. it doesn&#x27;t establish that low poise is better. higher poise has  its own benefits , and a player may never reach all the targeted skills. these are controlled comparisons of skill targets, with no season results inferred. 
+  loop exit and simulation checks  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>How two skaters can reach 82 with different awareness</h3><p>A higher Poise value sometimes lets a skater reach the same target Overall earlier. That can leave fewer increases for other skills.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="nextpoise-596.html" class="card" data-topic="Development" data-find="development isolated tests same overall, different skill growth next year two starting vectors that differed only in poise sometimes produced different awareness and other skills at the same target overall.  same overall, different skill growth next year 
+ a 20-year-old two-way forward started the next year at 81 overall with a development profile worth 87. one version had 79 poise and another had 80. everything else, including the random starting state, was identical. 
+ with one matched roll, both versions aimed for 82. they ended up with different targets for  offensive awareness and defensive awareness  as well as poise. on a different roll, both aimed for 83 and the only difference was poise. 
+ we tested 34 players whose  workloads left a difference in poise . each pair started at the same overall. we let the game calculate the next year&#x27;s natural targets. 
+  
+ 
+ 
+ comparison 
+ matched trials 
+ 
+ 
+ 
+ 
+ only poise differed at the end 
+ 9,155 
+ 
+ 
+ poise and other skills differed 
+ 1,033 
+ 
+ 
+ poise became equal but other skills differed 
+ 112 
+ 
+ 
+ target overall differed 
+ 0 
+ 
+ 
+  
+ that&#x27;s 1,145 cases where the earlier difference reached another skill. the  development profile  stayed the same throughout each comparison. these are skill targets. playing time and other events during that next season can still affect the player&#x27;s actual ratings. 
+  how the inputs and random states were paired  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Same Overall, different skill growth next year</h3><p>Two starting vectors that differed only in Poise sometimes produced different awareness and other skills at the same target Overall.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="yearwork-595.html" class="card" data-topic="Development" data-find="development isolated tests can a june development lead disappear before the next season? all 162 june rating differences between workloads disappeared from the following natural base. some players still had different poise.  can a june development lead disappear before the next season? 
+  yes.  one forward started at 75 overall with a target of 80. with depth minutes he finished the natural june review at 80. with top minutes and the first power play he finished at 77. the next annual calculation started him at  80 in both cases . 
+ we gave the same 520 young skaters three different assignments with 84 games apiece. in each row, we compared the second assignment with the first after the june review and again after the  yearly reset . 
+  
+ 
+ 
+ assignments 
+ lower in june 
+ tied in june 
+ higher in june 
+ different starting overall next year 
+ 
+ 
+ 
+ 
+ depth to top with pp2 
+ 0 
+ 501 
+ 19 
+ 0 
+ 
+ 
+ depth to top with pp1 
+ 55 
+ 442 
+ 23 
+ 0 
+ 
+ 
+ top with pp2 to top with pp1 
+ 57 
+ 455 
+ 8 
+ 0 
+ 
+ 
+  
+ of 162 comparisons with different june ratings, 127 became identical down to the last skill. the other 35 still differed in  poise . at the annual reset the game copied the old target, including a fresh poise value based on the player&#x27;s development so far and games played. 
+ these are natural ratings for one schedule at the middle poise roll. changing that roll across its full range still gave the same starting overall between assignments for every skater tested. this doesn&#x27;t settle which assignment helps more in a season. ice time can change production and the  development profile . those effects were excluded here. 
+  workload and poise checks  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Can a June development lead disappear before the next season?</h3><p>All 162 June rating differences between workloads disappeared from the following natural base. Some players still had different Poise.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="basescore-594.html" class="card" data-topic="Development" data-find="development data checks what the extra target number means on the opening roster the extra target field fits the rating chosen at initialization on 4,767 opening players. two unassigned records hold zero.  what the extra target number means on the opening roster 
+ the  two stored scores  can disagree because they answer different questions.  field 19 records a starting value for growth in the cases we could reproduce.  field 10 is the saved potential value. 
+  
+ 
+ 
+ at annual initialization 
+ value that matched field 19 
+ 
+ 
+ 
+ 
+ age 26 or younger, profile score higher than current rating 
+ profile score before annual feedback 
+ 
+ 
+ age 26 or younger, profile equal to or below current 
+ current overall 
+ 
+ 
+ age 27 or older 
+ current overall 
+ 
+ 
+  
+ this matched 4,767 of 4,769 opening records. the exceptions were a center and a goalie, both 26, rated 49 and without a current team. they had zero in this field and no stored decline age. their current, starting and target ratings agreed. their purpose is unresolved. 
+ the distinction matters especially with veterans. for all 1,317 players aged 27 or older this extra field matched their current rating, including 194 with a lower target. it cannot tell you how far those players will decline. 
+  initialization checks  ·  the separate target overall calculation  "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Data checks</span><h3>What the extra target number means on the opening roster</h3><p>The extra target field fits the rating chosen at initialization on 4,767 opening players. Two unassigned records hold zero.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rightsrate-593.html" class="card" data-topic="Development" data-find="development isolated tests the fixed growth rule can beat the best ordinary roll across 307 opening cases the two growth rules averaged almost the same gain, yet individual targets differed by several points.  the fixed growth rule can beat the best ordinary roll 
  two 19-year-olds illustrate why the same rule can help one prospect and hold another back. 
   
  

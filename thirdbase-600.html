@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What remains of a scoring bonus two seasons later? · Franchise Lab</title><meta name="description" content="Across two controlled seasons the third natural starting Overall always matched. Adding the second scoring adjustment produced 184 differences.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="bugs-and-oversights.html">Bugs &amp; Oversights</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><a href="bugs-and-oversights.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3ZM12 9v5m0 3v1"/></svg>Bugs &amp; Oversights</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>What remains of a scoring bonus two seasons later?</h1>
+<p>We gave a forward a 90-point first season, then compared him with a version that received no first-year scoring adjustment. In year two both scored 40 points in 84 games. The two versions began year three at <strong>the same natural 77 Overall</strong>. Their adjusted skills rated <strong>81 and 78</strong>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>No first-year adjustment</th>
+<th>With first-year adjustment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old adjustment removed in year two</td>
+<td>76</td>
+<td>77</td>
+</tr>
+<tr>
+<td>New request for 40 points</td>
+<td>+3</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Year two closing Overall including the new changes</td>
+<td>79</td>
+<td>78</td>
+</tr>
+<tr>
+<td>Year three natural base</td>
+<td>77</td>
+<td>77</td>
+</tr>
+<tr>
+<td>After applying the year two skill changes again</td>
+<td>81</td>
+<td>78</td>
+</tr>
+</tbody>
+</table></div>
+<p>The game judged the same 40 points differently on the two paths. The old bonus had already been removed. The game was now carrying a different set of <strong>new</strong> scoring changes.</p>
+<h2>How often the difference lasted</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Different skills out of 1,323</th>
+<th>Different Overall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After removing old adjustment</td>
+<td>300</td>
+<td>237</td>
+</tr>
+<tr>
+<td>After natural year-end calculation</td>
+<td>190</td>
+<td>136</td>
+</tr>
+<tr>
+<td>With second scoring adjustment</td>
+<td>287</td>
+<td>236</td>
+</tr>
+<tr>
+<td>Year three natural base</td>
+<td>87</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Year three with second adjustment</td>
+<td>260</td>
+<td>184</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only Poise still differed in the 87 natural bases. The second scoring request differed in 51 comparisons, yet <strong>233 pairs stored different skill adjustments</strong>. The same request can take different skill increases to achieve when it starts from different attributes.</p>
+<p>This isolates one way the first year's scoring can affect later ratings. We held out its direct effect on Potential, repeated the same schedule with fixed minutes and used one distribution stream per skater. These figures describe controlled tests. They do not measure the odds in a live career.</p>
+<p><a href="rawthirdbase-600.html">Two reviews and the next reset</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawthirdbase-600.html">Carrying the second review into year three</a><small>Run the second natural pass and 40-point adjustment through the array writer, reader, year 2028 reset and statistical reapplication.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Across two controlled seasons the third natural starting Overall always matched. Adding the second scoring adjustment produced 184 differences.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
