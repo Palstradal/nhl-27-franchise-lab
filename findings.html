@@ -17,9 +17,85 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">328 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawabilitydraft-330.html" class="card" data-topic="Development" data-find="development isolated tests draft pass 2 and the potential transform follow sorted rookies into x-factor mode 1 and verify the separate potential curves for skaters and goalies.  draft pass 2 and the potential transform 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">332 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawpointman-334.html" class="card" data-topic="Scoring" data-find="scoring isolated tests current point slot versus original shot fields trace the assignment at shift entry into shot context and the final position check while retaining three earlier shot fields.  current point slot versus original shot fields 
+ build 01.003.001. guest addresses.  results . 
+ the position changes twice in the calculation 
+ 0x3814f95 supplies the incoming slot to 0x3822bc0 at 0x3814fbf. the store at 0x3822bc6 writes p+0x10. the entry routine refreshes  rest percentages  at eight-byte intervals. p+0x1e4, +0x1f4 and +0x1fc retain their  shooter weight  and  slap and wrist interruption cutoffs . those fields are signed dwords. 
+ 0x3816459 reads the earlier weight. at 0x380130f–16 the current assignment goes to s+0x6efc. that affects the  context and flags  and the test against 3 at 0x381169a before 0x38ead20. at five-on-four use table 34 column 13 + slot. for the diagnostic middle stage, retain the point context, flags and target weights and supply forward class only at the final cutoff. 
+ design 
+ use  30 lineups , ordinary assignments by trio and pair, with their zero-based row for the initial shooter calculation. rank forwards and defense separately by  unit score , then overall then earlier lineup index. use the first assigned center in that ranking and the best remaining two forwards. put the top defenseman at 3 and compare the next defenseman at 4 to each of nine other forwards. 
+ supply the original weight and thresholds. execute entry and the current-position copy with 120 seconds of rest. check the three retained dwords and s+0x6efc. use the  first-shot model  with count zero, input 12, uniform opponent skills 80 and no modifiers. check each forward&#x27;s baseline against direct enumeration to four decimals. 
+ let r,t be the old and new probability of winning the team draw, a,b the two point shares, g,h point conversions per 100 and f the weighted conversion of the other four. if c is the old conditional team conversion, the change per 100 shared draws is 
+  team selection       = (t - r) * c
+shot redistribution  = t * (b - a) * (g - f)
+point finishing      = t * b * (h - g)
+  
+  checks  verify the sum within 1e−8 for all 270 changes. of the 270 options, 67 improved the unit. the best-per-club result uses the maximum of nine fourth forwards, including when all nine lost to the original unit. assignment and initial role are supplied. no other roster rebuild, full power-play duration or defensive cost after a turnover modeled. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Current point slot versus original shot fields</h3><p>Trace the assignment at shift entry into shot context and the final position check while retaining three earlier shot fields.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawkillvalue-333.html" class="card" data-topic="Scoring" data-find="scoring isolated tests minimizing the power-play draw weight as a share of all outcomes compare 480 four-man units per club against 29 five-man opponents at three shared counts, with direct team-draw controls.  minimizing the power-play draw weight as a share of all outcomes 
+ build 01.003.001. guest addresses.  examples . 
+ use the  30 complete rosters  and the stacked first power play from the  position-paired construction . consider four assigned centers, eight assigned wings and any two of six defensemen. this gives 480 distinct units. ignore availability, home side, fatigue, modifiers and within-group order. use saved skills and sum the  two skater scores  after truncating each player separately. 
+ for power-play attack and defense x,y and shorthanded attack and defense a,d, use the ordinary branch at 0x38153d0, 0x38ebe60, 0x38eb9b0 and 0x38c3a10. 
+  power = max(0, trunc(1.20 * (x - d)))
+kill  = max(0, trunc(0.90 * (a - y)))
+skip  = trunc(0.75 * raw_skip)
+opponent_percent = 100 * power / (power + kill + skip)
+  
+ use integer products before division by 100. table 19 gives raw skips 0, 80 and 380 at counts 0, 36 and 50 with setting 1. the resulting denominator includes the no-team outcome. a lower power value alone need not imply a lower opponent percentage. 
+  checks  used five uniform opponents and checked each distinct winning and category-leading selection through  the original draw  at zero. for nonuniform opponents, attack ranged from 431 to 454 and defense from 299 to 313. exclude same-club pairings. minimize over 480 units and separately over all units tied for each highest category in each matchup. every seventeenth matchup starting at the first also tests the global minimum directly at all three counts. the all-ties column requires the worst member of the tied group to be optimal too. the zero-weight count in the uniform output refers to the minimizing unit only. 
+ this is a single selection before diversion, shot conversion or release. the inputs describe constructed groups from opening players. no assumption that these four players were actually deployed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Minimizing the power-play draw weight as a share of all outcomes</h3><p>Compare 480 four-man units per club against 29 five-man opponents at three shared counts, with direct team-draw controls.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawkillorder-332.html" class="card" data-topic="Scoring" data-find="scoring isolated tests two centers and one vacancy pair two assignments over 25,163 eligible clock seconds and check 5,670 selections against the penalty queue and replacement routine.  two centers and one vacancy 
+ build 01.003.001. guest addresses.  results . use the 30  opening rosters , without staff, fit or temporary ratings. number each forward trio in assignment order and the three defensive pairs from index 12 onward. 
+ run 20  period clocks  per rotation, tied, with the same shifts for all teams. keep only seconds when record 0 or 3 is active. give that record a single minor in an independent snapshot. the two waiting rows are (0,3,−1,12,13) and (3,0,−1,12,13). the control puts the active center at 0 and record 1 at wing. one player per ordinary assignment is on the ice. in that control the replacement center always comes from the bench. 
+ reconstruct last exits starting from −1 and keep min(120, now − lastexit) for  replacement ranking . use the ordinary assignment for p+0x10. check every 401st distinct snapshot for each club and all three arrangements by supplying equivalent capped gaps, inserting a timer through 0x38164f0 and running 0x38003b0. the aggregate counts a return when the new fourth player is already in the active five. it does not count the three other players or replay every entry. 
+ with a uniform 80 power play use  attack and defense  a and d summed over the four selected skaters. at count zero the  share calculation  is 
+  power = floor((400 - d) * 120 / 100)
+kill  = floor((a - 285) * 90 / 100)
+opponent_percent = 100 * power / (power + kill)
+  
+ the 12,344 and 12,819 seconds produced 754,890 paired situations.  checks  include 2,790 and 2,880 direct lineup comparisons. the mean absolute share differences were 0.400 and 0.464 percentage points. the reported directions are first order minus second. the comparison stops at the initial team draw. it excludes goal conversion, position-specific penalty rates, repeated calls and later line changes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Two centers and one vacancy</h3><p>Pair two assignments over 25,163 eligible clock seconds and check 5,670 selections against the penalty queue and replacement routine.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawkillbench-331.html" class="card" data-topic="Scoring" data-find="scoring isolated tests filling penalty-unit vacancies in assignment order trace the penalty-unit fallback search across 840 mixed cases and follow immediate re-entry into all 16 recovery fields.  filling penalty-unit vacancies in assignment order 
+ build 01.003.001. guest addresses.  examples . b and p follow  the unit layout . use signed 32-bit fields unless specified. player record index and p+4 are equal in the fixture. 
+ from the penalty to the replacement 
+ 0x380f863 inserts a timer. 0x380f87b refreshes with reason 1. at 0x380d817 the call to 0x38246d0 fills b+0x29c in order 0 to 4. a planned −1 leaves the vacancy empty. otherwise an unavailable or already selected player triggers 0x3823600. the five calls are at 0x3824746, 0x38247b9, 0x382481c, 0x3824886 and 0x38248ff. 
+ use simengine table 0 columns 0–4 through 0x38ed950. the candidate assignment comes from current p+0x10. for each requested assignment search in the order below. 
+  
+ 
+ 
+ request 
+ search order 
+ 
+ 
+ 
+ 
+ 0 
+ 0, 1, 2, 3, 4 
+ 
+ 
+ 1 
+ 1, 2, 0, 3, 4 
+ 
+ 
+ 2 
+ 2, 1, 0, 3, 4 
+ 
+ 
+ 3 
+ 3, 4, 0, 1, 2 
+ 
+ 
+ 4 
+ 4, 3, 0, 1, 2 
+ 
+ 
+  
+ scan indices below b+4. exclude the planned index, unavailable players with p+0x1b4 or byte +0x1bd set, and p+4 identifiers already in the six output slots. later starters have no reservation. for each eligible player call 0x38ed970. 
+  gap = now - player.lastexit
+percent = curve(table 0, columns 5 and 6, gap)
+score = trunc(player.overall * percent / 100)
+  
+ last exit is p+0x2c and overall is p+0x1c. keep the first strict maximum above zero and stop at the first assignment with a winner. this is one search per vacancy, distinct from the  extra-attacker comparison . 
+ actual re-entry 
+ with s+0x134fc clear, 0x380f890 calls 0x380e490 after selection. at 0x3814b8f departure updates +0x2c. at 0x3814fbf entry consumes it, setting +0x28 to the new gap. read  recovery fields  at +0x1c0 + 8j. selectors 4, 5, 8 and 11 start at 50, 70, 30 and 30 with no rest. 
+  checks  used 121 gaps, position exclusions, 840 mixed cases across seven timer combinations, and three deployments with the same penalty and different departing centers. starting assignment 1 took the minor and had been scheduled at 0 on the kill. the chosen center last exited at 115. only starting him at 170 changed his new rest from 90 to zero. the fixture supplies list order, assignments and times, models the vector duplicate check and cache storage and omits downstream event reporting. it tests the first deployment, with valid substitutes available. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Filling penalty-unit vacancies in assignment order</h3><p>Trace the penalty-unit fallback search across 840 mixed cases and follow immediate re-entry into all 16 recovery fields.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawabilitydraft-330.html" class="card" data-topic="Development" data-find="development isolated tests draft pass 2 and the potential transform follow sorted rookies into x-factor mode 1 and verify the separate potential curves for skaters and goalies.  draft pass 2 and the potential transform 
  build 01.003.001. guest addresses.  worked examples . this is the other direct call to 0x38f6b10 beside the  development path . 
  which players enter? 
  0x3a36380 walks  sorted rookie rows  at stride 30. at 0x3a36ea5–0x3a36f2a it gathers player copies of stride 0x438. this precedes the type 2 check for  profile assignment . at 0x3a37480 use the value returned for selector 0, bounded to 6–48. 0x38f6a90 interpolates resource 2580 table 5 columns 4 and 5 through 0x38c3220 with last flag 0 and clamps to 5–100. inputs 24, 32, 33 and 48 yielded 30, 40, 41 and 60 rows. the supplied input is varied independently here. 
