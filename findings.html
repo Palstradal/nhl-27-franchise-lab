@@ -17,9 +17,113 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">261 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpoisefield-263.html" class="card" data-topic="Ratings" data-find="ratings isolated tests field 9 is poise on both paths resolve both field 9 labels, confirm the ordinary goalie refresh gate and compare skater overall with the actual attack, defense and finishing calculations.  field 9 is poise on both paths 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">265 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Development</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawnetcost-267.html" class="card" data-topic="Scoring" data-find="scoring isolated tests from starting chances to expected goals against mix goalie-specific conversion results after the shooter and opportunity draws for 930 ordered comparisons.  from starting chances to expected goals against 
+ build 01.003.001. guest addresses.  results . 
+ use the  opening staff comparison  with the same 31 teams, top units, 55 fit and row-zero defense terms. each team has two goalies with different overall. compute the five-on-five opportunity weights at 0x38153d0. for each attacking team, mix shot contexts and shooting hands with the  adjusted shooter weights . evaluate  six goalie scores  separately for each goalie. do the mixing after conversion because the cutoffs are nonlinear. 
+ for defender i against attacker j, let h and l be expected first goals against per 100 shared draws with the higher and lower goalie respectively. each already includes the attacker&#x27;s opportunity share. 
+  cost(i,j) = l − h
+expectedagainst(i,j) = h + lowerstartprobability(i) × cost(i,j)
+margin(i,j) = expectedagainst(j,i) − expectedagainst(i,j)
+  
+ the  role calculation  gives 26 teams in tier 95, five in 85 when sorted by overall. use  level-matchup cutoffs  for all pairs to isolate order and schedule. this deliberately holds the  small matchup adjustment  constant. reversing the supplied order puts every team in tier 85. yesterday adds 0.50 to either lower-start probability. consequently the mean extra goals allowed on night two is half the full gap of 0.125289. 
+  checks  list individual team averages in ascending cost order. the lower goalie performed better in 47 of 930 directions across three teams. compare strict signs before and after a change. when both teams get the same rule, reversing the direction negates the margin and the league mean is zero. count the 11 positive-to-negative changes once for the symmetric second-night test. no live schedule or observed starts are inferred. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>From starting chances to expected goals against</h3><p>Mix goalie-specific conversion results after the shooter and opportunity draws for 930 ordered comparisons.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawslotrole-266.html" class="card" data-topic="Scoring" data-find="scoring isolated tests why the first goalie can select a different rotation tier resolve the word comparison on the fresh league path and test 33 goalie pairs in both slot orders.  why the first goalie can select a different rotation tier 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3afc62e and 0x3afc63a construct both records before the league reads. 0x3b49c49 zeroes unsigned word +0x2bc. on the normal successful league branch 0x3b3bb10 calls 0x3b3c110 at 0x3b3bcd4. the mapper leaves the word alone and clears signed role byte +0x2de to −1. the two zero words tie, so 0x3afc706 keeps the first slot as the reference. 
+ for ordinary fresh records the  tier test  reduces to 95 if firstrole is numerically smaller than secondrole, 85 otherwise. the overall test continues to use field 7 separately. the special matching-id path at 0x3b3bd97, alternate reader 0x3ae6430 and prepopulated working objects are outside this conclusion. 
+ reconstructed roles 
+ 0x3afc790 recalculates a missing role. goalie skill bytes +0x1c9 through +0x1db have signed adjustments starting at +0x24d subtracted before the  role calculation . the 478 later opening goalie rows had zero in all 19 adjustment positions on the direct field path. style at +0x1df and the 20 rating bytes starting at +0x1c8 matched the  saved fields . 
+ with the later opening pool and count 33, all four tested pool definitions gave the following cutoffs for the weighted score in tenths. compare before rounding to displayed overall. 
+  
+ 
+ 
+ minimum 
+ role 
+ 
+ 
+ 
+ 
+ 875 
+ 19 
+ 
+ 
+ 837 
+ 20 
+ 
+ 
+ 777 
+ 21 
+ 
+ 
+ 728 
+ 22 
+ 
+ 
+ 700 
+ 23 
+ 
+ 
+ below 700 
+ 24 
+ 
+ 
+  
+  checks  include the constructor store, a mapper replay with supplied header copy and data accessors, and four direct or fallback combinations with both zero and a nonzero marker. ancillary virtual getters returned a marker. only the direct rating block was used for saved ratings. tested the classification boundaries at −1, 0 and +1, then both sides of each draw cutoff in both orders with and without a previous game. the classifier and decision use separate fixtures. of 33 later pairs, three shared role 20 and three shared role 21. the earlier roster had only 25 teams with exactly two goalies. 
+ the swap at 0x377daba changes the local lineup. 0x377dac2 calls 0x3777c10, whose assignment writes via 0x3a8cb00 are conditional. no persistence across dates is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Why the first goalie can select a different rotation tier</h3><p>Resolve the word comparison on the fresh league path and test 33 goalie pairs in both slot orders.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawclubrate-265.html" class="card" data-topic="Scoring" data-find="scoring isolated tests how the goalie draw gets its team ratings follow four team ratings from assigned players through normalization, a 40/40/20 blend and twelve conversion curves.  how the goalie draw gets its team ratings 
+ build 01.003.001. guest addresses.  results . 
+ assignments and weights 
+ 0x3817890 uses roster count +0x11a0 and requires dword +0x70 + 4i equal to 1. the assignment bytes start at +0x1b0 + 94i. for non-goalies each triplet starting at 0, 3, 6 or 9 contributes once if any byte equals 1. the three defensive groups are pairs starting at 12, 14 or 16. position 4 uses individual flags 62 and 63. 
+ 0x38ea0f0 uses codes 0, 5 and 10 respectively. for each player take the integer  slot-weighted score  using resource 418 table 31 groups starting at columns 0, 5 or 10. multiply by the row percentage and truncate after division by 100. forwards and defenders use 100 throughout. goalie weights are 100 then 65. the goalie base is slots 3, 7, 8, 9, 15, 17 and 18 plus floor(0.75 × slot 4). 
+ team calculation 
+ 0x38176e0 calls 0x38ea1b0 three times and subtracts each returned value from 100. for total v the equivalent here is clamp(trunc(100 × (v − low) / (high − low)), 0, 100). 
+  
+ 
+ 
+ group 
+ low 
+ high 
+ 
+ 
+ 
+ 
+ f 
+ 5508 
+ 7788 
+ 
+ 
+ d 
+ 2778 
+ 3924 
+ 
+ 
+ g 
+ 638 
+ 1188 
+ 
+ 
+  
+ 0x38ea0a0 adds a fourth rating floor((40f + 40d + 20g) / 100). then 0x38ee8e0 converts each score with table 31 columns 16 + 2k and 17 + 2k. team byte +0xc7 relative to the destination of 0x3bc5b40 selects k via 0xdfc3940 for values 1–30, otherwise k = 0. the  selection caller  aliases outputs three and four into one temporary. the first two survive unchanged. the draw uses f minus the other side&#x27;s d after conversion. 
+  checks  run the assignment loop and rating code on saved attributes, supplying records, positions, assignments, team byte and bypassing object setup and cleanup. compare independent sums and normalized inputs, reusing the engine&#x27;s interpolation. repeat with shared output storage. use  constructed units  plus two goalies per team. thirty of 33 teams qualify. tested all 12 shared curves and 125,280 combinations allowing different curves. the latter measure sensitivity only. exact team byte assignments, live modifiers and game frequencies remain unknown. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>How the goalie draw gets its team ratings</h3><p>Follow four team ratings from assigned players through normalization, a 40/40/20 blend and twelve conversion curves.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrotation-264.html" class="card" data-topic="Scoring" data-find="scoring isolated tests automatic goalie selection and the 100-way draw trace the two goalie slots, role comparison, table 11 interpolation and forced starter branch.  automatic goalie selection and the 100-way draw 
+ build 01.003.001. guest addresses.  examples . 
+ inputs 
+ 
+ 0x3af4020 calls 0x3afc1d0. after mode checks, two calls to 0x3817890 supply team ratings. 0x3afc371–39b passes each team&#x27;s first output and the opponent&#x27;s second to 0x3afc3f0. the first sums forward assignments, the second defensive pairs. goalie assignments enter the third sum. 
+ the override is set for match dword +0x1c in 3 through 7 inclusive or league key 135 equal to 2 or 3. the match codes remain unnamed here. a separate conditional team control check at 0x3afc596 reads key 144 with default 1. zero on that branch bypasses automatic choice. the assistant goalie option 0xd7 feeds key 144 at 0x37e5f58–87. all five opening configurations gave 0 and 1 respectively for keys 135 and 144 in league 0. 
+ 0x37459a0 resolves lineup indices +0x1a0 then +0x1a4. for the two working records at frame −0x700 and −0xb38, compare unsigned words +0x2bc. take the larger, first on equality. at 0x3afc706–21, if its  role code  from 0x3afc790 is numerically smaller than the other&#x27;s, use 95. otherwise use 85. neither value comes from reading overall. 
+ 0x3afcbf0 decrements the calendar day and checks whether 0x39c68c0 returned a positive count for the team. only this boolean reaches the odds helper. 
+ 0x377d8a0 compares two overall returns from 0x3a8f570 via selector 0 and working +0x1c8. the penalty predicate 0x3a8b160 returns zero here. the second goalie wins the preferred position only on a strict increase. the override at 0x377da6d skips the draw. 
+ 
+ resource 4651, table 11 
+ 0x3d1c810 maps 85 and 95 to brackets 2 and 3 via column 0. after a game yesterday read column 6 at the bracket directly. otherwise use column 1 for the descending gap axis and column 2 + bracket for output. for adjacent gap anchors hi and lo with cutoffs a and b, 0x38c3220 gives the following on the two tested columns. 
+  gap = ownforward − otherdefense
+weight = 100 − floor(100 × (gap − lo) / (hi − lo))
+cutoff = min(b, a + floor((b − a + 1) × weight / 100))
+pickother = draw &lt; cutoff
+swapslots = pickother xor (secondoverall &gt; firstoverall)
+  
+ 0x3d1c933 performs the strict test. 0x377daa5–ba applies the result. for tier 85 the 20 cutoff holds from −6 through +11. for tier 95 the 10 cutoff holds from −10 through +11. 
+  checks  include 804 edge draws across every integer gap from −100 through 100, 5,400 draws covering the full 0–99 range at gap zero and 54 overrides. verified slot order and returned id. supplied valid records, cached roles, words, prior-day result and rolls. bypassed record retrieval, cleanup and post-swap bookkeeping. settings, calendar and outer gates were traced separately. tier reachability on normal roster reads and random stream frequencies require separate evidence. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Automatic goalie selection and the 100-way draw</h3><p>Trace the two goalie slots, role comparison, table 11 interpolation and forced starter branch.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpoisefield-263.html" class="card" data-topic="Ratings" data-find="ratings isolated tests field 9 is poise on both paths resolve both field 9 labels, confirm the ordinary goalie refresh gate and compare skater overall with the actual attack, defense and finishing calculations.  field 9 is poise on both paths 
  build 01.003.001. guest addresses.  outcome . this resolves the two gaps in the  attribute map . 
  the two exporters at 0x5387358 and 0x538785f request field 9 with third argument zero, then pass the returned value with the string poise at 0xdab2ace. match the named imports and simulation loads as follows. 
   
