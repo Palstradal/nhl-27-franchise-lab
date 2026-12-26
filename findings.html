@@ -17,9 +17,44 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">353 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">355 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawprecompare-355.html" class="card" data-topic="Development" data-find="development isolated tests layer removal before the statistical evaluation inspect both cleanup gates, the retained overall byte, signed growth bounds and the resulting refreshed goalie comparison.  layer removal before the statistical evaluation 
+<div id="reports"><a href="rawsaverate-357.html" class="card" data-topic="Development" data-find="development isolated tests first-shot conversion to goalie statistical adjustment convert timed route weights to conditional goals per shot, then integrate the goalie season request across every total from 0 to 1,350 goals allowed.  first-shot conversion to goalie statistical adjustment 
+ build 01.003.001.  results . 
+ use  the three settings  over 870 directions and the uniform-time rotation 1 clock. for each shooter and defense selector use its fraction s of all combined attempts. let q contain the  route weights  multiplied by survival through both early exits. the  goalie event counts  include saves and goals. count the surviving mass once per selection, with a goalie present. 
+  shots per 100 combined = sum(100 × s × sum(q) / 100^7)
+goals per 100 combined = sum(s × sum(q × final cutoff) / 100^7)
+p = goals / shots for one goalie pooled over 29 opponents
+  
+ give equal combined-attempt exposure to each matchup before dividing. the mean denominator was 30.7322 per goalie per 100 combined. check the earlier three means for goals to within 1e−7. freeze the  33-organization cutoffs , goalie style, whole rating and unadjusted  comparison group . 
+ for each goalie calculate the probability of each integer goals-against total a from a binomial distribution with 1,350 trials and probability p. check mass and mean. run the  season routine  on a goals, 1,350 shots and 45 games for each distinct style, role and rating. this preserves the single-precision save calculation, integer rate truncation, interpolation and caps. weight the signed request and its positive and negative indicators by the resulting probabilities. 
+  checks  show pooled save rates separately from equal-goalie means. mean requests decreased by 0.707 to 1.402 per goalie from setting 1 to 2. this measures the effect through goals allowed at fixed roles and workload. no point allocation, later role change or profile roll is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>First-shot conversion to goalie statistical adjustment</h3><p>Convert timed route weights to conditional goals per shot, then integrate the goalie season request across every total from 0 to 1,350 goals allowed.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshotagainst-356.html" class="card" data-topic="Scoring" data-find="scoring isolated tests goalie event types to shots and goals against follow goalie events 0x23–0x25 through the recursive counter call, additive result fields and the season save fraction.  goalie event types to shots and goals against 
+ build 01.003.001. guest addresses.  interpretation . 
+ after the attempt at 0x3801355, the  interruption  at 0x380138a and the second cutoff at 0x38014ec can leave via 0x3801b82. they skip the call at 0x380160a. on an ordinary failed conversion 0x3801724 checks the  recovery result . a result other than −1 continues with event 0x23, written before 0x38132f0. other save branches can write 0x23 or 0x24. on success the goalie record writer at 0x3812be0 uses 0x25 at 0x3812d11. 
+ the  credit dispatcher  at 0x37f6dc0 skips signed slot −1 and sends slots 18 and 19 to 0x37fcb90. let v = accumulator + 0x1b80 × side + 0x160 × slot + 0x9c. counter indices are decimal, with signed 32-bit storage. 
+  
+ 
+ 
+ type 
+ main branch 
+ counter effect 
+ 
+ 
+ 
+ 
+ 0x23 or 0x24 
+ 0x37fcd9e 
+ 30 at v+0x78 
+ 
+ 
+ 0x25 
+ 0x37fcf26 
+ calls itself with 0x23 at 0x37fcf3c, then adds 4 at v+0x10 
+ 
+ 
+  
+ the common increment is at 0x37fd305. in the table at 0xeefd840, stride 12, field ids at row +4 are 0x5d7 for 30 and 0x4e7 for 4. both have family 2 and accumulate. the branch at 0x37f7ff0 reads the current field and adds the counter. follow the  aggregate offsets  +0x168 and +0x144 to the  save-rate input . 
+  checks  start at the three writer branches with supplied side, period, context, target and goalie. supply legal detail codes at record +0xa and +0xc. test 1,728 combinations, both result rows with prior values 92 and 7, 12 absent credits and one six-event split. the getter and setter calls are supplied. the trace from the early exits and the subsequent season reader are separate from this counter test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Goalie event types to shots and goals against</h3><p>Follow goalie events 0x23–0x25 through the recursive counter call, additive result fields and the season save fraction.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawprecompare-355.html" class="card" data-topic="Development" data-find="development isolated tests layer removal before the statistical evaluation inspect both cleanup gates, the retained overall byte, signed growth bounds and the resulting refreshed goalie comparison.  layer removal before the statistical evaluation 
  build 01.003.001. guest addresses.  interpretation . 
  use p = frame −0x468 at 0x3a1a420. the  five arrays  start at p+0x1c8, stride 33. length is 20 for goalies and 26 for skaters. 
  
