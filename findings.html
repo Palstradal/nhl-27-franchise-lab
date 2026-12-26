@@ -17,9 +17,137 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">548 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">556 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawonecheck-550.html" class="card" data-topic="Development" data-find="development isolated tests single-skill crossings between forward indices 5 and 4 reproduce seven attainable single-skill changes, refresh both secondary scores and check the 84-game comparison.  single-skill crossings between forward indices 5 and 4 
+<div id="reports"><a href="rawminuteedge-558.html" class="card" data-topic="Development" data-find="development isolated tests credited minute transitions under power-play assignments replay four center workloads, two timed advantages and late promotions under three player schedules and 32 nhl calendars.  credited minute transitions under power-play assignments 
+ build 01.003.001.  examples  ·  checks . 
+ take the improved profile from  upward draw 2  and the  same june 9 comparison . repeat on the three opening rookie schedules and each of the 32 nhl calendars. use 84 full appearances, no extra season adjustment, a fixed pool, normal role refresh and poise draw 50. 
+ for regular center slots 0, 3, 6 and 9 use the  regular shift samples . for the special-teams comparison shorten the regular seconds by the factor 28/30, apply the  paired unit clock  and round each game separately. compare no pp assignment during those advantages, pp2 or pp1 for only games 65–84, and either unit from game one. the separate full regular clock excludes these advantages. 
+ each of the 24 workloads had one result across all 96 schedule combinations. in the first three center slots, season pp1 gave a may role of 4 with modifier 70 and score 808. season pp2 gave 4, 125 and 823. pp2 then gave closing role 2, modifier 104 and score 824. in the fourth slot both season units took the latter path. 
+ which game needs the extra credited minute? 
+ starting at 1,259 and 1,343 minutes, add one credited minute to exactly one of the 84 results. recalculate the entire path. at each boundary, all 84 × 3 × 32 = 8,064 comparisons reproduced the  same direction and precise scores . these tests supply the extra credited minute. they do not assume one more second always changes the stored total. both late checks occur after the last regular game here. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Credited minute transitions under power-play assignments</h3><p>Replay four center workloads, two timed advantages and late promotions under three player schedules and 32 NHL calendars.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawkeeprating-557.html" class="card" data-topic="Development" data-find="development isolated tests two usage thresholds on one development path sweep extra minutes from a 1,228-minute baseline. separate the last regular update from the closing check with a fixed-may control.  two usage thresholds on one development path 
+ build 01.003.001.  example  ·  checks . 
+ use the  upward draw 2 example  with a target rating of 82, 84 nhl games, june 9 review and 32 parent schedules. start from the 1,228-minute series. to add n whole minutes, add floor(n / 84) in each game and one more in the final n modulo 84 appearances. hold all other inputs fixed. apply each of the three  generated scheduling patterns  to the listed boundaries. for the earliest pattern sweep all increments from one through 84 minutes. the first increment that kept 82 across all 32 calendars was 32. 
+  
+ 
+ 
+ total 
+ may role / modifier / score in tenths 
+ june role / modifier / score in tenths 
+ 
+ 
+ 
+ 
+ 1,259 
+ 4 / 120 / 823 
+ 2 / 100 / 809 
+ 
+ 
+ 1,260 
+ 4 / 125 / 823 
+ 2 / 104 / 824 
+ 
+ 
+ 1,343 
+ 4 / 125 / 823 
+ 2 / 104 / 824 
+ 
+ 
+ 1,344 
+ 4 / 70 / 808 
+ 4 / 70 / 808 
+ 
+ 
+  
+ the  role limits  are 0, 1, 10, 15 for role 4 and 8, 10, 14, 21 for role 2. annual clock 67 with selector 2 has sufficient  integer movement  at 104% to carry a one-point gap. the higher role-4 usage at 15 and the lower role-4 usage at 16 govern the earlier update. 
+ for a final-call control, restore the baseline may skill vector and vary only the final nhl counter total at 0x3a1b4e0. the player enters that calculation in role 2. at 1,344 minutes the usage modifier is now 107 and the final score 824. the lower score at that workload therefore depends on the path into the review. credited totals use the  per-game rounding rule . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Two usage thresholds on one development path</h3><p>Sweep extra minutes from a 1,228-minute baseline. Separate the last regular update from the closing check with a fixed-May control.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstepdates-556.html" class="card" data-topic="Development" data-find="development isolated tests scheduling sensitivity of four reversed target comparisons cross four selected reversals with three player batches, 30 proposed closing dates, 32 calendars and a fixed-role control.  scheduling sensitivity of four reversed target comparisons 
+ build 01.003.001.  results  ·  checks . 
+ use the four  recorded annual streams , paired on the original skill inputs. rebuild scheduled daily passes using the  opening batch bound . the 248 indices from 4519 through 4766 produce three distinct timing patterns of 41, 120 and 87 players. their last may jobs fall on may 27, 28 and 29. the test varies scheduling independently of profile. 
+ for each pattern and each calendar in the relevant league, close on each of 30 days, may 16 through june 14, 2027. these bracket the  estimated review dates . apply all regular checks strictly before the supplied closing day. this avoids assuming a regular job has already run on that day. use the full workload and poise draw 50 for the closing call. compare normal role refresh with the player’s first role held fixed throughout. 
+ each phase has 960 schedule and date pairs. a negative sign means the version with the higher natural target finished lower, regardless of which profile received the change. all calendars agreed on direction at a given phase and date. 
+ 
+ nhl upward draw 2 and downward draw 7 both reversed on 18, 17 and 16 dates respectively as the last scheduled check moved later. 
+ nhl upward draw 9 reversed on 19, two and three dates respectively. 
+ ahl upward draw 15 reversed on all 30 dates for all phases. 
+ the held-role control produced no reversal. there were ties on the earliest dates in the first example. 
+ 
+ the four input streams were selected because they reversed on the initial june test. schedule counts measure sensitivity within them. they cannot estimate the prevalence of the phenomenon in other players. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Scheduling sensitivity of four reversed target comparisons</h3><p>Cross four selected reversals with three player batches, 30 proposed closing dates, 32 calendars and a fixed-role control.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreversestep-555.html" class="card" data-topic="Development" data-find="development isolated tests role changes versus differences in attribute allocation reuse the original role sequence, reverse it and hold the distribution stream fixed on four matched endpoints.  role changes versus differences in attribute allocation 
+ build 01.003.001.  example  ·  checks . 
+ select the four distinct first-draw examples in the  dated workload comparison  where the proposed and final changes have opposite signs, using nhl depth or standard ahl minutes. the 32 calendars in each league agree on the precise endpoint for each of these examples. the direct  league reader  clears a cached role before lookup. use refreshed roles as the primary comparison. holding a role is a diagnostic intervention. 
+  
+ 
+ 
+ request and draw 
+ league 
+ original → new target 
+ june precise scores 
+ new with old roles 
+ new with old distribution state 
+ 
+ 
+ 
+ 
+ +1, 2 
+ nhl 
+ 81 → 82 
+ 813 → 809 
+ 824 
+ 806 
+ 
+ 
+ +1, 9 
+ nhl 
+ 83 → 84 
+ 832 → 827 
+ 843 
+ 827 
+ 
+ 
+ +1, 15 
+ ahl 
+ 83 → 85 
+ 811 → 809 
+ 823 
+ 812 
+ 
+ 
+ −1, 7 
+ nhl 
+ 82 → 81 
+ 805 → 814 
+ 802 
+ 814 
+ 
+ 
+  
+ precise scores use tenths. truncate after dividing by ten. replaying the old roles means supplying the original comparison’s role at  every  dated check. the last column restores the state just before skill distribution while keeping the new target and refreshed roles. restoring the state alone did not remove either upward nhl reversal. the output also includes the reverse role swap and both versions locked to the same initial role. 
+ the first case 
+ the unchanged player stays at role 5, usage 109. the new profile receives role 5 at the first three checks, role 4 at the next three with usage 120, then role 2 with usage 100. the may score 823 crosses the 816 cutoff. at the final check the  daily curve  at clock 67 and 100% leaves one-point skill gaps short of the next integer. the old version at 109% reaches them. the changed profile retains more defensive and offensive awareness but loses one relative point in ten other slots. 
+ the ahl example instead changes from role 5 to 4 two checks earlier. the  affiliate usage table  is disabled at role 4. changing which skills get the higher target changes the exact outcome. no conclusion is drawn about every stream, alternate database path or league pool. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Role changes versus differences in attribute allocation</h3><p>Reuse the original role sequence, reverse it and hold the distribution stream fixed on four matched endpoints.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstepwork-554.html" class="card" data-topic="Development" data-find="development isolated tests from target skills to the june natural result supply the paired annual vectors to the dated player loop. separate changes in the target, individual skills and final rating.  from target skills to the june natural result 
+ build 01.003.001.  examples  ·  checks . 
+ for each  attribute distribution  supply current skills as the  starting anchors  and the rerated proposal as the  target vector . keep selector 2, age 20 on june 18 of the starting year and the appropriate successful or unchanged profile. match one stream for each of the 100 first annual draws. the upward comparison uses body checking 84 and the downward comparison 85. each pair changes only the profile and its consequences. 
+ use scheduling index 4519 to supply one common phase. jobs at clocks 10, 21, 31, 38, 49 and 62 precede june 9, 2027 at clock 67. use  the opening calendar test  with all 32 schedules per league, full attendance, the same starting rankings, refreshed roles and poise draw 50. the third workload adds two credited minutes to every affiliate game. apply no additional faceoff step, morale shift or stored statistical difference. this is an isolated natural-growth comparison using one year of dates as a fixture. 
+ opposite direction 
+ on the downward comparison the proposed rating fell in 96 first draws. the nhl endpoint was lower in 2,432 of 3,200 cases, equal in 736 and higher in 32. both ahl workloads gave identical skills within every pair. every post-step ahl comparison on that control had final role 4 and modifier zero. 
+ on the upward comparison 2,304 pairs in each workload had equal proposals. the remaining 896 had higher proposals, but they did not uniformly yield higher final ratings. the recorded output separates each target change from the june change. no empirical frequencies for the initial profile step, later distribution states or scheduler phases are inferred. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From target skills to the June natural result</h3><p>Supply the paired annual vectors to the dated player loop. Separate changes in the target, individual skills and final rating.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstepvector-553.html" class="card" data-topic="Development" data-find="development isolated tests annual profile step through the skill distributor carry the annual draw stream into 25 target attributes. replay the starting distribution state to separate feedback draws from target size.  annual profile step through the skill distributor 
+ build 01.003.001.  examples  ·  checks . 
+ use the  two 80 overall controls  at age 20, group 1 step 1, selector 2 and zero adjustment. take the successful profile destination from the  14-point request . compare each destination with its original state on the same underlying skills. 
+ select one ordinary test stream per first draw, covering 0–99. use  the annual caller  through 0x397f2d5. check each requested target against the  separate calculation . continue with the stream as left by the annual routine through 0x397f30d, before the separate faceoff call. the  attribute harness  supplies the starting evaluation, profile and mask preparation, reconstructs intermediate rating calls and checks final bounds. 
+ on the upward branch the new skill vector rerated one higher 20 times and two higher eight times. on the downward branch it rerated one lower 71 times and two lower 25 times. the 76 equal-target pairs had equal skill vectors. across all 400 target vectors, the rerated gain matched the request in this test. 
+ when the feedback checks changed the state before distribution, repeat the new profile using the original profile’s post-target state. this changed the skill split in 26 upward and 30 downward cases. those comparisons already had different requested targets. each percentile has one representative continuation, so the individual slot counts are examples, not probabilities over every continuation. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Annual profile step through the skill distributor</h3><p>Carry the annual draw stream into 25 target attributes. Replay the starting distribution state to separate feedback draws from target size.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawhiddenstep-552.html" class="card" data-topic="Development" data-find="development isolated tests profile transitions with unchanged numeric potential combine 100 profile draws with 100 annual target draws at ages 18–25 and vary age, selector and current rating separately.  profile transitions with unchanged numeric potential 
+ build 01.003.001.  examples  ·  checks . 
+ use the  84-game comparison  at 14 points. feed each signed request to 0x38c17e0 before evaluating the  normal annual target . this is a controlled sequence with overall fixed at 80. it isolates profile selection from the skill change awarded for the preceding season. 
+ start at (group 1, step 1, selector 2, signed adjustment zero). success on +1 gives step 0 on five of 100 draws. success on −1 gives step 2 on eight. supply the profile versions to 0x38be870 with the same starting age and each possible first draw. for each first draw assign 100 minus the passing count to the unchanged outcome and the passing count to the new one. subsequent feedback is held at 50 and happens after the target is determined. 
+ at age 20, mean targets are 84.4 unchanged, 84.418 with the positive request and 84.3032 with the negative request. a target of 85 occurs on 7,005 and 6,348 of 10,000 paired outcomes respectively. with the negative step successful, 25 of 100 draws reduce the target by two and 71 reduce it by one. 
+ additional checks 
+ vary selector 0–4, starting age 18–25 and current rating 75–85. compare successful step 1 to 0 at a fixed group and score. run the independent integer model on all 44,000 matched first draws, checking both profiles directly at draw 50 in each cell. of 440 input combinations 385 showed a higher target on at least one draw. no target fell for this specific transition. this does not extend to every change of group or selector. see the  other profile examples . "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Profile transitions with unchanged numeric Potential</h3><p>Combine 100 profile draws with 100 annual target draws at ages 18–25 and vary age, selector and current rating separately.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcheckprofile-551.html" class="card" data-topic="Development" data-find="development isolated tests from the body checking threshold to a profile transition test all totals through 160 with the same two forwards. enumerate profile transitions at each sign and compare four draft positions.  from the body checking threshold to a profile transition 
+ build 01.003.001.  interpretation  ·  checks . 
+ rebuild both  one-point controls  from common point 86 and confirm their full vectors through 0x3cbe619. execute 0x397ec90 at 84 games and every point total from zero through 160. for each signed statistical request use the  profile check  at 0x38c17e0 on all 100 possible draws. compare the five bytes before and after and the  potential value  from 0x3b4aac0. the statistical request and the eventual numeric change have different units. 
+ profile inputs 
+ use skater class 1, quality selector 1 and sorted positions 0, 2, 10 and 30 as separate  assignment controls . verify the first qualifying draw pair for every supported group and step with the original batch calculation. hold the growth selector at 2 and signed adjustment and final byte at zero. neither the rank nor any frequency of pairing a given rank with the tested skill vector is inferred. 
+ at position 2, groups and steps (1,1) and (1,2) each have 5,000 of 10,000 independent draw pairs. a +1 request moves the first to (1,0) or the second to (1,1) in five of 100 draws. a −1 request instead moves them to (1,2) and (1,3) in eight draws. across this equal mixture the expected numeric changes are +0.05 and −0.12 respectively. supply age 20 and repeat the age gate at 26 and 27 per the  caller trace . 
+ opening profile controls 
+ test both signs on the 60 distinct five-byte profiles in the 223 opening generated skaters. on successful upward movement 37 of those states kept the same numeric value and 23 changed it. on downward movement 32 kept it and 28 changed it. these are distinct-state counts. different profile frequencies and season requests give different player probabilities. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From the Body Checking threshold to a profile transition</h3><p>Test all totals through 160 with the same two forwards. Enumerate profile transitions at each sign and compare four draft positions.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawonecheck-550.html" class="card" data-topic="Development" data-find="development isolated tests single-skill crossings between forward indices 5 and 4 reproduce seven attainable single-skill changes, refresh both secondary scores and check the 84-game comparison.  single-skill crossings between forward indices 5 and 4 
  build 01.003.001.  example  ·  checks . use the same  cutoffs and variables  as the joint distribution test. 
  search generated type 3 from the supported point set. keep all individual draws except the target skill fixed and require a one-point increase that remains within that skill’s possible draws. reconstruct draws for both sides and execute 0x3cbe619. check all 25 returned skill slots, recompute each category, run the  secondary calculations  and compare the  season and daily roles . 
  all seven pairs came from common point 86. each had a = 78, fresh u = 75 and c increasing from 78 to 79. both the daily and season routes changed from index 5 to 4. each row below is a separate pair. 
