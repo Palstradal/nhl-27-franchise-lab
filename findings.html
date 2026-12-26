@@ -17,9 +17,47 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">495 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">496 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawstrength-497.html" class="card" data-topic="Development" data-find="development isolated tests total points and special-teams subtotals in the season cache trace two special-teams subtotals through result inputs, byte storage, team aggregation and the nhl season selector.  total points and special-teams subtotals in the season cache 
+<div id="reports"><a href="rawplus-498.html" class="card" data-topic="Development" data-find="development isolated tests signed plus/minus and the faceoff subtraction map signed plus/minus, faceoff attempts and wins from result ids to season fields. compare selectors 2 and 7 around two scoring thresholds.  signed plus/minus and the faceoff subtraction 
+ build 01.003.001. guest addresses.  results . 
+  
+ 
+ 
+ result 
+ id 
+ verified name 
+ aggregate dword 
+ returned node 
+ 
+ 
+ 
+ 
+ plus/minus 
+ 0xd54 
+ 0x545fc60 
+ +0xf8 
+ +0x44 signed word 
+ 
+ 
+ faceoffs taken 
+ 0xd24 
+ 0x545fca6 
+ +0xe4 
+ +0x38 unsigned word 
+ 
+ 
+ faceoffs won 
+ 0xd25 
+ 0x545fcc9 
+ +0xe8 
+ +0x3a unsigned word 
+ 
+ 
+  
+ supply the getters at 0x3b12b92, 0x3b12baa and 0x3b12c22. replay 0x3b1320b through the write at 0x3b13329. verify the staged dwords. pass only these fields and the two goal and assist totals to the  team writer . use the selected keys and matching scoring counters in the returned collection. at 0x3b541d4 the word at +0x44 is sign extended. two teams with −5 and +5 sum to zero. 
+ at 0x3b1e314 selector 7 subtracts faceoffs won from faceoffs taken. this yields losses. the  development caller  uses selector 2, which adds goals and assists. retain the aggregated fields when running 0x397ec90 up to 0x397ed60. 
+  checks  cross styles and roles (1,2) and (6,12), one point below and at the first positive threshold, one and two teams, five plus/minus totals and five win counts. each case starts with an insert and replaces the team row. the two-team control at the end also checks direct inserts. the faceoff extremes are artificial controls. no match events or final skill distribution are simulated. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Signed plus/minus and the faceoff subtraction</h3><p>Map signed plus/minus, faceoff attempts and wins from result IDs to season fields. Compare selectors 2 and 7 around two scoring thresholds.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstrength-497.html" class="card" data-topic="Development" data-find="development isolated tests total points and special-teams subtotals in the season cache trace two special-teams subtotals through result inputs, byte storage, team aggregation and the nhl season selector.  total points and special-teams subtotals in the season cache 
  build 01.003.001. guest addresses.  results . 
   
  
