@@ -17,9 +17,69 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">355 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawsaverate-357.html" class="card" data-topic="Development" data-find="development isolated tests first-shot conversion to goalie statistical adjustment convert timed route weights to conditional goals per shot, then integrate the goalie season request across every total from 0 to 1,350 goals allowed.  first-shot conversion to goalie statistical adjustment 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">358 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawlinebase-360.html" class="card" data-topic="Scoring" data-find="scoring isolated tests coach contribution cache and seven weighted scores reproduce coachingkernel 73–79 dispatch, input order, rounding and post-weight style and age modifiers.  coach contribution cache and seven weighted scores 
+ build 01.003.001. guest addresses.  examples . 
+ 0x3d1117b constructs the coach helper at 0x3781480. 0x3781fa9 calls 0x3c863b0 for skaters. 0x3781fc0–0x378202c loops over seven results and stores by player id. 0x37813b0 looks up the id and integer key. the legacy helper is a separate branch. 
+ at input v use +8 for selector c, +0xa8 for denominator b, +0xac for age, +0xb0 for  style index , +0xb4 for group g, +0xb8 for numerator a. the vector pointer is +0x18. in coachingkernel 10595 table 73, find floor(100a/b) within inclusive pairs in column 6g. read selector s from column 6g + 1 + c at that pair index. choose table 74 + s for s in 1–5, else 74. tested g 0–6, c 0–4 and positive ratios up to 100%. group 3 column choice 4 changed from table 76 to 79 at 24/40 versus 25/40. these are internal selectors. 
+ vector at 0x37818c6–0x3781f94 
+  
+ 
+ 
+ inputs 
+ source 
+ 
+ 
+ 
+ 
+ 0 
+ field 93, cached +0x1d8. miss at 0x397bb57 uses +0x48 and 0x3c72290 → 0x3cbc440 for a style-based overall. distinguish field 58 at +0x14c. 
+ 
+ 
+ 1–6 
+ evaluation category bytes +0x281 through +0x286. input 6 is  defense . 
+ 
+ 
+ 7–13 
+  fields 61–67  at +0x158 through +0x170. input 7 blends the first four categories. 
+ 
+ 
+ 14 
+ field 38 
+ 
+ 
+ 15–16 
+ two results from 0x3c867b0, zero for defensemen 
+ 
+ 
+ 17–23 
+ seven outputs from the first available record after 0x38f6320, zero on the empty path 
+ 
+ 
+  
+ for key k use input indices in column 2k and percentages in 2k + 1. stop above index 23. add floor(value × percent / 100) for each nonnegative term. let q = floor(k/3), r = k mod 3. read style selector from column 17 + q row r. if present multiply by column 14 + selector row style and truncate after division by 100. read age selector from 21 + q row r. if present apply 0x38c3220 to age with columns 24 and 25 + selector, final argument 1. scale and truncate again. both selectors use −1 for disabled. clamp to 0–100 and write via output +0x10. 
+ keys 0 and 1 serve regular forward candidates, 6 defensemen. at 0x3d16b28 line ids 7–10 use key 2 or 3 by requested type, 11–16 use key 4 with a possible further adjustment. id 19 uses key 5. only table 79 keys 2 and 3 activate the direct age curve. indirect age effects through other inputs are possible. 
+  checks  run 2,800 vectors, matching all 19,600 outputs. the reference shares the age interpolation primitive. supplied values isolate each field independently of live coach records. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Coach contribution cache and seven weighted scores</h3><p>Reproduce coachingkernel 73–79 dispatch, input order, rounding and post-weight style and age modifiers.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlinepick-359.html" class="card" data-topic="Scoring" data-find="scoring isolated tests greedy forward and defense selection in best lines trace signed candidate bytes, tie counts, slot priority and used-player flags through both best lines selection loops.  greedy forward and defense selection in best lines 
+ build 01.003.001. guest addresses.  worked example . 
+ at 0x3d1268d initialize the selection flags. at 0x3d12731 scan candidates in list order through 0x3981c20. score vectors are signed bytes at frame −0x100, −0xd8, −0xb0, −0x88 and −0x60. skip used indices at −0x150, filled positions at −0x178 and scores at or below zero. although there is a field 16 call, the comparisons at 0x3d127f2 onward use the precomputed bytes. 
+ 
+ for each open forward slot track the maximum, first index achieving it and count at that maximum. strict increases replace the index and reset the count to one. equality adds one without replacing the index. 
+ at 0x3d1290f–0x3d12996 prefer larger maximum, then smaller count, then lower slot. commit one slot at 0x3d126e5. write its index at frame −0x120 + 4 × slot and mark that player used. recompute from scratch. 
+ at 0x3d129a0 pass index 3 branches to 0x3d12f9c after the forward trio. otherwise 0x3d12a1e repeats for the defense pair, retaining the used flags. at 0x3d12b79 a tied maximum chooses slot 4 only if slot 3 has more co-leaders. commit at 0x3d129df. stop before assignment writes at 0x3d11ea0. 
+ 
+  checks  initialize the arrays directly, execute the comparisons and compare picks and order to a separate model over 240 generated matrices with frequent ties. three hand examples use synthetic bytes. the 30 team tests reuse the earlier 18-skater pools with raw overall as a proxy contribution and  block 32 . compare against all 4,896 ordered triples per team and rerun with reversed list order. positive candidates remain for each open slot. no inference about depleted lists or later reshuffles. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Greedy forward and defense selection in Best Lines</h3><p>Trace signed candidate bytes, tie counts, slot priority and used-player flags through both Best Lines selection loops.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawlinesfit-358.html" class="card" data-topic="Scoring" data-find="scoring isolated tests best lines position multipliers and winger draw adjustment reproduce the five-slot weights, center exception and three-skill bonus using two resources and the candidate scorer.  best lines position multipliers and winger draw adjustment 
+ build 01.003.001. guest addresses.  examples . 
+ 0x397a094–0x397a0aa sign extends player +0x1b5 and +0x1b6 into evaluation +0x248 and +0x24c, fields 121 and 122. codes 0, 1, 2, 3 and 4 are center, two wings and two defense sides. secondary −1 is absent. the broader +0x1b4 goes through 0x38294a0 to evaluation +4, with types 0 center, 1 wing, 2 defense and 3 goalie. 
+ at 0x3d122f1 through 0x3d12665 the forward calls to 0x3d147e0 pass block 32 and targets 0, 1 or 2. defense calls 0x3d12dbb and 0x3d12f5b use the position helper directly for targets 3 and 4. for an explicit target j use resource 4651 table 15 at 0x3d14c40. 
+ 
+ a = column 32 + primary, row j. b = column 37 + secondary, row j or zero if absent. start with the larger. 
+ for a primary center with secondary present and j nonzero, take b when a − b exceeds column 44 row 0 for secondary 1 or row 1 otherwise. both cutoffs are 5. example for c/1 at target 2, a = 95 and b = 79. use 79. 
+ at 0x3d148ed a type 1 targeting center with secondary  unequal to zero  adds the curve at columns 42–43 via 0x38c3220, last argument 0. that includes −1 and excludes a listed center. the bonus changes at index 60, 64, 67, 74 and 77 to 5, 6, 7, 8 and 9 from zero. 
+ at 0x397dd30 field 66 uses 0x38f1490, enhancedkernel 9195 table 79 columns 0, 7 and 8. for forwards use floor((70 × faceoffs + 25 × defensive awareness + 5 × poise − 5000) / 43) limited to 0–99.  slots  11, 6 and 16. cache +0x16c. 
+ at 0x3d14961 multiply the contribution by the adjusted percentage and truncate toward zero after dividing by 100. defense uses the parallel product at 0x3d12dc0 or 0x3d12f60. 
+ 
+  checks  supply the contribution at the cache call and use clean evaluation fields. forward scores run through the scorer. for defenders the fixture calls the same scorer with explicit d targets to check the shared multiplier and arithmetic. no coach contribution prediction, override or final lineup is assumed. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Best Lines position multipliers and winger draw adjustment</h3><p>Reproduce the five-slot weights, center exception and three-skill bonus using two resources and the candidate scorer.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsaverate-357.html" class="card" data-topic="Development" data-find="development isolated tests first-shot conversion to goalie statistical adjustment convert timed route weights to conditional goals per shot, then integrate the goalie season request across every total from 0 to 1,350 goals allowed.  first-shot conversion to goalie statistical adjustment 
  build 01.003.001.  results . 
  use  the three settings  over 870 directions and the uniform-time rotation 1 clock. for each shooter and defense selector use its fraction s of all combined attempts. let q contain the  route weights  multiplied by survival through both early exits. the  goalie event counts  include saves and goals. count the surviving mass once per selection, with a goalie present. 
   shots per 100 combined = sum(100 × s × sum(q) / 100^7)
