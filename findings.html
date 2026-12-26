@@ -17,9 +17,39 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">413 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">415 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawseriesmood-415.html" class="card" data-topic="Development" data-find="development isolated tests playoff series recognition to player morale connect the bracket score loop to four event 26 rows, the club status multiplier and the component cap.  playoff series recognition to player morale 
+<div id="reports"><a href="rawdemand-417.html" class="card" data-topic="Development" data-find="development isolated tests trade-demand status and the weekly roll map the named demand byte and join date through the weekly role, tenure and morale tests in moralekernel tables 14 and 39.  trade-demand status and the weekly roll 
+ build 01.003.001. guest addresses.  examples . p is the padded player record. the bindings at 0x43045ea and 0x4306e4e link jointeamdate and moraletradedemandstatus to 0x430b430 and 0x430b710. apply those getters to p+8. 
+ dispatch and eligibility 
+ for  type 3  with parameter 4 equal to 1, the unsigned comparison at 0x3a1d236–3c skips parameter 2 values 3 through 8. otherwise 0x3a1d245 calls 0x3a1f900. parameter 2 is the  calendar group . 
+ 
+ p+0xe6 is a nonzero unsigned join day. contract byte p+0x155 cannot be −1, 1 or 2. see 0x3a1faef and 0x3ae32a0. 
+ selector 5 gets  personal morale . at 60 or above and p+0x199 between 100 and 199 inclusive, 0x3a1fa76 clears the byte. this branch precedes role and tenure. 
+ 0x3a1fb74 obtains the  role score . at 0x3d21360, resource 6053 table 14 column 7 to 8 + position group gives zero through 79 and 100 from 80. exit at zero. 
+ 0x3d1e9d0 uses table 39 column 0 to 1 on  trait 0 , p+0x1a6 bounded 1–10. in order the minimum days are 1, 4, 5, 6, 9, 10, 11, 12, 14, 15. at 0x3a1fc1b compare the unsigned difference of manager day and join day with this minimum. 
+ 
+ roll and status 
+ 0x3d213e0 groups trait 4 at p+0x1aa via table 14 column 0. personal morale on column 1 to columns 2–6 gives 99 through the respective cutoffs 35, 35, 35, 30, 25 and zero above. multiply by role score and divide by 100 toward zero. team-performance morale on column 11 to 12 adds zero throughout this build. bound to 0–100. 
+ at 0x3a1fcb8 the draw uses a bound of 100. if draw &lt; chance, 0x3b4ac90 stores 100 + chance, here 199. a repeated 199 returns unchanged. an unsuccessful roll leaves the old status untouched. 
+  tests  cover 27,225 role, trait and nonzero morale combinations, an uncached zero, all draws at the three boundaries, days, contract gates and recovery. includes opening role estimates and a 365-day scheduler replay. uses supplied cached roles, date inputs, controlled rolls and emulated vector lanes. stops before downstream notifications and database updates. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Trade-demand status and the weekly roll</h3><p>Map the named demand byte and join date through the weekly role, tenure and morale tests in MoraleKernel tables 14 and 39.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcalendarreset-416.html" class="card" data-topic="Development" data-find="development isolated tests end of schedule morale replacement trace the daily job priority, league player iteration and replacement draws from moralekernel tables 38 and 17.  end of schedule morale replacement 
+ build 01.003.001. guest addresses.  examples . 
+ daily job priority 
+ 0x3aee59a creates  type 3 . parameter 1 gets remaining days including today at 0x3aee5e2. parameter 4 marks weekday zero. parameters 8 and 9 are zero-based month and day. the listener at 0x3a1ce74 selects type 3. at 0x3a1d203: 
+ 
+ if parameter 4 equals one, take the weekly branch. parameter 2 controls whether 0x3a1f900 runs. no reset here. 
+ otherwise month 8 and day 0 select a manager counter clear. 
+ otherwise parameter 1 equal to one reaches 0x3a21020 at 0x3a1d2ee. 
+ 
+ the  five saved schedules  match 89 daily payloads. september 13 takes the weekly path. september 14 at 23:59:59 has remaining count one and weekday flag zero. it is the only reset selection in this window. 
+ per player 
+ the team map takes  status  from +0x678 at 0x3a211dc on the manager path. after 0x3af7ca0 supplies ids, 0x3a21359 reads the padded player p. the signed organization byte p+0x1b7 indexes the map. when organization equals −1 but team word p+0x122 differs from −1, use 2. skip a resolved 4. use the following moralekernel 6053 columns. 
+ 
+ team performance at 0x3a21488 through 0x3d1ec40. bound age 14–75, status 0–3 and type p+0x1ad to 0–6. in table 38, column 5 × type contains age pairs. clamp to their outer limits and find the inclusive pair. the matching pair in column 5 × type + 1 + status gives the draw range. 
+ individual at 0x3a2155e through 0x3d20bf0. table 17 column 7 groups p+0x1c8 at 36–50, 51–65, 66–80 and 81–99 after clamping. column 8 gives percentage pairs 0–25, 13–40, 45–75 and 70–100. the chosen percentage then samples 50–60. that last range is identical for every type column 0–6 and subtype pair 1–6 from p+0x1a5. 
+ 
+ for an ascending range l to h and supplied draw d, use min(h, l + floor((h − l + 1) × d / 100)). see 0x38c3680 and 0x38bedd0. on change, clear p+0x193 and write p+0x194 or +0x195. at 0x3a212c0 clear both five-word buffers to −1. recompute  personal morale  and submit at 0x3a21310. 
+  checks  replay the daily branch and separately test 16,800 combinations of age, status, type and draw, 900 overall boundary cases, organization controls and three starting pairs. supply map results, age and draws 0–99, model packed clamps and stop before database persistence. excludes other changes on the same date. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>End of schedule morale replacement</h3><p>Trace the daily job priority, league player iteration and replacement draws from MoraleKernel tables 38 and 17.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawseriesmood-415.html" class="card" data-topic="Development" data-find="development isolated tests playoff series recognition to player morale connect the bracket score loop to four event 26 rows, the club status multiplier and the component cap.  playoff series recognition to player morale 
  build 01.003.001. guest addresses.  results . 
  0x3b1f0ad reads  round code  at league +0x1b4. 0x3b1f144 hands it to 0x3b1f1b0. the key from 0x3998e40 and length table at 0xdfd14a0 feed 0x3a71250. in the tested best-of-five and best-of-seven branches, 0x3a714a3 checks score availability and 0x3a7161b and 0x3a71637 compare wins against half the series length. winner and loser go to frame −0x38 and −0x3c. without a clinch the false return skips the events at 0x3b1f49d. 
  with the service present, 0x3b1f4d9–0x3b1f522 selects the following  team events  via 0x3c4d550 or 0x3c4d530. each uses playermorale 7818 table 38. trait t is personalitytrait1, p+0x1a7. percentages below are for t = 1 through 10. 
