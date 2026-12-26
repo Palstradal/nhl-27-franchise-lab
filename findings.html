@@ -17,9 +17,23 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">419 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">420 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawmoverecovery-421.html" class="card" data-topic="Development" data-find="development isolated tests joining a club and paying back a morale loss reason 11 writes individual morale and a recoverable balance. table 39 shapes daily payments and the timing matches 17 saved balances.  joining a club and paying back a morale loss 
+<div id="reports"><a href="rawentry-422.html" class="card" data-topic="Development" data-find="development isolated tests start values before reason 11 reconstruct the five entry components, table 34 management weights and independent bounds before rating distribution.  start values before reason 11 
+ build 01.003.001. guest addresses.  worked example . 
+ the join handler at 0x3a1dbb0 reads the destination group using the map at +0x678 with fallback 1, then the club record at 0x3a1dd52. at 0x3a1dd64 it calls 0x3a219f0. group 4 returns without resetting. the separate move type 3 exit at 0x3a1de42 skips the  temporary debit . 
+ for groups 0–3, the writes at 0x3a21bf1 through 0x3a21c33 replace the five components at working player p+0x194 through p+0x198 and clear p+0x193. selector 5 immediately recomputes the total. 
+ 
+ components 0 and 1 use  the same two draws  from tables 38 and 17. the entry path also sets 2 to 50, calculates 3, and sets 4 to zero. 
+ for component 3, 0x3d1f2e0 uses table 34. bound type k at p+0x1ad to 0–6 and subtype b at p+0x1a5 to 1–6. bound club +0x128 and +0x1bb to 0–3 and 0–4 respectively. call them c and d. their ui labels remain open. 
+ 
+  i, j, w = columns 3k, 3k+1, 3k+2 at index b−1
+management = floor(column[21+i][c] × w / 100)
+           + floor(column[28+j][d] × (100−w) / 100)
+  
+ in the shipped data i always equals 3 and column 24 always returns 80. varying c therefore has no effect here. management spans 70–82. with subtype 1, setting d from 0 to 4 raises type 1 from 70 to 80 but lowers type 4 from 80 to 75. 
+  tests  check 4,200 combinations including the bypass, then 726 profiles × 4 groups × 3 draw pairs with c = 0 and d = 2. supply age, calculated role, club and draws, model the packed clamp and intercept the rating request before distribution. for each profile and group, enumerate both independent sets of 100 draws and every d. combine minima and maxima separately because each enters through a nondecreasing weight. 
+ for 17 saved type 6 players, individual plus remaining balance falls within the possible starting range for all 17 using  padded save +0x1cb  as working p+0x1c8. using +0x1c8 directly in the saved layout fits only two. this checks compatibility with the starting calculation without recovering the original rolls. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Start values before reason 11</h3><p>Reconstruct the five entry components, table 34 management weights and independent bounds before rating distribution.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawmoverecovery-421.html" class="card" data-topic="Development" data-find="development isolated tests joining a club and paying back a morale loss reason 11 writes individual morale and a recoverable balance. table 39 shapes daily payments and the timing matches 17 saved balances.  joining a club and paying back a morale loss 
  build 01.003.001. guest addresses.  examples . use padded player p and table numbers in moralekernel 6053. 
  initial change 
  the  two-club event  calls 0x3a1dbb0 with type 1. event 4 can supply type 6 at 0x3a1d4c4. the handler writes the type at p+0x17f and join date at p+0xe6. type 3 takes a different exit at 0x3a1de42. the tested calculation starts at 0x3a1de5e with age, role and the previously captured trait p+0x1a6. use age 14–75 and trait 1–10 after clamping. 
