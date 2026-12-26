@@ -17,9 +17,80 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">381 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">383 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawreleaseclock-383.html" class="card" data-topic="Scoring" data-find="scoring isolated tests residual shot deadline and early termination replay 6,000 residual shot deadlines and weight both units by survival to the next attempt.  residual shot deadline and early termination 
+<div id="reports"><a href="rawrulepreset-385.html" class="card" data-topic="Scoring" data-find="scoring isolated tests custom rule indices and preset replacement map saved 1078 through internal selector 7 to rule 0xc70 and isolate the five fixed overrides.  custom rule indices and preset replacement 
+ build 01.003.001. guest addresses.  interpretation . 
+ 0x39604e5–0x396050c constructs feleaguemanager::mferules with vtable 0xe7ab628. in the ordinary path, 0x37e64f0 builds the settings-to-index pairs and 0x37e9695–0x37e96c8 installs the reverse map. a lookup at 0x39710d0 uses 0x37ea8d0 with third argument zero. map at settings +0x120, value +4, then  0x37e9fd0 . 
+ at 0x3971990 unsigned input minus one below five selects one of five pointers at 0xe7acc68. read nine signed dwords in the order below. otherwise use virtual +0x10 for each selector. pass both paths to +0x28. its +0x68 lookup reaches 0x39710f0 and table 0xdfc8700. 
+  
+ 
+ 
+ selector 
+ saved key 
+ rule key 
+ 
+ 
+ 
+ 
+ 1 
+ 17 
+ 0xc74 
+ 
+ 
+ 2 
+ 18 
+ 0xc6a 
+ 
+ 
+ 3 
+ 11 
+ 0xc73 
+ 
+ 
+ 4 
+ 12 
+ 0xc6e 
+ 
+ 
+ 7 
+ 1078 
+ 0xc70 
+ 
+ 
+ 5 
+ 13 
+ 0xc84 
+ 
+ 
+ 6 
+ 14 
+ 0xc6f 
+ 
+ 
+ 8 
+ 236 
+ 0xc7a 
+ 
+ 
+ 10 
+ 68 
+ 0xc81 
+ 
+ 
+  
+ at 0x397154d subtract 0xc65, set one bit at record +0x10 and write the signed value at +0x28 + 16 × bit index. capture the call at 0x39715a8 to service 3 slot +0x3c0. the match at 0x3802b24 requests service 5 and later slot +0x1b0. feed the captured fields unchanged to the  presence check  as an explicit assumption. rule 0xc70 reaches s+0x7038. the ordinary scoring checks at 0x3815fa7 and 0x381608d both use it. the clock checks at 0x381412d–0x3814135 compare queue deadlines before calling removal with reason 2. 
+  checks  supply node storage, service pointers and the decoded pairs. the nine values are in emission order. the final seven are simulation slots 0–6 starting at u+0x38. mutating only the in-memory 1078 test input through 0–4 changed the custom output as expected. all 25 fixed-preset controls stayed identical. this establishes the conversion and conditional effect, without claiming a captured in-match transfer. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Custom rule indices and preset replacement</h3><p>Map saved 1078 through internal selector 7 to rule 0xc70 and isolate the five fixed overrides.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawsimkeys-384.html" class="card" data-topic="Scoring" data-find="scoring isolated tests settings pairs, rule presence and shot frequency compare the saved pairs to 533 registered keys and replay the scoring service and the independent match-rule presence mask.  settings pairs, rule presence and shot frequency 
+ build 01.003.001. guest addresses.  results . 
+ saved pairs 
+ in these five franchise payloads the gap between the seventh and eighth compressed frames contains zero to three alignment bytes followed by 524 strictly increasing little-endian signed dword key and value pairs. the start is 5,225 bytes before frame eight. the pair −1, 0 follows. this locator is specific to the tested layout. the block is separate from  igrw . 
+ run 0x3730290 up to 0x37335f8. compare saved ids to 533 entries from 0xfa435c0 at stride 16 with name pointer +8. 0x36bb788–0x36bb8c8 uses this registry when reading the tree. every saved key is registered. nine registrations were absent. 
+ two sources in 0x3802ac0 
+ 
+ at 0x38031fc and 0x380321b use 422 and 434 via 0x37e9fd0. on the ordinary branch service 8 supplies the object. the tree at +0x6a0 uses root +0x6b0, child +8 for lower keys and +0 for higher, signed key +0x20 and value +0x24. a missing key reads the header&#x27;s +0x24. use an explicit sentinel in tests. the stored shooting value reaches u+0x54, frequency 2 selects table 19 columns 33–35 at u+0x5c through +0x64. 
+ at 0x38030fd the rule provider fills a separate object r. slot +0x38 of 0xe79a290 resolves to 0x36fe0a0. for j = key − 0xc65, require 0 ≤ j ≤ 32 and bit j at r+0x10. otherwise return zero. read the signed dword at r+0x28 + 16j. rule_jailbreak at 0x6786380 uses 0xc70, bit 11. only raw 1–3 enable  release  via 0x38e9950. the settings registry&#x27;s 1078 is a different identifier. 
+ 
+  checks  reconstruct the ordinary tree with the saved pairs and supply its service pointer. test 522 direct reads excluding special keys 70 and 274, all nine shooting and frequency combinations, 33 individual rule bits and absent or full masks. when global 0xfa478b0 points to an object with +8 equal to 8, a matching entry in the override map at settings +0xe8 can bypass the tree. a synthetic hit for 434 with mode word 4 returned zero. no live override, save loader or match rule transfer is assumed. repeat the  prior clock experiment  with the decoded frequency. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Settings pairs, rule presence and shot frequency</h3><p>Compare the saved pairs to 533 registered keys and replay the scoring service and the independent match-rule presence mask.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawreleaseclock-383.html" class="card" data-topic="Scoring" data-find="scoring isolated tests residual shot deadline and early termination replay 6,000 residual shot deadlines and weight both units by survival to the next attempt.  residual shot deadline and early termination 
  build 01.003.001. guest addresses.  results . 
  after the  contact branch , 0x380139c reschedules the contact at frame −0x78. with no reservation and no special exit, 0x3801533 compares signed shot deadline −0x7c to the current clock. strictly later survives. otherwise 0x38ebd20 supplies a fresh interval from s+0x6eac. the earlier deadline wins at 0x380154e. test current time 500, 0, 1, 10 or 25 seconds pending, five counts, three settings and all 100 complementary roll pairs. 
  use the  timed pp units  with 128 clocks and 2,048 seeded opportunity sequences per team, common across conditions. for each draw at t below 120, take the active mixed unit. use  5v4 weights  including floor(0.75 × skip), and an 80% continuation assumption for both sides. a side passing that gate increments the count. schedule the next delay using the  prior  count and setting 1. hold conversion inputs at the earlier first-chance fixture. count opponent attempts for pace while suppressing opponent goals. 
