@@ -17,9 +17,67 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">341 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawinjurygrowth-343.html" class="card" data-topic="Development" data-find="development hypothesis from days unavailable to development opportunities combine the saved 84-game schedules, daily return thresholds and the natural growth routine for 8,320 matched skater comparisons.  from days unavailable to development opportunities 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">342 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawinjurytime-344.html" class="card" data-topic="Scoring" data-find="scoring isolated tests injury fields from match events to the healing counter resolve keys 0xd46, 0xd47 and 0x1271 and trace skater and goalie result inputs into player +0x169.  injury fields from match events to the healing counter 
+ build 01.003.001. guest addresses, zero-based rows.  worked examples . labels below describe the field registration verified 24 bytes before each key load. 
+  
+ 
+ 
+ key 
+ instruction 
+ meaning 
+ 
+ 
+ 
+ 
+ 0x1270 
+ 0x66da124 
+ general injury occurrence 
+ 
+ 
+ 0x1271 
+ 0x66da224 
+ cpu injury occurrence 
+ 
+ 
+ 0xc6f 
+ 0x678629e 
+ injury rule 
+ 
+ 
+ 0xbaa 
+ 0x677b4d4 
+ player injury severity 
+ 
+ 
+ 0xbad 
+ 0x677b7d4 
+ player injury type 
+ 
+ 
+ 0xbf0 
+ 0x677fad4 
+ player seconds played 
+ 
+ 
+ 0xd46 
+ 0x67931b4 
+ skater shifts played while injured 
+ 
+ 
+ 0xd47 
+ 0x67932b4 
+ skater seconds played before injury 
+ 
+ 
+  
+ the cpu key feeds the  result cutoff lookup  at 0x380330d. the setting at 0x3b02b63 instead reads 0xc6f before the  roster check . they are different tests. 
+ counter transfer 
+ use the  event accumulator  and 12-byte map rows. skater table 0xeefd420 rows 72 and 73 transfer +0x120 and +0x124 into type and severity without addition. rows 76 and 77 add +0x130 and +0x134 to the two skater time fields. the loop at 0x37f797a skips zero contributions. goalie table 0xeefd840 rows 66 and 67 map +0x108 and +0x10c to the same type and severity keys. 
+ 0x39d2260 requests 0xbad. for a positive type, 0x39d2cf9 reads total seconds. selector 1 and local type zero enter the adjusted skater path. at 0x39d2fe4 read shifts. if the signed value is positive subtract the seconds read at 0x39d2ffe, otherwise use zero. selector 0 takes the original seconds straight to 0x39d317d. a prior injury bypasses the subtraction but still has to pass replacement checks. 
+ at 0x39d3190 read severity. the push at 0x39d31d7 supplies seconds to 0x3767380. for a fresh accepted injury, integer division by 60 at 0x37679c8–0x37679f5 stores whole minutes at local +0xf. at 0x3afc124 the player writer puts that byte at +0x169 for  daily healing . 
+  checks  cover 414 skater handoffs, one additive merge and 1,030 goalie cases across both sides. skaters used a shift event and injury event, then the result loop. the shift count and prior-time fields started at zero and were subsequently varied in the fixture. for goalies the test checked the mapping and supplied the event outputs directly. object services, field storage, stage and draws were supplied. the time branch, duration writer and player copy ran on private records. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Injury fields from match events to the healing counter</h3><p>Resolve keys 0xd46, 0xd47 and 0x1271 and trace skater and goalie result inputs into player +0x169.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawinjurygrowth-343.html" class="card" data-topic="Development" data-find="development hypothesis from days unavailable to development opportunities combine the saved 84-game schedules, daily return thresholds and the natural growth routine for 8,320 matched skater comparisons.  from days unavailable to development opportunities 
  build 01.003.001. guest addresses.  player results . this is a projection combining tested routines. no live season was advanced. 
  calendar model 
  read the  opening schedules . all five sets match. use the two 8-bit team indices in each packed bufc row. group the 1,344 nhl rows into 32 ordered calendars of 84 dates. 
@@ -277,7 +335,7 @@
   checks  covered 44 types, days 1–120, requested modes 1–3 and two global values. used the +0x1c8 skill block, other local state zero and inline storage for adjustment lists. allocation and cleanup calls were skipped. mode 3 with global 4 changed 133 available type/day pairs excluding id 10. the input skill block stayed unchanged in every test. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></span><div><span class="tag">Ratings · Isolated tests</span><h3>Injury rating deductions by skill and reader</h3><p>Compare two skill readers across 31,680 cases. Includes all 44 injury IDs at the exact availability threshold and the role of the requested rating mode.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawhealdays-341.html" class="card" data-topic="Scoring" data-find="scoring isolated tests daily healing and the one-use minutes field follow whole minutes through the player writer into the daily recovery and cancellation rolls in enhancedkernel 109 and 111.  daily healing and the one-use minutes field 
  build 01.003.001. guest addresses.  examples . 
  input 
- at 0x39d2cf9 read  icetimeinseconds  key 0xbf0. on the selector 1 path with local type zero, 0x39d2fdf–0x39d300d substitutes zero when key 0xd46 is nonpositive, otherwise subtracts 0xd47 from that time. selector 0 and an existing type bypass this subtraction. the two keys are unlabelled here. the seventh argument to 0x3767380 goes through signed division by 60 at 0x37679c8–0x37679f5 when storing a positive duration. the low byte goes to local +0xf. 
+ at 0x39d2cf9 read  icetimeinseconds  key 0xbf0. on the selector 1 path with local type zero, 0x39d2fdf–0x39d300d substitutes zero when shifts played while injured (0xd46) are nonpositive, otherwise subtracts seconds played before the injury (0xd47).  field names and handoff . selector 0 and an existing type bypass this subtraction. the seventh argument to 0x3767380 goes through signed division by 60 at 0x37679c8–0x37679f5 when storing a positive duration. the low byte goes to local +0xf. 
  in the write block at 0x3afc0c1, local +0xf becomes player +0x169, +0xd becomes +0x16a (remaining), +0xb becomes +0x16e (initial) and +9 becomes +0x171 (type). only nonnegative seconds were tested. 
  daily player loop 
  0x39d3bf1 calls 0x39d4730 under calendar conditions. the loop reads a player at 0x39d4974. at 0x39d4a53, step = 1 + (draw below 7), with draw in 0–99. if the unsigned minutes byte is positive, 0x37670d0 receives type, minutes and the constant 8. it calls 0x3cb9e80. 
@@ -319,7 +377,7 @@
   checks  cover 2,600 selector sweeps and 70,400 date cases with a supplied stage, first draw 99, empty record, no individual service and no reporting service. the weighted estimates use uniform independent draws and the original category, type and severity weights. the seven replacement rolls all exceed t for every selectable key and finish at t + 27 when applied in stage 2. a paired type id uses the same duration row. these dates precede daily updates. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Injury type, severity and the Franchise end date</h3><p>Trace enhancedkernel 108–111 through type selection, severity, a second duration roll and the preseason adjustment to the stored end date.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawinjurygate-338.html" class="card" data-topic="Scoring" data-find="scoring isolated tests injury event to player result setting 0x1271 selects simengine 4 columns 9 and 10. event 22 consumes a team slot before testing its saved draw.  injury event to player result 
  build 01.003.001. guest addresses, zero-based tables.  worked examples . 
  cutoff selection 
- at 0x38032be and 0x380330d the lookup requests key 0x1271. for signed integer return x in 0–100, 0x3803315–0x380335b stores floor((6x + 50) / 100) at simulation +0x6fa0. the caller supplies that index to 0x38ee680 with selectors 0 and 1. the helper clamps to the column length in simengine 418 table 4. column 9 gives 0, 30, 60, 90, 100 and column 10 gives 0, 20, 40, 60, 70. no additional increase above input 59 on this path. a menu-to-key conversion has not been verified. 
+ at 0x38032be and 0x380330d the lookup requests key 0x1271. for signed integer return x in 0–100, 0x3803315–0x380335b stores floor((6x + 50) / 100) at simulation +0x6fa0. the caller supplies that index to 0x38ee680 with selectors 0 and 1. the helper clamps to the column length in simengine 418 table 4. column 9 gives 0, 30, 60, 90, 100 and column 10 gives 0, 20, 40, 60, 70. no additional increase above input 59 on this path. a menu-to-key conversion has not been verified. key 0x1271 is  the cpu injury level . 
  at 0x3806efa, 0x3808004 and 0x3809600 the two values feed 0x37f6970. d denotes its result object. d +0x34 and +0x38 hold the two cutoffs. they are indexed by prior event count, not team. 
  event 0x16 
  the  writer  stores the draw as a word at event +2. player slot at +0x11 sends 0–17 to 0x37fc7d0 and 18–19 to 0x37fcb90. at 0x37fc930 and 0x37fd184 read the old dword at d +0x2c + 4 × side, then increment it. reject if unsigned old count exceeds 1 or the signed word is greater than or equal to cutoff[old]. the earlier on-ice exclusion is independent of this branch. 
