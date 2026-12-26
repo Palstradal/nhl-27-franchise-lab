@@ -17,9 +17,55 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">317 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">319 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawcupstats-319.html" class="card" data-topic="Scoring" data-find="scoring isolated tests applying the stage adjustment to skater credit measure individual goals and both assist credits with the stage term isolated and reconcile both team totals.  applying the stage adjustment to skater credit 
+<div id="reports"><a href="rawcupcurve-321.html" class="card" data-topic="Scoring" data-find="scoring isolated tests where the five opposition points change the cutoff split the playoff conversion difference into five integer steps and recover team and individual rates.  where the five opposition points change the cutoff 
+ build 01.003.001. guest addresses.  results . 
+ use  0x38ead20  for the integer cutoff c. in simengine 28 the forward input column is 20 and defense is 23. output is the next column when  s+0x6f0c  is clear and two columns later when set. this shot flag is distinct from the league context. on the forward clear path the five consecutive drops beginning at −25 are 2, 3, 3, 3 and 2 percentage points. 
+ for each of the 870 directed pairings reuse the  timed share  of each shooter against each selected defense row. multiply by the probability of each route and surviving both early exits. group this mass by position class, flag and signed difference d before adding the stage term. the cached difference already includes the reference defense term. replace it with the opponent&#x27;s term only on the clear path. 
+ for each starting value t from d through d + 4, credit weight × (c(t) − c(t + 1)) to t. summing these contributions recovers weight × (c(d) − c(d + 5)). divide by the entire group&#x27;s lost goals, including both flags, to express the contribution as a percentage. a shot starting at −27 and ending at −22 contributes three steps inside the steep section. 
+  checks  reconcile the four team means within 1e−8 and recover the largest personal decline in both rotations. the changed share uses the reached mass within each branch as denominator. in rotation 1 the set flag is only 4.50% of forward mass reaching the cutoff but contributes 37.36% of the forward loss. the high-accuracy group uses original roster wrist accuracy of at least 90. weights include coaching, fit and shooter rest under the same neutral team adjustment as the original comparison. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Where the five opposition points change the cutoff</h3><p>Split the playoff conversion difference into five integer steps and recover team and individual rates.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcupbench-320.html" class="card" data-topic="Scoring" data-find="scoring isolated tests stage-dependent next-unit weights follow the stage byte through both coaching calls and check every paired table entry for a change in weights.  stage-dependent next-unit weights 
+ build 01.003.001. guest addresses.  results . 
+ at 0x3803e68 and 0x3803ef7 the  context at s+0x54  becomes argument seven to 0x3809620. the load at 0x3809661 reaches side +0x2e0 at 0x380978c. at 0x380dd4c the initial coaching call receives this dword. at 0x37f5e86 the comparison with 3 supplies both byte writes to +0x78 through pointers +0x48 and +0x50. verified both writes with contexts 0–4. other paths selecting context 3 share this condition. 
+ 0x3f46ace and 0x3f46832 zero-extend the flag for  forward and defense kernels . for tuning resource 10595 compare the resulting weight vectors for adjacent entries 2q and 2q+1 in every band of every unit. the four differences all use q = 4 with every comparison disabled. rows below are zero-based. 
+  
+ 
+ 
+ table 
+ current row 
+ weight column before 
+ weight column after 
+ 
+ 
+ 
+ 
+ 28 
+ 3 
+ 4 
+ 6 
+ 
+ 
+ 29 
+ 2 
+ 2 
+ 5 
+ 
+ 
+ 33 
+ 1 
+ 5 
+ 3 
+ 
+ 
+ 34 
+ 1 
+ 5 
+ 3 
+ 
+ 
+  
+ the signed band is −5 through −4 after clamping. checked 700 paired entries and 57,460 combinations with margins −6 to +6 and every score vector on n ordered values for n rows, including ties. 1,698 combinations changed. for the affected rows tested all 100 draws on both sides of the switch at −4, −5 and −6, totaling 2,400 calls. 
+  shift checks  use  staggered changes  with descending scores, common initial draws and the same random sequence per pair. a different schedule can consume draws at different times, moving sample averages slightly even in the unchanged group. six pairs per combination at 0 and −3 and 96 per combination at −4. no special teams or game-state feedback. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Stage-dependent next-unit weights</h3><p>Follow the stage byte through both coaching calls and check every paired table entry for a change in weights.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawcupstats-319.html" class="card" data-topic="Scoring" data-find="scoring isolated tests applying the stage adjustment to skater credit measure individual goals and both assist credits with the stage term isolated and reconcile both team totals.  applying the stage adjustment to skater credit 
  build 01.003.001.  results . 
  use the same  timed production calculation  for each complete lineup and its 29 opponents. for each rotation reuse the 72,000 seconds of active slots and rest scales. make a second copy of the opposing target vector with five added to each entry, equivalent to  the extra term at 0x38115f3 . keep every other input including goalie choice, staff and fit unchanged. 
  for skater i, sum the change in his goal probability and the changes in every teammate&#x27;s goal probability weighted by i&#x27;s conditional first and second credit shares. the latter shares stay constant within a given active state and scorer. exposure and shooter counts must match exactly. the four means across clubs must reproduce the earlier team results within 1e−8. 
