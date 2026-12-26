@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>X-Factor skill scoring and candidate list layout · Franchise Lab</title><meta name="description" content="Recover the skill curves, exclusive ID limits and two scores carried into X-Factor selection.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>X-Factor skill scoring and candidate list layout</h1>
+<p>Build 01.003.001. Guest addresses. <a href="abilityskills-327.html">Position chart and examples</a>. Resource 2580 matched between the two installations. Column numbers are zero-based within each ability record. Use the <a href="rawattributes-008.html">skill slots</a>, with Overall in slot zero.</p>
+<h2>Range and ownership</h2>
+<p>In 0x38f6b10 let R be output +0x97e0. Setup at 0x38f7502 and 0x38f7979 feeds 0x38f7af0. The start at R+0x1d8 and exclusive end at R+0x54 give [0,25) for skaters and [26,30) for goalies. See 0x38f7bf5 and 0x38f7cb0–0x38f7cc6. Mask 0x104400 skips IDs 10, 14 and 20. At 0x38f7ce5–0x38f7cf4 mode 0 skips existing IDs. Modes 1 through 3 require an existing ID.</p>
+<p>In a private memory fixture only, increasing the end by one admitted ID 25 or 30. Eight paired controls covered four positions, empty lists with skills at 99 for gains and the end ID already held with skills at 36 for loss. Stock cases excluded the ID every time. Editing just the weights would leave the loop boundary intact.</p>
+<h2>Per-ability layout</h2>
+<p>At 0x38f7d50 match ID in column 0. Skater records take 56 columns of table 4. Goalie records take 40 columns of table 10. For skill index j from 0 through 3 require both +1[j] and the direction flag to be nonzero. Read the supplied unsigned byte at slot +2[j].</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Relative column</th>
+<th>Skater gain</th>
+<th>Skater loss</th>
+<th>Goalie gain</th>
+<th>Goalie loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction flag</td>
+<td>3</td>
+<td>30</td>
+<td>3</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Rating axis</td>
+<td>4 + 4j</td>
+<td>31 + 4j</td>
+<td>4 + 2j</td>
+<td>23 + 2j</td>
+</tr>
+<tr>
+<td>Weight in percent</td>
+<td>20</td>
+<td>47</td>
+<td>12</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Deduction at index 0</td>
+<td>29</td>
+<td>55</td>
+<td>21</td>
+<td>39</td>
+</tr>
+</tbody>
+</table></div>
+<p>Output column is axis +1 for center or goalie, +2 for wing, +3 for defense. At 0x38f7f07 use 0x38c3220 with final argument 1. At 0x38f7f4b–0x38f7f69 truncate each weighted contribution separately.</p>
+<pre><code>score = sum(trunc(curve(rating) * weight / 100) for each active skill)
+if score &gt; 0:
+    adjusted = max(1, score - deduction)
+    append(adjusted, score, table * 100000 + record_column, id)
+</code></pre>
+<p>At 0x38f8144 these are signed 32-bit fields at +8, +12, +16 and +20 in a 24-byte entry. The vector pointer is at R+0x3b8 and count at R+0x898. Capture before 0x38f81b0 changes the values.</p>
+<p><a href="methods.html">Checks</a> matched 1,696 ordered lists across uniform inputs and mixed skills with one or two owned IDs. At 99 the new lists held 21 center, 20 wing, 15 defense or four goalie entries. The final weight dump includes records outside the scanned range. These are qualification scores before subsequent modifiers and draws.</p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="abilityskills-327.html">Which ratings help a player develop each X-Factor?</a><small>See the position rules and skill weights for 26 X-Factors, plus two abilities the development loop skips.</small></li><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><h3>From the calculation</h3><pre><code>score = sum(trunc(curve(rating) * weight / 100) for each active skill)
+if score &gt; 0:
+    adjusted = max(1, score - deduction)
+    append(adjusted, score, table * 100000 + record_column, id)
+</code></pre><p><a href="rawabilityskills-327.html">X-Factor skill scoring and candidate list layout</a></p><ul class="readlist"><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li><li><a href="rawcalendar-176.html">Manager day, saved season and two year consumers</a><small>Follow settings 0, 2 and 25 into the manager and compare the two year calculations across 1,440 controlled inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Recover the skill curves, exclusive ID limits and two scores carried into X-Factor selection.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

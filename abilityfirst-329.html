@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How likely is a player to get a first X-Factor? · Franchise Lab</title><meta name="description" content="At opening ratings, 12 of 4,419 players without X-Factors had a positive chance in a single regular development evaluation.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="player-growth.html">Player growth</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>How likely is a player to get a first X-Factor?</h1>
+<p>A 25-year-old goalie at 87 Overall had the best chance in the opening records. His initial check was guaranteed. Post to Post, Sponge, Dialed In and Showstopper each had a 7% roll. Four independent opportunities give a <strong>25.19% chance of at least one</strong> because the chance of missing all four is 0.93 raised to the fourth power.</p>
+<p>That is for <strong>one regular development evaluation at these ratings</strong>. It takes a <a href="abilityclock-326.html">qualifying update</a> to reach the routine, and skills can change before it runs. These are calculated chances under independent uniform draws. They cannot tell us how many players will earn an ability this season.</p>
+<h2>Where the chances disappear</h2>
+<p>I used one copy of the opening player pool with age calculated on June 18, 2026. All 4,419 players here started with empty slots.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Outcome of the calculation</th>
+<th>Players</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below the age or Overall needed for a draw</td>
+<td>3,254</td>
+</tr>
+<tr>
+<td>First roll has zero chance</td>
+<td>986</td>
+</tr>
+<tr>
+<td>First roll possible, no positive skill score</td>
+<td>3</td>
+</tr>
+<tr>
+<td>At least one positive skill score, every individual cutoff zero</td>
+<td>164</td>
+</tr>
+<tr>
+<td>At least one way to earn an ability</td>
+<td>12</td>
+</tr>
+</tbody>
+</table></div>
+<p>The lowest Overall with a chance was 82, at 0.50%. One of 14 players at 85 had a chance, compared with seven of seven at 86. The samples are small. <strong>86 is not a universal requirement.</strong> Different <a href="abilityskills-327.html">skill combinations</a>, <a href="abilityodds-328.html">styles</a> and ages give different results.</p>
+<h2>What happens as a young center improves?</h2>
+<p>For a controlled comparison I set every skill and Overall to the same number, with playmaker style. Each cell starts with an empty list and includes the initial age and Overall roll.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Ratings</th>
+<th>Age 18</th>
+<th>Age 22</th>
+<th>Age 26</th>
+<th>Age 35</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>84</td>
+<td>0%</td>
+<td>0%</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>85</td>
+<td>3.00%</td>
+<td>0%</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>86</td>
+<td>8.76%</td>
+<td>3.32%</td>
+<td>3.00%</td>
+<td>0.52%</td>
+</tr>
+<tr>
+<td>87</td>
+<td>34.50%</td>
+<td>30.19%</td>
+<td>30.19%</td>
+<td>6.63%</td>
+</tr>
+<tr>
+<td>88</td>
+<td>50.43%</td>
+<td>42.90%</td>
+<td>42.28%</td>
+<td>37.93%</td>
+</tr>
+<tr>
+<td>89</td>
+<td>89.62%</td>
+<td>76.74%</td>
+<td>73.67%</td>
+<td>69.39%</td>
+</tr>
+<tr>
+<td>90</td>
+<td>99.90%</td>
+<td>97.50%</td>
+<td>96.68%</td>
+<td>95.91%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The jump from 88 to 89 is especially large in this example. It changes every skill at once. One point of Overall earned through a single skill can have a very different effect.</p>
+<p><a href="rawabilityfirst-329.html">Probability calculation and single-hit controls</a></p><div class="further"><div class="overline">Explore Player growth</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="prospects-017.html">Why two prospects with the same rating can develop differently</a><small>Compare young players across positions, then follow the transition to the age-based growth rolls.</small></li><li><a href="leagues-033.html">Do AHL and playoff games count for development?</a><small>NHL regular-season games set the season adjustment threshold. AHL regular-season usage can also affect daily growth.</small></li><li><a href="usage-010.html">Why more ice time can stop helping a prospect</a><small>More playing time can help one player and slow another. See how role, appearances and the direction of growth interact.</small></li><li><a href="points-308.html">How often does the rotation change the points leader?</a><small>Compare team leaders in goals, primary and secondary assists, points and points per ice time across two shift rotations.</small></li><li><a href="points-032.html">How many points does a prospect need?</a><small>Find the season point totals that avoid a loss or earn a positive statistical change at 50 and 82 qualifying games.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><h3>From the calculation</h3><pre><code>chance_percent = G * (1 - product(1 - c / 100 for each positive cutoff))
+</code></pre><p><a href="rawabilityfirst-329.html">Probability of at least one new ability</a></p><ul class="readlist"><li><a href="rawabilityfirst-329.html">Probability of at least one new ability</a><small>Combine the initial check and individual cutoffs for empty lists, then test every positive opening opportunity against the writer.</small></li><li><a href="rawjunior-017.html">How position changes the growth request before 18</a><small>Trace the under-18 position curves, including a goalie drop and three age-17 rows skipped on a normal one-year advance.</small></li><li><a href="rawearly-016.html">Annual targets for young players</a><small>Trace the age advance, the two annual growth curves and the persistent adjustment to a prospect&#x27;s profile score.</small></li><li><a href="rawprofile-124.html">Stored secondary rating, signed offset and age cap</a><small>Feed the saved profile and current overall into the original field 10 writer and compare every player.</small></li><li><a href="rawprofile-013.html">How the game fills in a missing development profile</a><small>Recover how missing profiles get a rating range, a value within it and an independent growth curve setting.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · At opening ratings, 12 of 4,419 players without X-Factors had a positive chance in a single regular development evaluation.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="002-growth-tests.html">Daily growth tests</a></li><li><a href="002-curves.html">Curve tests</a></li><li><a href="005-worth.html">Season benchmarks and performance tests</a></li><li><a href="002-stats.html">Stat helper checks</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>

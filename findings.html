@@ -17,9 +17,155 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">324 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">327 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawabilityclock-326.html" class="card" data-topic="Development" data-find="development isolated tests in-season and final entry to 0x38f6b10 trace both growth callers and replay the shared ability decision across 4,160 young skater paths.  in-season and final entry to 0x38f6b10 
+<div id="reports"><a href="rawabilityfirst-329.html" class="card" data-topic="Development" data-find="development isolated tests probability of at least one new ability combine the initial check and individual cutoffs for empty lists, then test every positive opening opportunity against the writer.  probability of at least one new ability 
+ build 01.003.001. guest addresses.  examples . one 4,769-player opening snapshot from the later group of the five matched files. exclude 350 players already holding an ability. supply june 18, 2026 ages and opening values for style, position, potential, individual ratings and recalculated overall. 
+ conditions 
+ input mode 0 at 0x38f6b10. use the  initial gain cutoff  g and  individual cutoffs  c from pass 0 at 0x38f79fc. with an empty list, the loss check has no existing id to remove or reduce. if every new candidate fails, there is no existing ability to raise. follow the all-miss path to collect every opportunity, avoiding early truncation after many successes. 
+  chance_percent = g * (1 - product(1 - c / 100 for each positive cutoff))
+  
+ set g to zero when the draw is unavailable. the empty product is 1. this computes the chance of any success under independent draws from 0 through 99. it does not apportion the three final slots among successful candidates. 
+  checks  tested every one of the 36 positive opening opportunities. isolate a single hit at c−1 with all other candidate draws at 99 and the first draw at g−1. verify a single tier 1 entry of the expected id through 0x3999af0. repeat with the candidate at c and the first draw passing. no proposal. the uniform center sweep repeats both boundaries. the output lists ages 18, 22, 26, 30 and 35 in that order. 
+ only opening values were used for the population calculation. separate batch assignment, eligibility, future rating changes, the frequency of reviews and actual random stream correlations remain outside this estimate. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Probability of at least one new ability</h3><p>Combine the initial check and individual cutoffs for empty lists, then test every positive opening opportunity against the writer.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawabilityodds-328.html" class="card" data-topic="Development" data-find="development isolated tests from the raw x-factor score to a roll reproduce 5,029 candidate cutoffs across four development decisions and locate the disabled potential selector.  from the raw x-factor score to a roll 
+ build 01.003.001. guest addresses.  examples . use input mode 0 at 0x38f6b10. keep that input distinct from the pass number given to 0x38f81b0. pass 0 handles new abilities or removals. pass 1 handles raises or reductions. pass 2 at 0x38f79c8 uses separate selectors and falls outside this result. 
+ resource 2580 
+ start with the  skill record . at 0x38f8295 read the score at +12. the adjusted score at +8 is not used here. call the final axis column a and the first selector column s. all offsets below are relative to the start of that ability record. 
+  
+ 
+ 
+ path 
+ a 
+ s 
+ potential column 
+ 
+ 
+ 
+ 
+ skater gain 
+ 21 
+ 25 
+ 26 
+ 
+ 
+ skater loss 
+ 48 
+ 51 
+ 52 
+ 
+ 
+ goalie gain 
+ 13 
+ 17 
+ 18 
+ 
+ 
+ goalie loss 
+ 32 
+ 35 
+ 36 
+ 
+ 
+  
+ read signed selectors at s through s+3, each indexed by pass. a value of −1 bypasses that transform. all 31 records have −1 in the first two entries of both potential columns for their class. the overall and age tables use unsigned values including 150. 
+  
+ 
+ 
+ step 
+ call 
+ input at r 
+ score axis in table 5 
+ transform 
+ 
+ 
+ 
+ 
+ age 
+ 0x38f8401 
+ +0xf0 
+ 0 
+ table 6 
+ 
+ 
+ potential 
+ 0x38f858a 
+ +0xf8 
+ 1 
+ table 7, skipped 
+ 
+ 
+ style 
+ 0x38f8716 
+ +0xfc 
+ 2 
+ table 9 
+ 
+ 
+ overall 
+ 0x38f88aa 
+ +0xf4 
+ 3 
+ table 8 
+ 
+ 
+  
+ for the tested age and overall selectors s use 0x38c42a0 with columns 9s+8 for the second axis and 9s+1 for the first output, both flags 1. for style use 0x38c3220 with output column 14s+1+style, final flag 1. feed the integer output into the next step. at 0x38f88fe use 0x38c3220 on a and a+1+pass. a nonpositive result skips the draw. otherwise the test at 0x38f8963 requires a draw strictly below the cutoff. passing puts the ability into contention for a slot. 
+  checks  matched all intermediate scores and cutoffs with separate calls to the interpolators. across the 576 pairs, one side had 4,136 new, 341 raise, 454 remove and 98 reduce candidates. the other side changed only potential and matched every candidate, draw, proposal flag and final list. a hook at the potential call would fail the test on entry. the examples use  style group labels  and supplied overall. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>From the raw X-Factor score to a roll</h3><p>Reproduce 5,029 candidate cutoffs across four development decisions and locate the disabled Potential selector.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawabilityskills-327.html" class="card" data-topic="Development" data-find="development isolated tests x-factor skill scoring and candidate list layout recover the skill curves, exclusive id limits and two scores carried into x-factor selection.  x-factor skill scoring and candidate list layout 
+ build 01.003.001. guest addresses.  position chart and examples . resource 2580 matched between the two installations. column numbers are zero-based within each ability record. use the  skill slots , with overall in slot zero. 
+ range and ownership 
+ in 0x38f6b10 let r be output +0x97e0. setup at 0x38f7502 and 0x38f7979 feeds 0x38f7af0. the start at r+0x1d8 and exclusive end at r+0x54 give [0,25) for skaters and [26,30) for goalies. see 0x38f7bf5 and 0x38f7cb0–0x38f7cc6. mask 0x104400 skips ids 10, 14 and 20. at 0x38f7ce5–0x38f7cf4 mode 0 skips existing ids. modes 1 through 3 require an existing id. 
+ in a private memory fixture only, increasing the end by one admitted id 25 or 30. eight paired controls covered four positions, empty lists with skills at 99 for gains and the end id already held with skills at 36 for loss. stock cases excluded the id every time. editing just the weights would leave the loop boundary intact. 
+ per-ability layout 
+ at 0x38f7d50 match id in column 0. skater records take 56 columns of table 4. goalie records take 40 columns of table 10. for skill index j from 0 through 3 require both +1[j] and the direction flag to be nonzero. read the supplied unsigned byte at slot +2[j]. 
+  
+ 
+ 
+ relative column 
+ skater gain 
+ skater loss 
+ goalie gain 
+ goalie loss 
+ 
+ 
+ 
+ 
+ direction flag 
+ 3 
+ 30 
+ 3 
+ 22 
+ 
+ 
+ rating axis 
+ 4 + 4j 
+ 31 + 4j 
+ 4 + 2j 
+ 23 + 2j 
+ 
+ 
+ weight in percent 
+ 20 
+ 47 
+ 12 
+ 31 
+ 
+ 
+ deduction at index 0 
+ 29 
+ 55 
+ 21 
+ 39 
+ 
+ 
+  
+ output column is axis +1 for center or goalie, +2 for wing, +3 for defense. at 0x38f7f07 use 0x38c3220 with final argument 1. at 0x38f7f4b–0x38f7f69 truncate each weighted contribution separately. 
+  score = sum(trunc(curve(rating) * weight / 100) for each active skill)
+if score &gt; 0:
+    adjusted = max(1, score - deduction)
+    append(adjusted, score, table * 100000 + record_column, id)
+  
+ at 0x38f8144 these are signed 32-bit fields at +8, +12, +16 and +20 in a 24-byte entry. the vector pointer is at r+0x3b8 and count at r+0x898. capture before 0x38f81b0 changes the values. 
+  checks  matched 1,696 ordered lists across uniform inputs and mixed skills with one or two owned ids. at 99 the new lists held 21 center, 20 wing, 15 defense or four goalie entries. the final weight dump includes records outside the scanned range. these are qualification scores before subsequent modifiers and draws. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>X-Factor skill scoring and candidate list layout</h3><p>Recover the skill curves, exclusive ID limits and two scores carried into X-Factor selection.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawabilityclock-326.html" class="card" data-topic="Development" data-find="development isolated tests in-season and final entry to 0x38f6b10 trace both growth callers and replay the shared ability decision across 4,160 young skater paths.  in-season and final entry to 0x38f6b10 
  build 01.003.001. guest addresses.  results . 
  the in-season route checks 0x3b4ae40 at 0x3a1b3c2. a flag of 1 at player +0x22b qualifies. otherwise current overall +0x1c8 must differ from target +0x20a. age below 26 then qualifies. at 26 or above, profile bytes +0x2a8 and +0x2a9 must both differ from 0xff and signed threshold +0x2ac must be nonzero and at most the age. this entry test is separate from the  x-factor age checks . 
  at 0x3a1b401 the last argument of 0x3a1b4e0 is 0. at 0x3a1a61b it is 1. across skill slots 1 through n−1 the loop sets a change bit when 0x38be650 differs from its bounded input, or the reapplied value must be limited to 0–99. at 0x3a1b7eb–7ff the ability block runs for that bit or for the final flag with a nonzero  performance or separately enabled adjustment . the new overall has yet to be computed at this branch. on the in-season path the caller tests the return before 0x3b4ce90 at 0x3a1b427. 
