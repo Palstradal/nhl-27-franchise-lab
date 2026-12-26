@@ -17,9 +17,56 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">447 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">448 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpreshot-449.html" class="card" data-topic="Scoring" data-find="scoring isolated tests the extra draws before the goal comparison simengine table 21 changes the number of draws before conversion using a per-side count and the gap in seconds.  the extra draws before the goal comparison 
+<div id="reports"><a href="rawassistfloor-450.html" class="card" data-topic="Scoring" data-find="scoring isolated tests when the assist count has a minimum link shooter selection to pre-shot draws, conversion, the assist guard and the event list.  when the assist count has a minimum 
+ build 01.003.001. guest addresses.  worked examples . 
+ at 0x38012ef the caller uses 0x3816320. with s+0x6e9c equal to −1 the selector writes both s+0x6ef4 and +0x6ef8. a reserved index replaces only the latter. after successful type 12 conversion, 0x380161c checks s+0x6f69 before calling 0x38120f0. the  empty-net goalie substitution  can set this byte. it stayed clear here. 
+ at 0x3812291–ad the effective request is the largest of the raw count, the shot minimum at s+0x60 and one if +0x6ef4 is populated. the eligible list can still cap it. at 0x38124ab a different previous shooter replaces the first selection. an identical previous shooter keeps the regular weighted choice. 
+ controls 
+ use the  ability fixture  with equal weights, normal draw mode after a supplied slot 0 selection, no location factor, shot minimum zero, count eight and a ten-second gap. run  0x3816180  once immediately before the caller because the inherited fixture skips its internal call. run 0x38015ea through 0x3801633 or the failed branch at 0x38016ef. read both counts before the list cap and the type 0 event references afterward. 
+  
+ 
+ 
+ stored slot 
+ zero draws 
+ one draw 
+ two draws 
+ unassisted goals 
+ 
+ 
+ 
+ 
+ ordinary 0 
+ 28 
+ 57 
+ 335 
+ 0 
+ 
+ 
+ ordinary 0 with big rig 
+ 34 
+ 55 
+ 331 
+ 0 
+ 
+ 
+ manually cleared 
+ 28 
+ 57 
+ 335 
+ 28 
+ 
+ 
+ reserved 0 after slot 2 
+ 28 
+ 57 
+ 335 
+ 0 
+ 
+ 
+  
+  checks  used 4,096 paired starts and replayed successes under the two history controls. big rig increased the count on 67 goals and decreased it on 71. the reserve changed the primary on 322 goals. these are consecutive test states. the fixture supplies the intervening shot fields, holds the active list fixed and stops before later stats are posted. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>When the assist count has a minimum</h3><p>Link shooter selection to pre-shot draws, conversion, the assist guard and the event list.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpreshot-449.html" class="card" data-topic="Scoring" data-find="scoring isolated tests the extra draws before the goal comparison simengine table 21 changes the number of draws before conversion using a per-side count and the gap in seconds.  the extra draws before the goal comparison 
  build 01.003.001. guest addresses.  worked example . 
  on input type 12, 0x38112d7 enters 0x3816180 before scoring. the attacking side supplies the index, stride four. subtract its previous timestamp at s+0x6f90 from the current one, store the new timestamp, increment s+0x6f88 and use the new count. 0x3804ad5 clears both counts on the  period reset segment . keep these distinct from the  earlier attempts . 
  0x38ee0e0 reads simengine table 21. columns 6 and 7 interpolate count anchors 0, 8, 16, 24 and 30 to offsets +5, +2, 0, −10 and −30 using 0x38c3220 with final argument one. add this to a 0–99 draw and clamp to 0–99. use column zero to choose the time band, then subtract weights left to right until negative. 
@@ -7481,7 +7528,7 @@ return min(current, current + truncate_toward_zero((goal − current) × pct / 1
   output  includes state 47. the initial weighted draw of 14 selected slot 2. the next request changed from bound 40 to bound 100. the later weighted draw was 3 instead of 38. this is a change in draw order. no extra assist weight was assigned by the tag writer. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Assist tags between recipient draws</h3><p>Inspect the assist event writer and contexts 16 and 17, with paired controls for the extra draw between two assist selections.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstream-093.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shared draws between conversion and assist credit follow the shared random state through the goal comparison, shooter event check, assist count, goalie test and recipient draws across 8,192 trials.  shared draws between conversion and assist credit 
  build 01.003.001. guest addresses.  worked examples . 
  reproduction 
- use the  linked scoring fixture  to prepare equal strength, shooter slot 0 and four equal-weight alternatives. restore the prepared game state each time. clear the previous shooter and overrides. set event x to −1 to omit location weighting. set the pointer at 0xfa478b0 to a record with mode zero at +8. leave 0xfa47b34 and 0xfa47b35 clear. supply starting values 0 through 2047 at 0xfa47b24. 
+ use the  linked scoring fixture  to prepare equal strength, shooter slot 0 and four equal-weight alternatives. restore the prepared game state each time. clear the previous shooter and overrides. this removes the normal one-assist minimum. see the  linked comparison  before applying these counts. set event x to −1 to omit location weighting. set the pointer at 0xfa478b0 to a record with mode zero at +8. leave 0xfa47b34 and 0xfa47b35 clear. supply starting values 0 through 2047 at 0xfa47b24. 
  run 0x3811270 and on success invoke 0x38120f0. both use 0x3939360 in this mode. we recorded returns from the original calls without feeding any rolls on the measured path. 
   
  

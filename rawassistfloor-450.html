@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When the assist count has a minimum · Franchise Lab</title><meta name="description" content="Link shooter selection to pre-shot draws, conversion, the assist guard and the event list.">
+<link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="wiki.css"><link rel="icon" href="mark.svg" type="image/svg+xml"><script defer src="lab.js"></script><script defer src="wiki.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Franchise Lab</a>
+<div class="links"><a href="./#topics">Wiki</a><a href="scoring.html">Scoring</a><a href="player-growth.html">Player growth</a><a href="findings.html">Findings</a><a href="updates.html">Updates</a></div>
+<a class="git" href="https://github.com/Palstradal/nhl-27-franchise-lab" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main"><div class="wrap wikigrid"><aside class="rail"><a class="wiki-root" href="./#topics">Wiki topics</a><a href="scoring.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 2v5m0 10v5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>Scoring</a><a href="player-growth.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg>Player growth</a><a href="lines-and-usage.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9q0-5 5-5h8q5 0 5 5v6q0 5-5 5H8q-5 0-5-5zM12 4v16M7 10v4m10-4v4"/></svg>Lines &amp; ice time</a><a href="goaltending.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 4v5q0 7-8 11-8-4-8-11V6zM8 12l3 3 5-6"/></svg>Goaltending</a><a href="player-ratings.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V4m6 15v-7m5 7V7"/></svg>Player ratings</a><a href="modding.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Modding reference</a><div class="railTools"><a href="./#calculator">Growth calculator</a><a href="findings.html#lookup">Offset lookup</a><a href="methods.html">Evidence guide</a></div></aside><article class="entry"><div class="crumb"><a href="./#topics">Franchise Wiki</a> / <a href="scoring.html">Scoring</a> / <a href="findings.html#library">Findings</a></div><div class="meta">Isolated tests · 2026-12-26 · Build 01.003.001</div><h1>When the assist count has a minimum</h1>
+<p>Build 01.003.001. Guest addresses. <a href="assistfloor-450.html">Worked examples</a>.</p>
+<p>At 0x38012ef the caller uses 0x3816320. With S+0x6e9c equal to −1 the selector writes both S+0x6ef4 and +0x6ef8. A reserved index replaces only the latter. After successful type 12 conversion, 0x380161c checks S+0x6f69 before calling 0x38120f0. The <a href="rawcredit-046.html">empty-net goalie substitution</a> can set this byte. It stayed clear here.</p>
+<p>At 0x3812291–ad the effective request is the largest of the raw count, the shot minimum at S+0x60 and one if +0x6ef4 is populated. The eligible list can still cap it. At 0x38124ab a different previous shooter replaces the first selection. An identical previous shooter keeps the regular weighted choice.</p>
+<h2>Controls</h2>
+<p>Use the <a href="rawstream-093.html">ability fixture</a> with equal weights, normal draw mode after a supplied slot 0 selection, no location factor, shot minimum zero, count eight and a ten-second gap. Run <a href="rawpreshot-449.html">0x3816180</a> once immediately before the caller because the inherited fixture skips its internal call. Run 0x38015ea through 0x3801633 or the failed branch at 0x38016ef. Read both counts before the list cap and the type 0 event references afterward.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stored slot</th>
+<th>Zero draws</th>
+<th>One draw</th>
+<th>Two draws</th>
+<th>Unassisted goals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary 0</td>
+<td>28</td>
+<td>57</td>
+<td>335</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Ordinary 0 with Big Rig</td>
+<td>34</td>
+<td>55</td>
+<td>331</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Manually cleared</td>
+<td>28</td>
+<td>57</td>
+<td>335</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Reserved 0 after slot 2</td>
+<td>28</td>
+<td>57</td>
+<td>335</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="methods.html">Checks</a> used 4,096 paired starts and replayed successes under the two history controls. Big Rig increased the count on 67 goals and decreased it on 71. The reserve changed the primary on 322 goals. These are consecutive test states. The fixture supplies the intervening shot fields, holds the active list fixed and stops before later stats are posted.</p><div class="further"><div class="overline">Explore Scoring</div><div class="tabbar"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></div><section id="details" class="tab-body"><h3 class="fallback">Details</h3><ul class="readlist"><li><a href="assistfloor-450.html">Can a zero draw still award an assist?</a><small>Why the 7% zero entry does not predict unassisted goals on ordinary five-on-five shots.</small></li><li><a href="lines-022.html">How a line earns a shot opportunity</a><small>How two on-ice groups compete for the next shot opportunity and how a third outcome slows the pace.</small></li><li><a href="shooter-023.html">Who takes the shot?</a><small>The shoot/pass field can change who takes the shot even when every player has the same wrist ratings.</small></li><li><a href="shooting-004.html">Two shooters, same average, different result</a><small>Compare two shooters with the same pair average and see why their scoring inputs can differ.</small></li><li><a href="routes-026.html">Which shots reach the goalie calculation?</a><small>Which shots reach the goalie calculation, and why wrist and slap accuracy matter differently by position.</small></li></ul></section><section id="code" class="tab-body"><h3 class="fallback">Code</h3><ul class="readlist"><li><a href="rawlines-022.html">From skater scores to the opportunity draw</a><small>Reproduce the line draw, negative weight clipping, skater count adjustment and frequency curves in simengine.</small></li><li><a href="rawshooter-023.html">Shooter weight and selection</a><small>Trace shoot/pass, wrist skill, style factors, time eligibility and the forced player override through the shooter draw.</small></li><li><a href="rawshots-004.html">Shot selection and player weights</a><small>Trace the shot category, the 90/10 and 50/50 player weights, and the unsigned 140 multiplier.</small></li><li><a href="rawroutes-026.html">Context and branch probabilities before conversion</a><small>Combine skater count and position with the three shot flags and both early exits, using exact weighted sums.</small></li><li><a href="rawblocking-025.html">Shot interruption and opposing player credit</a><small>Reproduce the two shot interruption thresholds, position scaling, credit draw and fatigue inputs.</small></li></ul><a href="findings.html#lookup">Open the offset lookup →</a></section><section id="evidence" class="tab-body"><h3 class="fallback">Evidence</h3><p><strong>Isolated tests</strong> · Link shooter selection to pre-shot draws, conversion, the assist guard and the event list.</p><p>These checks cover selected calculations on build 01.003.001. Each code note describes which inputs were supplied and where the test stopped.</p><h3>Related test logs</h3><ul><li><a href="004-shots.html">Shot selector and weighting tests</a></li><li><a href="002-draw.html">Random state tests</a></li></ul><a href="methods.html">How evidence is classified →</a></section></div></article></div></main>
+<footer><div class="wrap"><div><strong>Franchise Lab</strong><p>Independent research on NHL 27 offline Franchise. Unaffiliated with EA Sports or the NHL.</p></div>
+<a href="methods.html">Evidence standards</a><a href="#main">Back to top ↑</a></div></footer></body></html>
