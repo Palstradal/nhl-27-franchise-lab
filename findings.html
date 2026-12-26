@@ -17,9 +17,45 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">306 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">309 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawpoints-308.html" class="card" data-topic="Scoring" data-find="scoring isolated tests timed skater points and assist allocation combine the two rest selectors with shooter, scorer and assist probabilities on the same paired shift clocks.  timed skater points and assist allocation 
+<div id="reports"><a href="rawadams-311.html" class="card" data-topic="Scoring" data-find="scoring isolated tests jack adams scoring and tie order trace event 88 into coaching table 24, the staffing denominator, level adjustment and ordered tiebreaks.  jack adams scoring and tie order 
+ build 01.003.001. guest addresses.  examples . 
+ at 0x384862e the caller checks 0x58 after 0x3bf8c50. the achievement path at 0x3836570 references processheadcoachwonjackadamstrophy at 0x38365e9 and compares 0x58 at 0x3836685. entry 88 of the dispatch table at 0xdfd4aa8 goes to 0x3bf8d24 and jumps to 0x3bf8e90. the winner calculation is 0x3c8db90 at 0x3bf9382. 
+ candidate fields 
+ the input +0x18 points to 40-byte rows. input +0x7c0 holds the count. each row supplies the following dwords. 
+ 
+ +8 is category c from 0x3a21c90 through 0x38364a0 and a final clamp to 0–3. 
+ +0xc is coach  level  from coach +0x23 bounded to 1–10. 
+ +0x10 is the  staffing record  at +0x11, node +0x35, read at 0x3bf91ba and capped at 100. only positive denominators were tested. 
+ +0x14 is the  standings percentage  from 0x3bdbb50 truncated to an integer and bounded to 0–100. 
+ +0x18 is flag f, one for a 0x3bccfd0 result in 7–18 inclusive. category and flag labels remain open. 
+ +0x1c and +0x20 are coach and team keys. the selected keys go to output +0x10 and +0x14. 
+ 
+ ranking 
+ coaching resource 10595 table 24 uses a separate curve for each category and flag. 
+  ratio = floor(100 × percentage / benchmark)
+base = curve(column 0, column 2 + 3c − f, ratio, flag 1)
+score = floor(base × column[3 + 3c][level − 1] / 100)
+  
+ prefer the higher score, then the higher column 13 value (2, 1, 0, −1 in category order), then higher benchmark, then higher ratio. column 14 selects those last two comparisons. exact ties retain the first candidate. for level 9 the multiplier is 92%. the example uses c = 0 and f = 1. 
+  checks  match both winner keys on 1,000 controlled lists of one to 48 candidates, using the engine interpolator in the comparison model. additional pairs reverse input order. this does not establish a later season&#x27;s benchmark values or the award&#x27;s downstream career effects. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Jack Adams scoring and tie order</h3><p>Trace event 88 into coaching table 24, the staffing denominator, level adjustment and ordered tiebreaks.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstaffref-310.html" class="card" data-topic="Scoring" data-find="scoring isolated tests which staffing byte reaches the percentage comparison? follow staffing record +0x0c to the low byte at 0x3f46398 and test all 18 copied bytes separately.  which staffing byte reaches the percentage comparison? 
+ build 01.003.001. guest addresses.  results . 
+ the staffing list at 0x386ab9b places staffingteamlocalstorage between the scout team visit and user scout stores. the factory at 0x388cdd0 calls 0x6864e70. it registers the cache at key zero with vtable 0xe898390 and map pointer 0x1054ba90. the writer at 0x6864c30 emits an eight-byte count then 20 bytes per entry starting at node +0x24. 
+ in the frame containing the  coach records , isolate the unique block with length 668, 64-bit count 33, ids 0–32 at each record +0x10 and following length 2168. this identification uses structure and order. the five inputs agreed through byte 17 for all records. 
+ replay 
+ 
+ at 0x6864d8d, index by the unsigned byte at record +0x10. the existing-key path at 0x6864df9 copies 18 bytes to cache node +0x24. the two trailing bytes do not enter this copy. 
+ 0x6864660, slot +0x30, looks up the filter key. the hit at 0x686479a copies the same fields into the result node. 0x3f462ac takes the nonempty case and adds 0x20 to that node. 
+ 0x3f46398 loads a dword from this adjusted base +0x10, tests only al, limits it to 100 and zero-extends. this is node +0x30, hence record  +0x0c . record +0x11 reaches node +0x35 instead. at 0x3bf91ba a separate calculation reads that latter byte. 
+ supply the  role-zero scheme and percentage . at five games, scheme 201 and 50%, varying record +0x0c from 40 to 41 changes the forward profile. from 59 to 60 changes defense. from 84 to 85 changes both. no other byte produced those changes. 
+ 
+  checks  stage each payload after stream input, use one existing node in each map, then replay the result pointer and profile calculation. for field-isolation controls the key follows the test id. storage allocation, overrides, later cache updates and live standings are outside this replay. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Which staffing byte reaches the percentage comparison?</h3><p>Follow staffing record +0x0c to the low byte at 0x3f46398 and test all 18 copied bytes separately.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawstandings-309.html" class="card" data-topic="Scoring" data-find="scoring isolated tests four deployment combinations across 29 clubs join the role-zero scheme and table 8 outputs to separate forward and defense rotation clocks and individual production.  four deployment combinations across 29 clubs 
+ build 01.003.001. guest addresses.  results . 
+ read the  role-zero scheme  for each of 30 complete lineups. use the caller at 0x3f46307 through 0x3f463d8 and  0x3c76780  to verify the two rotation profiles. supply reference 50, four games and 0%, then five games and 60, 59, 41, 40, 16 and 15 percent. 
+ the 29 complete lineups with scheme ids in 201–232 yield defense and forward pairs (0,0), (0,0), (0,1), (0,1), (1,1), (1,1), (2,2). scheme 46 yields (1,2) for the first four inputs, (2,2) twice and (3,3) once. exclude that club from both sides for the common comparison. 
+ use each distinct pair on both sides. pass the defense profile to  0x3c8b2d0  and forward profile to 0x3c8b610. supply both to 0x3c8b150. restore the original fixture functions between scenarios. repeat the  timed goal and assist calculation  with each club facing 28 opponents. hold the score tied, flag zero, unit rankings descending, and use the same seeds. the mean selection share must remain 50 per 100. 
+  output  lists each regime in sequence. changes are relative to the previous regime. the two middle regimes produced identical numbers on these clocks. this does not show that defense profiles 0 and 1 are identical under every score, ranking or flag. the gap inputs are supplied, with no live reference or overrides inferred. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Four deployment combinations across 29 clubs</h3><p>Join the role-zero scheme and table 8 outputs to separate forward and defense rotation clocks and individual production.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawpoints-308.html" class="card" data-topic="Scoring" data-find="scoring isolated tests timed skater points and assist allocation combine the two rest selectors with shooter, scorer and assist probabilities on the same paired shift clocks.  timed skater points and assist allocation 
  build 01.003.001. guest addresses.  results . 
  use the  timed lineups  and neutral team adjustment of the  matchup grid . at 0x3821fae and 0x3821fc9 shooter and assist helpers read the same rating pointer, style and assigned position. store the weights at skater +0x1e4 and +0x1ec. only the shooter helper receives the row and shoot/pass inputs. 
  for every active second of 60 paired 1,200-second samples, use 0x38edb30 with  selectors 4 and 5  separately. apply each percentage to its own base, truncate and floor at 1. check five distinct positions, nonnegative eligibility and agreement with the independent deployment clock. preserve opposing defense selector and both percentage vectors when combining states. 
