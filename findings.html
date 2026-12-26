@@ -17,9 +17,102 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">449 notes</span></div>
-<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawimpact-451.html" class="card" data-topic="Scoring" data-find="scoring isolated tests three effective skill changes on the same shifts recalculate line opportunity, individual conversion and both assist probabilities across 1,620 timed skater changes.  three effective skill changes on the same shifts 
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">452 notes</span></div>
+<div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
+<div id="reports"><a href="rawrecut-454.html" class="card" data-topic="Development" data-find="development isolated tests forward comparisons with refreshed league ranks rebuild both sets of league thresholds after each upgrade, then check forward role changes against the season classifier.  forward comparisons with refreshed league ranks 
+ build 01.003.001.  examples . the  performance branch  at 0x397ecfb uses 0x38f1610 on refresh. the  daily role  can supply different inputs. 
+ let s denote the exact score in tenths, a the first  secondary rating , c selector 64 and u category field 207. in the  reconstructed pool  with 33 organizations the upper decisions reduce to these tests in order. 
+  if s &gt;= 872: return 0 if a &gt;= 88 else 1
+if s &gt;= 839 and a &gt;= 82: return 1
+if s &gt;= 816: return 2 if a &gt;= 80 else 3
+if s &gt;= 764: return 5 if a &gt;= max(c,u) else 4
+  
+ 0x38f16db–1704 compares s to the ranked thresholds. the a tests at 0x38f1782, 0x38f1791 and 0x38f17a8 use separate ranked values. the two comparisons at 0x38f171e and 0x38f1725 are inclusive. at 0x38f17da–17eb the conjunction selects the low bit for 4 or 5. the  lower bands  take other branches. 
+ reproduction 
+ repeat  the three skill changes  for forwards only. recompute s and all categories. in separate sorted arrays for s and a, replace each occurrence of the old values contributed by that forward with the new ones. preserve overlapping pool memberships. recalculate  ranks  for s and use the separate zero-based secondary indices. restore the original thresholds after each test and require the baseline to match again. 
+  
+ 
+ 
+ skill 
+ target 38 to 68 
+ target 34 to 14 
+ any target change at same overall 
+ 
+ 
+ 
+ 
+ offensive awareness 
+ 12 
+ 5 
+ 6 
+ 
+ 
+ passing 
+ 9 
+ 4 
+ 3 
+ 
+ 
+ poise 
+ 2 
+ 0 
+ 3 
+ 
+ 
+  
+  output  gives the skill slot and target pair, then old and new tuples of overall, role and first positive total. the intervening tuples are s, a, c, selector 63 and u. last are the result after re-ranking and the starting skill. all comparisons assume refreshed fields, the same roster apart from the tested skill and 84 regular games. this does not identify when every live cache refreshes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Forward comparisons with refreshed league ranks</h3><p>Rebuild both sets of league thresholds after each upgrade, then check forward role changes against the season classifier.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawbar-453.html" class="card" data-topic="Development" data-find="development isolated tests expected points and the changing statistical target recalculate overall, categories, internal role and points thresholds alongside each timed skill change.  expected points and the changing statistical target 
+ build 01.003.001.  worked examples . 
+ take the  timed skill comparison  and retain 162 skaters under 27 on june 18, 2027. apply +3 capped at 99 to one opening skill. recalculate  overall  and  all six categories . run both sets of skills with the same opening staff and line adjustments. confirm that the effective increment matches the production test and that every other effective skill except overall stays identical. no exclusions were required. 
+ use the  33-organization comparison pool  unchanged. obtain each  statistical request curve  at 84 regular appearances. forwards use the comparison byte at field 207. check both sides of the first 0 to +1 step. independently find the first total where the mean numeric potential change over 100 profile draws is positive. hold the profile bytes constant. 
+ for either threshold t and timed personal points p per 100 shared opportunities, compare 100 × t / (84 × p) before and after. this is exposure required to match the target in expectation. it gives no probability of crossing it in a season. 
+  
+ 
+ 
+ skill slot 
+ overall changed 
+ performance role changed 
+ target up 
+ same 
+ down 
+ 
+ 
+ 
+ 
+ 14 
+ 98 
+ 32 
+ 23 
+ 134 
+ 5 
+ 
+ 
+ 15 
+ 75 
+ 24 
+ 18 
+ 140 
+ 4 
+ 
+ 
+ 16 
+ 28 
+ 8 
+ 6 
+ 156 
+ 0 
+ 
+ 
+  
+ in the  output , target 2 is the first positive request and 3 the first positive mean potential change. example fields are change in exposure, old and new exposures, zero-based lineup slot, two tuples of overall, role and both thresholds, initial personal rate, personal change and team goal change. the comparison supplies clean ratings with the same starting and evaluated skills. it omits  season-end layer removal , special teams and deployment changes. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Expected points and the changing statistical target</h3><p>Recalculate Overall, categories, internal role and points thresholds alongside each timed skill change.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="raweventshare-452.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shift timing through both assist draws sample active assignments, two recovery selectors and opponent defense at each accepted shot across 180 paired periods.  shift timing through both assist draws 
+ build 01.003.001.  results . 
+ take the  paired clock rules  and the  contact and shot schedule . seed 430000 + j for 180 schedules with bench seeds 2j and 2j + 1. use the fixed competition weights 190 and 230 and retain shooting times only when a side is picked and the supplied 80% check advances the counter. the  earlier comparison  also kept side selections that failed this check and used rotation 0. 
+ run 0x3814920 on each bench at zero. either check at every due time or pass only event times. stop at 1,200. use tied score, descending unit strengths and endurance 80. at each retained shot take these inputs. 
+ 
+ the five pointers from each bench and the opposing selector at b+0x318. 
+ elapsed time from the event second minus skater +0x24. call 0x38edb30 with selectors 4 and 5 and their own entry percentages at +0x1e0 and +0x1e8. 
+ both directions of the same observation with equal weight. normalize to the exposure used in  timed points . the resulting shares describe the sample of shots. use the ledger for  credited minutes . 
+ 
+ each rotation gave 13,167 checks and 12,516 mirrored observations. active groups differed in 9,378 and 9,764 observations. in another 1,473 and 1,212, the group matched but at least one percentage differed. each club faces the other 29. mean selections per side equal 50 per 100. the  output  gives deadline values and event-only minus deadline changes per skater. rows 0–9 are forwards and 12–16 are defense. some long substitution calls required resuming the same processor state at the instruction limit. all returned five players. no schedule feedback, special teams or follow-ups. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Shift timing through both assist draws</h3><p>Sample active assignments, two recovery selectors and opponent defense at each accepted shot across 180 paired periods.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawimpact-451.html" class="card" data-topic="Scoring" data-find="scoring isolated tests three effective skill changes on the same shifts recalculate line opportunity, individual conversion and both assist probabilities across 1,620 timed skater changes.  three effective skill changes on the same shifts 
  build 01.003.001.  results . repeat  timed points  on rotation 1. use each club against 29 opponents, with 72,000 mirrored seconds over 23,212 states. hold the neutral team adjustment, opposing defense selector, starter, positions, style, hand, shoot/pass and bench sequence fixed. 
  change one slot 
  raise effective skater +0x19e, +0x19f or +0x1a0 by three up to 99. these are after the roster modifiers. keep overall and role fixed. re-evaluate  line scores ,  finishing  and the  assist weight . none of the three enters the shooter weight. in these rows defense stayed fixed and the attack increment was zero or one. only slot 14 changed the finish distribution. 
