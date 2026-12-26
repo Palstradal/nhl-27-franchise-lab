@@ -17,9 +17,49 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">465 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">467 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawtilt-467.html" class="card" data-topic="Scoring" data-find="scoring isolated tests reallocating shots without changing the team draw isolate shootpass and the 53 percent shooter factor across two timed rotations, 30 rosters and 870 directed matchups.  reallocating shots without changing the team draw 
+<div id="reports"><a href="rawslotgap-469.html" class="card" data-topic="Scoring" data-find="scoring isolated tests separating four contributors to the five-on-five finishing gap test 16 combinations for each wing and defense comparison and average the contribution of each change over all 24 orders.  separating four contributors to the five-on-five finishing gap 
+ build 01.003.001.  examples . 
+ pair slots 1 and 3, then 2 and 4 on corresponding lines and pairs 0–2 in the  opening groups . keep effective ratings from the original staff and fit. each skater receives equal weight across the other 29 higher-overall starting goalies with their own teams’ defense selector zero. use shooting percentage 1 and ordinary five-on-five conditions. 
+ each of 16 masks selects the defender version where a bit is set and the winger version otherwise. 
+  
+ 
+ 
+ bit value 
+ what changes 
+ 
+ 
+ 
+ 
+ 1 
+ saved hand plus effective skills 24, 25, 19, 20 and 14 
+ 
+ 
+ 2 
+  interruption  position at 0x38ecdb0, dividing by five instead of four 
+ 
+ 
+ 4 
+  shot context and flags  from the active position with the corresponding target and early checks 
+ 
+ 
+ 8 
+  final curve  at 0x38ead20, table 28 columns 23–25 instead of 20–22 
+ 
+ 
+  
+ for bit b and each mask m without b, take the difference when adding b. for a mask containing k bits, weight that difference by 1 / (4 × choose(3,k)). this averages the marginal change over 24 orders and includes interactions exactly once in the total. 
+  checks  require the all-wing and all-defense distributions to match the original shot paths and the mean rate to match independent opponent summation within 1e−9. all four contributions sum to the observed difference within 1e−8. at masks 7 and 15 the defender retains his own hand, skills, interruption and context. switching only the final curve reduces mean goals per 100 selections from 5.184 to 2.843. hybrid masks isolate calculations and need not be reachable lineup states. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Separating four contributors to the five-on-five finishing gap</h3><p>Test 16 combinations for each wing and defense comparison and average the contribution of each change over all 24 orders.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawnudge-468.html" class="card" data-topic="Scoring" data-find="scoring isolated tests individual shootpass changes and expected assist substitution derive an individual weight change with both assist credits, then check 12 complete production replays.  individual shootpass changes and expected assist substitution 
+ build 01.003.001.  results . repeat  timed individual production  with the same 30 clubs. add one to the saved  shootpass field  in the shooter call for one skater. the highest opening input was 13. check every original weight. compute rest-adjusted weights separately before subtracting. keep assist weights unchanged, with selector 5 applied on its own clock. 
+ for one active group let w be the old sum, w the selected player’s old weight, δ the new weight minus w and f = −δ / (w + δ). let h be the expected goals if this player takes every attacking opportunity. include the attacking share in h. let g be the old team goal rate, g the player’s goal contribution and a his expected assists from the four other shooters. average against rivals after multiplying side share by each rival-specific conversion rate. 
+  team goal change = f × (g − h)
+personal goal change = f × (g − h)
+personal assist change = f × a
+personal point change = f × (g + a − h)
+  
+ every other shooter’s share grows by the same relative factor f. their per-goal assist probabilities stay fixed. omit intervals with no weight change. sum the four changes using each interval’s share of 72,000 seconds. 
+  checks  compare six complete reruns per rotation within 1e−9. the two baselines match prior team rates. extreme rows list slot, tendency, overall, style, old and new weight, then team goals, personal goals, assists, points and selections as changes per 100 shared opportunities. the two extremes are the largest and smallest team change even when both have the same sign. no conclusions about each individual opponent or other strength states. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Individual ShootPass changes and expected assist substitution</h3><p>Derive an individual weight change with both assist credits, then check 12 complete production replays.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawtilt-467.html" class="card" data-topic="Scoring" data-find="scoring isolated tests reallocating shots without changing the team draw isolate shootpass and the 53 percent shooter factor across two timed rotations, 30 rosters and 870 directed matchups.  reallocating shots without changing the team draw 
  build 01.003.001.  examples . 
  use the  timed lineup model , the two higher-overall starters for each matchup, and  saved shooting percentage 1 . use equal clock weighting across each 72,000-second sample. the saved shot frequency setting does not enter these per-opportunity rates. 
  
