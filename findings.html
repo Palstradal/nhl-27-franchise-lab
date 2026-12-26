@@ -17,9 +17,20 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">452 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">453 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Development</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawrecut-454.html" class="card" data-topic="Development" data-find="development isolated tests forward comparisons with refreshed league ranks rebuild both sets of league thresholds after each upgrade, then check forward role changes against the season classifier.  forward comparisons with refreshed league ranks 
+<div id="reports"><a href="rawleagueclock-455.html" class="card" data-topic="Development" data-find="development isolated tests scheduled rating pool rebuild versus annual development link date selector 4, event 7 and the rating pool initializer to the event 34 calendar order across 480 cases.  scheduled rating pool rebuild versus annual development 
+ build 01.003.001.  examples . 
+ date and entry 
+ 
+ at 0x3aecc8f the saved year comes from manager +0x18. mode 4 uses selector 4 at 0x3aed1dd through 0x3ae0a40. the branch at 0x3ae157b increments the year and 0x3ae1714 supplies month 5 and day 20, both zero-based. 
+ keep primary coordinates zero. apply the  opening-year distinction  at 0x3aed763 and 0x3aed7bb. starting at manager year 2026, 0x3aed860 requests event 7 with identical start and end dates, three days before  event 23 . 
+ the  class zero scan  reaches 0x3af3120. jump table 0xdfcf070 sends 7 to 0x3af34b6. after other work, 0x3af34ff calls 0x3af68f0. at 0x3af6915, 0x38f1330 tests the comparison service pointer at 0xfa47af8. a null pointer exits. with a service, the  pool construction  reaches 0x38f1a60 at 0x3af6b39. that routine marks the thresholds ready at +0xc8 at 0x38f1cd5. 
+ a second direct entry at 0x3ae73f6 also calls 0x3af68f0. the scheduled event is insufficient to infer every initialization. 
+ 
+ reproduction 
+  checks  generated 125 dates over five configurations and manager years 2026–2050, plus the 2025 controls. use three later manager years, both finishing orders, both calendar insertion orders and eight last-recognition dates from june 17–24. supply the earlier champion four days before the second. feed the resulting  review day  and the generated june 21 into the calendar iterator. class 1 saw neither row. in class 0, 180 cases reached the review first, 60 shared the date and 240 had an earlier rating rebuild. 
+ we substitute calendar storage, skip independent calls, intercept event 34 at its dispatcher branch and stop the ranking path after checking service availability. the pool computation and actual player writes are separate tests. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-10m-7 0h7v7"/></svg></span><div><span class="tag">Development · Isolated tests</span><h3>Scheduled rating pool rebuild versus annual development</h3><p>Link date selector 4, event 7 and the rating pool initializer to the event 34 calendar order across 480 cases.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawrecut-454.html" class="card" data-topic="Development" data-find="development isolated tests forward comparisons with refreshed league ranks rebuild both sets of league thresholds after each upgrade, then check forward role changes against the season classifier.  forward comparisons with refreshed league ranks 
  build 01.003.001.  examples . the  performance branch  at 0x397ecfb uses 0x38f1610 on refresh. the  daily role  can supply different inputs. 
  let s denote the exact score in tenths, a the first  secondary rating , c selector 64 and u category field 207. in the  reconstructed pool  with 33 organizations the upper decisions reduce to these tests in order. 
   if s &gt;= 872: return 0 if a &gt;= 88 else 1
