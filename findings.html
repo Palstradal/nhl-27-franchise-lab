@@ -17,9 +17,107 @@
   └─ 0x38ea230   selector lookup
       └─ 0x38f0950   weighted sum</pre><span>R = floor((90 × A24 + 10 × A25) / 100)</span></div></div></section>
 <div class="wrap layout techlayout"><section id="library">
-<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">398 notes</span></div>
+<div class="sectionline"><h2>Code notes</h2><span id="count" aria-live="polite">402 notes</span></div>
 <div class="filters" aria-label="Filter by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Scoring</button><button aria-pressed="false">Development</button><button aria-pressed="false">Ratings</button><button aria-pressed="false">Resources</button></div>
-<div id="reports"><a href="rawshootbypass-400.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shootout bypass before the five-skater test distinguish event 45 from event 12 at the first comparison in 0x3811270 and check all three skater counts on both sides.  shootout bypass before the five-skater test 
+<div id="reports"><a href="rawotslots-404.html" class="card" data-topic="Scoring" data-find="scoring isolated tests testing the dedicated overtime entries against the kill rows write and read four separate groups in a 94-byte team list. trace two of them into the on-ice pointers and timed substitutions.  testing the dedicated overtime entries against the kill rows 
+ build 01.003.001. guest addresses.  comparison . relative to the supplied list object d use d+0xbc for side 1 and d+0x11a for side 0. each panel is 94 bytes. these offsets describe a simulation input in memory. 
+  
+ 
+ 
+ selector 
+ start 
+ rows × columns 
+ corresponding lineup ids 
+ sim row mapping in this scan 
+ 
+ 
+ 
+ 
+ 4 
+ +0x24 
+ 3 × 4 
+ 11–13 
+ 11–13 
+ 
+ 
+ 5 
+ +0x30 
+ 3 × 3 
+ 14–16 
+ 14–16 
+ 
+ 
+ 9 
+ +0x42 
+ 3 × 4 
+ 20–22 
+ none 
+ 
+ 
+ 10 
+ +0x4e 
+ 3 × 3 
+ 23–25 
+ none 
+ 
+ 
+  
+ registration at 0x5c9b56c through 0x5c9b7c6 and the 28-byte layouts at 0xe011e70 distinguish the four groups. check dimensions through 0x364f4c0 and 0x364f520. write each entry through 0x364f610 and read it back through 0x364f540. check the raw byte as a third observation. 
+ for each of 18 skaters run 0x3821c1a through 0x3821eea. this loop supplies selectors 2, 3, 4 and 5. rebuild b+0x10 at 0x3809da4. compare all six reduced-strength rows before the  period selection . start fresh with the period-3 caller, check both sides&#x27; opening and pending skaters and run  the shift checks  on side 0 at seconds 0, 39, 78 and 117. 
+  output  covers 18 starts across both formats and every pair of cyclic orders. the alternate trios also have different personnel. the two four-man sets use the same players in different orders. the fixture reuses initialized teams, supplies the regular lineup and controls the clock and vacancies. it checks the final array consumer and does not establish how earlier code populates d from a particular menu or save. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Testing the dedicated overtime entries against the kill rows</h3><p>Write and read four separate groups in a 94-byte team list. Trace two of them into the on-ice pointers and timed substitutions.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawotcoach-403.html" class="card" data-topic="Scoring" data-find="scoring isolated tests how the coach fills three-man penalty kills execute the consecutive vacancy picks on three full penalty-kill units per group, including regular line effects and the used-player reset.  how the coach fills three-man penalty kills 
+ build 01.003.001. guest addresses.  results . 
+ at 0x3d1475a and 0x3d14773 the two ranges supplied to 0x3d157b0 are 11–13 and 14–16. registration at 0x5c9b5ed–0x5c9b643 names the latter 3manpenkill1 through 3. separate overtime labels begin at 0x5c9b6ef. keep those groups distinct. 
+ 
+ each pass clears evaluation +0x274 through 0x397cd10 at 0x3d1583a. this permits the same skater in both formats. 
+ the table at 0xe011e70 plus 28 times unit id gives five signed targets at +8. the trio contains 0, −1, −1, 3, 4. starting at 0x3d15de0, skip −1 and fill each vacancy via 0x3d16540. three trios produce nine different players. 
+ use  contribution key 4 . for target 0 the  regular forward adjustment  precedes the position multiplier. keep the used flags through the third row. each winning slot goes into the player&#x27;s byte array at +0x2c0 indexed by unit. 
+ 
+  checks  use the  precise sort  and  regular passes  on 30 fixed pools. supply saved head schemes, group 6, position 1 of 32, age 24, empty vacancies, no overrides and no scratched candidates. use cached contribution results and substitute the list provider, vacancy lookups and temporary storage calls. repeat each trio pass after the other groups to check reset. clear regular assignment bytes only for the neutral comparison. the trial ends at selection. it does not trace a menu edit to a saved lineup. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>How the coach fills three-man penalty kills</h3><p>Execute the consecutive vacancy picks on three full penalty-kill units per group, including regular line effects and the used-player reset.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawotcarry-402.html" class="card" data-topic="Scoring" data-find="scoring isolated tests regulation penalty selections survive the period change track the two row counters through minor insertion, clock release, restoration to five skaters and the first overtime selection.  regulation penalty selections survive the period change 
+ build 01.003.001. guest addresses.  lineup examples . use  b and s . each side starts with b+0x254 at 14 and b+0x258 at 11. 
+ 
+ add a minor at 3360 using 0x38164f0. call 0x38003b0 with reason 1. if testing an overlap, repeat for a different player 1 to 119 seconds later. record the row at 0x380d817. 
+ at each end second call 0x38140d0. it removes the timer through 0x3823eb0 and can refresh at 0x38146e8 with reason 2. assert zero remaining timers and 5 against 5 after the last release. 
+ map  raw inputs  2 and 3. enter 0x380a8d0 at period 3. this time run the caller through both goalie lookups and 0x380aaee, stopping at 0x380ab0a. compare captured 0x380e370 selections with the active player pointers, count pair and subsequent pending rows. 
+ 
+ in the overlap case the penalized side used rows 11, 14 and 12 in order, leaving 15 and 13 as the next trio and quartet. the opposite side advanced its power play separately. the expired timers had no remaining strength effect. 
+  checks  cover 484 openings, both sides and all 119 overlap lengths. uses the  clock harness , supplied period boundaries 3600 and 3900, fixed regular line choices, a fixed event delay result at 0x380da9d and equal goalie inputs. no intervening play, shift refreshes, scoring, penalties crossing the horn or full-game frequency estimate. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Regulation penalty selections survive the period change</h3><p>Track the two row counters through minor insertion, clock release, restoration to five skaters and the first overtime selection.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawotchoice-401.html" class="card" data-topic="Scoring" data-find="scoring isolated tests opening and queued overtime units follow the first selection, queue advance and actual shift changes for tied sides at reduced strength.  opening and queued overtime units 
+ build 01.003.001. guest addresses.  worked example . use b and s from  the unit layout . 
+ supply the  format bytes  at b+0x293 and +0x294. keep b+0x291 clear, +0x2c4 at −1, timers empty, both goalies in. use the following rows of five signed indices at b+0x10 plus 20 bytes per row. 
+  
+ 
+ 
+ skaters 
+ flags 
+ rotation field 
+ rows 
+ occupied slots 
+ 
+ 
+ 
+ 
+ 3 
+ 1, 1 
+ +0x254 
+ 14, 15, 16 
+ 0, 3, 4 
+ 
+ 
+ 4 
+ 1, 0 
+ +0x258 
+ 11, 12, 13 
+ 0, 1, 3, 4 
+ 
+ 
+  
+ 
+ start both clocks at 3600 via 0x380dcf0 through 0x380dde0. supply regular opening choices 0 and 0 at the virtual call. draw 50 for each 0–99 clock request. 
+ at 0x380aa65 and 0x380aab8 the caller uses 0x380e090. read the current row at 0x380e235, advance the field and resolve the captured row at 0x380e370. check the compact pointers at s+0x6de8 and +0x6e18. 
+ apply 0x3800530 with the  nonzero period start . at zero the routine would assign consecutive slots. at 3600 it follows the occupied slots. emulate the two low dword sums at 0x3800d5f explicitly because the local emulator loses an overlapping source. the high lanes of both inputs are zero. 
+ run 0x38003b0 with reason 0 as at 0x380aaee. this advances again. b+0x29c now describes the second selection. both sides return 1 at 0x380a5c0. 
+ feed the first side&#x27;s active pointers to 0x3814920. compare returned players and pending indices on each side of the deadlines through second 299. 
+ 
+  checks  cover both sizes, nine pairs of initial row positions and two incoming values for +0x292. fixed disjoint rosters, no intervening events. uses the  clock harness  and a zero-fill substitute. omits the event loop and 0x38064f0. no inference about the frequency of each opening row in saves. "><span class="illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></span><div><span class="tag">Scoring · Isolated tests</span><h3>Opening and queued overtime units</h3><p>Follow the first selection, queue advance and actual shift changes for tied sides at reduced strength.</p></div><span class="arrow" aria-hidden="true">→</span></a><a href="rawshootbypass-400.html" class="card" data-topic="Scoring" data-find="scoring isolated tests shootout bypass before the five-skater test distinguish event 45 from event 12 at the first comparison in 0x3811270 and check all three skater counts on both sides.  shootout bypass before the five-skater test 
  build 01.003.001. guest addresses.  corrected results . 
  at 0x3811293 zero the register holding the additional defense term. at 0x38112a3 compare the event with 12. event 45 takes 0x381137f, clears the advantage input and jumps to 0x38115c6. it never reaches the five-skater tests at 0x3811437 and 0x3811594 or the call to 0x38eac80 at 0x38115be. it retains the  goalie target  and  position lookup . the separate check at 0x381166e supplies the special finishing column. 
  controls 
