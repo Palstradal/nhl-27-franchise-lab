@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Do drafted goalies with the same target stop the same shots? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html" aria-current="page">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="goaltending.html">Goaltending</a> <span>›</span> <a href="topic-3-1.html">Natural goalie growth</a></nav><article><h1>Do drafted goalies with the same target stop the same shots?</h1><p class="label"><a href="methods.html">Data checks</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawkeeperdraft-945.html">Code &amp; tests</a></p><p><strong>No.</strong> Picks 123, 126 and 131 were all 18. All three had the same underlying profile group, position within that group and growth curve. They started at different ratings, but each had a natural target of 58 in the opening save.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Draft pick</th>
+<th>Current → target Overall</th>
+<th>First goals against now</th>
+<th>At the target skills</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>123</td>
+<td>49 → 58</td>
+<td>12.52</td>
+<td>11.61</td>
+</tr>
+<tr>
+<td>126</td>
+<td>47 → 58</td>
+<td>13.05</td>
+<td>10.92</td>
+</tr>
+<tr>
+<td>131</td>
+<td>48 → 58</td>
+<td>12.73</td>
+<td>10.90</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each figure uses the same 100 on-net first shots on average. Pick 123 led these three at the start and trailed both at the target. Pick 131 had better stick and glove scores at that point, while pick 123 was stronger through the five hole.</p>
+<h2 id="part-1">How much growth was already in the save?</h2>
+<p>The 13 drafted goalies ranged from <strong>zero to eleven points</strong> of scheduled natural improvement. The only 17-year-old stayed at 57. Two goalies gained just one point. The effect on stopping shots was small for both of them, especially pick 174, whose five-hole score went up one and whose other five scores stayed flat.</p>
+<p>This is one draft. I substituted the stored target skills directly into the five-on-five first-shot calculation. Reaching those skills during a season, getting starts, facing rebounds and improving through performance are separate questions.</p>
+<p><a href="rawkeeperdraft-945.html">Technical findings</a> · <a href="net-020.html">How goalie scores work</a> · <a href="saved-132.html">Finding the stored target</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="net-020.html">Which goalie ratings face the shooter?</a></li><li><a href="saved-132.html">Your save already contains a second set of skills</a></li><li><a href="keeperstop-955.html">Do the highest-rated goalie prospects stop the most shots later?</a></li><li><a href="keepercap-954.html">Can a 99 skill block growth in another goalie skill?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawkeeperdraft-945.html">Current and stored goalie skills for all 13 draft picks</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Data checks</b> · Three goalie picks with a 58 target differed by as much as 0.71 goals per 100 common first shots.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawkeeperdraft-945.html">Current and stored goalie skills for all 13 draft picks</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
