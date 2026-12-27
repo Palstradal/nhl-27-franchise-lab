@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Could a team switch goalies three times before the first overtime shot? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html" aria-current="page">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="goaltending.html">Goaltending</a> <span>›</span> <a href="topic-2-8.html">Pulls and relief</a></nav><article><h1>Could a team switch goalies three times before the first overtime shot?</h1><p class="label"><a href="methods.html">Code trace</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawpendingnet-903.html">Code &amp; tests</a></p><p><strong>The recorded decisions allow a starter, backup, starter, backup sequence.</strong> The last change can come from a request left over from the second period. This is a possible oversight. I have not observed the full sequence in a played season.</p>
+<p>Here is a constructed comeback. A counted attempt is one the relief decision uses. Some blocked attempts count even though the goalie never faced a shot.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Score against the team</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First period, 16:10 elapsed</td>
+<td>0–3 on attempt 6</td>
+<td>Schedule a change for the second period</td>
+</tr>
+<tr>
+<td>Start of second</td>
+<td>0–3</td>
+<td>Backup enters</td>
+</tr>
+<tr>
+<td>Second period, 15:00 elapsed</td>
+<td>0–4 on attempt 12</td>
+<td>Schedule a change while the backup is already in</td>
+</tr>
+<tr>
+<td>Start of third</td>
+<td>0–4</td>
+<td>Backup stays in. The request remains pending</td>
+</tr>
+<tr>
+<td>Third period, 4:00 elapsed</td>
+<td>0–5 on attempt 16</td>
+<td>Starter returns immediately</td>
+</tr>
+<tr>
+<td>Start of overtime</td>
+<td>5–5 after five replies</td>
+<td>The old request can put the backup back in</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>One extra blocked attempt changes the overtime goalie in the model.</strong> Insert it before the fourth goal. On attempt 13 the game requires a five-goal deficit, so the 0–4 goal no longer schedules a change. The starter still returns after 0–5 and stays for overtime.</p>
+<p>The starter allowed three goals on six shots in both versions. The backup allowed two on ten. The difference is in the <a href="pullcount-446.html">attempt counter</a>. For a second control, move the fourth goal one second earlier. The immediate switch brings the starter back during the second period instead.</p>
+<p>The comparison supplies the goals and attempts. A <a href="reliefchain-907.html">later controlled test</a> carried the request into overtime and through the next shot. The frequency of that comeback remains unknown.</p>
+<p>A <a href="hurtreturn-906.html">second case involving an injured backup</a> reaches a similar decision at the start of the third period, without a comeback.</p>
+<p><a href="rawpendingnet-903.html">A pending request through two intermissions</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="hurtreturn-906.html">Can a pending change select the goalie who just left injured?</a></li><li><a href="pullcount-446.html">Why does the goalie stay in with the same save percentage?</a></li><li><a href="reliefchain-907.html">Can an injured backup come back and face a shot?</a></li><li><a href="pullclock-908.html">Why does one second change a late goalie pull?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawpendingnet-903.html">What survives when the backup is already in net?</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Code trace</b> · A change requested while the backup is already playing can survive until overtime in the reconstructed decision logic.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawpendingnet-903.html">What survives when the backup is already in net?</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
