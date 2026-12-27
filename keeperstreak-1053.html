@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Can a hot backup earn his way to 45 appearances? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html" aria-current="page">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="goaltending.html">Goaltending</a> <span>›</span> <a href="topic-3-8.html">Workload, health and morale</a></nav><article><h1>Can a hot backup earn his way to 45 appearances?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawkeeperstreak-1053.html">Code &amp; tests</a></p><p><strong>It can help, but the backup still needs enough starts to earn the bonus.</strong> On one opening tandem the 82-rated goalie tied his 83-rated partner after 20 strong starts. That tie helped only when the backup had the first slot for selection.</p>
+<p>I used all 32 NHL calendars and the <a href="keeperorder-1048.html">same sequence of results</a> when selected. Both goalies in this example are veterans, ages 34 and 30. The test measures opportunity. <a href="keeperduel-1054.html">Young goalie comparisons</a> use separate records.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>How the next game lists the pair</th>
+<th>Expected starts</th>
+<th>Chance of 30</th>
+<th>Chance of 45</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No bonus</td>
+<td>22.69</td>
+<td>4.10%</td>
+<td>Below 0.001%</td>
+</tr>
+<tr>
+<td>Bonus after 20, incumbent always first</td>
+<td>22.69</td>
+<td>4.10%</td>
+<td>Below 0.001%</td>
+</tr>
+<tr>
+<td>Bonus after 20, previous starter first</td>
+<td>25.86</td>
+<td>28.93%</td>
+<td>0.42%</td>
+</tr>
+<tr>
+<td>Bonus after 20, backup always first</td>
+<td>28.38</td>
+<td>44.82%</td>
+<td>2.94%</td>
+</tr>
+<tr>
+<td>Bonus after 30, backup always first</td>
+<td>22.78</td>
+<td>4.10%</td>
+<td>0.036%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The late bonus could only help the 4.10% who already got to 30. The early one could help almost four out of five. Even the favorable early case ranged from 1.35% to 8.17% for reaching 45 across schedules.</p>
+<p>These estimates assume full games, no relief, equal team matchups, no changes to the incumbent, no other morale events and no manual choices. The model tests three possible slot orders.</p>
+<p><a href="rawkeeperstreak-1053.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="keeperduel-1054.html">Which young goalie can take a teammate’s starts through form alone?</a></li><li><a href="keeperorder-1048.html">Can two .920 seasons give the goalie different morale bonuses?</a></li><li><a href="keeperparadox-1057.html">Why can four goalie starts beat five in November?</a></li><li><a href="keeperstretch-1056.html">Can starting the first six games cost a goalie later starts?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawkeeperstreak-1053.html">Automatic selection with a bonus earned after the 20th or 30th start</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · An early bonus let an 82-rated backup compete with the 83-rated starter. The tie rule determined whether he earned extra starts.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawkeeperstreak-1053.html">Automatic selection with a bonus earned after the 20th or 30th start</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
