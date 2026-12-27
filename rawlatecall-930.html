@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The 18:00 contact cutoff and the last qualifying expiration · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html" aria-current="page">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="goaltending.html">Goaltending</a> <span>›</span> <a href="topic-2-10.html">Special situations</a></nav><article><h1>The 18:00 contact cutoff and the last qualifying expiration</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="latecall-930.html">Read article</a></p><p>Build 01.003.001. Guest addresses. <a href="latecall-930.html">Results</a> · <a href="methods.html">Checks</a>.</p>
+<p>Map raw 2, 3, 0 and 9 via <a href="rawovertime-049.html">the tiebreaker table</a> to modes 1, 0, 6 and 4. Use the <a href="rawcontactgate-241.html">post-contact fixture</a> with both players at 80, level 3, no pulled goalie, empty queues, both directions, ordinary and fight choices and every second from 3298 through 3899 inclusive. Force the initial turnover test to fail and supply rolls favoring a call or fight.</p>
+<p>At 0x380f129–17f, period index ≥ 2 and time ≥ 3480 allow mode 1 to force 0x380f233. This precedes the ordinary and fight checks. Mode 4 takes a different check at 0x380f103–123, 120 seconds into the supplied overtime. Modes 0 and 6 allowed both choices throughout. These are path tests with a supplied contact each second.</p>
+<p>For each regulation second that admitted an ordinary call, supply the four <a href="rawminutes-074.html">duration profiles</a> at 0x380f4e6. Use the permissive four-minute flag. Call 0x38164f0 with the adjusted duration and type. Take the largest end time among rows with byte 13 set, including any second half. No overlapping call or early goal is supplied.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mapped mode</th>
+<th>Latest scheduled strength end on 2, 4, 5, 10 requested minutes respectively</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3599, 3599, 3600, 3599</td>
+</tr>
+<tr>
+<td>0 or 6</td>
+<td>3719, 3839, 3899, none</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3719, 3779, 3839, 3719</td>
+</tr>
+</tbody>
+</table></div>
+<p>In mode 1 at 3301 or later, and mode 4 at 3540 or later, a long result becomes type 0 for two minutes. This also explains why the category requesting ten minutes can acquire a strength effect. An unchanged type 21 does not have one. Only the mode 1 major at exactly 3300 ended on the horn in that format. A scheduled end alone says nothing about when 0x38140d0 removes the row.</p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="latecall-930.html">Can a team get an ordinary penalty in three-on-three overtime?</a></li><li><a href="otcost-934.html">How much can the extra overtime skater cost a goalie?</a></li><li><a href="hornpace-933.html">Can the sim skip the last penalty check?</a></li><li><a href="otcall-932.html">Can an expired penalty leave an extra skater on the ice?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawlatecall-930.html">The 18:00 contact cutoff and the last qualifying expiration</a></li><li><a href="rawcontactgate-241.html">The possession check before the penalty decision</a></li><li><a href="rawminutes-074.html">Penalty type, minutes and the timer list</a></li><li><a href="rawovertime-049.html">Shared scoring increment in repeated overtime</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · Compare 9,632 contact decisions across four mapped modes, then combine duration reductions with strength timers at each eligible late second.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawlatecall-930.html">The 18:00 contact cutoff and the last qualifying expiration</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>

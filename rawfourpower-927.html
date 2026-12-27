@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Four-man power plays at two opportunity counters · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html" aria-current="page">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="goaltending.html">Goaltending</a> <span>›</span> <a href="topic-2-10.html">Special situations</a></nav><article><h1>Four-man power plays at two opportunity counters</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="fourpower-927.html">Read article</a></p><p>Build 01.003.001. Guest addresses. <a href="fourpower-927.html">Results</a> · <a href="methods.html">Checks</a>.</p>
+<p>Use <a href="rawsecondkill-922.html">S922’s scoring model</a>, opening staff and combined chemistry. Select <a href="rawunitrole-488.html">units</a> 7 vs 11, 9 vs 14 and 7 vs 14 at full rest. Read the actual vacancy slots, including 0,1,3,4 for unit 9. Retain regular shooter weights and interruption checks. Run the count refresh before using the assigned slot and live skills. Verify that each shooter’s entire weighted path agrees with his own 5–4 control. Verify each PK trio profile at 3–4 and 3–5.</p>
+<p>For active PP size a, sum the first a weights in the recovery contest. The first a entries contain the only attacking shooters. Replay 0x38132f0 on both sides of that boundary. On a recovery, weight follow-up scoring by each attacking skater’s share of <strong>all</strong> recovery weights. Use one follow-up, 80% continuation, scoring setting 1 and a neutral team term.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>PP vs PK</th>
+<th>Mean PP weight X</th>
+<th>Mean PK weight Y</th>
+<th>PK weight above zero</th>
+<th>Mean PP share of loose pucks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5–4</td>
+<td>225.36</td>
+<td>35.38</td>
+<td>870 / 870</td>
+<td>46.02%</td>
+</tr>
+<tr>
+<td>4–3</td>
+<td>196.40</td>
+<td>13.26</td>
+<td>823 / 870</td>
+<td>41.97%</td>
+</tr>
+<tr>
+<td>5–3</td>
+<td>298.62</td>
+<td>0</td>
+<td>0 / 870</td>
+<td>52.64%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 0x38153d0 at counters 0 and 36. Check X and Y unchanged and skip K at 0 and 60. For each case multiply the PP goal rate including one recovery by X / (X + Y + K), then average. The four-on-three difference from five-on-four ranges from −1.036 to +2.260 per 100 at K = 0, and −1.086 to +1.399 at K = 60.</p>
+<p>In 831 matchups goalie one led at all three strengths and in 33 goalie two led at all three. Four switched to goalie two and two switched to goalie one at four-on-three alone. These are conditional comparisons with no assumption about how often a given unit reaches the ice.</p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="fourpower-927.html">Is four-on-three tougher on the goalie than five-on-four?</a></li><li><a href="otcost-934.html">How much can the extra overtime skater cost a goalie?</a></li><li><a href="hornpace-933.html">Can the sim skip the last penalty check?</a></li><li><a href="otcall-932.html">Can an expired penalty leave an extra skater on the ice?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawfourpower-927.html">Four-man power plays at two opportunity counters</a></li><li><a href="rawsecondkill-922.html">Opportunity and one rebound across two penalty kills</a></li><li><a href="rawunitrole-488.html">Special-teams slot counts and preference reuse</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · Reproduce the three count pairs with selected units, retained shooter weights and a checked loose-puck contest.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawfourpower-927.html">Four-man power plays at two opportunity counters</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
