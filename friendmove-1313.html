@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How much morale does a call-up or demotion cost? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html" aria-current="page">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="coaching.html">Coaching</a> <span>›</span> <a href="topic-4-4.html">Opportunity and relationships</a></nav><article><h1>How much morale does a call-up or demotion cost?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawfriendmove-1313.html">Code &amp; tests</a></p><p><strong>A call-up can make a rookie happier with management and temporarily lower his individual morale at the same time.</strong> The extra hit applies at zero through four career NHL games. Once the game counter reads five, the next qualifying recall skips it. Nothing here says playing game five immediately cancels a balance already owed.</p>
+<p>At age 20 these were the requests for the management component, before the 0–99 cap. The role numbers are the <a href="benchmarks-005.html">internal evaluation indices</a>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role indices</th>
+<th>Sent down</th>
+<th>Called up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forwards 0–1, defense 10–11, goalies 19–20</td>
+<td>−36</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Forwards 2–3, defense 12</td>
+<td>−27</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Goalies 21</td>
+<td>−27</td>
+<td>+31</td>
+</tr>
+<tr>
+<td>Forward 4, defense 13</td>
+<td>−18</td>
+<td>+31</td>
+</tr>
+<tr>
+<td>Forwards 5–9, defense 14–18, goalies 22–24</td>
+<td>−9</td>
+<td>+31</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an age-20 player with personality trait 0 set to 5, the early-career recall also cost 18 individual points. <a href="frienddebit-1315.html">These points come back over time</a>. A demotion has no corresponding automatic repayment on this path. Age matters. For a forward in role 2, the requested demotion loss went from 21 at age 18 to 52 at age 24.</p>
+<p>Both <a href="friendroute-1314.html">directions</a> set the team join date. The organization date survived, so this calculation alone leaves the <a href="friendgate-1303.html">20-day clock</a> intact. See the <a href="friendprospect-1316.html">actual roster comparison</a> for how often the change affected an Overall request.</p>
+<p><a href="rawfriendmove-1313.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="benchmarks-005.html">When 50 points earns growth and when it costs a point</a></li><li><a href="frienddebit-1315.html">How long does the rookie call-up hit last?</a></li><li><a href="friendgate-1303.html">When does a newcomer start counting toward teammate morale?</a></li><li><a href="friendprospect-1316.html">What would a call-up do to the actual affiliate prospects?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawfriendmove-1313.html">Two roster directions, four career games and the fifth-game boundary</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · A 20-year-old can get a management bonus and a temporary individual hit on the same call-up. Sending a player down has a different role curve.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawfriendmove-1313.html">Two roster directions, four career games and the fifth-game boundary</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
