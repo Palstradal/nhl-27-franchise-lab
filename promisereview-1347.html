@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Can you keep a promise before the deadline? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html" aria-current="page">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="coaching.html">Coaching</a> <span>›</span> <a href="topic-4-4.html">Opportunity and relationships</a></nav><article><h1>Can you keep a promise before the deadline?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawpromisereview-1347.html">Code &amp; tests</a></p><p><strong>Scope of the test.</strong> The direct review calls traced on this build create a coach conversation. The player rules below work in isolation. Their use during a Franchise season is unconfirmed. Do not base roster decisions on the player examples.</p>
+<p><strong>Yes.</strong> Once the <a href="promisegate-1345.html">review window</a> opens, meeting the full target can settle the promise. Falling short leaves time to recover. The game can award partial credit on some requests once the clock reaches zero.</p>
+<p>For example, a short request from a coach to improve the forwards needs three points of improvement in the <a href="promiseforwards-1350.html">team measure</a>. An improvement of two with one day left keeps the decision open. The same improvement at the deadline gets the middle grade.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Internal IDs</th>
+<th>Full result when the measured change is</th>
+<th>Middle band at deadline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, 1, 7, 8, 9</td>
+<td>+3 to +100</td>
+<td>+1 or +2</td>
+</tr>
+<tr>
+<td>2, 3</td>
+<td>+4 to +10</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+2 to +100</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>+1 to +100</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>+9 to +100</td>
+<td>—</td>
+</tr>
+<tr>
+<td>500</td>
+<td>+20 to +100</td>
+<td>—</td>
+</tr>
+<tr>
+<td>501</td>
+<td>+1 to +100 on the first measure</td>
+<td>—</td>
+</tr>
+<tr>
+<td>502</td>
+<td>+1 to +10,000</td>
+<td>−10,000 to −1 also receives the top grade at the deadline</td>
+</tr>
+<tr>
+<td>503</td>
+<td>+2 to +100</td>
+<td>—</td>
+</tr>
+<tr>
+<td>504</td>
+<td>Exactly −1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>505–508</td>
+<td>+18 to +60</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>The units differ between <a href="promisekeys-1346.html">requests</a>. These are changes in internal measures. They are not counts of wins or player Overall points unless separately demonstrated. The game passes the decision to a follow-up with a date three days later, or five for 501. The date alone cannot tell us when a message appears or how much morale changes.</p>
+<p><a href="rawpromisereview-1347.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="promiseforwards-1350.html">Can a team upgrade satisfy a promise about personal ice time?</a></li><li><a href="promisegate-1345.html">How early can Franchise promises be reviewed?</a></li><li><a href="promisekeys-1346.html">Which promises share the same wording?</a></li><li><a href="promiseactions-1351.html">Which conversation choices can create a promise?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawpromisereview-1347.html">Promise grades, early decisions and follow-up codes</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · A good enough result can settle early. Partial credit is decided at the end.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawpromisereview-1347.html">Promise grades, early decisions and follow-up codes</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
