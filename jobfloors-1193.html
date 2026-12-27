@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How far below asking pay can you go on a new hire? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html" aria-current="page">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="coaching.html">Coaching</a> <span>›</span> <a href="topic-4-3.html">Staff construction</a></nav><article><h1>How far below asking pay can you go on a new hire?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawjobfloors-1193.html">Code &amp; tests</a></p><p><strong>For the pay check alone, the lowest passing amount ranges from 86% to 100% of the request.</strong> The same internal scheme number sets how many years you can add or subtract without needing a favorable draw.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scheme number</th>
+<th>Minimum pay</th>
+<th>Allowed term difference</th>
+<th>Opening coaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–9</td>
+<td>86%</td>
+<td>1 year</td>
+<td>51</td>
+</tr>
+<tr>
+<td>10–19</td>
+<td>91%</td>
+<td>1 year</td>
+<td>29</td>
+</tr>
+<tr>
+<td>20–29</td>
+<td>96%</td>
+<td>1 year</td>
+<td>34</td>
+</tr>
+<tr>
+<td>30–39</td>
+<td>98%</td>
+<td>2 years</td>
+<td>45</td>
+</tr>
+<tr>
+<td>40–50</td>
+<td>100%</td>
+<td>2 years</td>
+<td>31</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a coach in the middle band requesting $1 million over four years, $960,000 per season clears pay. Three, four or five years clear term. Round <strong>up</strong> to an available offer amount. Below full pay, the <a href="jobrescue-1195.html">extra chances</a> for other problems disappeared in the test.</p>
+<p>This is an internal number, not a percentage of lineup fit. An exact salary and term can <a href="jobrecruit-1192.html">still get a refusal</a>. <a href="jobdecision-1181.html">Renewals</a> use a different set of checks.</p>
+<p><a href="rawjobfloors-1193.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="jobdecision-1181.html">Does offering more change the first renewal response?</a></li><li><a href="jobrecruit-1192.html">Does meeting a free-agent coach’s request guarantee a yes?</a></li><li><a href="jobrescue-1195.html">Can overpaying a free agent overcome a bad job or term?</a></li><li><a href="jobrival-1197.html">Does a new coaching offer have to beat a rival bid?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawjobfloors-1193.html">The five market salary floors and term tolerances</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · A $1 million request can have a salary floor anywhere from $860,000 to $1 million. The coach’s scheme selects the band.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawjobfloors-1193.html">The five market salary floors and term tolerances</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
