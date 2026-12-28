@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How does the CPU decide whether to match an offer sheet? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html" aria-current="page">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="team.html">Team building</a> <span>›</span> <a href="topic-4-9.html">Salary cap and budgets</a></nav><article><h1>How does the CPU decide whether to match an offer sheet?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawcapmatchchoice-2041.html">Code &amp; tests</a></p><p><strong>A club that can afford to match may still take the picks.</strong> The CPU assigns scores to the compensation picks, adds them up and compares that sum with the <a href="rightsqualify-1817.html">player value it has on file</a>. More valuable picks make it easier to let the player go.</p>
+<p>Take a $4 million offer with $8 million available and a first and a third as compensation. The <a href="rightscharge-1908.html">opening compensation rules</a> produce that package for a six-year deal at this salary. We supplied the package directly to test the choice.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Player value</th>
+<th>Pick value</th>
+<th>Willingness roll</th>
+<th>CPU decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500</td>
+<td>289</td>
+<td>93</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>500</td>
+<td>289</td>
+<td>94</td>
+<td>Decline</td>
+</tr>
+<tr>
+<td>800</td>
+<td>289</td>
+<td>94</td>
+<td>Match</td>
+</tr>
+</tbody>
+</table></div>
+<p>The picks can get different values too. Changing the pick rolls for the same first and third moved their total from 243 to 337. With player value 500, the willingness cutoff fell from 95 to 92. The roll must be below the cutoff.</p>
+<h2 id="part-1">The last dollar matters</h2>
+<p>The CPU counts vacancies against a target of 20. With favorable rolls, these were the boundaries for the same annual salary and an $850,000 minimum. We held compensation at zero to isolate the money check.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Players counted</th>
+<th>Available money that failed</th>
+<th>First amount that passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>$4,000,000</td>
+<td>$4,000,001</td>
+</tr>
+<tr>
+<td>18</td>
+<td>$4,850,000</td>
+<td>$4,850,001</td>
+</tr>
+</tbody>
+</table></div>
+<p>With 18 players counted, matching would still leave another spot to fill. The amount left for that spot had to exceed the minimum. Even then, a separate budget roll of 96 passed and 97 failed at $4,850,001.</p>
+<p>This is the CPU’s initial choice. The <a href="capofferpost-2032.html">later cap comparison</a> can pass at exact equality and still has its own <a href="capmatchfallback-2040.html">failure branch</a>. These controlled rolls establish cutoffs for specific inputs. They do not estimate how often real teams match.</p>
+<p><a href="rawcapmatchchoice-2041.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="capmatchfallback-2040.html">Who gets the player when a match falls $5,000 short?</a></li><li><a href="capofferpost-2032.html">Can a team decide to match an offer sheet and still fall short?</a></li><li><a href="rightscharge-1908.html">How much draft compensation does an offer sheet cost?</a></li><li><a href="rightsqualify-1817.html">When does the AI try a qualifying offer?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawcapmatchchoice-2041.html">Offer-sheet choice, compensation ratio and vacancy checks</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · The CPU weighs the picks it could receive against its player valuation. It also looks at the money left for unfilled roster spots.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawcapmatchchoice-2041.html">Offer-sheet choice, compensation ratio and vacancy checks</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
