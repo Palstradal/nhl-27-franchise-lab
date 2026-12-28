@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When is keeping the incumbent better than either replacement? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html" aria-current="page">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="coaching.html">Coaching</a> <span>›</span> <a href="topic-4-5.html">Organizational feedback</a></nav><article><h1>When is keeping the incumbent better than either replacement?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawreviewfit-1453.html">Code &amp; tests</a></p><p><strong>Keeping the current player gave the best five-on-five margin in 17 of 37 comparisons</strong> at the first natural target. The prospect was best in 11 and the veteran in nine. Some incumbents recur against several alternatives, so this counts comparisons, not separate roster decisions.</p>
+<p>A 20-year-old center illustrates why the third option matters. His target was 78, the veteran's was 79. Both took the same fourth-line slot in separate tests.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>First rotation</th>
+<th>Prospect advantage per 1,000 opportunities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Against the veteran, force the original line bonus on both</td>
+<td>−0.228</td>
+</tr>
+<tr>
+<td>Against the veteran, use each player's fit</td>
+<td>+0.095</td>
+</tr>
+<tr>
+<td>Against the original center, use each player's fit</td>
+<td>−0.019</td>
+</tr>
+</tbody>
+</table></div>
+<p>The prospect kept the original bonus. The veteran cost the unit one point. That was enough to flip their order, yet the original center still had a small edge over the prospect.</p>
+<p>Across all 37 comparisons, the two candidates differed in fit nine times. <strong>Only this one head-to-head result reversed</strong> when I replaced the forced bonus with actual chemistry. Both rotations showed the reversal. That is evidence for this group of <a href="reviewchoice-1452.html">affordable replacements</a>, not a general estimate of the value of chemistry.</p>
+<p><a href="rawreviewfit-1453.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="reviewchoice-1452.html">When does a prospect beat an affordable veteran at five-on-five?</a></li><li><a href="reviewspill-1462.html">Can a Cup Final affect a coach on a third team?</a></li><li><a href="reviewexception-1461.html">Why did a 73 OVR winger beat a 79 at five-on-five?</a></li><li><a href="reviewrank-1460.html">Could one Cup win raise a coach’s asking price by nearly $4 million?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawreviewfit-1453.html">Three-way comparison with the original fit restored</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · A 78 OVR center beat a 79 OVR veteran on line fit, but keeping the original center still gave a better result.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawreviewfit-1453.html">Three-way comparison with the original fit restored</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
