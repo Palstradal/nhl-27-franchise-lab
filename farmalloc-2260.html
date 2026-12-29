@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>If AHL games leave Overall unchanged, can other skills still grow differently? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="index-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All topics</a><a href="updates.html">Latest research</a><a id="random" href="trust-037.html">Random article</a><h2>Franchise</h2><a href="player-growth.html" aria-current="page">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Raw findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Topics</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="player-growth.html">Player growth</a> <span>›</span> <a href="topic-1-1.html">Lasting development</a></nav><article><h1>If AHL games leave Overall unchanged, can other skills still grow differently?</h1><p class="label"><a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawfarmalloc-2260.html">Code &amp; tests</a></p><p><strong>Yes.</strong> One 19-year-old forward had a starting Overall of 53 after his first season either way. With the same growth roll he was aiming for 55 next season in both cases. His individual targets looked different.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Skill target</th>
+<th>Sat out in the AHL</th>
+<th>Played 72 AHL games</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poise</td>
+<td>65</td>
+<td>66</td>
+</tr>
+<tr>
+<td>Slap shot accuracy</td>
+<td>73</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Wrist shot accuracy</td>
+<td>73</td>
+<td>72</td>
+</tr>
+</tbody>
+</table></div>
+<p>The extra point of Poise let him <a href="farmstop-2261.html">reach 55 sooner</a>. In the other path the game took one more step and raised both shot accuracies together.</p>
+<h2 id="part-1">How often did something besides Poise change?</h2>
+<p>We compared each of the <a href="farmsplit-2257.html">102 reserves</a> with himself, keeping the same growth profile and annual roll. The table includes only comparisons where playing raised Poise <strong>without changing the starting Overall</strong>. The target Overall stayed the same throughout that subset.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Full AHL season compared with</th>
+<th>Other skill targets unchanged</th>
+<th>Some lower, none higher</th>
+<th>Some lower and some higher</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sitting all season</td>
+<td>80.15%</td>
+<td>17.72%</td>
+<td>2.14%</td>
+</tr>
+<tr>
+<td>Staying unsigned</td>
+<td>83.25%</td>
+<td>14.76%</td>
+<td>1.99%</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are differences between two possible targets. The player needn't lose any existing skill. They also leave out situations where <a href="poiseedge-2258.html">extra Poise raises the starting Overall</a>. We held the coaching profile fixed and excluded scoring and morale. The results describe matched tests of the next development plan, before playing the next season.</p>
+<p><a href="rawfarmalloc-2260.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><ul class="plain"><li><a href="farmsplit-2257.html">Why did only 13 of 102 prospects get a higher growth target from playing?</a></li><li><a href="farmstop-2261.html">Why can more Poise leave less room for shooting or skating gains?</a></li><li><a href="poiseedge-2258.html">How much does Poise count toward Overall for each skater style?</a></li><li><a href="farmfollow-2263.html">When signing changes a prospect’s next line, does that line explain his growth?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawfarmalloc-2260.html">Paired annual skill allocation from 435 distinct starting vectors</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · Matching Overall can conceal a trade between Poise and other skills. The next target for both shot accuracies fell by one in a matched example.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawfarmalloc-2260.html">Paired annual skill allocation from 435 distinct starting vectors</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
