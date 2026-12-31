@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How much does teammate growth change a prospect’s chance to play? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="guide-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All subjects</a><a href="glossary.html">A–Z index</a><a id="random" href="trust-037.html">Random subject</a><h2>Franchise</h2><a href="player-growth.html" aria-current="page">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="updates.html">Study archive</a><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Code &amp; findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Subjects</a><a href="glossary.html">A–Z</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options" aria-expanded="false" role="combobox" aria-autocomplete="list"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" role="listbox" aria-label="Suggested pages" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="player-growth.html">Player growth</a> <span>›</span> <a href="topic-1-1.html">Permanent growth</a></nav><article><h1>How much does teammate growth change a prospect’s chance to play?</h1><p class="label">Study S3147 &nbsp;·&nbsp; <a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawaffiliatepeers-3147.html">Code &amp; tests</a></p><p><strong>A player can grow enough to beat today’s roster and still be left out next year.</strong> Of 320 young skaters, 24 earned places when only their own skills were updated, then lost those places once their young teammates developed too. One other player gained a spot.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change to the test</th>
+<th>Players whose lineup membership changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apply young teammates’ summer development too</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Change one player’s final Poise roll with teammates already updated</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="affiliatechance-3145.html">same two defensemen</a> could change pairs. The 23-year-old moved from third to second. The 19-year-old could move from third to second in one roster order, down a pair from his projection against unchanged competition.</p>
+<p>These are comparisons on 31 affiliates. Players kept their opening teams. The older skaters stayed unchanged and no trades or injuries opened places. The numbers show how much a fixed roster can overstate the available jobs in this sample.</p>
+<p><a href="rawaffiliatepeers-3147.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><p><a href="topic-1-1.html">Subject overview · Permanent growth</a></p><ul class="plain"><li><a href="affiliatechance-3145.html">How often did the last Poise roll change a real lineup?</a></li><li><a href="peerwork-3149.html">How much development did those 25 AHL jobs actually change?</a></li><li><a href="originroll-3143.html">Can a real year-end Poise roll win those four places?</a></li><li><a href="farmproduction-3130.html">Can a good second season erase the cost of sitting after a call-up?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawaffiliatepeers-3147.html">Compare individual and simultaneous summer updates for 320 affiliate skaters</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · Updating the other young players took away 24 projected jobs and opened one. Varying the last Poise draw for one player never changed who dressed.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawaffiliatepeers-3147.html">Compare individual and simultaneous summer updates for 320 affiliate skaters</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
