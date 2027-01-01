@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Can one point of morale change a young forward’s line? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="guide-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All subjects</a><a href="glossary.html">A–Z index</a><a id="random" href="trust-037.html">Random subject</a><h2>Franchise</h2><a href="player-growth.html" aria-current="page">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="updates.html">Study archive</a><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Code &amp; findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Subjects</a><a href="glossary.html">A–Z</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options" aria-expanded="false" role="combobox" aria-autocomplete="list"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" role="listbox" aria-label="Suggested pages" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="player-growth.html">Player growth</a> <span>›</span> <a href="topic-1-13.html">Injury and lineup eligibility</a></nav><article><h1>Can one point of morale change a young forward’s line?</h1><p class="label">Study S3543 &nbsp;·&nbsp; <a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawmoralereturn-3543.html">Code &amp; tests</a></p><p><strong>Yes, if that point crosses a rating threshold.</strong> For 35 young forwards in the same role, <a href="absenceboost-3542.html">73 morale</a> added one Overall point and 72 added none. Each player competed against his own teammates.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change at 73 morale</th>
+<th>Players</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Higher line and more minutes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Higher line and fewer minutes</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Different position on the same line</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Same position</td>
+<td>26</td>
+</tr>
+</tbody>
+</table></div>
+<p>All eight promotions went to the first line in the AHL. One player moved from 1,250 to 1,053 minutes over 72 games. His coach's rotation used the second line more. The 74 Overall center from the earlier test was already on the first line and stayed there.</p>
+<p>These are repeated regulation rotations. Special teams, in-game score changes and injuries could change the totals.</p>
+<p><a href="rawmoralereturn-3543.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><p><a href="topic-1-13.html">Subject overview · Injury and lineup eligibility</a></p><ul class="plain"><li><a href="absenceboost-3542.html">When can missed games cost a temporary Overall bonus?</a></li><li><a href="returnseason-3544.html">Does the temporary morale bonus leave a permanent skill gain?</a></li><li><a href="absencemood-3541.html">Can missed games still hurt ice-time satisfaction after a player returns?</a></li><li><a href="absencebase-3540.html">Do eight missed games change the skills a prospect keeps?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawmoralereturn-3543.html">Apply the 72 to 73 morale step to 35 young forwards before Best Lines</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · Eight of 35 forwards moved up to the first line at 73 morale. Five of the eight got fewer minutes in these rotations.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawmoralereturn-3543.html">Apply the 72 to 73 morale step to 35 young forwards before Best Lines</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
