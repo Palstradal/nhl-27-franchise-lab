@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How much of the scoring gap comes from assist credit? · NHL 27 Franchise Wiki</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="crest.svg" type="image/svg+xml">
+<script defer src="guide-data.js"></script><script defer src="site.js"></script><script defer src="tools.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<aside id="sidebar"><a href="index.html" class="logo"><img src="crest.svg" alt="Franchise Wiki" width="148" height="134"></a>
+<nav id="side" aria-label="Browse the wiki"><h2>Navigation</h2><a href="index.html">Main page</a><a href="topics.html">All subjects</a><a href="glossary.html">A–Z index</a><a id="random" href="trust-037.html">Random subject</a><h2>Franchise</h2><a href="player-growth.html" aria-current="page">Player growth</a><a href="draft.html">Draft &amp; scouting</a><a href="coaching.html">Coaching</a><a href="goaltending.html">Goaltending</a><a href="scoring.html">Scoring</a><a href="lines-and-usage.html">Lines &amp; tactics</a><a href="team.html">Team building</a><a href="results.html">Team results</a><a href="player-ratings.html">Player ratings</a><h2>Research & tools</h2><a href="updates.html">Study archive</a><a href="calculator.html">Growth calculator</a><a href="bugs-and-oversights.html">Bugs &amp; oversights</a><a href="findings.html">Code &amp; findings</a><a href="modding.html">Modding reference</a><a href="lookup.html">Offset lookup</a><a href="methods.html">Evidence guide</a></nav>
+</aside><div class="paper">
+<header><div class="utilities"><a href="index.html" class="brand"><svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><path d="M6 3H26Q33 3 29 11L20 27Q16 34 12 27L3 11Q-1 3 6 3" fill="#6affd0"/><path stroke="#092436" stroke-width="3.5" d="M7 10H25M10 16H21M14 22H18"/></svg>Franchise Lab</a>
+<span class="build">NHL 27 &nbsp; · &nbsp; Build 01.003.001</span><button id="font" aria-pressed="false" title="Larger text" aria-label="Larger text">A<span>A</span></button><a class="github" href="https://github.com/Palstradal/nhl-27-franchise-lab">GitHub ↗</a></div>
+<div class="bar"><button id="menu" aria-controls="sidebar" aria-expanded="false">☰ <span>Menu</span></button><nav aria-label="Wiki sections"><a href="index.html">Main page</a><a href="topics.html">Subjects</a><a href="glossary.html">A–Z</a><a href="findings.html">Findings</a></nav>
+<div class="find" role="search"><input id="q" type="search" autocomplete="off" aria-label="Search the wiki" placeholder="Search the wiki" aria-controls="options" aria-expanded="false" role="combobox" aria-autocomplete="list"><kbd>/</kbd><button type="button" id="go" aria-label="Search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button>
+<div id="options" role="listbox" aria-label="Suggested pages" hidden></div></div></div></header>
+<main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Main page</a> <span>›</span> <a href="player-growth.html">Player growth</a> <span>›</span> <a href="topic-1-16.html">Linemates and roster openings</a></nav><article><h1>How much of the scoring gap comes from assist credit?</h1><p class="label">Study S3503 &nbsp;·&nbsp; <a href="methods.html">Isolated tests</a> &nbsp;·&nbsp; Build 01.003.001 &nbsp;·&nbsp; <a href="rawcentercredit-3503.html">Code &amp; tests</a></p><p><strong>The game can award the rookie many more assists without his team scoring another goal.</strong> The two centers in the <a href="fourthpoints-3501.html">50-game comparison</a> had very different <a href="assists-031.html">assist weights</a>. The rookie's was 1. The veteran's was 19.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Center in the lineup</th>
+<th>Assist weight</th>
+<th>Projected points</th>
+<th>Team goals during his shifts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rookie</td>
+<td>1</td>
+<td>3.78</td>
+<td>20.48</td>
+</tr>
+<tr>
+<td>Rookie with veteran's assist weight</td>
+<td>19</td>
+<td>12.08</td>
+<td>20.48</td>
+</tr>
+<tr>
+<td>Veteran with rookie's assist weight</td>
+<td>1</td>
+<td>7.44</td>
+<td>24.40</td>
+</tr>
+<tr>
+<td>Veteran</td>
+<td>19</td>
+<td>15.87</td>
+<td>24.40</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rookie's Offensive Awareness, Passing and Poise were 69, 70 and 69. The veteran's were 84, 83 and 83. Those three ratings and player style feed the assist calculation.</p>
+<p>The middle two rows isolate how points are awarded. A real change to a player's skills can also affect shots and goals. Here the veteran's actual lineup projected to score about four more goals while he was on the ice.</p>
+<p><a href="rawcentercredit-3503.html">Technical findings</a></p><div class="further"><nav class="tabbar" aria-label="Further reading"><a id="tab-details" href="#details">Details</a><a id="tab-code" href="#code">Code</a><a id="tab-evidence" href="#evidence">Evidence</a></nav><section class="tab-body" id="details"><p><a href="topic-1-16.html">Subject overview · Linemates and roster openings</a></p><ul class="plain"><li><a href="fourthpoints-3501.html">Could the 61 Overall rookie score eight points in 50 NHL games?</a></li><li><a href="assists-031.html">Who gets the assists?</a></li><li><a href="teammatecall-3505.html">Does a teammate&#x27;s NHL call-up help an AHL rookie develop?</a></li><li><a href="fourthodds-3502.html">How often could this fourth-line rookie reach eight points?</a></li></ul></section><section class="tab-body" id="code"><ul class="plain"><li><a href="rawcentercredit-3503.html">Cross the fourth-line center, attempt weight and assist weight in eight matched tests</a></li></ul></section><section class="tab-body" id="evidence"><p><b>Isolated tests</b> · Changing one assist weight added 8.30 points to the rookie’s projection while the team scored exactly as often.</p><a href="methods.html">How to interpret the evidence</a><p><a href="rawcentercredit-3503.html">Cross the fourth-line center, attempt weight and assist weight in eight matched tests</a></p></section></div></article></main>
+<footer><span>Franchise Lab · Independent fan research. Unaffiliated with EA Sports or the NHL.</span><a href="#main">Back to top ↑</a></footer>
+</div></div></body></html>
